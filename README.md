@@ -1,2 +1,50 @@
 # Study Materials for Economics
- 
+
+All your Economics notes, diagrams, and exam prep in one place — built for both **Undergraduate (UG)** and upcoming **Postgraduate (PG)** Economics courses.
+
+**Live Student Portal:** [oghimanshu.github.io/Study-Materials-for-Economics](https://oghimanshu.github.io/Study-Materials-for-Economics/)
+
+---
+
+## What's Inside
+
+- **Print-ready Word (`.docx`) Study Guides** — structured unit-by-unit with clear explanations, tables, worked numericals, and exam practice banks.
+- **300-DPI Economic Diagrams (`.png`)** — high-resolution graphs you can inspect directly in the browser or download with each module.
+- **Fuzzy Syllabus Search** — search by unit title, syllabus heading, or topic keyword (even with minor typos) to jump straight to the right unit.
+- **Mobile-First Portal** — designed for easy browsing and one-tap downloads on phones and desktops alike.
+
+---
+
+## Course Coverage
+
+### Currently Available (Undergraduate)
+- **FYBCom (Semester II)** — Business Economics I (`U24BE2MI01`)
+  - *Microeconomic Foundations, Demand, Production & Break-Even Analysis* (Modules 1 & 2, 6 units)
+- **SYBCom (Semester IV)** — Business Economics IV (`U24BE4MJ01`)
+  - *Macroeconomic Policy, Money, Banking & Public Finance* (Modules 1 & 2, 6 units)
+- **TYBCom (Semester VI)** — Business Economics VI (International Trade)
+  - *Trade Theories, Gains from Trade, Balance of Payments & Global Trade Policy* (Modules 1–4, 12 units)
+
+### Planned Additions (Postgraduate)
+- **MCom / MA Economics** study guides, diagrams, and worked numericals will be added here as modules are finalized.
+
+---
+
+## Repository Structure
+
+```text
+Study-Materials-for-Economics/
+├── index.html      # GitHub Pages student portal (mobile-first, fuzzy syllabus search)
+├── catalog.json    # Indexed course metadata, headings, and search keywords
+├── Materials/      # Student study material .docx files and 300-DPI .png diagrams
+├── .nojekyll       # Ensures GitHub Pages serves static assets directly
+└── LICENSE
+```
+
+---
+
+## Academic Use & Credits
+
+Prepared as a **Non-Profit Academic Edition** for free student access and internal college distribution. All diagrams and scholarly concepts are attributed to their respective sources.
+
+Made by **Himanshu Gaur** • [github.com/oghimanshu](https://github.com/oghimanshu)
