@@ -1,0 +1,675 @@
+[
+  {
+    "className": "FYBCom",
+    "semester": "Semester II",
+    "subject": "Business Economics I (U24BE2MI01)",
+    "theme": "fy",
+    "desc": "Microeconomic Foundations, Demand, Production & Break-Even Analysis",
+    "modules": [
+      {
+        "module": "Module 1 - Introduction to Business Economics and Analysis of Demand",
+        "units": [
+          {
+            "title": "Unit 1.1 - Scope of Business Economics and Basic Tools",
+            "file": "Unit 1.1 - Scope of Business Economics and Basic Tools - Study Material.docx",
+            "url": "Materials/FYBCom - Semester II/Module 1 - Introduction to Business Economics and Analysis of Demand/Unit 1.1 - Scope of Business Economics and Basic Tools - Study Material.docx",
+            "size_kb": 373.3,
+            "headings": [
+              ". Module Overview, Learning Objectives, and Notation",
+              "Learning Objectives",
+              "Key Terms and Notation",
+              ". Nature, Scope, and Importance of Business Economics",
+              "Meaning and Evolution",
+              "Positive vs.\u00a0Normative Economics",
+              "Microeconomic and Macroeconomic Scope",
+              "Six Foundational Principles of Business Economics",
+              ". The Opportunity Cost Principle",
+              "Scarcity, Choice, and the Production Possibility Frontier"
+            ],
+            "keywords": "fybcom sem business economics u24be2mi01 undergraduate nep-2020 student scope basic tools overview learning objectives notation introduces course code first year bachelor commerce semester students under curriculum builds conceptual practical toolkit managerial decision-making demonstrating economic reasoning prevents costly accounting errors pricing capacity utilization capital allocation hirschey mehta define explain bridges abstract theory real-world corporate uncertainty distinguish between positive normative inquiry classify problems internal microeconomic external macroeconomic spheres ahuja calculate opportunity cost explicit costs implicit profit explaining normal economically sustainable apply incremental principle special orders division-shutdown decisions while avoiding average trap sunk fallacy dwivedi marginal equimarginal principles using numerical schedules diagrams intuitive algebra key terms nature importance meaning evolution pure investigates entire societies allocate scarce resources among competing ends termed integrates quantitative guide enterprise forward planning salvatore rastogi economist asks economy reaches general equilibrium answers concrete operational whether cut prices during festival"
+          },
+          {
+            "title": "Unit 1.2 - Demand, Supply, Equilibrium, and Elasticity",
+            "file": "Unit 1.2 - Demand, Supply, Equilibrium, and Elasticity - Study Material.docx",
+            "url": "Materials/FYBCom - Semester II/Module 1 - Introduction to Business Economics and Analysis of Demand/Unit 1.2 - Demand, Supply, Equilibrium, and Elasticity - Study Material.docx",
+            "size_kb": 1186.9,
+            "headings": [
+              ". Module Overview and Learning Objectives",
+              "Learning Objectives",
+              ". Demand Analysis: Determinants, Law, Exceptions, and Market Structures",
+              "Meaning, Determinants, and the Law of Demand",
+              "Movement Along vs.\u00a0Shift in Demand",
+              "Nature of the Demand Curve Under Different Markets",
+              ". Supply Analysis and Market Equilibrium",
+              ". Elasticity of Demand and Revenue Concepts",
+              "Five Degrees and Four Measurement Methods of Price Elasticity",
+              "Income, Cross, and Promotional Elasticities"
+            ],
+            "keywords": "fybcom sem business economics u24be2mi01 undergraduate nep-2020 student demand supply equilibrium elasticity overview learning objectives forms analytical core course code semester students builds thorough conceptual graphical algebraic mastery market structures comparative statics managerial elasticities linking them directly revenue concepts indian corporate case studies ahuja hirschey mehta specify individual functions explain law via substitution income effects analyze exceptions including giffen veblen goods contrast slope curves facing firm under perfect competition monopoly monopolistic oligopoly sweezy kinked formulate solve linear price-control problems dwivedi compute price cross promotional using percentage arc midpoint point geometric total outlay methods apply revenue-elasticity identity pricing decisions telecom fmcg markets salvatore rastogi analysis determinants meaning desire backed willingness pay ability given time ceteris paribus quantity demanded varies inversely own due diminishing marginal utility effect entry new buyers lower prices mankiw obtained summing quantities horizontally strongly inferior staples coarse grain"
+          },
+          {
+            "title": "Unit 1.3 - Demand Estimation and Forecasting",
+            "file": "Unit 1.3 - Demand Estimation and Forecasting - Study Material.docx",
+            "url": "Materials/FYBCom - Semester II/Module 1 - Introduction to Business Economics and Analysis of Demand/Unit 1.3 - Demand Estimation and Forecasting - Study Material.docx",
+            "size_kb": 314.6,
+            "headings": [
+              ". Module Overview and Learning Objectives",
+              "Learning Objectives",
+              ". Estimation vs.\u00a0Forecasting and Survey Methods",
+              ". Statistical Methods of Demand Forecasting",
+              ". Practice Exam Questions"
+            ],
+            "keywords": "fybcom sem business economics u24be2mi01 undergraduate nep-2020 student demand estimation forecasting overview learning objectives concludes course code semester students covering transitions theoretical curves practical tools managers use estimate current sensitivity project future sales volumes inventory staffing capacity planning hirschey mehta distinguish determinant prediction classify forecasts horizon scope evaluate survey qualitative methods complete enumeration sample force opinion delphi method test marketing biases dwivedi decompose time-series data trend cyclical seasonal irregular components compute using moving averages centered ols linear projection odd even numbers years without calculus salvatore rastogi interpret simple econometric equations conceptually apply indian cases measures responds determinants whereas predicts over short-term months shift scheduling long-term factory construction market entry horizons ahuja statistical time series reflects forces secular fluctuations variations shocks smooths random noise though lags behind strong upward downward trends best-fit line uses arithmetic formulas barometric indicators models leading pmi"
+          }
+        ],
+        "figures": [
+          {
+            "title": "Figure 1.1 - Opportunity Cost PPF",
+            "url": "Materials/FYBCom - Semester II/Module 1 - Introduction to Business Economics and Analysis of Demand/Figures/Figure 1.1 - Opportunity Cost PPF.png"
+          },
+          {
+            "title": "Figure 1.10 - OLS Trend Projection",
+            "url": "Materials/FYBCom - Semester II/Module 1 - Introduction to Business Economics and Analysis of Demand/Figures/Figure 1.10 - OLS Trend Projection.png"
+          },
+          {
+            "title": "Figure 1.2 - Marginal Principle",
+            "url": "Materials/FYBCom - Semester II/Module 1 - Introduction to Business Economics and Analysis of Demand/Figures/Figure 1.2 - Marginal Principle.png"
+          },
+          {
+            "title": "Figure 1.3 - Movement vs Shift in Demand",
+            "url": "Materials/FYBCom - Semester II/Module 1 - Introduction to Business Economics and Analysis of Demand/Figures/Figure 1.3 - Movement vs Shift in Demand.png"
+          },
+          {
+            "title": "Figure 1.4 - Market Demand Curves",
+            "url": "Materials/FYBCom - Semester II/Module 1 - Introduction to Business Economics and Analysis of Demand/Figures/Figure 1.4 - Market Demand Curves.png"
+          },
+          {
+            "title": "Figure 1.5 - Supply Shift and Exception",
+            "url": "Materials/FYBCom - Semester II/Module 1 - Introduction to Business Economics and Analysis of Demand/Figures/Figure 1.5 - Supply Shift and Exception.png"
+          },
+          {
+            "title": "Figure 1.6 - Equilibrium and Shifts",
+            "url": "Materials/FYBCom - Semester II/Module 1 - Introduction to Business Economics and Analysis of Demand/Figures/Figure 1.6 - Equilibrium and Shifts.png"
+          },
+          {
+            "title": "Figure 1.7 - Five Degrees of Price Elasticity",
+            "url": "Materials/FYBCom - Semester II/Module 1 - Introduction to Business Economics and Analysis of Demand/Figures/Figure 1.7 - Five Degrees of Price Elasticity.png"
+          },
+          {
+            "title": "Figure 1.8 - Elasticity and Total Revenue",
+            "url": "Materials/FYBCom - Semester II/Module 1 - Introduction to Business Economics and Analysis of Demand/Figures/Figure 1.8 - Elasticity and Total Revenue.png"
+          },
+          {
+            "title": "Figure 1.9 - Moving Average Smoothing",
+            "url": "Materials/FYBCom - Semester II/Module 1 - Introduction to Business Economics and Analysis of Demand/Figures/Figure 1.9 - Moving Average Smoothing.png"
+          }
+        ]
+      },
+      {
+        "module": "Module 2 - Analysis of Cost and Production Decisions",
+        "units": [
+          {
+            "title": "Unit 2.1 - Production Function, Isoquants, and Scale",
+            "file": "Unit 2.1 - Production Function, Isoquants, and Scale - Study Material.docx",
+            "url": "Materials/FYBCom - Semester II/Module 2 - Analysis of Cost and Production Decisions/Unit 2.1 - Production Function, Isoquants, and Scale - Study Material.docx",
+            "size_kb": 645.9,
+            "headings": [
+              ". Module Overview, Learning Objectives, and Key Notation",
+              "Learning Objectives",
+              "Key Terms and Mathematical Notation",
+              ". The Production Function: Concepts and Time Horizons",
+              "Meaning and Technical Efficiency",
+              "Short-Run vs.\u00a0Long-Run Production Horizons",
+              ". Short-Run Analysis: The Law of Variable Proportions",
+              "Statement and Assumptions",
+              "Total, Average, and Marginal Product Relationships",
+              "The Three Stages of Production"
+            ],
+            "keywords": "fybcom business economics u24be2mi01 undergraduate nep-2020 student production function isoquants scale overview learning objectives key notation course code examines supply side enterprise managers transform physical inputs finished output input choices govern costs develops complete theory short run long progressing single-variable decisions under law variable proportions two-input isoquant optimization ridge lines returns economies scope hirschey mehta upon completing students should able define distinguish clearly between short-run fixed capacity long-run fully planning horizons analyze across total product average marginal explaining rational firm operates exclusively stage ahuja interpret isocost determine least-cost combination using equimarginal condition contrast laws increasing constant decreasing trace expansion path dwivedi classify internal external diseconomies indian industrial applications terms mathematical concepts time meaning technical efficiency specifies maximum quantity produce any given holding state technology salvatore rastogi where denotes labour hours capital equipment raw materials entrepreneurial managerial coordination crucially assumes wastes"
+          },
+          {
+            "title": "Unit 2.2 - Cost Concepts and Cost-Output Relationships",
+            "file": "Unit 2.2 - Cost Concepts and Cost-Output Relationships - Study Material.docx",
+            "url": "Materials/FYBCom - Semester II/Module 2 - Analysis of Cost and Production Decisions/Unit 2.2 - Cost Concepts and Cost-Output Relationships - Study Material.docx",
+            "size_kb": 459.1,
+            "headings": [
+              ". Module Overview, Learning Objectives, and Key Notation",
+              "Learning Objectives",
+              "Key Terms and Mathematical Notation",
+              ". Managerial Cost Concepts and Classifications",
+              "Accounting, Economic, Explicit, and Implicit Costs",
+              "Social Cost vs.\u00a0Private Cost",
+              "Historical Cost vs.\u00a0Replacement Cost",
+              "Sunk Cost vs.\u00a0Incremental Cost",
+              "Fixed, Variable, and Semi-Variable Costs",
+              ". Short-Run Cost-Output Relationships"
+            ],
+            "keywords": "fybcom business economics u24be2mi01 undergraduate nep-2020 student cost concepts cost-output relationships overview learning objectives key notation translates physical input-output monetary functions because pricing output plant-expansion decisions depend costs behave changes managers must master managerial classifications short-run versus long-run hirschey mehta upon completing students should able distinguish apply six pairs accounting economic explicit implicit social private historical replacement sunk incremental fixed variable dwivedi compute total average marginal numerical schedules explain geometry curves proving intersects respective minimum points ahuja duality between productivity derive envelope curve serves planning contrast traditional u-shaped modern l-shaped evidence salvatore rastogi terms mathematical financial accountants record outlays comply statutory reporting tax laws economists classify according decision relevance resource opportunity contractual payments made firm external suppliers labour raw materials power transport debt capital represent resources owned supplied itself foregone rent company-owned buildings interest equity salary proprietor mankiw equals alone"
+          },
+          {
+            "title": "Unit 2.3 - Learning Curve and Break-Even Analysis",
+            "file": "Unit 2.3 - Learning Curve and Break-Even Analysis - Study Material.docx",
+            "url": "Materials/FYBCom - Semester II/Module 2 - Analysis of Cost and Production Decisions/Unit 2.3 - Learning Curve and Break-Even Analysis - Study Material.docx",
+            "size_kb": 333.0,
+            "headings": [
+              ". Module Overview, Learning Objectives, and Key Notation",
+              "Learning Objectives",
+              "Key Terms and Mathematical Notation",
+              ". Cost Reduction Through Experience:  and the Learning Curve",
+              "Concept and Economic Mechanism",
+              "Distinguishing Learning Effects from Economies of Scale",
+              "Worked Example on the Learning Curve",
+              ". Break-Even Analysis (Cost-Volume-Profit Framework)",
+              "Meaning, Purpose, and Assumptions",
+              "Algebraic Derivation of Break-Even Formulas"
+            ],
+            "keywords": "fybcom business economics u24be2mi01 undergraduate nep-2020 student learning curve break-even analysis overview objectives key notation extends static short-run long-run cost theory dynamic managerial tools experience cost-volume-profit together these explain cumulative production shifts costs downward over time managers determine minimum viable sales volumes target-profit pricing operational safety margins competitive indian industries hirschey mehta upon completing students should able reduction through lowers output doubles distinguish effects economies scale salvatore rastogi compute under given rate across successive doublings formulate apply formulas contribution margin profit-volume ratio point units rupees target profit volume dwivedi interpret chart identifying loss zone angle incidence sensitivity fixed variable selling price evaluate real-world case studies aviation load factors renewable manufacturing d2c using learning-curve frameworks terms mathematical concept economic mechanism standard curves assume relationship between annual practice however observe falls steadily firm accumulates months years originally documented aircraft assembly phenomenon captured"
+          }
+        ],
+        "figures": [
+          {
+            "title": "Figure 2.1 - Law of Variable Proportions",
+            "url": "Materials/FYBCom - Semester II/Module 2 - Analysis of Cost and Production Decisions/Figures/Figure 2.1 - Law of Variable Proportions.png"
+          },
+          {
+            "title": "Figure 2.2 - Isoquants and Ridge Lines",
+            "url": "Materials/FYBCom - Semester II/Module 2 - Analysis of Cost and Production Decisions/Figures/Figure 2.2 - Isoquants and Ridge Lines.png"
+          },
+          {
+            "title": "Figure 2.3 - Least-Cost Combination and Expansion Path",
+            "url": "Materials/FYBCom - Semester II/Module 2 - Analysis of Cost and Production Decisions/Figures/Figure 2.3 - Least-Cost Combination and Expansion Path.png"
+          },
+          {
+            "title": "Figure 2.4 - Short-Run Total Costs",
+            "url": "Materials/FYBCom - Semester II/Module 2 - Analysis of Cost and Production Decisions/Figures/Figure 2.4 - Short-Run Total Costs.png"
+          },
+          {
+            "title": "Figure 2.5 - Short-Run Unit Costs",
+            "url": "Materials/FYBCom - Semester II/Module 2 - Analysis of Cost and Production Decisions/Figures/Figure 2.5 - Short-Run Unit Costs.png"
+          },
+          {
+            "title": "Figure 2.6 - Long-Run Envelope LAC",
+            "url": "Materials/FYBCom - Semester II/Module 2 - Analysis of Cost and Production Decisions/Figures/Figure 2.6 - Long-Run Envelope LAC.png"
+          },
+          {
+            "title": "Figure 2.7 - Learning Curve",
+            "url": "Materials/FYBCom - Semester II/Module 2 - Analysis of Cost and Production Decisions/Figures/Figure 2.7 - Learning Curve.png"
+          },
+          {
+            "title": "Figure 2.8 - Break-Even Chart",
+            "url": "Materials/FYBCom - Semester II/Module 2 - Analysis of Cost and Production Decisions/Figures/Figure 2.8 - Break-Even Chart.png"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "className": "SYBCom",
+    "semester": "Semester IV",
+    "subject": "Business Economics IV (U24BE4MI01)",
+    "theme": "sy",
+    "desc": "Money, Banking, Inflation Targeting, Public Finance & Fiscal Policy",
+    "modules": [
+      {
+        "module": "Module 1 - Money and Prices",
+        "units": [
+          {
+            "title": "Unit 1.1 - Money Supply and Velocity of Circulation",
+            "file": "Unit 1.1 - Money Supply and Velocity of Circulation - Study Material.docx",
+            "url": "Materials/SYBCom - Semester IV/Module 1 - Money and Prices/Unit 1.1 - Money Supply and Velocity of Circulation - Study Material.docx",
+            "size_kb": 375.6,
+            "headings": [
+              ". Module Overview, Learning Objectives, and Key Notation",
+              "Learning Objectives",
+              "Key Terms and Mathematical Notation",
+              ". Meaning, Evolution, and Functions of Money",
+              "Definition and Evolution",
+              "Functions of Money",
+              ". Concept and RBI Measures of Money Supply in India",
+              "Stock Concept vs.\u00a0Flow Concept",
+              "Conventional RBI Monetary Aggregates ()",
+              ". Determinants of Money Supply and the Money Multiplier"
+            ],
+            "keywords": "sybcom sem business economics u24be4mi01 undergraduate nep-2020 student money supply velocity circulation overview learning objectives key notation course code second year bachelor commerce semester examines monetary foundations macroeconomics prices establishes side system analyzing defined measured india commercial banks reserve bank rbi jointly determine through multiplier structural behavioural forces govern dwivedi vaish upon completing students should able define functionally distinguish between narrow broad high-powered within framework ahuja compute aggregates banking sector balance-sheet components derive apply explain central ratios household cash preferences dornbusch mankiw transaction income evaluate economic institutional technological factors cause vary over time ackley shapiro analyze indian episodes including currency-hoarding shocks rapid expansion digital payments upi using frameworks terms mathematical meaning evolution functions definition economists its physical performs jhingan formally any asset generally acceptable medium exchange simultaneously serves account store value standard deferred historically systems evolved stages barter direct goods"
+          },
+          {
+            "title": "Unit 1.2 - Demand for Money and Quantity Theory",
+            "file": "Unit 1.2 - Demand for Money and Quantity Theory - Study Material.docx",
+            "url": "Materials/SYBCom - Semester IV/Module 1 - Money and Prices/Unit 1.2 - Demand for Money and Quantity Theory - Study Material.docx",
+            "size_kb": 456.3,
+            "headings": [
+              ". Module Overview, Learning Objectives, and Key Notation",
+              "Learning Objectives",
+              "Key Terms and Mathematical Notation",
+              ". Demand for Money: Classical, Keynesian, and Friedmanite Approaches",
+              "The Classical Approach",
+              "The Keynesian Approach: Liquidity Preference Theory of Interest",
+              ". The Transactions Motive ()",
+              ". The Precautionary Motive ()",
+              ". The Speculative Motive () and Bond-Price Mechanics",
+              "The Liquidity Trap"
+            ],
+            "keywords": "sybcom sem business economics u24be4mi01 undergraduate nep-2020 student demand money quantity theory overview learning objectives key notation investigates side monetary classical-to-modern debate over changes supply transmit prices interest rates real economic activity covers classical keynesian friedmanite theories followed rigorous comparison fisher equation exchange cambridge cash balance approach ackley blanchard dornbusch upon completing students should able contrast view solely medium keynes liquidity preference transactions precautionary speculative motives trap ahuja shapiro explain inverse relationship between bond market drives formulate milton friedman restatement stable portfolio asset function driven permanent income multi-asset yields dwivedi vaish derive solve numerical problems using compare across behavioural assumptions velocity price-level determination jhingan mankiw terms mathematical approaches rational households businesses hold zero-interest low-interest balances instead spending every rupee immediately investing everything interest-bearing bonds explaining fundamental separates monetarist macroeconomics associated irving david hume jean-baptiste say intrinsic utility demanded strictly bridge"
+          },
+          {
+            "title": "Unit 1.3 - Inflation Causes and Effects",
+            "file": "Unit 1.3 - Inflation Causes and Effects - Study Material.docx",
+            "url": "Materials/SYBCom - Semester IV/Module 1 - Money and Prices/Unit 1.3 - Inflation Causes and Effects - Study Material.docx",
+            "size_kb": 326.7,
+            "headings": [
+              ". Module Overview, Learning Objectives, and Key Notation",
+              "Learning Objectives",
+              "Key Terms and Mathematical Notation",
+              ". Meaning, Measurement, and Types of Inflation",
+              "Definition and Indian Price Indices",
+              "Classification by Speed (Degrees of Inflation)",
+              ". Demand-Pull vs.\u00a0Cost-Push Inflation",
+              "Demand-Pull Inflation",
+              "Cost-Push Inflation and Stagflation",
+              ". Economic Effects of Inflation"
+            ],
+            "keywords": "sybcom sem business economics u24be4mi01 undergraduate nep-2020 student inflation causes types economic effects overview learning objectives key notation concludes course code analyzing measured india arises demand-pull cost-push forces redistributes income distorts production affects external competitiveness ackley blanchard dornbusch policy remedies rbi targeting covered upon completing students should able define formally distinguish headline core compare consumer price index cpi wholesale wpi gdp deflator reserve bank classify speed severity creeping walking running galloping hyperinflation explain using monetarist excess-liquidity reasoning keynesian inflationary-gap diagrams ahuja shapiro wage-push profit-push imported supply shocks demonstrate generates stagflation rising prices alongside falling output evaluate distributional external-sector across debtors creditors fixed-income households businesses fisher real interest rate identity mankiw vaish terms mathematical meaning measurement definition indian indices sustained appreciable rise general level over time accompanied continuous decline purchasing power money dwivedi jhingan temporary one-off seasonal spike tomato unless broad"
+          }
+        ],
+        "figures": [
+          {
+            "title": "Figure 1.1 - Money Multiplier",
+            "url": "Materials/SYBCom - Semester IV/Module 1 - Money and Prices/Figures/Figure 1.1 - Money Multiplier.png"
+          },
+          {
+            "title": "Figure 1.2 - Velocity of Circulation",
+            "url": "Materials/SYBCom - Semester IV/Module 1 - Money and Prices/Figures/Figure 1.2 - Velocity of Circulation.png"
+          },
+          {
+            "title": "Figure 1.3 - Keynes Liquidity Preference",
+            "url": "Materials/SYBCom - Semester IV/Module 1 - Money and Prices/Figures/Figure 1.3 - Keynes Liquidity Preference.png"
+          },
+          {
+            "title": "Figure 1.4 - Fisher Proportionality",
+            "url": "Materials/SYBCom - Semester IV/Module 1 - Money and Prices/Figures/Figure 1.4 - Fisher Proportionality.png"
+          },
+          {
+            "title": "Figure 1.5 - Cambridge Cash Balance",
+            "url": "Materials/SYBCom - Semester IV/Module 1 - Money and Prices/Figures/Figure 1.5 - Cambridge Cash Balance.png"
+          },
+          {
+            "title": "Figure 1.6 - Demand-Pull Inflation",
+            "url": "Materials/SYBCom - Semester IV/Module 1 - Money and Prices/Figures/Figure 1.6 - Demand-Pull Inflation.png"
+          },
+          {
+            "title": "Figure 1.7 - Cost-Push Inflation",
+            "url": "Materials/SYBCom - Semester IV/Module 1 - Money and Prices/Figures/Figure 1.7 - Cost-Push Inflation.png"
+          }
+        ]
+      },
+      {
+        "module": "Module 2 - Inflation and Monetary Policy",
+        "units": [
+          {
+            "title": "Unit 2.1 - Central Banking and Monetary Policy",
+            "file": "Unit 2.1 - Central Banking and Monetary Policy - Study Material.docx",
+            "url": "Materials/SYBCom - Semester IV/Module 2 - Inflation and Monetary Policy/Unit 2.1 - Central Banking and Monetary Policy - Study Material.docx",
+            "size_kb": 142.1,
+            "headings": [
+              ". Module Overview, Learning Objectives, and Policy Matrix",
+              "Learning Objectives",
+              "Quantitative Instruments Quick-Reference Matrix",
+              ". Central Banking vs.\u00a0Commercial Banking and RBI Functions",
+              ". Objectives of Monetary Policy and Credit Control Instruments",
+              "The RBI Liquidity Adjustment Facility (LAF) Corridor",
+              "Qualitative (Selective) Credit Controls",
+              ". SYBCom Exam Problem Bank and Model Answers"
+            ],
+            "keywords": "sybcom sem business economics u24be4mi01 undergraduate nep-2020 student introduction central banking monetary policy overview learning objectives matrix course code transitions theory institutional examines origin functions modern bank contrasts commercial details statutory developmental mandate reserve india rbi analyzes complete toolkit quantitative qualitative instruments ahuja dornbusch define explain its public-interest non-profit-maximizing differs fundamentally vaish analyze seven traditional regulatory evaluate core price stability sustainable growth exchange-rate financial trade-offs among them distinguish general laf corridor repo sdf msf rate crr slr omo selective margin requirements psl moral suasion consumer credit regulation direct action dwivedi compute money-supply liquidity impacts interventions using money multiplier quick-reference unlike banks accept retail deposits maximize shareholder returns holds sovereign monopoly over high-powered acts apex regulator system jhingan note issue ensures uniform legal-tender currency prevents over-issue sustains public confidence since followed minimum maintaining crore gold foreign securities backing banker agent debt"
+          },
+          {
+            "title": "Unit 2.2 - Inflation Targeting and Monetary Measures",
+            "file": "Unit 2.2 - Inflation Targeting and Monetary Measures - Study Material.docx",
+            "url": "Materials/SYBCom - Semester IV/Module 2 - Inflation and Monetary Policy/Unit 2.2 - Inflation Targeting and Monetary Measures - Study Material.docx",
+            "size_kb": 141.0,
+            "headings": [
+              ". Module Overview, Learning Objectives, and Key Rules",
+              "Learning Objectives",
+              "Policy Rules and Benchmarks",
+              ". Inflation Targeting and the Phillips Curve",
+              "Why Inflation Targeting Replaced Monetary Targeting",
+              "The Phillips Curve and Credibility",
+              "Flexible Inflation Targeting (FIT) in India",
+              ". Monetary Measures to Curb Inflation and Transmission Channels",
+              ". SYBCom Exam Problem Bank and Model Answers"
+            ],
+            "keywords": "sybcom sem business economics u24be4mi01 undergraduate nep-2020 student monetary policy inflation targeting anti-inflation measures overview learning objectives key rules course code examines anti-inflationary explains central banks transitioned monetary-aggregate explicit analyzes credible targets anchor expectations along phillips curve details india flexible fit architecture committee mpc traces transmission channels alongside limitations blanchard dornbusch reserve bank explain rationale over rigid exchange-rate detail mandate headline cpi-combined composition three-quarter statutory accountability rule contrast short-run srpc trade-off vertical long-run lrpc nairu mankiw trace interest rate lending credit exchange used curb demand-pull evaluate structural tightening against supply shocks time lags unorganized markets ahuja benchmarks replaced during many targeted broad money growth however financial deregulation atm digital payments new instruments destabilized velocity weakening link between beginning zealand canada adopted anchored pillars numerical target forward-looking forecasting operational independence set rates transparent public communication vaish credibility short run later keynesian"
+          },
+          {
+            "title": "Unit 2.3 - Inflation in Developing Economies and India",
+            "file": "Unit 2.3 - Inflation in Developing Economies and India - Study Material.docx",
+            "url": "Materials/SYBCom - Semester IV/Module 2 - Inflation and Monetary Policy/Unit 2.3 - Inflation in Developing Economies and India - Study Material.docx",
+            "size_kb": 151.2,
+            "headings": [
+              ". Module Overview and Learning Objectives",
+              "Learning Objectives",
+              ". Structural Causes of Inflation in Developing Economies",
+              ". Understanding Inflation in India and Integrated Policy Mix",
+              ". SYBCom Exam Problem Bank and Model Answers"
+            ],
+            "keywords": "sybcom sem business economics u24be4mi01 undergraduate nep-2020 student inflation developing economies india overview learning objectives concludes course code examining structural nature applying these insights understanding unlike mature industrial where cyclical demand swings dominate nations face persistent supply rigidities monsoon-sensitive agriculture imported energy vulnerabilities infrastructure bottlenecks dwivedi jhingan ministry finance government explain structuralist theory inelastic agricultural foreign-exchange constraints logistics wastage long-gestation deficit financing analyze rapid population growth urbanization interact generate price pressures ahuja evaluate structure food weight cpi-combined monsoon dependence crude oil pass-through minimum support prices msp reserve bank formulate integrated monetary-fiscal-supply policy mix achieve stability alongside high economic causes economists argue countries rooted sectoral institutional rather excess money creation alone bottleneck economy adapted blanchard experience demonstrates interaction between volatile shocks underlying cpi beverages represent roughly basket compared weather affecting top crops tomatoes onions pulses cereals rapidly push headline above even"
+          }
+        ],
+        "figures": [
+          {
+            "title": "Figure 2.1 - RBI Monetary Policy Corridor",
+            "url": "Materials/SYBCom - Semester IV/Module 2 - Inflation and Monetary Policy/Figures/Figure 2.1 - RBI Monetary Policy Corridor.png"
+          },
+          {
+            "title": "Figure 2.2 - Phillips Curve and Inflation Targeting",
+            "url": "Materials/SYBCom - Semester IV/Module 2 - Inflation and Monetary Policy/Figures/Figure 2.2 - Phillips Curve and Inflation Targeting.png"
+          },
+          {
+            "title": "Figure 2.3 - Developing Economy Structural Inflation",
+            "url": "Materials/SYBCom - Semester IV/Module 2 - Inflation and Monetary Policy/Figures/Figure 2.3 - Developing Economy Structural Inflation.png"
+          }
+        ]
+      },
+      {
+        "module": "Module 3 - Introduction to Public Finance",
+        "units": [
+          {
+            "title": "Unit 3.1 - Meaning and Scope of Public Finance",
+            "file": "Unit 3.1 - Meaning and Scope of Public Finance - Study Material.docx",
+            "url": "Materials/SYBCom - Semester IV/Module 3 - Introduction to Public Finance/Unit 3.1 - Meaning and Scope of Public Finance - Study Material.docx",
+            "size_kb": 143.4,
+            "headings": [
+              ". Module Overview and Learning Objectives",
+              "Learning Objectives",
+              ". Meaning, Evolution, and Scope of Public Finance",
+              ". Public Finance vs.\u00a0Private Finance and Musgrave\u2019s Three Branches",
+              ". SYBCom Exam Problem Bank and Model Answers"
+            ],
+            "keywords": "sybcom sem business economics u24be4mi01 undergraduate nep-2020 student meaning scope public finance overview learning objectives introduces government revenue expenditure debt financial administration fiscal federalism establishes contrasts private management traces historical shift classical laissez-faire modern welfare-state examines richard musgrave three-branch functional classification alongside india commission architecture mithani singh define explain its core sub-fields contrast across income-expenditure sequencing borrowing currency authority budget balance norms time horizons analyze framework allocation distribution stabilization functions indian policy applications evaluate evolving role adam smith minimal night-watchman state keynesian demand developmental infrastructure provision ahuja evolution investigates operations authorities union local governments macroeconomic impact resource income economic stability branches illustrated organized complementary function correcting market failures providing non-rival non-excludable goods national defence streetlights courts regulating externalities modifying market-determined wealth inequality via progressive taxation targeted welfare transfers pm-kisan system scholarships deploying counter-cyclical monetary maintain high employment during recessions curb"
+          },
+          {
+            "title": "Unit 3.2 - Principle of Maximum Social Advantage",
+            "file": "Unit 3.2 - Principle of Maximum Social Advantage - Study Material.docx",
+            "url": "Materials/SYBCom - Semester IV/Module 3 - Introduction to Public Finance/Unit 3.2 - Principle of Maximum Social Advantage - Study Material.docx",
+            "size_kb": 175.4,
+            "headings": [
+              ". Module Overview and Learning Objectives",
+              "Learning Objectives",
+              ". Dalton\u2019s and Musgrave\u2019s Views on Maximum Social Advantage",
+              ". The Principle in Practice and Limitations",
+              ". SYBCom Exam Problem Bank and Model Answers"
+            ],
+            "keywords": "sybcom sem business economics u24be4mi01 undergraduate nep-2020 student principle maximum social advantage overview learning objectives examines normative benchmark public finance msa pioneered hugh dalton refined richard musgrave because taxation imposes welfare sacrifice citizens while expenditure generates utility optimal budget size balances forces margin mithani singh state explain net peaks where economic laws behind downward-sloping upward-sloping curves contrast aggregate view multi-tax multi-expenditure marginal integration evaluate objective tests practice analyze theoretical institutional limitations views revenue should expanded exact point benefit last rupee spent equals taxed initial spending law order sanitation primary roads yields huge benefits successive diminishing taxes fall lightly luxuries high incomes expanding tax collection progressively burdens essential consumption work incentives raising optimum below raises beyond further destroys creates adapted refinement noted purely destructive nor beneficial sides must evaluated jointly via allocation requires equalizing per across programmes setting total common governments"
+          },
+          {
+            "title": "Unit 3.3 - Market Failure and Public Goods",
+            "file": "Unit 3.3 - Market Failure and Public Goods - Study Material.docx",
+            "url": "Materials/SYBCom - Semester IV/Module 3 - Introduction to Public Finance/Unit 3.3 - Market Failure and Public Goods - Study Material.docx",
+            "size_kb": 332.0,
+            "headings": [
+              ". Module Overview and Learning Objectives",
+              "Learning Objectives",
+              ". Efficiency, Markets, and Causes of Market Failure",
+              ". Public Goods, Free-Rider Problem, and Role of Government",
+              ". SYBCom Exam Problem Bank and Model Answers"
+            ],
+            "keywords": "sybcom sem business economics u24be4mi01 undergraduate nep-2020 student market failure public goods overview learning objectives examines welfare-economic rationale government intervention efficiency markets while competitive achieve pareto under idealized conditions real-world economies experience failures require provision pigouvian taxation regulation ahuja mankiw musgrave define identify fail externalities monopoly power asymmetric information exist analyze negative positive using marginal social cost private classify common club rivalry excludability explaining free-rider apply samuelson vertical summation pure merit singh causes allocation efficient individual made better off without making someone else worse occurs whenever decentralized equate benefit uncompensated third-party spillovers production externality industrial air water pollution firms price rather overproducing creating deadweight welfare loss vaccination underproduce unless subsidized monopolists restrict output below optimum adverse selection hidden risk insurance credit moral hazard distort pricing incomplete cannot profitably charge non-excludable adapted role because non-excludability lets individuals consume paying voluntary collapses"
+          }
+        ],
+        "figures": [
+          {
+            "title": "Figure 3.0 - Musgrave Three Branches of Public Finance",
+            "url": "Materials/SYBCom - Semester IV/Module 3 - Introduction to Public Finance/Figures/Figure 3.0 - Musgrave Three Branches of Public Finance.png"
+          },
+          {
+            "title": "Figure 3.1 - Maximum Social Advantage (Dalton)",
+            "url": "Materials/SYBCom - Semester IV/Module 3 - Introduction to Public Finance/Figures/Figure 3.1 - Maximum Social Advantage (Dalton).png"
+          },
+          {
+            "title": "Figure 3.2 - Market Failure Negative Externality",
+            "url": "Materials/SYBCom - Semester IV/Module 3 - Introduction to Public Finance/Figures/Figure 3.2 - Market Failure Negative Externality.png"
+          },
+          {
+            "title": "Figure 3.3 - Public Goods Vertical Summation",
+            "url": "Materials/SYBCom - Semester IV/Module 3 - Introduction to Public Finance/Figures/Figure 3.3 - Public Goods Vertical Summation.png"
+          }
+        ]
+      },
+      {
+        "module": "Module 4 - Role of the Government in the Economy - Fiscal Policy",
+        "units": [
+          {
+            "title": "Unit 4.1 - Public Revenue and Taxation",
+            "file": "Unit 4.1 - Public Revenue and Taxation - Study Material.docx",
+            "url": "Materials/SYBCom - Semester IV/Module 4 - Role of the Government in the Economy - Fiscal Policy/Unit 4.1 - Public Revenue and Taxation - Study Material.docx",
+            "size_kb": 234.8,
+            "headings": [
+              ". Module Overview and Learning Objectives",
+              "Learning Objectives",
+              ". Sources, Canons, and Direct vs.\u00a0Indirect Taxes",
+              ". Tax Base, Tax Rates, and the Laffer Curve",
+              ". SYBCom Exam Problem Bank and Model Answers"
+            ],
+            "keywords": "sybcom sem business economics u24be4mi01 undergraduate nep-2020 student public revenue taxation tax rates overview learning objectives course code examines non-tax sources adam smith canons structural comparison direct indirect taxes india including income corporate gst mechanics base laffer curve mithani musgrave singh classify rbi surplus psu dividends user fees spectrum auctions explain equity certainty convenience economy contrast impact incidence same taxpayer shifted forward buyers distinguish rate compare progressive proportional regressive digressive schedules evaluate mobilizing goods infrastructure reducing wealth inequality via curbing inflation absorbing excess private purchasing power discouraging demerit tobacco alcohol carbon emissions encouraging targeted savings capital formation supplemented modern productivity elasticity simplicity canon taxpayers contribute proportion ability pay time manner amount must clear arbitrary collected easiest tds administrative collection costs minimal relative ahuja legal object economic value upon assessed taxable profit value-added turnover broadening allows lower marginal without losing structures"
+          },
+          {
+            "title": "Unit 4.2 - Public Expenditure and Public Debt",
+            "file": "Unit 4.2 - Public Expenditure and Public Debt - Study Material.docx",
+            "url": "Materials/SYBCom - Semester IV/Module 4 - Role of the Government in the Economy - Fiscal Policy/Unit 4.2 - Public Expenditure and Public Debt - Study Material.docx",
+            "size_kb": 145.3,
+            "headings": [
+              ". Module Overview and Learning Objectives",
+              "Learning Objectives",
+              ". Public Expenditure: Classification, Effects, and Growth",
+              ". Public Debt: Classification and Burden of Debt Finance",
+              ". SYBCom Exam Problem Bank and Model Answers"
+            ],
+            "keywords": "sybcom sem business economics u24be4mi01 undergraduate nep-2020 student public expenditure debt overview learning objectives course code examines spending classified its economic effects production distribution theories explaining secular growth wagner law peacock-wiseman displacement effect classification real burden internal external mithani musgrave singh classify revenue capital developmental non-developmental transfer exhaustive analyze capacity income macroeconomic stability explain causes using adolph hypothesis productive unproductive redeemable irredeemable contrast finance raises private-sector efficiency crowding via better logistics power social transfers reduce poverty boost aggregate consumption counter-cyclical works stabilize employment during recessions increasing state activities economies industrialize urbanize rising per-capita incomes generate more-than-proportional demand infrastructure regulation education security major crises wars pandemics financial crashes raise citizens tolerable tax threshold shifting upward discrete steps rarely revert pre-crisis levels afterward additional drivers defence modernization interest payments accumulated demographic ageing expanding welfare entitlements adapted ministry government india non-tax revenues fall"
+          },
+          {
+            "title": "Unit 4.3 - Union Budget and Fiscal Policy",
+            "file": "Unit 4.3 - Union Budget and Fiscal Policy - Study Material.docx",
+            "url": "Materials/SYBCom - Semester IV/Module 4 - Role of the Government in the Economy - Fiscal Policy/Unit 4.3 - Union Budget and Fiscal Policy - Study Material.docx",
+            "size_kb": 152.6,
+            "headings": [
+              ". Module Overview and Learning Objectives",
+              "Learning Objectives",
+              ". Structure of India\u2019s Union Budget and Deficit Indicators",
+              ". Fiscal Policy, Crowding Out, and Anti-Inflation Measures",
+              ". SYBCom Exam Problem Bank and Model Answers"
+            ],
+            "keywords": "sybcom sem business economics u24be4mi01 undergraduate nep-2020 student union budget fiscal policy overview learning objectives concludes course code examining india structure revenue capital budgetary deficit indicators counter-cyclical stabilization crowding out measures curb inflation dornbusch mithani singh describe constitutional article compute interpret primary explain interest-rate blanchard evaluate monetary-fiscal coordination under frbm framework constitution annual financial statement presents estimated receipts expenditures april march across accounts ministry finance government tax non-tax expenditure salaries interest payments subsidies grants states market borrowings disinvestment loan recoveries infrastructure capex loans debt repayment core dissaving routine operations total borrowing requirement current-year stance net legacy debt-servicing obligations anti-inflation during recession expansionary increasing spending cutting taxes shifts rightward raising output via keynesian multiplier though higher rates partially crowd private investment non-essential public trimming wasteful deferring low-priority projects reduces aggregate demand directly direct rationalizing supply duties personal corporate absorb excess purchasing"
+          }
+        ],
+        "figures": [
+          {
+            "title": "Figure 4.1 - Tax Rate Structures and Laffer Curve",
+            "url": "Materials/SYBCom - Semester IV/Module 4 - Role of the Government in the Economy - Fiscal Policy/Figures/Figure 4.1 - Tax Rate Structures and Laffer Curve.png"
+          },
+          {
+            "title": "Figure 4.2 - Wagner Law Public Expenditure Growth",
+            "url": "Materials/SYBCom - Semester IV/Module 4 - Role of the Government in the Economy - Fiscal Policy/Figures/Figure 4.2 - Wagner Law Public Expenditure Growth.png"
+          },
+          {
+            "title": "Figure 4.3 - Crowding Out and Fiscal Policy",
+            "url": "Materials/SYBCom - Semester IV/Module 4 - Role of the Government in the Economy - Fiscal Policy/Figures/Figure 4.3 - Crowding Out and Fiscal Policy.png"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "className": "TYBCom",
+    "semester": "Semester VI",
+    "subject": "Business Economics (International Trade)",
+    "theme": "ty",
+    "desc": "Comparative Advantage, Global Value Chains, Trade Policy & Contemporary Trade",
+    "modules": [
+      {
+        "module": "Module 3 - International Trade and Global Production",
+        "units": [
+          {
+            "title": "Unit 3.1 - Comparative Advantage and Gains from Trade",
+            "file": "Unit 3.1 - Comparative Advantage and Gains from Trade - Study Material.docx",
+            "url": "Materials/TYBCom - Semester VI/Module 3 - International Trade and Global Production/Unit 3.1 - Comparative Advantage and Gains from Trade - Study Material.docx",
+            "size_kb": 323.8,
+            "headings": [
+              ". Chapter Overview, Learning Outcomes, and Key Terms",
+              "Course Outcomes Mapped to Unit 3.1",
+              "Key Terms and Formulas",
+              ". Theories of Comparative Advantage and Opportunity Cost",
+              ". Specialisation, Gains from Trade, Terms of Trade, and Distribution",
+              ". Worked Numericals (Zero Derivations)",
+              ". Semester VI Examination Practice Bank"
+            ],
+            "keywords": "tybcom sem business economics international trade undergraduate nep-2020 student theories comparative advantage gains chapter overview learning outcomes key terms introduces classical neoclassical foundations semester nations export certain goods import others does raise national welfare while creating distinct winners losers within economy examines absolute adam smith david ricardo opportunity cost gottfried haberler specialisation net barter gross income distributional effects without heavy mathematical derivations appleyard krugman salvatore course mapped contrast using labour-productivity schedules constant-cost production possibility frontiers ppfs explain reformulation distinguishing complete under constant costs incomplete increasing cherunilam decompose exchange consumption determine mutually beneficial range compute interpret commodity indices dwivedi jhingan evaluate domestic consumers export-oriented firms import-competing industries scarce abundant factors mankiw formulas wealth argued country should specialize producing requires fewer labour hours per its trading partner carbaugh principles political taxation proved even occurs whenever productivity lead proportionally greater good other replaced"
+          },
+          {
+            "title": "Unit 3.2 - Modern Trade and Global Production",
+            "file": "Unit 3.2 - Modern Trade and Global Production - Study Material.docx",
+            "url": "Materials/TYBCom - Semester VI/Module 3 - International Trade and Global Production/Unit 3.2 - Modern Trade and Global Production - Study Material.docx",
+            "size_kb": 463.1,
+            "headings": [
+              ". Chapter Overview, Learning Outcomes, and Key Terms",
+              "Course Outcomes Mapped to Unit 3.2",
+              "Key Terms and Formulas",
+              ". Factor Endowments (Heckscher-Ohlin Model)",
+              ". Economies of Scale, Product Differentiation, and Intra-Industry Trade",
+              ". Offshoring, Outsourcing, Global Value Chains, and MNEs",
+              ". Worked Numericals (Zero Derivations)",
+              ". Semester VI Examination Practice Bank"
+            ],
+            "keywords": "tybcom sem business economics international trade undergraduate nep-2020 student modern global production chapter overview learning outcomes key terms transitions classical comparative advantage theories networks countries similar factor endowments germany france united states japan huge volumes manufactured goods like automobiles pharmaceuticals another economies scale product differentiation offshoring value chains gvcs multinational enterprises mnes reshaped st-century provides rigorous publishing-grade exposition without mathematical derivations carbaugh krugman salvatore course mapped explain heckscher-ohlin endowment theorem factor-price equalization intuition leontief paradox appleyard discussion contrast traditional inter-industry intra-industry iit showing internal generate gains between compute interpret grubel-lloyd index distinguish outsourcing analyze firms capture high-margin segments along chain gvc smile curve classify foreign direct investment fdi horizontal vertical greenfield brownfield evaluating impact host india cherunilam dwivedi formulas model developed eli heckscher bertil ohlin theory factors explains differs across nations even share identical technology core proposition h-o capital-abundant country"
+          },
+          {
+            "title": "Unit 3.3 - Emerging Dimensions of International Trade",
+            "file": "Unit 3.3 - Emerging Dimensions of International Trade - Study Material.docx",
+            "url": "Materials/TYBCom - Semester VI/Module 3 - International Trade and Global Production/Unit 3.3 - Emerging Dimensions of International Trade - Study Material.docx",
+            "size_kb": 334.5,
+            "headings": [
+              ". Chapter Overview, Learning Outcomes, and Key Terms",
+              "Course Outcomes Mapped to Unit 3.3",
+              ". Trade in Services, GCCs, Digital Trade, and Trade in Tasks",
+              ". Technology, Competitiveness, and India\u2019s Changing Trade Pattern",
+              ". Semester VI Examination Practice Bank"
+            ],
+            "keywords": "tybcom sem business economics international trade undergraduate nep-2020 student emerging dimensions chapter overview learning outcomes key terms examines services india exports global capability centres gccs digital cross-border e-commerce tasks technology competitiveness changing patterns carbaugh krugman reserve bank world organization wto course mapped classify across gats modes analyze ites current account deficit cushion explain baldwin second unbundling referencing unctad frameworks evaluate gap vernon product life cycle models salvatore alongside post-1991 shifts ministry finance government under occurs mode supply bengaluru cloud new york consumption abroad medical tourism chennai commercial presence via foreign subsidiaries temporary movement professionals export engine driven stem talent time-zone advantages grown rapidly decades over hyderabad pune ncr now handle core chip design lifting structural surplus cushioning according joint imf-oecd-unctad-world bank-wto report development economy digitally delivered enable msmes enter markets minimal fixed cost while raising policy around data flows consumer"
+          }
+        ],
+        "figures": [
+          {
+            "title": "Figure 3.1 - Ricardian Constant Cost PPF and Gains from Trade",
+            "url": "Materials/TYBCom - Semester VI/Module 3 - International Trade and Global Production/Figures/Figure 3.1 - Ricardian Constant Cost PPF and Gains from Trade.png"
+          },
+          {
+            "title": "Figure 3.2 - Haberler Increasing Opportunity Cost PPF",
+            "url": "Materials/TYBCom - Semester VI/Module 3 - International Trade and Global Production/Figures/Figure 3.2 - Haberler Increasing Opportunity Cost PPF.png"
+          },
+          {
+            "title": "Figure 3.3 - Heckscher-Ohlin Factor Endowment Trade",
+            "url": "Materials/TYBCom - Semester VI/Module 3 - International Trade and Global Production/Figures/Figure 3.3 - Heckscher-Ohlin Factor Endowment Trade.png"
+          },
+          {
+            "title": "Figure 3.4 - Economies of Scale and Intra-Industry Trade",
+            "url": "Materials/TYBCom - Semester VI/Module 3 - International Trade and Global Production/Figures/Figure 3.4 - Economies of Scale and Intra-Industry Trade.png"
+          },
+          {
+            "title": "Figure 3.5 - Global Value Chain Smile Curve",
+            "url": "Materials/TYBCom - Semester VI/Module 3 - International Trade and Global Production/Figures/Figure 3.5 - Global Value Chain Smile Curve.png"
+          },
+          {
+            "title": "Figure 3.6 - Vernons Product Life Cycle Theory",
+            "url": "Materials/TYBCom - Semester VI/Module 3 - International Trade and Global Production/Figures/Figure 3.6 - Vernons Product Life Cycle Theory.png"
+          },
+          {
+            "title": "Figure 3.7 - India Goods vs Services Trade Balance",
+            "url": "Materials/TYBCom - Semester VI/Module 3 - International Trade and Global Production/Figures/Figure 3.7 - India Goods vs Services Trade Balance.png"
+          }
+        ]
+      },
+      {
+        "module": "Module 4 - Trade Policy and Contemporary Global Trade",
+        "units": [
+          {
+            "title": "Unit 4.1 - Trade Policy and Business",
+            "file": "Unit 4.1 - Trade Policy and Business - Study Material.docx",
+            "url": "Materials/TYBCom - Semester VI/Module 4 - Trade Policy and Contemporary Global Trade/Unit 4.1 - Trade Policy and Business - Study Material.docx",
+            "size_kb": 485.5,
+            "headings": [
+              ". Chapter Overview, Learning Outcomes, and Key Terms",
+              "Course Outcomes Mapped to Unit 4.1",
+              "Key Terms and Formulas",
+              ". Tariffs: Types, Welfare Effects, and Effective Protection",
+              "Classification of Tariffs",
+              "Partial Equilibrium Welfare Effects of a Tariff (Small Country)",
+              "Nominal Tariff vs.\u00a0Effective Rate of Protection (ERP)",
+              ". Import Quotas, Export Subsidies, and Non-Tariff Barriers",
+              "Import Quotas vs.\u00a0Equivalent Tariffs",
+              "Export Subsidies"
+            ],
+            "keywords": "tybcom sem business economics international trade undergraduate nep-2020 student policy chapter overview learning outcomes key terms opens semester examining governments intervene despite textbook case free tariffs import quotas export subsidies non-tariff barriers ntbs reshape domestic prices consumer welfare producer profits government revenue industry competitiveness geometry presented clearly without mathematical derivations carbaugh krugman salvatore course mapped classify specific valorem compound evaluate partial-equilibrium effects consumers producers deadweight loss compute interpret nominal tariff rate effective protection erp formula value-added manufacturing compare against equivalent highlighting quota rents monopoly-power distortions appleyard analyze sps tbt anti-dumping duties local content requirements licensing global cherunilam formulas types classification customs tax levied goods crossing national border fixed sum per physical easy administer though real erodes during inflation percentage invoice value preserves vulnerable under-invoicing combines components partial equilibrium small country consider importing facing world price under production consumption imports equal"
+          },
+          {
+            "title": "Unit 4.2 - Regional Trade and Economic Integration",
+            "file": "Unit 4.2 - Regional Trade and Economic Integration - Study Material.docx",
+            "url": "Materials/TYBCom - Semester VI/Module 4 - Trade Policy and Contemporary Global Trade/Unit 4.2 - Regional Trade and Economic Integration - Study Material.docx",
+            "size_kb": 177.5,
+            "headings": [
+              ". Chapter Overview, Learning Outcomes, and Key Terms",
+              "Course Outcomes Mapped to Unit 4.2",
+              "Five Stages of Regional Economic Integration",
+              ". Viner\u2019s Trade Creation and Trade Diversion",
+              ". Major RTAs, Rules of Origin, and Business Implications",
+              "Major Global Blocs",
+              "Business Implications: Rules of Origin and India\u2019s New FTAs",
+              ". Worked Numerical (Zero Derivations)",
+              ". Semester VI Examination Practice Bank"
+            ],
+            "keywords": "tybcom sem business economics international trade undergraduate nep-2020 student regional economic integration chapter overview learning outcomes key terms examines while world organization wto promotes multilateral non-discrimination under most-favoured-nation mfn principle nations increasingly sign agreements rtas grant preferential market access partner countries classifies stages analyzes jacob viner creation diversion framework profiles major global blocs usmca asean rcep evaluates implications including rules origin india recent ftas india-uae cepa india-australia ecta carbaugh krugman salvatore course mapped classify progressive pta fta customs union common explain distinction between welfare-enhancing welfare-reducing using partial-equilibrium geometry analyze strategic roo spaghetti-bowl compliance costs investment hubs appleyard evaluate shift toward high-standard bilateral ministry finance government before economists assumed any tariff reduction automatically raised welfare step free issue proved second-best policy generates opposing effects welfare-improving occurs forming replaces high-cost domestic production lower-cost imports member eliminating drops price expanding consumption shrinking inefficient"
+          },
+          {
+            "title": "Unit 4.3 - Contemporary Issues in Global Trade",
+            "file": "Unit 4.3 - Contemporary Issues in Global Trade - Study Material.docx",
+            "url": "Materials/TYBCom - Semester VI/Module 4 - Trade Policy and Contemporary Global Trade/Unit 4.3 - Contemporary Issues in Global Trade - Study Material.docx",
+            "size_kb": 164.1,
+            "headings": [
+              ". Chapter Overview, Learning Outcomes, and Key Terms",
+              "Course Outcomes Mapped to Unit 4.3",
+              "Key Terms Matrix",
+              ". Trade Wars, Protectionism, and Supply Chain Disruptions",
+              "Trade Wars and New Protectionism",
+              "Global Supply Chain Disruptions and Geopolitical Risks",
+              ". Reshoring, Nearshoring, and \u201cChina+1\u201d Diversification",
+              ". Trade and Environmental Sustainability: The EU CBAM Case",
+              "Carbon Leakage and Border Carbon Adjustments",
+              ". Worked Case Numerical (Zero Derivations)"
+            ],
+            "keywords": "tybcom sem business economics international trade undergraduate nep-2020 student contemporary issues global chapter overview learning outcomes key terms concludes semester examining over past decade multilateral trading system faced unprecedented shocks escalating wars protectionism pandemic geopolitical supply chain disruptions corporate reshoring nearshoring china diversification collision between environmental sustainability exemplified european union carbon border adjustment mechanism cbam carbaugh krugman ministry finance government india course mapped evaluate causes consequences modern new retaliatory tariffs technology export controls industrial subsidies analyze risks lockdowns red sea maritime bottlenecks distinguishing efficiency just-in-time resilience just-in-case contrast friend-shoring strategies assessing competitive opportunity under pli scheme explain including leakage wto compatibility debates credit ccts matrix since us-china conflict marked decisive departure post-1995 liberalization rather relying solely traditional combines broad critical technologies advanced semiconductors chips rare-earth minerals massive domestic inflation reduction act businesses raise intermediate component costs reduce investment predictability erode"
+          }
+        ],
+        "figures": [
+          {
+            "title": "Figure 4.1 - Partial Equilibrium Welfare Effects of an Import Tariff",
+            "url": "Materials/TYBCom - Semester VI/Module 4 - Trade Policy and Contemporary Global Trade/Figures/Figure 4.1 - Partial Equilibrium Welfare Effects of an Import Tariff.png"
+          },
+          {
+            "title": "Figure 4.2 - Import Quota vs Equivalent Tariff",
+            "url": "Materials/TYBCom - Semester VI/Module 4 - Trade Policy and Contemporary Global Trade/Figures/Figure 4.2 - Import Quota vs Equivalent Tariff.png"
+          },
+          {
+            "title": "Figure 4.3 - Export Subsidy Welfare Effects",
+            "url": "Materials/TYBCom - Semester VI/Module 4 - Trade Policy and Contemporary Global Trade/Figures/Figure 4.3 - Export Subsidy Welfare Effects.png"
+          },
+          {
+            "title": "Figure 4.4 - Viner Trade Creation and Trade Diversion",
+            "url": "Materials/TYBCom - Semester VI/Module 4 - Trade Policy and Contemporary Global Trade/Figures/Figure 4.4 - Viner Trade Creation and Trade Diversion.png"
+          },
+          {
+            "title": "Figure 4.5 - Carbon Border Adjustment Mechanism and Green Trade",
+            "url": "Materials/TYBCom - Semester VI/Module 4 - Trade Policy and Contemporary Global Trade/Figures/Figure 4.5 - Carbon Border Adjustment Mechanism and Green Trade.png"
+          }
+        ]
+      }
+    ]
+  }
+]
