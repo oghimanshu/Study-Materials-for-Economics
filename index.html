@@ -598,8 +598,53 @@
       font-weight: 700;
       cursor: pointer;
     }
-    .lightbox-inner img { max-width: 100%; max-height: 70vh; border-radius: 8px; }
+    .lightbox-inner img { max-width: 100%; max-height: 68vh; border-radius: 8px; }
     .lightbox-cap { margin-top: 0.7rem; font-weight: 700; color: var(--text-dark); font-size: 0.9rem; }
+    .lightbox-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      margin-bottom: 0.75rem;
+    }
+    .lightbox-counter {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 0.35rem 0.75rem;
+      border-radius: 999px;
+    }
+    .lightbox-top .lightbox-close { margin-bottom: 0; }
+    .lightbox-nav {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.75rem;
+      margin-top: 0.95rem;
+    }
+    .lb-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
+      min-height: 44px;
+      padding: 0.55rem 1.15rem;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--ivory);
+      color: var(--text-dark);
+      font-size: 0.86rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: border-color 0.18s ease, background 0.18s ease, transform 0.15s ease;
+    }
+    .lb-btn:hover { border-color: var(--accent); background: var(--accent-soft); transform: translateY(-1px); }
+    .lb-btn:disabled { opacity: 0.45; cursor: not-allowed; transform: none; }
+    @media (max-width: 640px) {
+      .lightbox-nav { display: grid; grid-template-columns: 1fr 1fr; }
+      .lb-btn { width: 100%; }
+    }
 
     @media (max-width: 640px) {
       .brand { font-size: 1rem; }
@@ -730,11 +775,18 @@
     </div>
   </section>
 
-  <div class="lightbox" id="lightbox" onclick="this.classList.remove('open')">
-    <div class="lightbox-inner" onclick="event.stopPropagation()">
-      <button class="lightbox-close" type="button" onclick="document.getElementById('lightbox').classList.remove('open')" aria-label="Close preview">&times; Close</button>
+  <div class="lightbox" id="lightbox" onclick="closeLightbox()">
+    <div class="lightbox-inner" id="lightboxInner" onclick="event.stopPropagation()">
+      <div class="lightbox-top">
+        <span class="lightbox-counter" id="lbCounter">1 / 1</span>
+        <button class="lightbox-close" type="button" onclick="closeLightbox()" aria-label="Close preview">&times; Close</button>
+      </div>
       <img id="lbImg" src="" alt="Diagram Preview" />
       <div class="lightbox-cap" id="lbCap"></div>
+      <div class="lightbox-nav">
+        <button class="lb-btn" id="lbPrev" type="button" onclick="stepLightbox(-1)" aria-label="Previous diagram">&larr; Prev</button>
+        <button class="lb-btn" id="lbNext" type="button" onclick="stepLightbox(1)" aria-label="Next diagram">Next &rarr;</button>
+      </div>
     </div>
   </div>
 
@@ -877,7 +929,7 @@
       const diagEl = document.getElementById("diagramCard");
       diagEl.innerHTML = `<h3>Module Diagrams (${mod.figures.length})</h3><div class="fig-grid" id="figGrid"></div>`;
       const figGrid = document.getElementById("figGrid");
-      mod.figures.forEach(f => {
+      mod.figures.forEach((f, fIdx) => {
         const item = document.createElement("div");
         item.className = "fig-item";
         const img = document.createElement("img");
@@ -887,16 +939,70 @@
         cap.textContent = f.title;
         item.appendChild(img);
         item.appendChild(cap);
-        item.addEventListener("click", () => openLightbox(f.url, f.title));
+        item.addEventListener("click", () => openLightbox(fIdx));
         figGrid.appendChild(item);
       });
     }
 
-    function openLightbox(url, title) {
-      document.getElementById("lbImg").src = encodeURI(url);
-      document.getElementById("lbCap").textContent = title;
+    let lbIdx = 0;
+
+    function renderLightbox() {
+      const figs = currentModule().figures || [];
+      if (!figs.length) return;
+      lbIdx = ((lbIdx % figs.length) + figs.length) % figs.length;
+      const f = figs[lbIdx];
+      document.getElementById("lbImg").src = encodeURI(f.url);
+      document.getElementById("lbImg").alt = f.title;
+      document.getElementById("lbCap").textContent = f.title;
+      document.getElementById("lbCounter").textContent = `${lbIdx + 1} / ${figs.length}`;
+      const single = figs.length <= 1;
+      document.getElementById("lbPrev").disabled = single;
+      document.getElementById("lbNext").disabled = single;
+    }
+
+    function openLightbox(idx) {
+      lbIdx = idx;
+      renderLightbox();
       document.getElementById("lightbox").classList.add("open");
     }
+
+    function closeLightbox() {
+      document.getElementById("lightbox").classList.remove("open");
+    }
+
+    function stepLightbox(delta) {
+      const figs = currentModule().figures || [];
+      if (figs.length <= 1) return;
+      lbIdx = (lbIdx + delta + figs.length) % figs.length;
+      renderLightbox();
+    }
+
+    document.addEventListener("keydown", (e) => {
+      const lb = document.getElementById("lightbox");
+      if (!lb || !lb.classList.contains("open")) return;
+      if (e.key === "ArrowRight") { e.preventDefault(); stepLightbox(1); }
+      else if (e.key === "ArrowLeft") { e.preventDefault(); stepLightbox(-1); }
+      else if (e.key === "Escape") { e.preventDefault(); closeLightbox(); }
+    });
+
+    (function initLightboxSwipe() {
+      const inner = document.getElementById("lightboxInner");
+      if (!inner) return;
+      let startX = 0, startY = 0;
+      inner.addEventListener("touchstart", (e) => {
+        if (e.touches.length !== 1) return;
+        startX = e.touches[0].clientX;
+        startY = e.touches[0].clientY;
+      }, { passive: true });
+      inner.addEventListener("touchend", (e) => {
+        if (!e.changedTouches.length) return;
+        const dx = e.changedTouches[0].clientX - startX;
+        const dy = e.changedTouches[0].clientY - startY;
+        if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy) * 1.2) {
+          stepLightbox(dx < 0 ? 1 : -1);
+        }
+      }, { passive: true });
+    })();
 
     function editDistance(a, b) {
       if (a === b) return 0;
