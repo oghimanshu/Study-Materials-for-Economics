@@ -5,7 +5,7 @@
 - **Live Portal**: https://oghimanshu.github.io/Study-Materials-for-Economics/
 - **GitHub Repository**: https://github.com/oghimanshu/Study-Materials-for-Economics
 - **Structured JSON Catalog**: https://oghimanshu.github.io/Study-Materials-for-Economics/catalog.json
-- **Coverage**: 4 Semesters, 12 Modules, 38 Study Guides (.docx), 62 300-DPI Diagrams (.png)
+- **Coverage**: Undergraduate Economics (FYBCom, SYBCom, TYBCom — continuously expanding; see `catalog.json` for live index)
 - **Author**: Himanshu Gaur (GitHub: https://github.com/oghimanshu | LinkedIn: https://www.linkedin.com/in/thisishimanshu)
 - **License**: Non-Profit Academic Edition (free educational & assessment use)
 

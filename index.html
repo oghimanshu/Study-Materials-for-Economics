@@ -4,7 +4,19 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Economics Portal | Study Notes &amp; Diagrams</title>
-  <meta name="theme-color" content="#08090a" />
+  <meta name="description" content="Free NEP-2020 Economics study guides (.docx), solved numericals, 300-DPI diagrams, and exam practice banks for FYBCom, SYBCom, and TYBCom." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://oghimanshu.github.io/Study-Materials-for-Economics/" />
+  <meta property="og:title" content="Economics Portal — Study Notes &amp; 300-DPI Diagrams" />
+  <meta property="og:description" content="Print-ready Economics study guides (.docx), solved numericals, 300-DPI diagrams, and exam practice banks for FYBCom, SYBCom &amp; TYBCom." />
+  <meta property="og:image" content="https://oghimanshu.github.io/Study-Materials-for-Economics/og-preview.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Economics Portal — Study Notes &amp; 300-DPI Diagrams" />
+  <meta name="twitter:description" content="Print-ready Economics study guides (.docx), solved numericals, 300-DPI diagrams, and exam practice banks for FYBCom, SYBCom &amp; TYBCom." />
+  <meta name="twitter:image" content="https://oghimanshu.github.io/Study-Materials-for-Economics/og-preview.png" />
+  <meta name="theme-color" content="#f7f8f9" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <link rel="manifest" href="manifest.webmanifest" />
@@ -270,11 +282,42 @@
     }
     body[data-mode="light"] .scroll-progress { background: var(--text-primary); }
 
+    /* Keyboard & TV D-Pad Focus Visibility */
+    :focus-visible {
+      outline: 2px solid var(--color-acid-lime);
+      outline-offset: 2px;
+    }
+    body[data-mode="light"] :focus-visible {
+      outline-color: var(--text-primary);
+    }
+
+    @media (min-width: 1800px) {
+      html { font-size: 17px; }
+      .nav-inner, .hero-inner, .section { max-width: 1360px; }
+    }
+
     @media (max-width: 720px) {
-      .nav-inner { padding: 10px 16px; }
+      .nav-inner { padding: 10px max(14px, env(safe-area-inset-left)) 10px max(14px, env(safe-area-inset-right)); gap: 8px; }
+      .brand { font-size: 13.5px; gap: 7px; white-space: nowrap; }
+      .nav-right { gap: 6px; }
       .nav-links { display: none; }
       .cmd-trigger span.cmd-label { display: none; }
       .theme-toggle span { display: none; }
+      .cmd-trigger, .faculty-pill, .theme-toggle { min-height: 36px; padding: 6px 9px; }
+    }
+    @media (max-width: 640px) {
+      .search-wrap input, .cmd-input-row input, .faculty-field { font-size: 16px; }
+      .pill, .btn-primary, .btn-ghost, .lb-btn, .lightbox-close { min-height: 44px; }
+      .cmd-overlay { padding: 16px 12px; }
+      .cmd-list { max-height: min(360px, 50vh); }
+      .dl-toast { left: 12px; right: 12px; bottom: max(14px, env(safe-area-inset-bottom)); }
+    }
+    @media (max-width: 390px) {
+      .brand span { font-size: 12.5px; }
+      .orbital-portal { width: 220px; height: 220px; }
+    }
+    @media (pointer: coarse) {
+      .pill, .btn-download, .btn-lecture { min-height: 44px; display: inline-flex; align-items: center; justify-content: center; }
     }
 
     /* Linear Hero Section (Kinetic Midnight) */
@@ -448,7 +491,21 @@
       pointer-events: none;
     }
     body[data-mode="light"] .orbital-wireframe {
-      border-color: rgba(8, 9, 10, 0.14);
+      border-color: rgba(8, 9, 10, 0.18);
+      box-shadow: inset 0 0 24px rgba(2, 184, 204, 0.14), 0 0 20px rgba(8, 9, 10, 0.06);
+    }
+    body[data-mode="light"] .orbital-rim-glow { opacity: 0.42; }
+    body[data-mode="light"] .orbital-enter-btn {
+      background: #08090a;
+      color: #ffffff;
+      box-shadow: 0 0 0 1px rgba(8, 9, 10, 0.2), 0 8px 24px rgba(8, 9, 10, 0.16);
+    }
+    body[data-mode="light"] .orbital-enter-btn:hover {
+      background: var(--color-acid-lime);
+      color: #08090a;
+    }
+    body[data-mode="light"] .btn-primary {
+      border: 1px solid rgba(8, 9, 10, 0.22);
     }
     .orbital-svg {
       position: absolute;
@@ -1296,7 +1353,7 @@
     footer a { color: var(--text-body); }
   </style>
 </head>
-<body data-theme="fy" data-mode="dark">
+<body data-theme="fy" data-mode="light">
   <div class="bg-static-grid" aria-hidden="true"></div>
   <canvas id="scrollCycleCanvas" class="scroll-cycle-canvas" aria-hidden="true"></canvas>
 
@@ -1378,7 +1435,7 @@
               </g>
               <g class="orbital-ring-inner">
                 <text class="mono" style="font-size:9px;letter-spacing:0.18em;fill:var(--text-muted);opacity:0.75;">
-                  <textPath href="#orbitInnerPath">FYBCOM &bull; SYBCOM &bull; TYBCOM &bull; 38 GUIDES &bull; 62 DIAGRAMS &bull; </textPath>
+                  <textPath href="#orbitInnerPath">FYBCOM &bull; SYBCOM &bull; TYBCOM &bull; STUDY GUIDES &bull; DIAGRAMS &bull; </textPath>
                 </text>
               </g>
             </svg>
@@ -1388,10 +1445,10 @@
       </div>
 
       <div class="metrics-strip">
-        <div class="metric-cell"><div class="metric-val" data-count="4">04</div><div class="metric-lbl">Semesters</div></div>
-        <div class="metric-cell"><div class="metric-val" data-count="12">12</div><div class="metric-lbl">Modules</div></div>
-        <div class="metric-cell"><div class="metric-val" data-count="38">38</div><div class="metric-lbl">Study Guides (.docx)</div></div>
-        <div class="metric-cell"><div class="metric-val" data-count="62">62</div><div class="metric-lbl">300-DPI Diagrams</div></div>
+        <div class="metric-cell"><div class="metric-val">NEP-2020</div><div class="metric-lbl">Curriculum Aligned</div></div>
+        <div class="metric-cell"><div class="metric-val">DOCX</div><div class="metric-lbl">Print-Ready Guides</div></div>
+        <div class="metric-cell"><div class="metric-val">300-DPI</div><div class="metric-lbl">Economic Diagrams</div></div>
+        <div class="metric-cell"><div class="metric-val">40 + 60</div><div class="metric-lbl">Exam Practice Banks</div></div>
       </div>
     </div>
   </header>
@@ -1546,7 +1603,7 @@
       document.getElementById("bentoGrid").innerHTML = DATA.map((d, idx) => {
         const unitCount = d.modules.reduce((acc, m) => acc + m.units.length, 0);
         return `
-          <div class="bento-card" data-bento="${d.theme}" onclick="selectClassAndScroll(${idx})">
+          <div class="bento-card" tabindex="0" role="button" data-bento="${d.theme}" onclick="selectClassAndScroll(${idx})" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectClassAndScroll(${idx});}">
             <div class="bento-top">
               <span class="bento-tag">${d.className} &middot; ${d.semester}</span>
               <span class="bento-dot"></span>
@@ -1851,8 +1908,33 @@
         if (e.key === "ArrowRight") { e.preventDefault(); stepLightbox(1); }
         else if (e.key === "ArrowLeft") { e.preventDefault(); stepLightbox(-1); }
         else if (e.key === "Escape") { e.preventDefault(); closeLightbox(); }
+        return;
+      }
+      const fm = document.getElementById("facultyModal");
+      if (fm && fm.classList.contains("open") && e.key === "Escape") {
+        e.preventDefault();
+        closeFacultyModal();
       }
     });
+
+    /* Touch Swipe Support for Lightbox (Phones & Tablets) */
+    (function initLightboxSwipe() {
+      const inner = document.getElementById("lightboxInner");
+      if (!inner) return;
+      let sx = 0, sy = 0;
+      inner.addEventListener("touchstart", e => {
+        if (e.touches.length !== 1) return;
+        sx = e.touches[0].clientX; sy = e.touches[0].clientY;
+      }, { passive: true });
+      inner.addEventListener("touchend", e => {
+        if (!e.changedTouches.length) return;
+        const dx = e.changedTouches[0].clientX - sx;
+        const dy = e.changedTouches[0].clientY - sy;
+        if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy) * 1.2) {
+          stepLightbox(dx < 0 ? 1 : -1);
+        }
+      }, { passive: true });
+    })();
 
     /* Theme Toggle (Midnight default + optional Light Mode) */
     (function initThemeMode() {
@@ -1864,8 +1946,9 @@
         document.body.setAttribute("data-mode", isLight ? "light" : "dark");
         if (btn) btn.setAttribute("aria-pressed", String(isLight));
         if (lbl) lbl.textContent = isLight ? "Dark" : "Light";
+        window.dispatchEvent(new CustomEvent("econThemeChange"));
       }
-      let saved = "dark";
+      let saved = "light";
       try { const v = localStorage.getItem(KEY); if (v === "light" || v === "dark") saved = v; } catch (_) {}
       apply(saved);
       if (btn) btn.addEventListener("click", () => {
@@ -2118,13 +2201,60 @@
       });
     })();
 
-    /* Faculty Access Gate (Base64-encoded SHA-256 digests) */
+    /* Faculty Access Gate (Base64-encoded SHA-256 digests + pure-JS fallback for file:// or HTTP LAN) */
     const FAC_U_B64 = "jZEJdNZfGQorupJ/5CqlRuzGaDsTJnlcIurjTuVXZe4=";
     const FAC_P_B64 = "YC82d6lpAnNNoya3CYjsZkUIyc34dUlFCQ4GIzDYkRo=";
 
+    function sha256FallbackBase64(ascii) {
+      function rr(v, a) { return (v >>> a) | (v << (32 - a)); }
+      const mp = Math.pow, mx = mp(2, 32);
+      let res = "", words = [], ab = ascii.length * 8;
+      const hash = [], k = [];
+      let pc = 0, isComp = {};
+      for (let c = 2; pc < 64; c++) {
+        if (!isComp[c]) {
+          for (let i = 0; i < 313; i += c) isComp[i] = c;
+          hash[pc] = (mp(c, 0.5) * mx) | 0;
+          k[pc++] = (mp(c, 1 / 3) * mx) | 0;
+        }
+      }
+      ascii += "\x80";
+      while ((ascii.length % 64) - 56) ascii += "\x00";
+      for (let i = 0; i < ascii.length; i++) {
+        const j = ascii.charCodeAt(i);
+        words[i >> 2] |= j << (((3 - i) % 4) * 8);
+      }
+      words[words.length] = (ab / mx) | 0;
+      words[words.length] = ab;
+      for (let j = 0; j < words.length;) {
+        const w = words.slice(j, (j += 16));
+        const oh = hash.slice(0);
+        for (let i = 0; i < 64; i++) {
+          const w15 = w[i - 15], w2 = w[i - 2];
+          const a = hash[0], e = hash[4];
+          const t1 = hash[7] + (rr(e, 6) ^ rr(e, 11) ^ rr(e, 25)) + ((e & hash[5]) ^ (~e & hash[6])) + k[i] +
+            (w[i] = i < 16 ? w[i] : (w[i - 16] + (rr(w15, 7) ^ rr(w15, 18) ^ (w15 >>> 3)) + w[i - 7] + (rr(w2, 17) ^ rr(w2, 19) ^ (w2 >>> 10))) | 0);
+          const t2 = (rr(a, 2) ^ rr(a, 13) ^ rr(a, 22)) + ((a & hash[1]) ^ (a & hash[2]) ^ (hash[1] & hash[2]));
+          hash.unshift((t1 + t2) | 0);
+          hash[4] = (hash[4] + t1) | 0;
+          hash.pop();
+        }
+        for (let i = 0; i < 8; i++) hash[i] = (hash[i] + oh[i]) | 0;
+      }
+      const bytes = [];
+      for (let i = 0; i < 8; i++) {
+        for (let j = 3; j >= 0; j--) bytes.push((hash[i] >> (j * 8)) & 255);
+      }
+      return btoa(String.fromCharCode(...bytes));
+    }
+
     async function sha256Base64(str) {
-      const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(str));
-      return btoa(String.fromCharCode(...new Uint8Array(buf)));
+      if (window.crypto && crypto.subtle) {
+        const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(str));
+        return btoa(String.fromCharCode(...new Uint8Array(buf)));
+      }
+      const utf8 = unescape(encodeURIComponent(str));
+      return sha256FallbackBase64(utf8);
     }
     function syncFacultyBtn() {
       const btn = document.getElementById("facultyBtn");
@@ -2155,9 +2285,7 @@
       const u = document.getElementById("facUser").value.trim();
       const p = document.getElementById("facPass").value;
       let ok = false;
-      if (window.crypto && crypto.subtle) {
-        ok = (await sha256Base64(u) === FAC_U_B64) && (await sha256Base64(p) === FAC_P_B64);
-      }
+      ok = (await sha256Base64(u) === FAC_U_B64) && (await sha256Base64(p) === FAC_P_B64);
       if (ok) {
         state.facultyUnlocked = true;
         try { sessionStorage.setItem("econ_faculty_unlocked", "1"); } catch (_) {}
@@ -2333,7 +2461,8 @@
         rafScheduled = true;
         requestAnimationFrame(() => {
           rafScheduled = false;
-          drawCycle();
+          window.addEventListener("econThemeChange", scheduleDraw);
+      drawCycle();
         });
       }
 
@@ -2344,6 +2473,7 @@
         scheduleDraw();
       });
 
+      window.addEventListener("econThemeChange", scheduleDraw);
       drawCycle();
 
       // Scroll Reveal Observer
