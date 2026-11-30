@@ -1,6 +1,6 @@
 # Study Materials for Economics
 
-All your Economics notes, diagrams, and exam prep in one place — built for both **Undergraduate (UG)** and upcoming **Postgraduate (PG)** Economics courses.
+All your Economics notes, diagrams, and exam prep in one place — built for both **Undergraduate (UG)** and **Postgraduate (PG)** Economics courses.
 
 **Live Student Portal:** [oghimanshu.github.io/Study-Materials-for-Economics](https://oghimanshu.github.io/Study-Materials-for-Economics/)
 
