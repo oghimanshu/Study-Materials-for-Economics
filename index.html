@@ -320,6 +320,11 @@
     @media (pointer: coarse) {
       .pill, .btn-download, .btn-lecture { min-height: 44px; display: inline-flex; align-items: center; justify-content: center; }
     }
+    .touch-only { display: none; }
+    @media (hover: none), (pointer: coarse) {
+      .kbd, .kbd-only { display: none !important; }
+      .touch-only { display: inline-flex; }
+    }
 
     /* Linear Hero Section (Kinetic Midnight) */
     .hero {
@@ -1521,6 +1526,7 @@
       <div class="cmd-input-row">
         <input type="text" id="cmdInput" placeholder="Search any unit, concept, or theorem..." autocomplete="off" />
         <span class="kbd">ESC</span>
+        <button class="lightbox-close touch-only" type="button" onclick="closeCmd()">Close</button>
       </div>
       <div class="cmd-list" id="cmdList" data-lenis-prevent></div>
     </div>
@@ -1531,7 +1537,7 @@
     <div class="faculty-modal-card" onclick="event.stopPropagation()">
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
         <h3 style="font-size:16px;font-weight:500;color:var(--text-primary);">Faculty Staffroom Access</h3>
-        <button class="lightbox-close" type="button" onclick="closeFacultyModal()">ESC</button>
+        <button class="lightbox-close" type="button" onclick="closeFacultyModal()"><span class="kbd-only">ESC</span><span class="touch-only">Close</span></button>
       </div>
       <p style="font-size:12.5px;color:var(--text-muted);margin-bottom:14px;">Unlock Teacher Lecture Notes, 60-min pacing plans, and full Faculty Solution Notes.</p>
       <form id="facultyForm">
@@ -1550,7 +1556,7 @@
     <div class="lightbox-inner" id="lightboxInner" onclick="event.stopPropagation()">
       <div class="lightbox-top">
         <span class="lightbox-counter" id="lbCounter">1 / 1</span>
-        <button class="lightbox-close" type="button" onclick="closeLightbox()">Close (ESC)</button>
+        <button class="lightbox-close" type="button" onclick="closeLightbox()">Close<span class="kbd-only"> (ESC)</span></button>
       </div>
       <img id="lbImg" src="" alt="Diagram Preview" />
       <div class="lightbox-cap" id="lbCap"></div>
