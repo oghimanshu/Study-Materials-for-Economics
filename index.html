@@ -683,10 +683,240 @@
       text-align: center;
       padding: 2rem 1.25rem;
       font-size: 0.82rem;
+      position: relative;
+      z-index: 2;
+    }
+
+    /* === Razzle-Dazzle Animations & Kinetic Layer === */
+    .section { position: relative; z-index: 2; }
+
+    /* Navbar Scroll Progress & Brand Pulse */
+    .scroll-progress {
+      position: absolute;
+      left: 0; bottom: 0;
+      height: 2.5px;
+      width: 0%;
+      background: linear-gradient(90deg, var(--gold), var(--accent), #F3D58D);
+      box-shadow: 0 0 10px var(--gold);
+      transition: width 0.08s linear;
+      pointer-events: none;
+    }
+    .brand-dot {
+      animation: dotPulse 2.6s ease-in-out infinite;
+    }
+    @keyframes dotPulse {
+      0%, 100% { transform: scale(1); box-shadow: 0 0 10px var(--gold); }
+      50% { transform: scale(1.28); box-shadow: 0 0 18px var(--gold), 0 0 28px rgba(212, 168, 83, 0.55); }
+    }
+
+    /* Hero Interactive Canvas & Aurora Orbs */
+    .hero-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 1;
+      pointer-events: none;
+    }
+    .hero-glow-1 {
+      animation: auroraFloat1 14s ease-in-out infinite alternate;
+    }
+    .hero-glow-2 {
+      animation: auroraFloat2 17s ease-in-out infinite alternate;
+    }
+    @keyframes auroraFloat1 {
+      0% { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(-45px, 35px) scale(1.14); }
+    }
+    @keyframes auroraFloat2 {
+      0% { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(50px, -40px) scale(1.16); }
+    }
+
+    /* Floating Economics Notation Chips */
+    .econ-float-layer {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+      overflow: hidden;
+    }
+    .econ-chip {
+      position: absolute;
+      font-family: "Playfair Display", Georgia, serif;
+      font-style: italic;
+      font-size: clamp(0.85rem, 1.4vw, 1.15rem);
+      color: rgba(243, 213, 141, 0.22);
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(212, 168, 83, 0.14);
+      padding: 0.32rem 0.72rem;
+      border-radius: 999px;
+      backdrop-filter: blur(4px);
+      animation: chipDrift var(--dur, 14s) ease-in-out infinite alternate;
+      animation-delay: var(--delay, 0s);
+      user-select: none;
+    }
+    @keyframes chipDrift {
+      0% { transform: translate3d(0, 0, 0) rotate(var(--rot, -3deg)); opacity: 0.16; }
+      50% { opacity: 0.28; }
+      100% { transform: translate3d(var(--dx, 18px), var(--dy, -26px), 0) rotate(calc(var(--rot, -3deg) * -1)); opacity: 0.18; }
+    }
+    @media (max-width: 640px) {
+      .econ-chip { display: none; }
+      .econ-chip:nth-child(-n+3) { display: block; opacity: 0.14; }
+    }
+
+    /* Shimmering Gold Hero CTA */
+    .hero-cta {
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-cta::after {
+      content: "";
+      position: absolute;
+      top: -50%;
+      left: -60%;
+      width: 45%;
+      height: 200%;
+      background: linear-gradient(115deg, transparent 20%, rgba(255, 255, 255, 0.55) 50%, transparent 80%);
+      transform: rotate(18deg);
+      animation: ctaSheen 4.5s ease-in-out infinite;
+      pointer-events: none;
+    }
+    @keyframes ctaSheen {
+      0%, 65% { left: -60%; }
+      100% { left: 135%; }
+    }
+
+    /* Ambient Ivory Section Glows */
+    .ambient-orb {
+      position: fixed;
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 0;
+      filter: blur(80px);
+      transition: background 0.6s ease;
+    }
+    .ambient-orb-1 {
+      width: 440px; height: 440px;
+      top: 22%; right: -140px;
+      background: var(--accent-soft);
+      animation: auroraFloat1 18s ease-in-out infinite alternate;
+    }
+    .ambient-orb-2 {
+      width: 380px; height: 380px;
+      bottom: 8%; left: -120px;
+      background: rgba(212, 168, 83, 0.12);
+      animation: auroraFloat2 22s ease-in-out infinite alternate;
+    }
+
+    /* 3D Tilt & Spotlight Glow on Cards */
+    .bento-card {
+      overflow: hidden;
+      transform-style: preserve-3d;
+      will-change: transform;
+    }
+    .bento-card::before,
+    .dl-row::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      background: radial-gradient(280px circle at var(--mx, 50%) var(--my, 50%), var(--accent-soft), transparent 72%);
+      opacity: 0;
+      transition: opacity 0.25s ease;
+      pointer-events: none;
+    }
+    .bento-card:hover::before,
+    .dl-row:hover::before {
+      opacity: 1;
+    }
+    .dl-row {
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Staggered Card & Row Entrance */
+    @keyframes cardPopIn {
+      from { opacity: 0; transform: translateY(14px) scale(0.985); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .stagger-in {
+      animation: cardPopIn 0.42s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    /* Pill Ripple Feedback */
+    .pill { position: relative; overflow: hidden; }
+    .pill-ripple {
+      position: absolute;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.42);
+      transform: scale(0);
+      animation: rippleOut 0.5s ease-out forwards;
+      pointer-events: none;
+    }
+    @keyframes rippleOut {
+      to { transform: scale(3.2); opacity: 0; }
+    }
+
+    /* Download Toast & Sparkle Burst */
+    .dl-toast {
+      position: fixed;
+      right: 1.25rem;
+      bottom: 1.25rem;
+      z-index: 1200;
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      background: var(--obsidian);
+      color: #FFFFFF;
+      border: 1px solid rgba(212, 168, 83, 0.45);
+      padding: 0.78rem 1.15rem;
+      border-radius: 14px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      box-shadow: 0 16px 36px rgba(11, 17, 32, 0.32);
+      transform: translateY(20px) scale(0.96);
+      opacity: 0;
+      pointer-events: none;
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease;
+    }
+    .dl-toast.show {
+      transform: translateY(0) scale(1);
+      opacity: 1;
+    }
+    .dl-toast-dot {
+      width: 9px; height: 9px;
+      border-radius: 50%;
+      background: var(--gold);
+      box-shadow: 0 0 10px var(--gold);
+      flex-shrink: 0;
+    }
+    .sparkle-particle {
+      position: fixed;
+      width: 7px; height: 7px;
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 1300;
+      animation: sparkleFly 0.65s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    @keyframes sparkleFly {
+      0% { transform: translate(0, 0) scale(1); opacity: 1; }
+      100% { transform: translate(var(--tx), var(--ty)) scale(0); opacity: 0; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .brand-dot, .hero-glow-1, .hero-glow-2, .econ-chip, .hero-cta::after, .ambient-orb {
+        animation: none !important;
+      }
+      .stagger-in { animation: none !important; }
     }
   </style>
 </head>
 <body data-theme="fy">
+  <div class="ambient-orb ambient-orb-1" aria-hidden="true"></div>
+  <div class="ambient-orb ambient-orb-2" aria-hidden="true"></div>
+
   <nav class="navbar">
     <div class="brand"><span class="brand-dot"></span> Business Economics Portal</div>
     <div class="nav-links">
@@ -694,12 +924,22 @@
       <a onclick="scrollToSection('#explorer')">Study Explorer</a>
       <a onclick="scrollToSection('#diagramCard')">Diagrams</a>
     </div>
+    <div class="scroll-progress" id="scrollProgress"></div>
   </nav>
 
-  <header class="hero">
+  <header class="hero" id="heroSection">
     <div class="hero-grid-bg"></div>
     <div class="hero-glow-1"></div>
     <div class="hero-glow-2"></div>
+    <canvas id="heroCanvas" class="hero-canvas" aria-hidden="true"></canvas>
+    <div class="econ-float-layer" aria-hidden="true">
+      <span class="econ-chip" style="top:16%;left:7%;--dur:15s;--delay:-2s;--dx:16px;--dy:-22px;--rot:-4deg;">E<sub>d</sub> = %&Delta;Q / %&Delta;P</span>
+      <span class="econ-chip" style="top:22%;right:8%;--dur:18s;--delay:-5s;--dx:-20px;--dy:20px;--rot:3deg;">MC = MR</span>
+      <span class="econ-chip" style="bottom:26%;left:10%;--dur:16s;--delay:-8s;--dx:22px;--dy:16px;--rot:4deg;">MV = PT</span>
+      <span class="econ-chip" style="bottom:24%;right:9%;--dur:14s;--delay:-3s;--dx:-16px;--dy:-24px;--rot:-3deg;">&pi; = TR &minus; TC</span>
+      <span class="econ-chip" style="top:46%;left:4%;--dur:19s;--delay:-6s;--dx:14px;--dy:-18px;--rot:-2deg;">&Sigma; MU<sub>x</sub> / P<sub>x</sub></span>
+      <span class="econ-chip" style="top:44%;right:5%;--dur:17s;--delay:-10s;--dx:-14px;--dy:18px;--rot:2deg;">Y = C + I + G + NX</span>
+    </div>
     <div class="hero-inner">
       <div class="eyebrow">FYBCom &bull; SYBCom &bull; TYBCom</div>
       <h1>All your Economics notes, <em>in one place</em>.</h1>
@@ -707,10 +947,10 @@
       <button class="hero-cta" onclick="scrollToSection('#explorer')">Browse Notes &darr;</button>
 
       <div class="metrics-bar">
-        <div class="metric"><strong>03</strong><span>Semesters</span></div>
-        <div class="metric"><strong>08</strong><span>Modules</span></div>
-        <div class="metric"><strong>24</strong><span>Study Guides</span></div>
-        <div class="metric"><strong>47</strong><span>300-DPI Diagrams</span></div>
+        <div class="metric"><strong data-count="3">03</strong><span>Semesters</span></div>
+        <div class="metric"><strong data-count="8">08</strong><span>Modules</span></div>
+        <div class="metric"><strong data-count="24">24</strong><span>Study Guides</span></div>
+        <div class="metric"><strong data-count="47">47</strong><span>300-DPI Diagrams</span></div>
       </div>
     </div>
   </header>
@@ -790,6 +1030,11 @@
     </div>
   </div>
 
+  <div class="dl-toast" id="dlToast" role="status" aria-live="polite">
+    <span class="dl-toast-dot"></span>
+    <span id="dlToastText">Preparing download...</span>
+  </div>
+
   <footer>
     <div style="margin-bottom:0.45rem;">Non-Profit Academic Edition: Prepared exclusively for free internal college distribution to students. All diagrams and concepts are attributed to their respective scholarly sources.</div>
     <div>Made by <strong style="color:#F3D58D;">Himanshu Gaur</strong> &bull; <a href="https://github.com/oghimanshu" target="_blank" rel="noopener noreferrer" style="color:#F3D58D;text-decoration:underline;">github.com/oghimanshu</a></div>
@@ -831,7 +1076,7 @@
       grid.innerHTML = DATA.map((d, idx) => {
         const unitCount = d.modules.reduce((acc, m) => acc + m.units.length, 0);
         return `
-          <div class="bento-card" data-bento="${d.theme}" onclick="selectClassAndScroll(${idx})">
+          <div class="bento-card stagger-in" style="animation-delay:${idx * 90}ms" data-bento="${d.theme}" onclick="selectClassAndScroll(${idx})">
             <div class="bento-stripe"></div>
             <h3>${d.className} &bull; ${d.semester}</h3>
             <div class="bento-sub">${d.subject}</div>
@@ -840,6 +1085,7 @@
           </div>
         `;
       }).join("");
+      attachCardEffects();
     }
 
     function selectClassAndScroll(idx) {
@@ -914,17 +1160,18 @@
         <h3>${mod.module}</h3>
         <div class="detail-meta">${entry.subject} &bull; Print-ready A4 Word (.docx) Study Materials with APA 7th references and exam practice banks.</div>
         <div class="unit-download-list">
-          ${unitsToShow.map(u => `
-            <div class="dl-row ${state.subIdx !== -1 ? "highlighted" : ""}">
+          ${unitsToShow.map((u, uIdx) => `
+            <div class="dl-row stagger-in ${state.subIdx !== -1 ? "highlighted" : ""}" style="animation-delay:${uIdx * 55}ms">
               <div class="dl-info">
                 <strong>${u.title}</strong>
                 <span>Microsoft Word (.docx) &bull; ${u.size_kb} KB</span>
               </div>
-              <a class="btn-download" href="${encodeURI(u.url)}" download>Download .docx</a>
+              <a class="btn-download" href="${encodeURI(u.url)}" data-title="${u.title.replace(/"/g, '&quot;')}" download>Download .docx</a>
             </div>
           `).join("")}
         </div>
       `;
+      attachCardEffects();
 
       const diagEl = document.getElementById("diagramCard");
       diagEl.innerHTML = `<h3>Module Diagrams (${mod.figures.length})</h3><div class="fig-grid" id="figGrid"></div>`;
@@ -1111,6 +1358,284 @@
     }
 
     document.getElementById("searchInput").addEventListener("input", e => handleSearch(e.target.value));
+
+    /* === Razzle-Dazzle Interactive Engine === */
+    const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const isFinePointer = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+
+    // 1. Navbar Scroll Progress Bar
+    (function initScrollProgress() {
+      const bar = document.getElementById("scrollProgress");
+      if (!bar) return;
+      const update = () => {
+        const docH = document.documentElement.scrollHeight - window.innerHeight;
+        const pct = docH > 0 ? Math.min(100, Math.max(0, (window.scrollY / docH) * 100)) : 0;
+        bar.style.width = pct + "%";
+      };
+      window.addEventListener("scroll", update, { passive: true });
+      update();
+    })();
+
+    // 2. Animated Hero Metrics Count-Up
+    (function initCounters() {
+      const els = document.querySelectorAll(".metric strong[data-count]");
+      if (!els.length) return;
+      if (prefersReducedMotion) {
+        els.forEach(el => { el.textContent = String(el.dataset.count).padStart(2, "0"); });
+        return;
+      }
+      const start = performance.now();
+      const duration = 1200;
+      function tick(now) {
+        const t = Math.min(1, (now - start) / duration);
+        const eased = 1 - Math.pow(1 - t, 3);
+        els.forEach(el => {
+          const target = parseInt(el.dataset.count, 10);
+          const val = Math.round(eased * target);
+          el.textContent = String(val).padStart(2, "0");
+        });
+        if (t < 1) requestAnimationFrame(tick);
+      }
+      requestAnimationFrame(tick);
+    })();
+
+    // 3. 3D Tilt & Spotlight Glow on Cards
+    function attachCardEffects() {
+      document.querySelectorAll(".bento-card, .dl-row").forEach(card => {
+        if (card.dataset.fxBound) return;
+        card.dataset.fxBound = "1";
+        card.addEventListener("mousemove", e => {
+          const rect = card.getBoundingClientRect();
+          const x = e.clientX - rect.left;
+          const y = e.clientY - rect.top;
+          card.style.setProperty("--mx", x + "px");
+          card.style.setProperty("--my", y + "px");
+          if (isFinePointer && !prefersReducedMotion && card.classList.contains("bento-card")) {
+            const rx = ((y / rect.height) - 0.5) * -7;
+            const ry = ((x / rect.width) - 0.5) * 7;
+            card.style.transform = `perspective(900px) rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg) translateY(-6px)`;
+          }
+        });
+        card.addEventListener("mouseleave", () => {
+          if (card.classList.contains("bento-card")) {
+            card.style.transform = "";
+          }
+        });
+      });
+    }
+
+    // 4. Pill Ripple Feedback
+    (function initPillRipple() {
+      const explorer = document.getElementById("explorer");
+      if (!explorer || prefersReducedMotion) return;
+      explorer.addEventListener("click", e => {
+        const pill = e.target.closest(".pill");
+        if (!pill) return;
+        const rect = pill.getBoundingClientRect();
+        const size = Math.max(rect.width, rect.height);
+        const rip = document.createElement("span");
+        rip.className = "pill-ripple";
+        rip.style.width = rip.style.height = size + "px";
+        rip.style.left = (e.clientX - rect.left - size / 2) + "px";
+        rip.style.top = (e.clientY - rect.top - size / 2) + "px";
+        pill.appendChild(rip);
+        setTimeout(() => rip.remove(), 520);
+      });
+    })();
+
+    // 5. Download Feedback Toast & Sparkle Burst
+    (function initDownloadPizzazz() {
+      const toast = document.getElementById("dlToast");
+      const toastText = document.getElementById("dlToastText");
+      let toastTimer = null;
+
+      function showToast(label) {
+        if (!toast || !toastText) return;
+        toastText.textContent = label ? `Downloading: ${label}` : "Downloading study guide...";
+        toast.classList.add("show");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toast.classList.remove("show"), 3000);
+      }
+
+      function sparkleBurst(x, y) {
+        if (prefersReducedMotion) return;
+        const colors = ["#D4A853", "#F3D58D", "#10B981", "#FFFFFF"];
+        for (let i = 0; i < 12; i++) {
+          const p = document.createElement("span");
+          p.className = "sparkle-particle";
+          const angle = (Math.PI * 2 * i) / 12 + (Math.random() - 0.5) * 0.35;
+          const dist = 28 + Math.random() * 34;
+          p.style.left = x + "px";
+          p.style.top = y + "px";
+          p.style.background = colors[i % colors.length];
+          p.style.boxShadow = `0 0 8px ${colors[i % colors.length]}`;
+          p.style.setProperty("--tx", Math.cos(angle) * dist + "px");
+          p.style.setProperty("--ty", Math.sin(angle) * dist + "px");
+          document.body.appendChild(p);
+          setTimeout(() => p.remove(), 680);
+        }
+      }
+
+      document.addEventListener("click", e => {
+        const btn = e.target.closest(".btn-download, .search-dl-btn");
+        if (!btn) return;
+        const title = btn.dataset.title || btn.closest(".search-item")?.querySelector("strong")?.textContent || "Study Guide";
+        showToast(title);
+        const rect = btn.getBoundingClientRect();
+        sparkleBurst(e.clientX || (rect.left + rect.width / 2), e.clientY || (rect.top + rect.height / 2));
+      });
+    })();
+
+    // 6. Interactive Hero Economics Canvas (Constellation Nodes + Animated Equilibrium Curves)
+    (function initHeroCanvas() {
+      const canvas = document.getElementById("heroCanvas");
+      const hero = document.getElementById("heroSection");
+      if (!canvas || !hero) return;
+      const ctx = canvas.getContext("2d");
+      if (!ctx) return;
+
+      let w = 0, h = 0, dpr = 1;
+      let heroVisible = true;
+      let animId = null;
+      const mouse = { x: -9999, y: -9999, active: false };
+
+      function resize() {
+        dpr = Math.min(window.devicePixelRatio || 1, 2);
+        w = hero.clientWidth;
+        h = hero.clientHeight;
+        canvas.width = w * dpr;
+        canvas.height = h * dpr;
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+      resize();
+      window.addEventListener("resize", resize);
+
+      const nodeCount = w < 640 ? 22 : 46;
+      const nodes = Array.from({ length: nodeCount }, (_, i) => ({
+        x: Math.random() * w,
+        y: Math.random() * h,
+        vx: (Math.random() - 0.5) * 0.42,
+        vy: (Math.random() - 0.5) * 0.42,
+        r: 1.5 + Math.random() * 2,
+        gold: i % 3 === 0
+      }));
+
+      hero.addEventListener("mousemove", e => {
+        const rect = hero.getBoundingClientRect();
+        mouse.x = e.clientX - rect.left;
+        mouse.y = e.clientY - rect.top;
+        mouse.active = true;
+      });
+      hero.addEventListener("mouseleave", () => { mouse.active = false; });
+
+      const visObs = new IntersectionObserver(entries => {
+        heroVisible = entries[0].isIntersecting;
+        if (heroVisible && !animId && !prefersReducedMotion) {
+          animId = requestAnimationFrame(draw);
+        }
+      }, { threshold: 0.02 });
+      visObs.observe(hero);
+
+      function drawCurves(time) {
+        const t = time * 0.0007;
+        const shift = Math.sin(t) * 18;
+        ctx.save();
+        ctx.lineWidth = 1.4;
+
+        // Demand Curve (downward sloping, subtle gold)
+        ctx.beginPath();
+        ctx.strokeStyle = "rgba(212, 168, 83, 0.14)";
+        ctx.moveTo(w * 0.12, h * 0.22 + shift * 0.5);
+        ctx.quadraticCurveTo(w * 0.48, h * 0.56 + shift, w * 0.88, h * 0.78 - shift * 0.4);
+        ctx.stroke();
+
+        // Supply Curve (upward sloping, subtle emerald)
+        ctx.beginPath();
+        ctx.strokeStyle = "rgba(16, 185, 129, 0.16)";
+        ctx.moveTo(w * 0.12, h * 0.8 - shift * 0.4);
+        ctx.quadraticCurveTo(w * 0.5, h * 0.52 - shift, w * 0.88, h * 0.2 + shift * 0.5);
+        ctx.stroke();
+
+        // Pulsing Equilibrium Intersection Dot
+        const eqX = w * 0.5;
+        const eqY = h * 0.52;
+        const pulse = 4 + Math.sin(time * 0.003) * 2;
+        ctx.beginPath();
+        ctx.arc(eqX, eqY, pulse + 5, 0, Math.PI * 2);
+        ctx.fillStyle = "rgba(212, 168, 83, 0.08)";
+        ctx.fill();
+        ctx.beginPath();
+        ctx.arc(eqX, eqY, 2.5, 0, Math.PI * 2);
+        ctx.fillStyle = "rgba(243, 213, 141, 0.45)";
+        ctx.fill();
+        ctx.restore();
+      }
+
+      function draw(time) {
+        if (!heroVisible) {
+          animId = null;
+          return;
+        }
+        ctx.clearRect(0, 0, w, h);
+        drawCurves(time || 0);
+
+        for (let i = 0; i < nodes.length; i++) {
+          const n = nodes[i];
+          n.x += n.vx;
+          n.y += n.vy;
+          if (n.x < 0 || n.x > w) n.vx *= -1;
+          if (n.y < 0 || n.y > h) n.vy *= -1;
+
+          if (mouse.active) {
+            const dx = n.x - mouse.x;
+            const dy = n.y - mouse.y;
+            const dist = Math.hypot(dx, dy);
+            if (dist < 130 && dist > 1) {
+              n.x += (dx / dist) * 0.9;
+              n.y += (dy / dist) * 0.9;
+            }
+          }
+
+          ctx.beginPath();
+          ctx.arc(n.x, n.y, n.r, 0, Math.PI * 2);
+          ctx.fillStyle = n.gold ? "rgba(212, 168, 83, 0.45)" : "rgba(16, 185, 129, 0.38)";
+          ctx.fill();
+
+          for (let j = i + 1; j < nodes.length; j++) {
+            const m = nodes[j];
+            const dist = Math.hypot(n.x - m.x, n.y - m.y);
+            if (dist < 125) {
+              ctx.beginPath();
+              ctx.moveTo(n.x, n.y);
+              ctx.lineTo(m.x, m.y);
+              ctx.strokeStyle = `rgba(212, 168, 83, ${(1 - dist / 125) * 0.16})`;
+              ctx.lineWidth = 0.8;
+              ctx.stroke();
+            }
+          }
+
+          if (mouse.active) {
+            const md = Math.hypot(n.x - mouse.x, n.y - mouse.y);
+            if (md < 160) {
+              ctx.beginPath();
+              ctx.moveTo(n.x, n.y);
+              ctx.lineTo(mouse.x, mouse.y);
+              ctx.strokeStyle = `rgba(243, 213, 141, ${(1 - md / 160) * 0.32})`;
+              ctx.lineWidth = 0.9;
+              ctx.stroke();
+            }
+          }
+        }
+        animId = requestAnimationFrame(draw);
+      }
+
+      if (prefersReducedMotion) {
+        draw(0);
+      } else {
+        animId = requestAnimationFrame(draw);
+      }
+    })();
+
     renderBento();
     renderAll();
   </script>
