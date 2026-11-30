@@ -1248,15 +1248,28 @@
 
       const cPills = document.getElementById("classPills");
       cPills.innerHTML = "";
+      const seenClasses = new Set();
       DATA.forEach((d, idx) => {
+        if (seenClasses.has(d.className)) return;
+        seenClasses.add(d.className);
         const b = document.createElement("button");
-        b.className = "pill" + (idx === state.classIdx ? " active" : "");
+        b.className = "pill" + (d.className === entry.className ? " active" : "");
         b.textContent = d.className;
         b.onclick = () => { state.classIdx = idx; state.modIdx = 0; state.subIdx = -1; renderAll(); };
         cPills.appendChild(b);
       });
 
-      document.getElementById("semPills").innerHTML = `<button class="pill active">${entry.semester}</button>`;
+      const semPills = document.getElementById("semPills");
+      semPills.innerHTML = "";
+      DATA.forEach((d, idx) => {
+        if (d.className !== entry.className) return;
+        const b = document.createElement("button");
+        b.className = "pill" + (idx === state.classIdx ? " active" : "");
+        b.textContent = d.semester;
+        b.onclick = () => { state.classIdx = idx; state.modIdx = 0; state.subIdx = -1; renderAll(); };
+        semPills.appendChild(b);
+      });
+
       document.getElementById("subjPills").innerHTML = `<button class="pill active">${entry.subject}</button>`;
 
       const mPills = document.getElementById("modPills");
