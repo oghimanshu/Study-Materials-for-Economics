@@ -8,8 +8,8 @@ All your Economics notes, diagrams, and exam prep in one place — built for bot
 
 ## What's Inside
 
-- **Print-ready Word (`.docx`) Study Guides** — structured unit-by-unit with clear explanations, tables, worked numericals, and exam practice banks.
-- **300-DPI Economic Diagrams (`.png`)** — high-resolution graphs you can inspect directly in the browser or download with each module.
+- **Study Guides** — structured unit-by-unit with clear explanations, tables, worked numericals, and practice questions.
+- **Economic Diagrams** — clear concept graphs you can inspect directly in the browser or download with each module.
 - **Fuzzy Syllabus Search** — search by unit title, syllabus heading, or topic keyword (even with minor typos) to jump straight to the right unit.
 - **Mobile-First Portal** — designed for easy browsing and one-tap downloads on phones and desktops alike.
 
@@ -34,7 +34,8 @@ Educators can paste the GitHub repository link or `https://oghimanshu.github.io/
 - [`catalog.json`](./catalog.json) — Structured JSON index of all semesters, modules, units, and figures.
 
 ### Planned Additions (Postgraduate)
-- **MCom / MA Economics** study guides, diagrams, and worked numericals will be added here as modules are finalized.
+- **MA Business Economics (Semester IV)** — International Economics-II (`M24BE4MJ02`): *Advanced Trade Theories, Tariffs & NTBs, Economic Integration, Capital Flows & Crises* (Modules 1–4, 14 units)
+- Additional **MCom / MA Economics** study guides and diagrams will be added here as modules are finalized.
 
 ---
 
@@ -44,7 +45,7 @@ Educators can paste the GitHub repository link or `https://oghimanshu.github.io/
 Study-Materials-for-Economics/
 ├── index.html      # GitHub Pages student portal (mobile-first, fuzzy syllabus search)
 ├── catalog.json    # Indexed course metadata, headings, and search keywords
-├── Materials/      # Student study material .docx files and 300-DPI .png diagrams
+├── Materials/      # Student study material files and diagrams
 ├── .nojekyll       # Ensures GitHub Pages serves static assets directly
 └── LICENSE
 ```

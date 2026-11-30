@@ -1163,5 +1163,404 @@
         ]
       }
     ]
+  },
+  {
+    "className": "MA Business Economics",
+    "semester": "Semester IV",
+    "subject": "International Economics-II (M24BE4MJ02)",
+    "theme": "pg",
+    "desc": "Advanced Trade Theories, Tariffs & NTBs, Economic Integration, Capital Flows & Crises",
+    "modules": [
+      {
+        "module": "Module 1 - Development in Trade Theories",
+        "units": [
+          {
+            "title": "Unit 1.1 - Offer Curves Terms of Trade and Prebisch-Singer Thesis",
+            "file": "Unit 1.1 - Offer Curves Terms of Trade and Prebisch-Singer Thesis - Study Material.docx",
+            "url": "Materials/MA Business Economics - Semester IV/Module 1 - Development in Trade Theories/Unit 1.1 - Offer Curves Terms of Trade and Prebisch-Singer Thesis - Study Material.docx",
+            "size_kb": 368.7,
+            "lecture_url": "Faculty/MA Business Economics - Semester IV/Module 1 - Development in Trade Theories/Unit 1.1 - Offer Curves Terms of Trade and Prebisch-Singer Thesis - Lecture Notes.docx",
+            "lecture_size_kb": 369.1,
+            "headings": [
+              "Module Overview and Learning Objectives",
+              "Learning Objectives",
+              "Key Terms and Analytical Notation",
+              "1. Offer Curves and Equilibrium Terms of Trade",
+              "Classification of Terms of Trade Concepts",
+              "2. The Prebisch-Singer Thesis",
+              "Four Structural Mechanisms Driving Deterioration",
+              "Policy Implications and Critiques",
+              "Postgraduate Examination Practice Bank (40+60 Mark Pattern)",
+              "Part A: Internal Assessment Objective Questions (1 Mark Each)"
+            ],
+            "keywords": "ma business economics sem iv international economics m24be4mj02 postgraduate pg sem international economics-ii m24be4mj02 postgraduate student offer curves terms trade prebisch-singer thesis overview learning objectives opens development theories classical ricardian theory identified range mutually beneficial tot could pinpoint exact equilibrium price ratio because ignored reciprocal demand building john stuart mill alfred marshall edgeworth develops determine general-equilibrium classifies concepts evaluates secular deterioration developing economies explain marshall-edgeworth integrate supply costs compute interpret net barter commodity gross income single double factoral state 1950 analyze its demand-side engel law synthetics supply-side asymmetric labour markets mechanisms critically evaluate empirical evidence policy implications import-substituting industrialization export diversification nations key analytical notation curve shows much good country willing exchange various quantities import different relative prices chacholiades 1990 sodersten 1991 unlike ordinary captures willingness simultaneously shape home starts origin bends toward -axis later bending backward becomes inelastic foreign"
+          },
+          {
+            "title": "Unit 1.2 - Metzlers Paradox and Tariff-Induced Terms of Trade",
+            "file": "Unit 1.2 - Metzlers Paradox and Tariff-Induced Terms of Trade - Study Material.docx",
+            "url": "Materials/MA Business Economics - Semester IV/Module 1 - Development in Trade Theories/Unit 1.2 - Metzlers Paradox and Tariff-Induced Terms of Trade - Study Material.docx",
+            "size_kb": 235.7,
+            "lecture_url": "Faculty/MA Business Economics - Semester IV/Module 1 - Development in Trade Theories/Unit 1.2 - Metzlers Paradox and Tariff-Induced Terms of Trade - Lecture Notes.docx",
+            "lecture_size_kb": 236.3,
+            "headings": [
+              "Module Overview and Learning Objectives",
+              "Learning Objectives",
+              "Key Terms and Analytical Notation",
+              "1. Tariffs, Offer Curves, and Normal Terms-of-Trade Effects",
+              "2. Metzler’s Paradox: Mechanism and Elasticity Intuition",
+              "Essential Algebraic Condition",
+              "Relationship to Optimum Tariff & Lerner Symmetry",
+              "Postgraduate Examination Practice Bank (40+60 Mark Pattern)",
+              "Part A: Internal Assessment Objective Questions (1 Mark Each)",
+              "Multiple Choice Questions (MCQs)"
+            ],
+            "keywords": "ma business economics sem iv international economics m24be4mj02 postgraduate pg sem international economics-ii m24be4mj02 postgraduate student metzler paradox tariff-induced terms trade overview learning objectives standard theory predicts import tariff raises domestic relative price importable good thereby protecting import-competing producers 1949 lloyd demonstrated striking theoretical exception showing large country imposes foreign reciprocal demand sufficiently inelastic world imports falls more rate causing fall explain shifts offer curve normally improves its external define geometric mechanism figure state interpret elasticity condition without heavy calculus contrast lerner symmetry theorem optimum key analytical notation tariffs curves normal terms-of-trade effects valorem becomes willing fewer exports any given volume shifting inward chacholiades 1990 krugman obstfeld 1994 home improve however tariff-inclusive rises above initial free-trade intuition proved backward-bending relevant region marginal propensity consume exportable small revenue spending causes collapse sharply even after adding sodersten 1991 discussion drop essential algebraic"
+          },
+          {
+            "title": "Unit 1.3 - Imperfect Competition Product Differentiation and IIT",
+            "file": "Unit 1.3 - Imperfect Competition Product Differentiation and IIT - Study Material.docx",
+            "url": "Materials/MA Business Economics - Semester IV/Module 1 - Development in Trade Theories/Unit 1.3 - Imperfect Competition Product Differentiation and IIT - Study Material.docx",
+            "size_kb": 175.1,
+            "lecture_url": "Faculty/MA Business Economics - Semester IV/Module 1 - Development in Trade Theories/Unit 1.3 - Imperfect Competition Product Differentiation and IIT - Lecture Notes.docx",
+            "lecture_size_kb": 175.5,
+            "headings": [
+              "Module Overview and Learning Objectives",
+              "Learning Objectives",
+              "Key Terms and Analytical Notation",
+              "1. Trade Under Imperfectly Competitive Markets",
+              "2. Krugman’s Product Differentiation & Scale Model",
+              "Postgraduate Examination Practice Bank (40+60 Mark Pattern)",
+              "Part A: Internal Assessment Objective Questions (1 Mark Each)",
+              "Multiple Choice Questions (MCQs)",
+              "True or False",
+              "Part B: Analytical Short Notes (5 Marks Each : Internal / Sub-Questions)"
+            ],
+            "keywords": "ma business economics sem iv international economics m24be4mj02 postgraduate pg sem international economics-ii m24be4mj02 postgraduate student imperfect competition product differentiation iit overview learning objectives classical heckscher-ohlin trade models predict inter-industry countries dissimilar factor endowments yet global manufacturing occurs similar advanced economies exchanging differentiated varieties same industry automobiles pharmaceuticals electronics analyzes imperfectly competitive markets linder overlapping demand hypothesis krugman scale model grubel-lloyd index intra-industry contrast variety explain staffan 1961 representative preferences analyze 1979 monopolistic curves figure showing gains lower prices expanded compute interpret empirical measurement key terms analytical notation traditional assumed perfect constant returns modern new theory helpman brander-spencer incorporates oligopoly reciprocal dumping increasing obstfeld 1994 salvatore 1997 khan academy brander-krugman even identical goods oligopolistic firms may export other marginal markups capture market share generating two-way homogeneous oligopolies unlike h-o explains primary-product manufactured driven domestic per-capita incomes consumer tastes leading achieve"
+          },
+          {
+            "title": "Unit 1.4 - Technological Gap Product Cycle and Environmental Standards",
+            "file": "Unit 1.4 - Technological Gap Product Cycle and Environmental Standards - Study Material.docx",
+            "url": "Materials/MA Business Economics - Semester IV/Module 1 - Development in Trade Theories/Unit 1.4 - Technological Gap Product Cycle and Environmental Standards - Study Material.docx",
+            "size_kb": 307.9,
+            "lecture_url": "Faculty/MA Business Economics - Semester IV/Module 1 - Development in Trade Theories/Unit 1.4 - Technological Gap Product Cycle and Environmental Standards - Lecture Notes.docx",
+            "lecture_size_kb": 308.2,
+            "headings": [
+              "Module Overview and Learning Objectives",
+              "Learning Objectives",
+              "Key Terms and Analytical Notation",
+              "1. Technological Gap and Product Life Cycle Models",
+              "2. Environmental Standards and International Trade",
+              "Postgraduate Examination Practice Bank (40+60 Mark Pattern)",
+              "Part A: Internal Assessment Objective Questions (1 Mark Each)",
+              "Multiple Choice Questions (MCQs)",
+              "True or False",
+              "Part B: Analytical Short Notes (5 Marks Each : Internal / Sub-Questions)"
+            ],
+            "keywords": "ma business economics sem iv international economics m24be4mj02 postgraduate pg sem international economics-ii m24be4mj02 postgraduate student technological gap product cycle environmental standards overview learning objectives concludes examining dynamic technology-based trade theories posner model vernon life plc contemporary debate pollution haven hypothesis porter carbon border adjustment mechanism cbam explain 1961 innovation lag imitation analyze raymond 1966 across new maturing standardized stages figure contrast race bottom green competitiveness evaluate equity implications unilateral developing exporters like india key terms analytical notation models unlike static heckscher-ohlin theory treat technology asymmetric evolving asset carbaugh 1999 salvatore 1997 discussion innovating country enjoys temporary export monopoly during demand reaction until foreign rivals master process compete lower wages invented produced high-income d-abundant economy close affluent consumers exports expand other developed nations subsidiaries begin local assembly codifies production shifts low-cost economies vietnam china original innovator becomes net importer global"
+          }
+        ],
+        "figures": [
+          {
+            "title": "Figure 1.1 - Offer Curves and Terms of Trade Equilibrium",
+            "url": "Materials/MA Business Economics - Semester IV/Module 1 - Development in Trade Theories/Figures/Figure 1.1 - Offer Curves and Terms of Trade Equilibrium.png"
+          },
+          {
+            "title": "Figure 1.2 - Prebisch-Singer Secular Deterioration of Terms of Trade",
+            "url": "Materials/MA Business Economics - Semester IV/Module 1 - Development in Trade Theories/Figures/Figure 1.2 - Prebisch-Singer Secular Deterioration of Terms of Trade.png"
+          },
+          {
+            "title": "Figure 1.3 - Metzlers Paradox Domestic Price Drop",
+            "url": "Materials/MA Business Economics - Semester IV/Module 1 - Development in Trade Theories/Figures/Figure 1.3 - Metzlers Paradox Domestic Price Drop.png"
+          },
+          {
+            "title": "Figure 1.4 - Intra-Industry Trade and Economies of Scale",
+            "url": "Materials/MA Business Economics - Semester IV/Module 1 - Development in Trade Theories/Figures/Figure 1.4 - Intra-Industry Trade and Economies of Scale.png"
+          },
+          {
+            "title": "Figure 1.5 - Technological Gap and Product Life Cycle",
+            "url": "Materials/MA Business Economics - Semester IV/Module 1 - Development in Trade Theories/Figures/Figure 1.5 - Technological Gap and Product Life Cycle.png"
+          },
+          {
+            "title": "Figure 1.6 - Environmental Standards and Pollution Haven vs Porter",
+            "url": "Materials/MA Business Economics - Semester IV/Module 1 - Development in Trade Theories/Figures/Figure 1.6 - Environmental Standards and Pollution Haven vs Porter.png"
+          }
+        ]
+      },
+      {
+        "module": "Module 2 - Trade Policy",
+        "units": [
+          {
+            "title": "Unit 2.1 - Free Trade vs Protectionism and Tariff Analysis",
+            "file": "Unit 2.1 - Free Trade vs Protectionism and Tariff Analysis - Study Material.docx",
+            "url": "Materials/MA Business Economics - Semester IV/Module 2 - Trade Policy/Unit 2.1 - Free Trade vs Protectionism and Tariff Analysis - Study Material.docx",
+            "size_kb": 179.3,
+            "lecture_url": "Faculty/MA Business Economics - Semester IV/Module 2 - Trade Policy/Unit 2.1 - Free Trade vs Protectionism and Tariff Analysis - Lecture Notes.docx",
+            "lecture_size_kb": 179.8,
+            "headings": [
+              "Module Overview and Learning Objectives",
+              "Learning Objectives",
+              "Key Terms and Analytical Notation",
+              "1. Free Trade vs. Restricted Trade Policy",
+              "2. Economics of Tariff: Partial Equilibrium & Effective Protection",
+              "Effective Rate of Protection (ERP)",
+              "Postgraduate Examination Practice Bank (40+60 Mark Pattern)",
+              "Part A: Internal Assessment Objective Questions (1 Mark Each)",
+              "Multiple Choice Questions (MCQs)",
+              "True or False"
+            ],
+            "keywords": "ma business economics sem iv international economics m24be4mj02 postgraduate pg sem international economics-ii m24be4mj02 postgraduate student free trade protectionism tariff analysis overview learning objectives opens policy evaluates classic debate restricted including infant industry strategic national security arguments classifies tariffs analyzes partial equilibrium welfare effects consumer surplus producer revenue deadweight loss computes nominal effective rate protection erp critically evaluate economic terms classify specific valorem compound prohibitive derive compute small country figure interpret intermediate inputs taxed key analytical notation maximizes global allocative efficiency fosters competition exploits economies scale chacholiades 1990 krugman obstfeld 1994 yet governments routinely restrict major valid conditional argument temporary while dynamic learning-by-doing lowers optimum large only brander-spencer profit-shifting oligopolies like aircraft semiconductors flawed second-best protecting domestic jobs indiscriminately offsetting foreign low wages ignores productivity-adjusted labour costs shown levies raising price falls rises redistribution consumers producers government equals net dwl"
+          },
+          {
+            "title": "Unit 2.2 - Non-Tariff Barriers Quotas VERs Subsidies and CVD",
+            "file": "Unit 2.2 - Non-Tariff Barriers Quotas VERs Subsidies and CVD - Study Material.docx",
+            "url": "Materials/MA Business Economics - Semester IV/Module 2 - Trade Policy/Unit 2.2 - Non-Tariff Barriers Quotas VERs Subsidies and CVD - Study Material.docx",
+            "size_kb": 330.8,
+            "lecture_url": "Faculty/MA Business Economics - Semester IV/Module 2 - Trade Policy/Unit 2.2 - Non-Tariff Barriers Quotas VERs Subsidies and CVD - Lecture Notes.docx",
+            "lecture_size_kb": 331.1,
+            "headings": [
+              "Module Overview and Learning Objectives",
+              "Learning Objectives",
+              "Key Terms and Analytical Notation",
+              "1. Import Quotas vs. Equivalent Tariffs & VERs",
+              "2. Subsidies and Countervailing Duties (CVDs)",
+              "Postgraduate Examination Practice Bank (40+60 Mark Pattern)",
+              "Part A: Internal Assessment Objective Questions (1 Mark Each)",
+              "Multiple Choice Questions (MCQs)",
+              "True or False",
+              "Part B: Analytical Short Notes (5 Marks Each : Internal / Sub-Questions)"
+            ],
+            "keywords": "ma business economics sem iv international economics m24be4mj02 postgraduate pg sem international economics-ii m24be4mj02 postgraduate student non-tariff barriers quotas vers subsidies cvds overview learning objectives gatt wto rounds slashed average statutory tariffs nations turned toward ntbs neo-protectionism analyzes import voluntary export restraints production countervailing duties comparing welfare revenue distribution against equivalent compare quota tariff across loss quota-rent capture dynamic demand growth figure analyze prove cost importing nation more evaluate rules explain superior correcting domestic market distortions key terms analytical notation while produce identical price deadweight they diverge sharply ways salvatore 1997 dunn mutti 2000 rents government collects area public becomes rent captured license holders unless auctioned restraint ver foreign exporters raising country net rising shifts rightward keeps capped lets imports expand rigid fixes volume causing prices spike monopoly power shields monopolist completely competition enabling higher markups subsidy duty lower sales"
+          },
+          {
+            "title": "Unit 2.3 - Dumping Anti-Dumping Technical Standards and Neo-Protectionism",
+            "file": "Unit 2.3 - Dumping Anti-Dumping Technical Standards and Neo-Protectionism - Study Material.docx",
+            "url": "Materials/MA Business Economics - Semester IV/Module 2 - Trade Policy/Unit 2.3 - Dumping Anti-Dumping Technical Standards and Neo-Protectionism - Study Material.docx",
+            "size_kb": 186.4,
+            "lecture_url": "Faculty/MA Business Economics - Semester IV/Module 2 - Trade Policy/Unit 2.3 - Dumping Anti-Dumping Technical Standards and Neo-Protectionism - Lecture Notes.docx",
+            "lecture_size_kb": 186.7,
+            "headings": [
+              "Module Overview and Learning Objectives",
+              "Learning Objectives",
+              "Key Terms and Analytical Notation",
+              "1. Dumping and Anti-Dumping Duties",
+              "2. Technical Standards, Administrative Rules & Neo-Protectionism",
+              "Postgraduate Examination Practice Bank (40+60 Mark Pattern)",
+              "Part A: Internal Assessment Objective Questions (1 Mark Each)",
+              "Multiple Choice Questions (MCQs)",
+              "True or False",
+              "Part B: Analytical Short Notes (5 Marks Each : Internal / Sub-Questions)"
+            ],
+            "keywords": "ma business economics sem iv international economics m24be4mj02 postgraduate pg sem international economics-ii m24be4mj02 postgraduate student dumping anti-dumping technical standards neo-protectionism overview learning objectives concludes examining duties adds alongside modern tools barriers trade tbt sanitary phytosanitary sps local content requirements administrative customs regulations analyze price discrimination figure distinguish sporadic predatory persistent explain wto rules normal value export margin injury mechanics classify instruments lcrs red tape evaluate thin line legitimate consumer environmental disguised protectionism key terms analytical notation occurs exporting firm sells product abroad less its home-market cost production salvatore 1997 carbaugh 1999 duty equilibrium types temporary surplus clearance below-cost pricing bankrupt rivals monopolize profit-maximizing segmentation home demand inelastic world elastic framework gatt article importing nations via agencies like india dgtr may impose conditions hold exists domestic industry suffers causal link tariff ceilings bound schedules governments increasingly deploy non-tariff dunn mutti"
+          }
+        ],
+        "figures": [
+          {
+            "title": "Figure 2.1 - Partial Equilibrium Welfare Effects of a Tariff",
+            "url": "Materials/MA Business Economics - Semester IV/Module 2 - Trade Policy/Figures/Figure 2.1 - Partial Equilibrium Welfare Effects of a Tariff.png"
+          },
+          {
+            "title": "Figure 2.2 - Import Quota vs Equivalent Tariff and VERs",
+            "url": "Materials/MA Business Economics - Semester IV/Module 2 - Trade Policy/Figures/Figure 2.2 - Import Quota vs Equivalent Tariff and VERs.png"
+          },
+          {
+            "title": "Figure 2.3 - Export Subsidy and Countervailing Duty",
+            "url": "Materials/MA Business Economics - Semester IV/Module 2 - Trade Policy/Figures/Figure 2.3 - Export Subsidy and Countervailing Duty.png"
+          },
+          {
+            "title": "Figure 2.4 - Dumping and Anti-Dumping Duty Equilibrium",
+            "url": "Materials/MA Business Economics - Semester IV/Module 2 - Trade Policy/Figures/Figure 2.4 - Dumping and Anti-Dumping Duty Equilibrium.png"
+          }
+        ]
+      },
+      {
+        "module": "Module 3 - Economics of Integration and International Institutions",
+        "units": [
+          {
+            "title": "Unit 3.1 - Forms of Economic Integration and Theory of Customs Union",
+            "file": "Unit 3.1 - Forms of Economic Integration and Theory of Customs Union - Study Material.docx",
+            "url": "Materials/MA Business Economics - Semester IV/Module 3 - Economics of Integration and International Institutions/Unit 3.1 - Forms of Economic Integration and Theory of Customs Union - Study Material.docx",
+            "size_kb": 187.3,
+            "lecture_url": "Faculty/MA Business Economics - Semester IV/Module 3 - Economics of Integration and International Institutions/Unit 3.1 - Forms of Economic Integration and Theory of Customs Union - Lecture Notes.docx",
+            "lecture_size_kb": 187.7,
+            "headings": [
+              "Module Overview and Learning Objectives",
+              "Learning Objectives",
+              "Key Terms and Analytical Notation",
+              "1. Forms and Benefits of Economic Integration",
+              "2. Theory of Customs Union: Trade Creation vs. Trade Diversion",
+              "Postgraduate Examination Practice Bank (40+60 Mark Pattern)",
+              "Part A: Internal Assessment Objective Questions (1 Mark Each)",
+              "Multiple Choice Questions (MCQs)",
+              "True or False",
+              "Part B: Analytical Short Notes (5 Marks Each: Internal / Sub-Questions)"
+            ],
+            "keywords": "ma business economics sem iv international economics m24be4mj02 postgraduate pg sem international economics-ii m24be4mj02 postgraduate student forms economic integration theory customs union overview learning objectives opens iii institutions classifies progressive analyzes static dynamic benefits regionalism develops jacob viner 1950 trade creation diversion classic application second best classify stages pta fta common market monetary analyze partial equilibrium geometry figure explain second-best policy lipsey-lancaster whose net welfare depends member cost differentials initial tariff heights evaluate gains economies scale competition fdi inflows investment certainty key terms analytical notation regional progresses through nested tiers balassa 1961 salvatore 1997 before economists assumed any removal automatically improved proved combines free among members protectionism against non-members generating opposing forces chacholiades 1990 kenen 1994 welfare-improving dropping internal tariffs lowers domestic price partner expanding consumption replacing inefficient home production triangles welfare-reducing because still face cet imports shift lowest-cost world"
+          },
+          {
+            "title": "Unit 3.2 - Regional Trade Agreements EU USMCA ASEAN SAARC BRICS OPEC",
+            "file": "Unit 3.2 - Regional Trade Agreements EU USMCA ASEAN SAARC BRICS OPEC - Study Material.docx",
+            "url": "Materials/MA Business Economics - Semester IV/Module 3 - Economics of Integration and International Institutions/Unit 3.2 - Regional Trade Agreements EU USMCA ASEAN SAARC BRICS OPEC - Study Material.docx",
+            "size_kb": 117.2,
+            "lecture_url": "Faculty/MA Business Economics - Semester IV/Module 3 - Economics of Integration and International Institutions/Unit 3.2 - Regional Trade Agreements EU USMCA ASEAN SAARC BRICS OPEC - Lecture Notes.docx",
+            "lecture_size_kb": 117.8,
+            "headings": [
+              "Module Overview and Learning Objectives",
+              "Learning Objectives",
+              "Key Terms and Analytical Notation",
+              "1. Comparative Profile of Major Regional & Plurilateral Blocs",
+              "2. Strategic Assessment for India",
+              "Postgraduate Examination Practice Bank (40+60 Mark Pattern)",
+              "Part A: Internal Assessment Objective Questions (1 Mark Each)",
+              "Multiple Choice Questions (MCQs)",
+              "True or False",
+              "Part B: Analytical Short Notes (5 Marks Each: Internal / Sub-Questions)"
+            ],
+            "keywords": "ma business economics sem iv international economics m24be4mj02 postgraduate pg sem international economics-ii m24be4mj02 postgraduate student regional trade agreements usmca asean saarc brics opec overview learning objectives profiles major plurilateral economic groupings shaping global geopolitics nafta figure evaluating institutional design intra-bloc intensity strategic lessons india compare architecture explain european union single market eurozone achieved while stalled near analyze evolution 1994 2020 open-regionalism gvc hub model evaluate role resource cartel including new development bank south cooperation key terms analytical notation comparative profile blocs comparison assessment participates selectively across leverages asean-india bimstec act east connectivity champions ndb infrastructure finance reform uses bilateral cepa ecta rather safta channels carbaugh 1999 ministry 2024 worked example policy case intra-saarc breakdown similar factor endowments asian economies compete textiles agriculture basic garments complementary capital goods sensitive lists para-tariffs members shield domestic industries via extensive exclusion trade-facilitation deficit"
+          },
+          {
+            "title": "Unit 3.3 - Multilateral Institutions IMF World Bank and WTO",
+            "file": "Unit 3.3 - Multilateral Institutions IMF World Bank and WTO - Study Material.docx",
+            "url": "Materials/MA Business Economics - Semester IV/Module 3 - Economics of Integration and International Institutions/Unit 3.3 - Multilateral Institutions IMF World Bank and WTO - Study Material.docx",
+            "size_kb": 161.5,
+            "lecture_url": "Faculty/MA Business Economics - Semester IV/Module 3 - Economics of Integration and International Institutions/Unit 3.3 - Multilateral Institutions IMF World Bank and WTO - Lecture Notes.docx",
+            "lecture_size_kb": 161.8,
+            "headings": [
+              "Module Overview and Learning Objectives",
+              "Learning Objectives",
+              "Key Terms and Analytical Notation",
+              "1. The Bretton Woods Twins: IMF and World Bank",
+              "2. The World Trade Organization (WTO)",
+              "Postgraduate Examination Practice Bank (40+60 Mark Pattern)",
+              "Part A: Internal Assessment Objective Questions (1 Mark Each)",
+              "Multiple Choice Questions (MCQs)",
+              "True or False",
+              "Part B: Analytical Short Notes (5 Marks Each: Internal / Sub-Questions)"
+            ],
+            "keywords": "ma business economics sem iv international economics m24be4mj02 postgraduate pg sem international economics-ii m24be4mj02 postgraduate student multilateral institutions imf world bank wto overview learning objectives concludes iii examining pillars post-1945 economic governance monetary fund group ibrd ida trade organization successor gatt figure focusing mandates conditionalities dispute settlement developing-country reform debates contrast financing instruments explain balance-of-payments stabilization special drawing rights sdrs structural adjustment evaluate core principles mfn national treatment tariff bindings body key agreements trips gats aoa critically assess concerns doha development agenda deadlock appellate paralysis quota terms analytical notation bretton woods twins architecture established 1944 prevent 1930s competitive devaluations rebuild war-torn economies kenen 1994 salvatore 1997 focuses macroeconomic bop stability provides short-to-medium-term crisis liquidity stand-by arrangements extended facility backed policy fiscal consolidation tight exchange-rate flexibility issues conducts article surveillance long-term poverty reduction comprises market-rate loans middle-income nations concessional zero-interest credits"
+          }
+        ],
+        "figures": [
+          {
+            "title": "Figure 3.1 - Viner Trade Creation and Trade Diversion",
+            "url": "Materials/MA Business Economics - Semester IV/Module 3 - Economics of Integration and International Institutions/Figures/Figure 3.1 - Viner Trade Creation and Trade Diversion.png"
+          },
+          {
+            "title": "Figure 3.2 - Global and Regional Trade Blocs Comparison",
+            "url": "Materials/MA Business Economics - Semester IV/Module 3 - Economics of Integration and International Institutions/Figures/Figure 3.2 - Global and Regional Trade Blocs Comparison.png"
+          },
+          {
+            "title": "Figure 3.3 - Multilateral Architecture IMF World Bank WTO",
+            "url": "Materials/MA Business Economics - Semester IV/Module 3 - Economics of Integration and International Institutions/Figures/Figure 3.3 - Multilateral Architecture IMF World Bank WTO.png"
+          }
+        ]
+      },
+      {
+        "module": "Module 4 - International Capital Movements",
+        "units": [
+          {
+            "title": "Unit 4.1 - International Capital Flows Types Trends Motives and Effects",
+            "file": "Unit 4.1 - International Capital Flows Types Trends Motives and Effects - Study Material.docx",
+            "url": "Materials/MA Business Economics - Semester IV/Module 4 - International Capital Movements/Unit 4.1 - International Capital Flows Types Trends Motives and Effects - Study Material.docx",
+            "size_kb": 201.2,
+            "lecture_url": "Faculty/MA Business Economics - Semester IV/Module 4 - International Capital Movements/Unit 4.1 - International Capital Flows Types Trends Motives and Effects - Lecture Notes.docx",
+            "lecture_size_kb": 201.7,
+            "headings": [
+              "Module Overview and Learning Objectives",
+              "Learning Objectives",
+              "Key Terms and Analytical Notation",
+              "1. Types, Trends, and Motives of International Capital Flows",
+              "Key Motives for Capital Flows",
+              "2. Welfare Effects of Capital Flows (MacDougall-Kemp Model)",
+              "Postgraduate Examination Practice Bank (40+60 Mark Pattern)",
+              "Part A: Internal Assessment Objective Questions (1 Mark Each)",
+              "Multiple Choice Questions (MCQs)",
+              "True or False"
+            ],
+            "keywords": "ma business economics sem iv international economics m24be4mj02 postgraduate pg sem international economics-ii m24be4mj02 postgraduate student capital flows types trends motives effects overview learning objectives opens movements beyond merchandise services trade cross-border foreign direct investment fdi portfolio fpi external commercial borrowings ecbs official aid shape exchange rates interest growth classifies flow explains economic analyzes welfare via macdougall-kemp framework figure classify debt equity short-term long-term summarize post-1991 global indian explain microeconomic macroeconomic driving return differentials risk diversification market access resource seeking analyze distributional vmpk model evaluate risks volatile impossible trinity trilemma sudden stops real appreciation key terms analytical notation encompass durable plants tech transfer management control equities sovereign corporate bonds highly reversible nri deposits development assistance oda krugman obstfeld 1994 salvatore 1997 higher risk-adjusted moves capital-abundant countries low capital-scarce growing economies high investors reduce volatility holding imperfectly correlated assets tariff-jumping firms"
+          },
+          {
+            "title": "Unit 4.2 - Dutch Disease and Booming-Sector Macroeconomics",
+            "file": "Unit 4.2 - Dutch Disease and Booming-Sector Macroeconomics - Study Material.docx",
+            "url": "Materials/MA Business Economics - Semester IV/Module 4 - International Capital Movements/Unit 4.2 - Dutch Disease and Booming-Sector Macroeconomics - Study Material.docx",
+            "size_kb": 209.1,
+            "lecture_url": "Faculty/MA Business Economics - Semester IV/Module 4 - International Capital Movements/Unit 4.2 - Dutch Disease and Booming-Sector Macroeconomics - Lecture Notes.docx",
+            "lecture_size_kb": 209.4,
+            "headings": [
+              "Module Overview and Learning Objectives",
+              "Learning Objectives",
+              "Key Terms and Analytical Notation",
+              "1. Corden-Neary Model of Dutch Disease",
+              "Real Appreciation and Deindustrialization",
+              "Policy Remedies",
+              "Postgraduate Examination Practice Bank (40+60 Mark Pattern)",
+              "Part A: Internal Assessment Objective Questions (1 Mark Each)",
+              "Multiple Choice Questions (MCQs)",
+              "True or False"
+            ],
+            "keywords": "ma business economics sem iv international economics m24be4mj02 postgraduate pg sem international economics-ii m24be4mj02 postgraduate student dutch disease booming-sector macroeconomics overview learning objectives examines named after netherlands 1960s manufacturing decline following north sea natural gas discoveries corden-neary 1982 model figure explains booming export sector oil minerals sudden capital remittance surges appreciates real exchange rate crowds out traditional tradable agriculture define explain its historical origin boom analyze core mechanisms spending effect resource-movement appreciation squeezes non-booming deindustrialization evaluate policy remedies sovereign wealth funds sterilization productivity-enhancing capex norway emerging economies key terms analytical notation country discovers major resource receives massive economy divides sectors lagging facing fixed world prices non-tradable construction local services retail corden neary krugman obstfeld 1994 movement shown triggers destructive forces revenues raise domestic income increasing demand tradables met imports non-tradables driving nominal wages rising profitability pulls labour away pushing even"
+          },
+          {
+            "title": "Unit 4.3 - Multinational Corporations and Transfer Pricing",
+            "file": "Unit 4.3 - Multinational Corporations and Transfer Pricing - Study Material.docx",
+            "url": "Materials/MA Business Economics - Semester IV/Module 4 - International Capital Movements/Unit 4.3 - Multinational Corporations and Transfer Pricing - Study Material.docx",
+            "size_kb": 100.9,
+            "lecture_url": "Faculty/MA Business Economics - Semester IV/Module 4 - International Capital Movements/Unit 4.3 - Multinational Corporations and Transfer Pricing - Lecture Notes.docx",
+            "lecture_size_kb": 101.5,
+            "headings": [
+              "Module Overview and Learning Objectives",
+              "Learning Objectives",
+              "Key Terms and Analytical Notation",
+              "1. Multinational Corporations: Advantages and Disadvantages",
+              "Host-Country Assessment of MNCs",
+              "2. Cross-Border Transfer Pricing Mechanics",
+              "Postgraduate Examination Practice Bank (40+60 Mark Pattern)",
+              "Part A: Internal Assessment Objective Questions (1 Mark Each)",
+              "Multiple Choice Questions (MCQs)",
+              "True or False"
+            ],
+            "keywords": "ma business economics sem iv international economics m24be4mj02 postgraduate pg sem international economics-ii m24be4mj02 postgraduate student multinational corporations mncs transfer pricing overview learning objectives examines drive two-thirds global trade through cross-border value chains gvcs bringing capital technology jobs while raising concerns market concentration profit repatriation tax-base erosion via transfer-price manipulation figure define mnc explain firms become multinationals dunning oli eclectic paradigm ownership location internalization evaluate advantages fdi spillovers export linkages disadvantages crowding out local smes regulatory capture host developing countries analyze mechanics demonstrate numerically shift profits high-tax low-tax jurisdictions oecd beps arm s-length advance agreements apas india key terms analytical notation according john firm invests abroad possesses patents brands low-cost labour large keeping proprietary tech in-house rather licensing krugman obstfeld 1994 salvatore 1997 host-country assessment tax arbitrage shown parent company country sells intermediate components subsidiary jurisdiction under-invoicing price shifts taxable"
+          },
+          {
+            "title": "Unit 4.4 - Global Financial Crises Asian 1997 GFC 2008 Eurozone",
+            "file": "Unit 4.4 - Global Financial Crises Asian 1997 GFC 2008 Eurozone - Study Material.docx",
+            "url": "Materials/MA Business Economics - Semester IV/Module 4 - International Capital Movements/Unit 4.4 - Global Financial Crises Asian 1997 GFC 2008 Eurozone - Study Material.docx",
+            "size_kb": 152.6,
+            "lecture_url": "Faculty/MA Business Economics - Semester IV/Module 4 - International Capital Movements/Unit 4.4 - Global Financial Crises Asian 1997 GFC 2008 Eurozone - Lecture Notes.docx",
+            "lecture_size_kb": 153.0,
+            "headings": [
+              "Module Overview and Learning Objectives",
+              "Learning Objectives",
+              "Key Terms and Analytical Notation",
+              "1. Comparative Anatomy of Three Landmark Crises",
+              "2. Deep-Dive Lessons",
+              "Postgraduate Examination Practice Bank (40+60 Mark Pattern)",
+              "Part A: Internal Assessment Objective Questions (1 Mark Each)",
+              "Multiple Choice Questions (MCQs)",
+              "True or False",
+              "Part B: Analytical Short Notes (5 Marks Each: Internal / Sub-Questions)"
+            ],
+            "keywords": "ma business economics sem iv international economics m24be4mj02 postgraduate pg sem international economics-ii m24be4mj02 postgraduate student global financial crises asian 1997 gfc 2008 eurozone overview learning objectives concludes syllabus comparative landmark east crisis sovereign debt 2010 figure extracting institutional lessons india stability analyze root causes contagion imf response double mismatch pegged exchange rates explain subprime mortgages mbs cdo securitization lehman brothers collapse synchronized credit freeze monetary union without fiscal sovereign-bank doom loop piigs bond spreads compare systematically evaluate macroprudential safeguards key terms analytical notation anatomy deep-dive proved premature capital-account liberalization combined fixed unhedged corporate dollar borrowing invites devastating speculative attacks lobo 2003 krugman obstfeld 1994 post-1997 central banks built massive reserve war chests exposed shadow-banking leverage too big fail moral hazard rating-agency failures prompting basel iii capital liquidity buffers demonstrated sharing single currency euro strips nations independent devaluation lender-of-last-resort tools"
+          }
+        ],
+        "figures": [
+          {
+            "title": "Figure 4.1 - Welfare Effects of International Capital Flows",
+            "url": "Materials/MA Business Economics - Semester IV/Module 4 - International Capital Movements/Figures/Figure 4.1 - Welfare Effects of International Capital Flows.png"
+          },
+          {
+            "title": "Figure 4.2 - Dutch Disease Resource Movement and Spending Effect",
+            "url": "Materials/MA Business Economics - Semester IV/Module 4 - International Capital Movements/Figures/Figure 4.2 - Dutch Disease Resource Movement and Spending Effect.png"
+          },
+          {
+            "title": "Figure 4.3 - MNC Transfer Pricing Tax Arbitrage",
+            "url": "Materials/MA Business Economics - Semester IV/Module 4 - International Capital Movements/Figures/Figure 4.3 - MNC Transfer Pricing Tax Arbitrage.png"
+          },
+          {
+            "title": "Figure 4.4 - Comparative Financial Crises 1997 2008 2010",
+            "url": "Materials/MA Business Economics - Semester IV/Module 4 - International Capital Movements/Figures/Figure 4.4 - Comparative Financial Crises 1997 2008 2010.png"
+          }
+        ]
+      }
+    ]
   }
 ]
