@@ -98,6 +98,57 @@
       letter-spacing: -0.013em;
     }
 
+    /* Static Precision Grid + Scroll-Driven Business Cycle Background */
+    .bg-static-grid {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      background-image:
+        linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+      background-size: 52px 52px;
+    }
+    body[data-mode="light"] .bg-static-grid {
+      background-image:
+        linear-gradient(rgba(8, 9, 10, 0.032) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(8, 9, 10, 0.032) 1px, transparent 1px);
+    }
+    .scroll-cycle-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      pointer-events: none;
+    }
+    .hero, .section, footer { position: relative; z-index: 2; }
+    .bento-card, .explorer-frame, .detail-card, .diagram-card {
+      background: rgba(15, 16, 17, 0.88);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+    }
+    body[data-mode="light"] .bento-card,
+    body[data-mode="light"] .explorer-frame,
+    body[data-mode="light"] .detail-card,
+    body[data-mode="light"] .diagram-card {
+      background: rgba(255, 255, 255, 0.9);
+    }
+
+    /* Lenis Scroll Reveal Transitions */
+    [data-reveal] {
+      opacity: 0;
+      transform: translateY(26px) scale(0.988);
+      transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    [data-reveal].revealed {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+    @media (prefers-reduced-motion: reduce) {
+      [data-reveal] { opacity: 1; transform: none; transition: none; }
+    }
+
     /* Fixed Minimal Top Navigation */
     .navbar {
       position: fixed;
@@ -333,37 +384,117 @@
 
     .hero-grid {
       display: grid;
-      grid-template-columns: 1.45fr 1fr;
+      grid-template-columns: 1.35fr 0.9fr;
       gap: 40px;
-      align-items: end;
+      align-items: center;
     }
     @media (max-width: 860px) {
       .hero { padding: 108px 16px 48px; }
-      .hero-grid { grid-template-columns: 1fr; gap: 24px; }
+      .hero-grid { grid-template-columns: 1fr; gap: 32px; }
     }
     .hero h1 {
-      font-size: clamp(2.4rem, 5.2vw, 4rem);
+      font-size: clamp(2.4rem, 5.0vw, 3.85rem);
       font-weight: 500;
       line-height: 1.03;
       letter-spacing: -0.022em;
       color: var(--text-primary);
-      margin-bottom: 20px;
-    }
-    .hero-sub {
-      font-size: 17px;
-      line-height: 1.55;
-      color: var(--text-muted);
-      max-width: 560px;
+      margin-bottom: 28px;
     }
     .hero-actions {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       gap: 12px;
-      justify-content: flex-end;
+      justify-content: flex-start;
     }
-    @media (max-width: 860px) {
-      .hero-actions { justify-content: flex-start; }
+
+    /* Orbital Type + Luminous Wireframe Portal (Active Theory x Regisgrumberg) */
+    .orbital-stage {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      padding: 8px;
+    }
+    .orbital-portal {
+      position: relative;
+      width: 300px;
+      height: 300px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    @media (max-width: 640px) {
+      .orbital-portal { width: 248px; height: 248px; }
+    }
+    .orbital-rim-glow {
+      position: absolute;
+      inset: 18px;
+      border-radius: 50%;
+      background: conic-gradient(from 0deg, rgba(2, 184, 204, 0.32), rgba(228, 242, 34, 0.28), rgba(99, 102, 241, 0.34), rgba(2, 184, 204, 0.32));
+      filter: blur(18px);
+      opacity: 0.72;
+      animation: orbitSpin 16s linear infinite;
+      pointer-events: none;
+    }
+    .orbital-wireframe {
+      position: absolute;
+      inset: 28px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      box-shadow: inset 0 0 28px rgba(2, 184, 204, 0.12), 0 0 24px rgba(52, 55, 85, 0.35);
+      pointer-events: none;
+    }
+    body[data-mode="light"] .orbital-wireframe {
+      border-color: rgba(8, 9, 10, 0.14);
+    }
+    .orbital-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      overflow: visible;
+      pointer-events: none;
+    }
+    .orbital-ring-outer {
+      transform-origin: 150px 150px;
+      animation: orbitSpin 32s linear infinite;
+    }
+    .orbital-ring-inner {
+      transform-origin: 150px 150px;
+      animation: orbitSpin 20s linear infinite reverse;
+    }
+    .orbital-portal:hover .orbital-ring-outer { animation-duration: 14s; }
+    .orbital-portal:hover .orbital-ring-inner { animation-duration: 9s; }
+    @keyframes orbitSpin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    .orbital-enter-btn {
+      position: relative;
+      z-index: 3;
+      width: 74px;
+      height: 74px;
+      border-radius: 50%;
+      background: #ffffff;
+      color: #08090a;
+      border: none;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      cursor: pointer;
+      box-shadow: 0 0 0 1px rgba(255,255,255,0.2), 0 0 28px rgba(228, 242, 34, 0.25);
+      transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), background 0.18s ease, box-shadow 0.2s ease;
+    }
+    .orbital-enter-btn:hover {
+      background: var(--color-acid-lime);
+      transform: scale(1.08);
+      box-shadow: 0 0 0 4px rgba(228, 242, 34, 0.22), 0 0 36px rgba(228, 242, 34, 0.45);
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .orbital-rim-glow, .orbital-ring-outer, .orbital-ring-inner { animation: none !important; }
     }
     .btn-primary {
       display: inline-flex;
@@ -1068,6 +1199,92 @@
     .dl-toast.show { transform: translateY(0); opacity: 1; }
     .dl-toast-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--color-acid-lime); }
 
+    .hero-byline {
+      margin-top: 18px;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 12.5px;
+      color: var(--text-dim);
+    }
+    .hero-byline a {
+      display: inline-flex;
+      align-items: center;
+      color: var(--text-muted);
+      transition: color 0.15s ease, transform 0.15s ease;
+    }
+    .hero-byline a:hover {
+      color: var(--text-primary);
+      transform: translateY(-1px);
+    }
+    .hero-byline svg { width: 14px; height: 14px; }
+
+    /* Flashy Footer Author Card */
+    .footer-author-card {
+      display: inline-flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      margin: 14px auto 10px;
+      padding: 10px 18px;
+      border-radius: var(--radius-pill);
+      background: var(--bg-surface);
+      border: 1px solid var(--border-strong);
+      box-shadow: 0 0 28px rgba(228, 242, 34, 0.06), inset 0 0 0 1px rgba(255, 255, 255, 0.03);
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .footer-author-card:hover {
+      border-color: var(--color-acid-lime);
+      box-shadow: 0 0 32px rgba(228, 242, 34, 0.14);
+    }
+    body[data-mode="light"] .footer-author-card:hover {
+      border-color: var(--text-primary);
+      box-shadow: 0 8px 24px rgba(8, 9, 10, 0.08);
+    }
+    .footer-author-name {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13.5px;
+      font-weight: 500;
+      color: var(--text-primary);
+    }
+    .footer-author-dot {
+      width: 7px; height: 7px;
+      border-radius: 50%;
+      background: var(--color-acid-lime);
+      box-shadow: 0 0 10px var(--color-acid-lime);
+    }
+    body[data-mode="light"] .footer-author-dot {
+      background: var(--color-pulse-green);
+      box-shadow: none;
+    }
+    .footer-social-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 11px;
+      border-radius: var(--radius-pill);
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-hairline);
+      color: var(--text-body);
+      text-decoration: none;
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      transition: border-color 0.18s ease, color 0.18s ease, transform 0.18s ease, background 0.18s ease;
+    }
+    .footer-social-pill svg { width: 13.5px; height: 13.5px; flex-shrink: 0; }
+    .footer-social-pill:hover {
+      border-color: var(--color-acid-lime);
+      color: var(--color-acid-lime);
+      transform: translateY(-1px);
+    }
+    body[data-mode="light"] .footer-social-pill:hover {
+      border-color: var(--text-primary);
+      color: var(--text-primary);
+    }
+
     footer {
       border-top: 1px solid var(--border-hairline);
       color: var(--text-muted);
@@ -1079,6 +1296,9 @@
   </style>
 </head>
 <body data-theme="fy" data-mode="dark">
+  <div class="bg-static-grid" aria-hidden="true"></div>
+  <canvas id="scrollCycleCanvas" class="scroll-cycle-canvas" aria-hidden="true"></canvas>
+
   <nav class="navbar">
     <div class="nav-inner">
       <a class="brand" onclick="scrollToSection('#heroSection')">
@@ -1127,11 +1347,42 @@
       <div class="hero-grid">
         <div>
           <h1>All your Economics notes, engineered for clarity.</h1>
-          <p class="hero-sub">Print-ready study guides, solved numericals, 300-DPI diagrams, and exam practice banks organized unit by unit.</p>
+          <div class="hero-actions">
+            <button class="btn-primary" id="heroCta" onclick="scrollToSection('#explorer')">Browse Notes &rarr;</button>
+            <button class="btn-ghost" onclick="openCmd()">Search Syllabus <span class="kbd">Ctrl+K</span></button>
+          </div>
+          <div class="hero-byline">
+            <span>Curated by <span style="color:var(--text-body);">Himanshu Gaur</span></span>
+            <a href="https://github.com/oghimanshu" target="_blank" rel="noopener noreferrer" aria-label="GitHub profile" title="GitHub: @oghimanshu">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+            </a>
+            <a href="https://www.linkedin.com/in/thisishimanshu" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn profile" title="LinkedIn: /in/thisishimanshu">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>
+            </a>
+          </div>
         </div>
-        <div class="hero-actions">
-          <button class="btn-ghost" onclick="openCmd()">Search Syllabus <span class="kbd">Ctrl+K</span></button>
-          <button class="btn-primary" id="heroCta" onclick="scrollToSection('#explorer')">Browse Notes &rarr;</button>
+        <div class="orbital-stage">
+          <div class="orbital-portal" id="orbitalPortal">
+            <div class="orbital-rim-glow"></div>
+            <div class="orbital-wireframe"></div>
+            <svg class="orbital-svg" viewBox="0 0 300 300" aria-hidden="true">
+              <defs>
+                <path id="orbitOuterPath" d="M 150,150 m -124,0 a 124,124 0 1,1 248,0 a 124,124 0 1,1 -248,0" />
+                <path id="orbitInnerPath" d="M 150,150 m -84,0 a 84,84 0 1,1 168,0 a 84,84 0 1,1 -168,0" />
+              </defs>
+              <g class="orbital-ring-outer">
+                <text fill="currentColor" style="font-size:10.5px;letter-spacing:0.22em;fill:var(--text-body);opacity:0.78;">
+                  <textPath href="#orbitOuterPath">MICROECONOMICS &bull; MACROECONOMICS &bull; PUBLIC FINANCE &bull; TRADE &bull; </textPath>
+                </text>
+              </g>
+              <g class="orbital-ring-inner">
+                <text class="mono" style="font-size:9px;letter-spacing:0.18em;fill:var(--text-muted);opacity:0.75;">
+                  <textPath href="#orbitInnerPath">FYBCOM &bull; SYBCOM &bull; TYBCOM &bull; 38 GUIDES &bull; 62 DIAGRAMS &bull; </textPath>
+                </text>
+              </g>
+            </svg>
+            <button class="orbital-enter-btn" type="button" onclick="scrollToSection('#explorer')" title="Jump to Study Explorer">EXPLORE</button>
+          </div>
         </div>
       </div>
 
@@ -1144,7 +1395,7 @@
     </div>
   </header>
 
-  <section class="section" id="overview">
+  <section class="section" id="overview" data-reveal>
     <div class="sec-head">
       <div>
         <div class="sec-kicker">01 / Directory</div>
@@ -1154,7 +1405,7 @@
     <div class="bento-grid" id="bentoGrid"></div>
   </section>
 
-  <section class="section" id="explorer" style="padding-top: 0;">
+  <section class="section" id="explorer" style="padding-top: 0;" data-reveal>
     <div class="sec-head">
       <div>
         <div class="sec-kicker">02 / Study Explorer</div>
@@ -1198,7 +1449,7 @@
       <div class="search-results" id="searchResults"></div>
     </div>
 
-    <div class="workspace-grid">
+    <div class="workspace-grid" data-reveal>
       <div class="detail-card" id="detailCard"></div>
       <div class="diagram-card" id="diagramCard"></div>
     </div>
@@ -1256,9 +1507,19 @@
   </div>
 
   <footer>
-    <div style="margin-bottom:6px;">Non-Profit Academic Edition &bull; Prepared exclusively for free student distribution.</div>
-    <div>Made by <span style="color:var(--text-primary);font-weight:500;">Himanshu Gaur</span> &bull; <a href="https://github.com/oghimanshu" target="_blank" rel="noopener noreferrer">github.com/oghimanshu</a></div>
-    <div class="mono" style="margin-top:8px;font-size:11px;color:var(--text-dim);">// staffroom door: oghimanshu whispers &ldquo;gaursahab&rdquo; to unlock the faculty kettle</div>
+    <div style="margin-bottom:4px;">Non-Profit Academic Edition &bull; Prepared exclusively for free student distribution.</div>
+    <div class="footer-author-card">
+      <span class="footer-author-name"><span class="footer-author-dot"></span> Himanshu Gaur</span>
+      <a class="footer-social-pill" href="https://github.com/oghimanshu" target="_blank" rel="noopener noreferrer">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+        <span>@oghimanshu</span>
+      </a>
+      <a class="footer-social-pill" href="https://www.linkedin.com/in/thisishimanshu" target="_blank" rel="noopener noreferrer">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>
+        <span>/in/thisishimanshu</span>
+      </a>
+    </div>
+    <div id="footerEgg" class="mono" style="margin-top:6px;font-size:11px;color:var(--text-dim);user-select:none;">v4.2 &middot; Academic Edition</div>
   </footer>
 
   <script src="https://unpkg.com/lenis@1.1.18/dist/lenis.min.js"></script>
@@ -1809,7 +2070,7 @@
         requestAnimationFrame(tick);
       }
 
-      // Magnetic Hero CTA
+      // Magnetic Hero CTA + Orbital Portal Cursor Tilt
       const cta = document.getElementById("heroCta");
       if (cta && fine && !reduced) {
         cta.addEventListener("mousemove", e => {
@@ -1819,6 +2080,16 @@
           cta.style.transform = `translate3d(${dx.toFixed(1)}px, ${dy.toFixed(1)}px, 0)`;
         });
         cta.addEventListener("mouseleave", () => { cta.style.transform = ""; });
+      }
+      const portal = document.getElementById("orbitalPortal");
+      if (portal && fine && !reduced) {
+        portal.addEventListener("mousemove", e => {
+          const r = portal.getBoundingClientRect();
+          const rx = ((e.clientY - r.top) / r.height - 0.5) * -14;
+          const ry = ((e.clientX - r.left) / r.width - 0.5) * 14;
+          portal.style.transform = `perspective(700px) rotateX(${rx.toFixed(1)}deg) rotateY(${ry.toFixed(1)}deg)`;
+        });
+        portal.addEventListener("mouseleave", () => { portal.style.transform = ""; });
       }
 
       // Delegated 3D Tilt + Radial Spotlight for bento-card & dl-row
@@ -1913,6 +2184,170 @@
         installBtn.classList.remove("visible");
       });
     }
+
+    /* 5-Click Secret Footer Easter Egg */
+    (function initFooterEgg() {
+      const egg = document.getElementById("footerEgg");
+      const toast = document.getElementById("dlToast");
+      const txt = document.getElementById("dlToastText");
+      if (!egg || !toast || !txt) return;
+      let clicks = 0, resetTimer = null, hideTimer = null;
+      egg.addEventListener("click", () => {
+        clicks++;
+        clearTimeout(resetTimer);
+        resetTimer = setTimeout(() => { clicks = 0; }, 2500);
+        if (clicks >= 5) {
+          clicks = 0;
+          txt.textContent = "Staffroom key: GitHub handle + what students call him (g...b)";
+          toast.classList.add("show");
+          clearTimeout(hideTimer);
+          hideTimer = setTimeout(() => toast.classList.remove("show"), 4200);
+        }
+      });
+    })();
+
+    /* Scroll-Driven Business Cycle Background + Lenis Reveal Transitions */
+    (function initScrollCycleBackground() {
+      const canvas = document.getElementById("scrollCycleCanvas");
+      if (!canvas) return;
+      const ctx = canvas.getContext("2d");
+      if (!ctx) return;
+      const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+      let w = 0, h = 0, dpr = 1;
+      let progress = 0, targetProgress = 0, smoothVel = 0;
+
+      function resize() {
+        dpr = Math.min(window.devicePixelRatio || 1, 2);
+        w = window.innerWidth;
+        h = window.innerHeight;
+        canvas.width = w * dpr;
+        canvas.height = h * dpr;
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+      resize();
+      window.addEventListener("resize", resize);
+
+      function getPhaseLabel(slope, valNorm) {
+        if (valNorm > 0.72) return "PEAK / BOOM";
+        if (valNorm < -0.72) return "TROUGH";
+        return slope >= 0 ? (valNorm < 0 ? "RECOVERY" : "EXPANSION") : "RECESSION";
+      }
+
+      function drawCycle() {
+        progress += (targetProgress - progress) * 0.14;
+        smoothVel *= 0.9;
+        ctx.clearRect(0, 0, w, h);
+
+        const isLight = document.body.getAttribute("data-mode") === "light";
+        const baseMidY = h * 0.62;
+        const amp = Math.min(h * 0.13, 95) + Math.min(18, Math.abs(smoothVel) * 0.9);
+        const phase = progress * Math.PI * 3.6;
+
+        // Secular Growth Trend (dashed)
+        ctx.save();
+        ctx.setLineDash([5, 6]);
+        ctx.strokeStyle = isLight ? "rgba(8, 9, 10, 0.08)" : "rgba(138, 143, 152, 0.14)";
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.moveTo(0, baseMidY + 34);
+        ctx.lineTo(w, baseMidY - 48);
+        ctx.stroke();
+        ctx.setLineDash([]);
+
+        // Business Cycle Wave + Subtle Gradient Fill
+        const steps = 90;
+        ctx.beginPath();
+        for (let i = 0; i <= steps; i++) {
+          const u = i / steps;
+          const x = u * w;
+          const trendY = (baseMidY + 34) - u * 82;
+          const wave = Math.sin(u * Math.PI * 3.2 - phase) * amp;
+          const y = trendY - wave;
+          if (i === 0) ctx.moveTo(x, y);
+          else ctx.lineTo(x, y);
+        }
+        ctx.strokeStyle = isLight ? "rgba(2, 184, 204, 0.22)" : "rgba(2, 184, 204, 0.24)";
+        ctx.lineWidth = 1.6;
+        ctx.stroke();
+
+        // Fill underneath
+        ctx.lineTo(w, h);
+        ctx.lineTo(0, h);
+        ctx.closePath();
+        const grad = ctx.createLinearGradient(0, baseMidY - amp, 0, h);
+        grad.addColorStop(0, isLight ? "rgba(2, 184, 204, 0.04)" : "rgba(2, 184, 204, 0.05)");
+        grad.addColorStop(1, "rgba(8, 9, 10, 0)");
+        ctx.fillStyle = grad;
+        ctx.fill();
+
+        // Moving Equilibrium / Cycle Tracker Dot tied to scroll progress
+        const dotU = 0.08 + progress * 0.84;
+        const dotX = dotU * w;
+        const dotTrendY = (baseMidY + 34) - dotU * 82;
+        const angle = dotU * Math.PI * 3.2 - phase;
+        const dotWave = Math.sin(angle);
+        const dotSlope = Math.cos(angle);
+        const dotY = dotTrendY - dotWave * amp;
+
+        // Vertical hairline from tracker dot
+        ctx.setLineDash([3, 5]);
+        ctx.strokeStyle = isLight ? "rgba(8, 9, 10, 0.14)" : "rgba(228, 242, 34, 0.22)";
+        ctx.beginPath();
+        ctx.moveTo(dotX, dotY);
+        ctx.lineTo(dotX, h);
+        ctx.stroke();
+        ctx.setLineDash([]);
+
+        // Glowing tracker dot
+        ctx.beginPath();
+        ctx.arc(dotX, dotY, 9, 0, Math.PI * 2);
+        ctx.fillStyle = isLight ? "rgba(2, 184, 204, 0.16)" : "rgba(228, 242, 34, 0.16)";
+        ctx.fill();
+        ctx.beginPath();
+        ctx.arc(dotX, dotY, 3.5, 0, Math.PI * 2);
+        ctx.fillStyle = isLight ? "#02b8cc" : "#e4f222";
+        ctx.fill();
+
+        // Phase Label
+        const label = getPhaseLabel(dotSlope, dotWave);
+        ctx.font = "500 10px 'JetBrains Mono', monospace";
+        ctx.fillStyle = isLight ? "rgba(8, 9, 10, 0.35)" : "rgba(208, 214, 224, 0.38)";
+        ctx.fillText(label, Math.min(w - 95, Math.max(12, dotX + 12)), dotY - 10);
+        ctx.restore();
+
+        if (!reduced && (Math.abs(targetProgress - progress) > 0.0005 || Math.abs(smoothVel) > 0.05)) {
+          requestAnimationFrame(drawCycle);
+        }
+      }
+
+      let rafScheduled = false;
+      function scheduleDraw() {
+        if (rafScheduled) return;
+        rafScheduled = true;
+        requestAnimationFrame(() => {
+          rafScheduled = false;
+          drawCycle();
+        });
+      }
+
+      lenis.on("scroll", e => {
+        const limit = e.limit || (document.documentElement.scrollHeight - window.innerHeight) || 1;
+        targetProgress = Math.min(1, Math.max(0, e.scroll / limit));
+        smoothVel = e.velocity || 0;
+        scheduleDraw();
+      });
+
+      drawCycle();
+
+      // Scroll Reveal Observer
+      const revObs = new IntersectionObserver(entries => {
+        entries.forEach(en => {
+          if (en.isIntersecting) en.target.classList.add("revealed");
+        });
+      }, { threshold: 0.06 });
+      document.querySelectorAll("[data-reveal]").forEach(el => revObs.observe(el));
+    })();
 
     function renderAll() { renderSelectors(); renderWorkspace(); }
     document.getElementById("searchInput").addEventListener("input", e => handleSearch(e.target.value));
