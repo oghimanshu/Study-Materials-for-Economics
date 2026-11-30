@@ -324,6 +324,9 @@
     @media (hover: none), (pointer: coarse) {
       .kbd, .kbd-only { display: none !important; }
       .touch-only { display: inline-flex; }
+      .search-wrap input, .cmd-input-row input, .faculty-field { font-size: 16px; }
+      .bento-card:hover, .fig-item:hover { transform: none; }
+      .bento-card:active, .fig-item:active { transform: scale(0.985); }
     }
 
     /* Linear Hero Section (Kinetic Midnight) */
@@ -1136,12 +1139,14 @@
       display: none;
       position: fixed;
       inset: 0;
+      max-height: 100dvh;
+      overflow-y: auto;
       background: rgba(8, 9, 10, 0.78);
       backdrop-filter: blur(6px);
       z-index: 1100;
       align-items: flex-start;
       justify-content: center;
-      padding: 12vh 16px 16px;
+      padding: min(12vh, 80px) 16px max(16px, env(safe-area-inset-bottom));
     }
     .cmd-overlay.open { display: flex; }
     .cmd-box {
@@ -1170,7 +1175,7 @@
       font-size: 15px;
     }
     .cmd-list {
-      max-height: 360px;
+      max-height: min(360px, 52dvh);
       overflow-y: auto;
       overscroll-behavior: contain;
       padding: 8px;
@@ -1374,9 +1379,9 @@
       </a>
       <div class="nav-right">
         <div class="nav-links">
-          <a onclick="scrollToSection('#overview')">Programmes</a>
-          <a onclick="scrollToSection('#explorer')">Explorer</a>
-          <a onclick="scrollToSection('#diagramCard')">Diagrams</a>
+          <a href="#overview" onclick="event.preventDefault();scrollToSection('#overview')">Programmes</a>
+          <a href="#explorer" onclick="event.preventDefault();scrollToSection('#explorer')">Explorer</a>
+          <a href="#diagramCard" onclick="event.preventDefault();scrollToSection('#diagramCard')">Diagrams</a>
         </div>
         <button class="cmd-trigger" id="cmdTrigger" type="button" title="Search syllabus (Ctrl+K)">
           <span class="cmd-label">Search</span>
@@ -1599,9 +1604,32 @@
     let state = { classIdx: 0, modIdx: 0, subIdx: -1, facultyUnlocked: false };
     try { state.facultyUnlocked = sessionStorage.getItem("econ_faculty_unlocked") === "1"; } catch (_) {}
 
-    const lenis = new Lenis({ duration: 1.1, easing: t => Math.min(1, 1.001 - Math.pow(2, -10 * t)), smoothWheel: true });
-    function raf(time) { lenis.raf(time); requestAnimationFrame(raf); }
-    requestAnimationFrame(raf);
+    const lenis = typeof Lenis !== "undefined"
+      ? new Lenis({ duration: 1.1, easing: t => Math.min(1, 1.001 - Math.pow(2, -10 * t)), smoothWheel: true })
+      : {
+          raf() {},
+          stop() {},
+          start() {},
+          on(ev, cb) {
+            if (ev === "scroll") {
+              window.addEventListener("scroll", () => cb({
+                scroll: window.scrollY || window.pageYOffset || 0,
+                limit: (document.documentElement.scrollHeight - window.innerHeight) || 1,
+                velocity: 0
+              }), { passive: true });
+            }
+          },
+          scrollTo(target, opts = {}) {
+            const el = typeof target === "string" ? document.querySelector(target) : target;
+            if (!el) return;
+            const top = el.getBoundingClientRect().top + (window.scrollY || window.pageYOffset || 0) + (opts.offset || 0);
+            window.scrollTo({ top, behavior: "smooth" });
+          }
+        };
+    if (typeof Lenis !== "undefined") {
+      function raf(time) { lenis.raf(time); requestAnimationFrame(raf); }
+      requestAnimationFrame(raf);
+    }
     function scrollToSection(sel) { const el = document.querySelector(sel); if (el) lenis.scrollTo(el, { offset: -64 }); }
 
     function currentEntry() { return DATA[state.classIdx]; }
@@ -1728,13 +1756,19 @@
       mod.figures.forEach((f, fIdx) => {
         const item = document.createElement("div");
         item.className = "fig-item";
+        item.tabIndex = 0;
+        item.setAttribute("role", "button");
         const img = document.createElement("img");
         img.src = encodeURI(f.url);
         img.alt = f.title;
+        img.loading = "lazy";
         const cap = document.createElement("span");
         cap.textContent = f.title;
         item.appendChild(img); item.appendChild(cap);
         item.addEventListener("click", () => openLightbox(fIdx));
+        item.addEventListener("keydown", e => {
+          if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openLightbox(fIdx); }
+        });
         figGrid.appendChild(item);
       });
     }
