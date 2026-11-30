@@ -17,13 +17,21 @@ All your Economics notes, diagrams, and exam prep in one place — built for bot
 
 ## Course Coverage
 
-### Currently Available (Undergraduate)
-- **FYBCom (Semester II)** — Business Economics I (`U24BE2MI01`)
-  - *Microeconomic Foundations, Demand, Production & Break-Even Analysis* (Modules 1 & 2, 6 units)
-- **SYBCom (Semester IV)** — Business Economics IV (`U24BE4MJ01`)
-  - *Macroeconomic Policy, Money, Banking & Public Finance* (Modules 1 & 2, 6 units)
-- **TYBCom (Semester VI)** — Business Economics VI (International Trade)
-  - *Trade Theories, Gains from Trade, Balance of Payments & Global Trade Policy* (Modules 1–4, 12 units)
+- **Currently Available (Undergraduate)**:
+  - **FYBCom (Semester II)** — Business Economics I (`U24BE2MI01`): *Microeconomic Foundations, Demand, Production & Break-Even Analysis* (Modules 1 & 2, 6 units)
+  - **SYBCom (Semester III)** — Business Economics - III: *Market Structures, Pricing Practices, Capital Budgeting, National Income & Keynesian Economics* (Modules 1–4, 14 units)
+  - **SYBCom (Semester IV)** — Business Economics IV (`U24BE4MI01`): *Macroeconomic Policy, Money, Banking & Public Finance* (Modules 1–4, 12 units)
+  - **TYBCom (Semester VI)** — Business Economics (International Trade): *Trade Theories, Global Value Chains & Contemporary Global Trade* (Modules 3 & 4, 6 units)
+
+---
+
+## AI-Friendly Context for Educators (`llms.txt` & `AI_CONTEXT.md`)
+
+Educators can paste the GitHub repository link or `https://oghimanshu.github.io/Study-Materials-for-Economics/llms.txt` into any AI assistant (ChatGPT, Claude, Gemini) to generate syllabus-aligned **question papers (40+60 mark NEP-2020 pattern)**, **internal MCQ quizzes**, **case-study assignments**, and **marking schemes**.
+
+- [`llms.txt`](./llms.txt) — Open-standard LLM context file with complete unit headings, diagram URLs, exam pattern, and prompt templates.
+- [`AI_CONTEXT.md`](./AI_CONTEXT.md) — GitHub-readable Markdown mirror of the same educator context.
+- [`catalog.json`](./catalog.json) — Structured JSON index of all semesters, modules, units, and figures.
 
 ### Planned Additions (Postgraduate)
 - **MCom / MA Economics** study guides, diagrams, and worked numericals will be added here as modules are finalized.
