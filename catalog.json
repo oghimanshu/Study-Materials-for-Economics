@@ -20,7 +20,7 @@
               "Key Terms and Notation",
               ". Nature, Scope, and Importance of Business Economics",
               "Meaning and Evolution",
-              "Positive vs.\u00a0Normative Economics",
+              "Positive vs. Normative Economics",
               "Microeconomic and Macroeconomic Scope",
               "Six Foundational Principles of Business Economics",
               ". The Opportunity Cost Principle",
@@ -38,7 +38,7 @@
               "Learning Objectives",
               ". Demand Analysis: Determinants, Law, Exceptions, and Market Structures",
               "Meaning, Determinants, and the Law of Demand",
-              "Movement Along vs.\u00a0Shift in Demand",
+              "Movement Along vs. Shift in Demand",
               "Nature of the Demand Curve Under Different Markets",
               ". Supply Analysis and Market Equilibrium",
               ". Elasticity of Demand and Revenue Concepts",
@@ -55,7 +55,7 @@
             "headings": [
               ". Module Overview and Learning Objectives",
               "Learning Objectives",
-              ". Estimation vs.\u00a0Forecasting and Survey Methods",
+              ". Estimation vs. Forecasting and Survey Methods",
               ". Statistical Methods of Demand Forecasting",
               ". Practice Exam Questions"
             ],
@@ -119,7 +119,7 @@
               "Key Terms and Mathematical Notation",
               ". The Production Function: Concepts and Time Horizons",
               "Meaning and Technical Efficiency",
-              "Short-Run vs.\u00a0Long-Run Production Horizons",
+              "Short-Run vs. Long-Run Production Horizons",
               ". Short-Run Analysis: The Law of Variable Proportions",
               "Statement and Assumptions",
               "Total, Average, and Marginal Product Relationships",
@@ -138,9 +138,9 @@
               "Key Terms and Mathematical Notation",
               ". Managerial Cost Concepts and Classifications",
               "Accounting, Economic, Explicit, and Implicit Costs",
-              "Social Cost vs.\u00a0Private Cost",
-              "Historical Cost vs.\u00a0Replacement Cost",
-              "Sunk Cost vs.\u00a0Incremental Cost",
+              "Social Cost vs. Private Cost",
+              "Historical Cost vs. Replacement Cost",
+              "Sunk Cost vs. Incremental Cost",
               "Fixed, Variable, and Semi-Variable Costs",
               ". Short-Run Cost-Output Relationships"
             ],
@@ -205,6 +205,369 @@
   },
   {
     "className": "SYBCom",
+    "semester": "Semester III",
+    "subject": "Business Economics - III",
+    "theme": "sy3",
+    "desc": "Market Structures, Pricing Practices, Capital Budgeting, National Income & Keynesian Economics",
+    "modules": [
+      {
+        "module": "Module 1 - Market Structures and Pricing Decisions",
+        "units": [
+          {
+            "title": "Unit 1.1 - Market Structures and Perfect Competition",
+            "file": "Unit 1.1 - Market Structures and Perfect Competition - Study Material.docx",
+            "url": "Materials/SYBCom - Semester III/Module 1 - Market Structures and Pricing Decisions/Unit 1.1 - Market Structures and Perfect Competition - Study Material.docx",
+            "size_kb": 276.3,
+            "headings": [
+              "Module Overview and Learning Objectives",
+              "Learning Objectives",
+              "Key Terms and Notation",
+              "1. Meaning of Markets and Types of Market Structures",
+              "Table 1: Comparative Overview of the Four Market Structures",
+              "2. Perfect Competition: Meaning, Features, and Revenue Curves",
+              "Six Essential Features",
+              "Revenue Schedule Under Perfect Competition ()",
+              "3. Equilibrium of the Firm and Industry (Short Run and Long Run)",
+              "Short-Run Equilibrium of the Firm"
+            ],
+            "keywords": "sybcom sem iii business economics undergraduate nep-2020 student undergraduate nep-2020 bcom student market structures perfect competition overview learning objectives introduces pricing output decisions imperfect managerial firm optimal price volume advertising budget long-run survival depend fundamentally competitive environment operates defines economic concept classifies canonical develops complete short-run equilibrium theory individual industry define analysis distinguish among monopoly monopolistic oligopoly across structural dimensions pure explain price-taker while price-maker derive revenue curves numerical schedules algebraic identities analyze supernormal profit normal subnormal loss shut-down point free entry exit establish minimum average cost key terms notation meaning markets types everyday language denotes physical bazaar shopping street however any institutional mechanism digital through buyers sellers communicate exchange goods services factors agreed ahuja 2023 discussion cournot emphasized exists wherever intercourse prices same good tend toward equality easily quickly economists classify along criteria number size distribution degree"
+          },
+          {
+            "title": "Unit 1.2 - Monopoly and Comparison with Perfect Competition",
+            "file": "Unit 1.2 - Monopoly and Comparison with Perfect Competition - Study Material.docx",
+            "url": "Materials/SYBCom - Semester III/Module 1 - Market Structures and Pricing Decisions/Unit 1.2 - Monopoly and Comparison with Perfect Competition - Study Material.docx",
+            "size_kb": 227.0,
+            "headings": [
+              "Module Overview and Learning Objectives",
+              "Learning Objectives",
+              "Key Terms and Notation",
+              "1. Meaning, Features, and Sources of Monopoly Power",
+              "Five Primary Sources of Monopoly Power",
+              "2. Revenue Curves and Equilibrium Under Monopoly",
+              "Revenue Schedule Under Monopoly ()",
+              "Short-Run and Long-Run Equilibrium",
+              "3. Perfect Competition vs. Monopoly",
+              "4. Practice Exam Bank (40+60 Mark Pattern)"
+            ],
+            "keywords": "sybcom sem iii business economics undergraduate nep-2020 student undergraduate nep-2020 bcom student monopoly comparison perfect competition overview learning objectives examines opposite polar extreme single seller controls entire market supply good close substitutes protected durable barriers entry explains structural legal natural sources power derives downward-sloping relationship analyzes short-run long-run equilibrium compares against price output social welfare define classify major resource-based technological explain single-price monopolist faces derive linear demand analyze explaining has unique curve never produces inelastic portion compare rigorously computing deadweight loss dwl numerically graphically key terms notation meaning features greek monos polein exists firm sole supplier commodity exist ahuja 2023 hirschey 2003 unlike competitive industry possesses substantial price-making though cannot choose quantity independently because consumers decide much buy along primary exclusive control raw materials ownership mineral reserves inputs historically beers rough diamonds localized bauxite deposits patents copyrights intellectual"
+          },
+          {
+            "title": "Unit 1.3 - Monopolistic Competition and Selling Costs",
+            "file": "Unit 1.3 - Monopolistic Competition and Selling Costs - Study Material.docx",
+            "url": "Materials/SYBCom - Semester III/Module 1 - Market Structures and Pricing Decisions/Unit 1.3 - Monopolistic Competition and Selling Costs - Study Material.docx",
+            "size_kb": 333.4,
+            "headings": [
+              "Module Overview and Learning Objectives",
+              "Learning Objectives",
+              "Key Terms and Notation",
+              "1. Meaning and Features of Monopolistic Competition",
+              "Six Key Features",
+              "2. Short-Run and Long-Run Equilibrium",
+              "Short-Run Equilibrium",
+              "Long-Run Tangency Equilibrium and Excess Capacity",
+              "Comparison: Long-Run Perfect Competition vs. Monopolistic Competition",
+              "3. Selling Costs and the Role of Advertisements"
+            ],
+            "keywords": "sybcom sem iii business economics undergraduate nep-2020 student undergraduate nep-2020 bcom student monopolistic competition selling costs overview learning objectives most real-world consumer industries sit extremes perfect monopoly develops pioneered edward chamberlin 1933 joan robinson analyzes short-run equilibrium long-run tangency excess capacity economic role advertisements define explain its core features especially product differentiation group analyze monopolistically competitive firm profit loss conditions derive falling slope arises distinguish production evaluate informative versus persuasive roles advertising key terms notation meaning combines elements holds downward-sloping demand curve unique brand many rivals close substitutes free entry ahuja 2023 salvatore rastogi 2020 large number sellers small share market assumes actions will provoke retaliation products imperfect differentiated through physical quality design trademark after-sales service store ambience consequently faces yet relatively elastic exit new firms enter variant incumbents earn supernormal profits losses persist non-price prefer competing warranties"
+          },
+          {
+            "title": "Unit 1.4 - Oligopoly Cartels and Kinked Demand Curve",
+            "file": "Unit 1.4 - Oligopoly Cartels and Kinked Demand Curve - Study Material.docx",
+            "url": "Materials/SYBCom - Semester III/Module 1 - Market Structures and Pricing Decisions/Unit 1.4 - Oligopoly Cartels and Kinked Demand Curve - Study Material.docx",
+            "size_kb": 311.9,
+            "headings": [
+              "Module Overview and Learning Objectives",
+              "Learning Objectives",
+              "Key Terms and Notation",
+              "1. Meaning and Features of Oligopoly",
+              "Six Core Features",
+              "2. Collusive Oligopoly: Cartel Formation",
+              "Joint-Profit Maximization Model",
+              "Four Reasons Cartels Break Down",
+              "3. Non-Collusive Oligopoly: Sweezy’s Kinked Demand Curve",
+              "Asymmetric Rival Reaction Assumption"
+            ],
+            "keywords": "sybcom sem iii business economics undergraduate nep-2020 student undergraduate nep-2020 bcom student oligopoly cartels kinked demand curve overview learning objectives concludes market structure characterizing modern capital-intensive industries telecommunications automobiles steel cement aviation because only handful large firms dominate strategic mutual interdependence replaces passive price-taking covers features collusive cartel formation non-collusive sweezy alongside real-world case studies define distinguish pure differentiated explain makes indeterminate analyze through joint-profit maximizing face internal instability antitrust scrutiny model including asymmetric rival reactions discontinuous gap causing price rigidity apply theory global opec indian telecom key terms notation meaning exists small number account bulk industry output hirschey 2003 ahuja 2023 unlike perfect competition monopolistic firm ignore its rivals core few dominant sellers typically duopoly control share airtel cuts tariff plans jio must decide whether match hold steady responses uncertain does possess single predictable high entry barriers"
+          }
+        ],
+        "figures": [
+          {
+            "title": "Figure 1.1 - Perfect Competition Short Run and Long Run Equilibrium",
+            "url": "Materials/SYBCom - Semester III/Module 1 - Market Structures and Pricing Decisions/Figures/Figure 1.1 - Perfect Competition Short Run and Long Run Equilibrium.png"
+          },
+          {
+            "title": "Figure 1.2 - Monopoly Equilibrium and Deadweight Loss",
+            "url": "Materials/SYBCom - Semester III/Module 1 - Market Structures and Pricing Decisions/Figures/Figure 1.2 - Monopoly Equilibrium and Deadweight Loss.png"
+          },
+          {
+            "title": "Figure 1.3 - Monopolistic Competition Equilibrium and Selling Costs",
+            "url": "Materials/SYBCom - Semester III/Module 1 - Market Structures and Pricing Decisions/Figures/Figure 1.3 - Monopolistic Competition Equilibrium and Selling Costs.png"
+          },
+          {
+            "title": "Figure 1.4 - Oligopoly Cartel and Kinked Demand Curve",
+            "url": "Materials/SYBCom - Semester III/Module 1 - Market Structures and Pricing Decisions/Figures/Figure 1.4 - Oligopoly Cartel and Kinked Demand Curve.png"
+          }
+        ]
+      },
+      {
+        "module": "Module 2 - Pricing Practices and Capital Budgeting",
+        "units": [
+          {
+            "title": "Unit 2.1 - Price Leadership, Price Discrimination, and Dumping",
+            "file": "Unit 2.1 - Price Leadership, Price Discrimination, and Dumping - Study Material.docx",
+            "url": "Materials/SYBCom - Semester III/Module 2 - Pricing Practices and Capital Budgeting/Unit 2.1 - Price Leadership, Price Discrimination, and Dumping - Study Material.docx",
+            "size_kb": 441.9,
+            "headings": [
+              "Module Overview and Learning Objectives",
+              "Learning Objectives",
+              "Key Terms and Notation",
+              "1. Price Leadership Under Oligopoly",
+              "Three Types of Price Leadership",
+              "2. Price Discrimination: Meaning, Degrees, Conditions, and Equilibrium",
+              "Three Conditions Necessary for Price Discrimination",
+              "Pigou’s Three Degrees of Price Discrimination",
+              "Equilibrium of a Price-Discriminating Monopolist",
+              "3. Dumping in International Markets"
+            ],
+            "keywords": "sybcom sem iii business economics undergraduate nep-2020 student undergraduate nep-2020 bcom student price leadership discrimination dumping overview learning objectives opens pricing practices capital budgeting examines firms market power coordinate prices informally via oligopoly monopolists segment buyers through pigou degrees conditions equilibrium domestic monopolies extend across national borders define distinguish among dominant-firm low-cost firm barometric state necessary its profitability classify first- second- third-degree derive solve price-discriminating monopolist proving less elastic pays higher explain international markets sporadic predatory persistent evaluate indian anti-dumping policy key terms notation because explicit cartels illegal antitrust laws prone cheating oligopolistic often rely informal tacit convention recognized leader announces revisions rival follow suit mehta 2000 ahuja 2023 discussion types meaning occurs sells identical nearly units product different correspond differences marginal cost salvatore rastogi 2020 khan academy must face downward-sloping demand curve impossible perfect competition segmentation resale"
+          },
+          {
+            "title": "Unit 2.2 - Managerial Pricing Practices",
+            "file": "Unit 2.2 - Managerial Pricing Practices - Study Material.docx",
+            "url": "Materials/SYBCom - Semester III/Module 2 - Pricing Practices and Capital Budgeting/Unit 2.2 - Managerial Pricing Practices - Study Material.docx",
+            "size_kb": 201.3,
+            "headings": [
+              "Module Overview and Learning Objectives",
+              "Learning Objectives",
+              "Key Terms and Notation",
+              "1. Marginal Cost Pricing vs. Cost-Plus (Full-Cost) Pricing",
+              "Cost-Plus (Full-Cost) Pricing",
+              "Marginal Cost Pricing",
+              "Comparison: Cost-Plus vs. Marginal Cost Pricing",
+              "2. Multiple-Product Pricing",
+              "3. Transfer Pricing",
+              "Optimal Transfer Pricing Rules"
+            ],
+            "keywords": "sybcom sem iii business economics undergraduate nep-2020 student undergraduate nep-2020 bcom student managerial pricing practices overview learning objectives while theoretical emphasizes equating real-world managers operate thousands skus shared overheads decentralized divisions examines practical marginal cost cost-plus full-cost multiple-product transfer contrast compute markup prices accurately evaluate accepting special order below average total increases firm profit explain interrelated-demand products substitutes complements joint fixed proportions determine optimal external market exists versus international arm s-length tax rules key terms notation figure surveyed hall hitch 1939 most widespread corporate rule mehta 2000 dwivedi 2021 calculate variable allocate standard capacity rate typically add target merits simple low-cost administer across large product catalogs ensures full recovery normal output fosters price stability perceived fairness limitations ignores demand elasticity competitor uses historical rather opportunity replacement costs involves circular reasoning because depends sales volume linked directly incremental treating"
+          },
+          {
+            "title": "Unit 2.3 - Capital Budgeting and Investment Appraisal",
+            "file": "Unit 2.3 - Capital Budgeting and Investment Appraisal - Study Material.docx",
+            "url": "Materials/SYBCom - Semester III/Module 2 - Pricing Practices and Capital Budgeting/Unit 2.3 - Capital Budgeting and Investment Appraisal - Study Material.docx",
+            "size_kb": 184.4,
+            "headings": [
+              "Module Overview and Learning Objectives",
+              "Learning Objectives",
+              "Key Terms and Notation",
+              "1. Meaning, Importance, and Steps in Capital Budgeting",
+              "Four Reasons Capital Budgeting Is Critical",
+              "Five Sequential Steps in Capital Budgeting",
+              "2. Techniques of Investment Appraisal",
+              "A. Payback Period (Non-Discounted Technique)",
+              "B. Net Present Value (NPV): Discounted Cash Flow (DCF)",
+              "C. Internal Rate of Return (IRR)"
+            ],
+            "keywords": "sybcom sem iii business economics undergraduate nep-2020 student undergraduate nep-2020 bcom student capital budgeting investment appraisal overview learning objectives concludes introducing long-term framework corporate managers evaluate irreversible expenditures machinery new plants infrastructure covers meaning importance sequential steps followed syllabus techniques payback period net present value npv internal rate return irr complete worked numerical sums case studies define explain its strategic outline process compute interpret uniform uneven cash-flow streams identifying merits limitations calculate discounting factors apply accept reject rule respects time money via linear interpolation compare profiles resolve conflicts mutually exclusive projects key terms notation formal decision-making evaluating ranking selecting proposals whose benefits accrue several years mehta 2000 hirschey 2003 discussion reasons critical substantial commitment often require crores rupees upfront financing irreversibility specialized plant cannot liquidated easily without steep losses impact cost structure fixed asset choices lock operating leverage"
+          }
+        ],
+        "figures": [
+          {
+            "title": "Figure 2.1 - Third-Degree Price Discrimination Equilibrium",
+            "url": "Materials/SYBCom - Semester III/Module 2 - Pricing Practices and Capital Budgeting/Figures/Figure 2.1 - Third-Degree Price Discrimination Equilibrium.png"
+          },
+          {
+            "title": "Figure 2.2 - Dumping in International Markets",
+            "url": "Materials/SYBCom - Semester III/Module 2 - Pricing Practices and Capital Budgeting/Figures/Figure 2.2 - Dumping in International Markets.png"
+          },
+          {
+            "title": "Figure 2.3 - Cost-Plus vs Marginal Cost Pricing",
+            "url": "Materials/SYBCom - Semester III/Module 2 - Pricing Practices and Capital Budgeting/Figures/Figure 2.3 - Cost-Plus vs Marginal Cost Pricing.png"
+          },
+          {
+            "title": "Figure 2.4 - NPV Profile and IRR Comparison",
+            "url": "Materials/SYBCom - Semester III/Module 2 - Pricing Practices and Capital Budgeting/Figures/Figure 2.4 - NPV Profile and IRR Comparison.png"
+          }
+        ]
+      },
+      {
+        "module": "Module 3 - Introduction to Macroeconomics",
+        "units": [
+          {
+            "title": "Unit 3.1 - Macroeconomics and Circular Flow of Income",
+            "file": "Unit 3.1 - Macroeconomics and Circular Flow of Income - Study Material.docx",
+            "url": "Materials/SYBCom - Semester III/Module 3 - Introduction to Macroeconomics/Unit 3.1 - Macroeconomics and Circular Flow of Income - Study Material.docx",
+            "size_kb": 175.9,
+            "headings": [
+              "Module Overview and Learning Objectives",
+              "Learning Objectives",
+              "Key Terms and Notation",
+              "1. Macroeconomics: Meaning, Scope, and Importance",
+              "Microeconomics vs. Macroeconomics",
+              "Scope and Importance of Macroeconomics",
+              "Limitations of Macroeconomics (Fallacy of Composition)",
+              "2. Circular Flow of Aggregate Income and Expenditure",
+              "Progression Across Four-Sector Models",
+              "3. Practice Exam Bank (40+60 Mark Pattern)"
+            ],
+            "keywords": "sybcom sem iii business economics undergraduate nep-2020 student undergraduate nep-2020 bcom student macroeconomics circular flow income overview learning objectives opens introduction while modules focused individual firms industries project appraisal microeconomics shift aggregate economy defines outlines its scope importance limitations including fallacy composition develops expenditure across two-sector three-sector closed four-sector open models define contrast explain concrete macroeconomic examples paradox thrift economy-wide wage cuts trace real flows money distinguish leakages injections apply equilibrium identity key terms notation meaning greek makros large analyzes performance structure behaviour entire single system dornbusch 2004 mankiw 2002 discussion rather examining price rice firm output studies general level employment monetary policy external trade balances formulation fiscal enables government india reserve bank rbi calibrate tax rates public capex repo rate combat recession inflation corporate strategic planning businesses rely forecasts gdp growth credit costs exchange before committing capital"
+          },
+          {
+            "title": "Unit 3.2 - National Income Accounting and Green GNP",
+            "file": "Unit 3.2 - National Income Accounting and Green GNP - Study Material.docx",
+            "url": "Materials/SYBCom - Semester III/Module 3 - Introduction to Macroeconomics/Unit 3.2 - National Income Accounting and Green GNP - Study Material.docx",
+            "size_kb": 124.5,
+            "headings": [
+              "Module Overview and Learning Objectives",
+              "Learning Objectives",
+              "Key Terms and Notation",
+              "1. Meaning, Concepts, and Importance of National Income Accounting",
+              "Three Equivalent Measurement Methods",
+              "Bridge Equations Across Aggregates",
+              "Importance of National Income Accounting",
+              "2. Conventional vs. Green GNP and Green NNP",
+              "3. National Income and Economic Welfare",
+              "4. Practice Exam Bank (40+60 Mark Pattern)"
+            ],
+            "keywords": "sybcom sem iii business economics undergraduate nep-2020 student undergraduate nep-2020 bcom student national income accounting green gnp overview learning objectives examines quantitative backbone macroeconomics explains meaning importance core identities gdp nnp market price factor cost contrasts conventional aggregates critically evaluates relationship economic welfare define explain its policy sectoral planning international comparisons convert accurately among nfia depreciation net indirect taxes equivalent measurement methods value-added expenditure double counting avoided showing environmental depletion pollution must deducted output evaluate higher does automatically imply key terms notation concepts money value final goods services produced country normal residents during financial year april march india counted without duplication dwivedi 2001 vaish 2010 discussion product method sums gross added across primary secondary tertiary sectors avoid payments earned compensation employees operating surplus rent interest profit mixed self-employed spending bridge equations measures real growth per-capita tracks structural transformation"
+          },
+          {
+            "title": "Unit 3.3 - Trade Cycles Features and Phases",
+            "file": "Unit 3.3 - Trade Cycles Features and Phases - Study Material.docx",
+            "url": "Materials/SYBCom - Semester III/Module 3 - Introduction to Macroeconomics/Unit 3.3 - Trade Cycles Features and Phases - Study Material.docx",
+            "size_kb": 177.0,
+            "headings": [
+              "Module Overview and Learning Objectives",
+              "Learning Objectives",
+              "Key Terms and Notation",
+              "1. Meaning and Features of Trade Cycles",
+              "Six Core Features of Trade Cycles",
+              "2. Phases of a Trade Cycle",
+              "Leading, Coincident, and Lagging Indicators",
+              "3. Practice Exam Bank (40+60 Mark Pattern)",
+              "Part A: Objective Questions (1 Mark Each)",
+              "Multiple Choice Questions (MCQs)"
+            ],
+            "keywords": "sybcom sem iii business economics undergraduate nep-2020 student undergraduate nep-2020 bcom student trade cycles features phases overview learning objectives concludes examining recurrent economy-wide fluctuations real gdp employment industrial production prices around long-term growth trend understanding equips managers policymakers anticipate recessions manage inventory credit risks design counter-cyclical stabilization policies define cycle explain its defining empirical characteristics trace analyze expansion peak boom recession trough depression recovery diagram distinguish among procyclical countercyclical leading coincident lagging indicators evaluate real-world indian episodes 2008 global financial crisis 2020 covid-19 shock policy responses key terms notation meaning wesley clair mitchell defined found aggregate economic activity nations organize work mainly enterprises while keynes emphasized alternating periods rising low unemployment falling high jhingan 2003 ahuja 2004 discussion core wave-like strictly periodic repeat every years though exact duration severity vary episode synchronicity across sectors booms spread simultaneously manufacturing"
+          }
+        ],
+        "figures": [
+          {
+            "title": "Figure 3.1 - Circular Flow of Income (Closed and Open Economy)",
+            "url": "Materials/SYBCom - Semester III/Module 3 - Introduction to Macroeconomics/Figures/Figure 3.1 - Circular Flow of Income (Closed and Open Economy).png"
+          },
+          {
+            "title": "Figure 3.2 - Conventional vs Green NNP Adjustment",
+            "url": "Materials/SYBCom - Semester III/Module 3 - Introduction to Macroeconomics/Figures/Figure 3.2 - Conventional vs Green NNP Adjustment.png"
+          },
+          {
+            "title": "Figure 3.3 - Phases of a Trade Cycle",
+            "url": "Materials/SYBCom - Semester III/Module 3 - Introduction to Macroeconomics/Figures/Figure 3.3 - Phases of a Trade Cycle.png"
+          }
+        ]
+      },
+      {
+        "module": "Module 4 - Basic Concepts of Keynesian Economics",
+        "units": [
+          {
+            "title": "Unit 4.1 - Principle of Effective Demand",
+            "file": "Unit 4.1 - Principle of Effective Demand - Study Material.docx",
+            "url": "Materials/SYBCom - Semester III/Module 4 - Basic Concepts of Keynesian Economics/Unit 4.1 - Principle of Effective Demand - Study Material.docx",
+            "size_kb": 186.1,
+            "headings": [
+              "Module Overview and Learning Objectives",
+              "Learning Objectives",
+              "Key Terms and Notation",
+              "1. Classical Say’s Law vs. Keynesian Effective Demand",
+              "2. Aggregate Supply Function (ASF) and Aggregate Demand Function (ADF)",
+              "Aggregate Supply Function (ASF / -Curve)",
+              "Aggregate Demand Function (ADF / -Curve)",
+              "Point of Effective Demand and Underemployment Equilibrium",
+              "3. Practice Exam Bank (40+60 Mark Pattern)",
+              "Part A: Objective Questions (1 Mark Each)"
+            ],
+            "keywords": "sybcom sem iii business economics undergraduate nep-2020 student undergraduate nep-2020 bcom student principle effective demand overview learning objectives opens basic concepts keynesian built around john maynard keynes general theory employment interest money 1936 writing during great depression overturned classical orthodoxy showing market economies remain stuck involuntary unemployment aggregate spending falls short develops through function adf supply asf contrast say law markets define explain slopes determine point underemployment equilibrium arises evaluate treated active short-run policy lever restoring full key terms notation economists pigou ricardo assumed automatic producing goods generates factor incomes equal value output flexible wages rates ensure savings invested 1930s however mass persisted years demonstrated income saved automatically planned investment lags behind saving total leaving unsold workers unemployed ackley 1976 blanchard 2000 discussion mere desire backed actual purchasing power exact entrepreneurs expected proceeds minimum required figure -curve price"
+          },
+          {
+            "title": "Unit 4.2 - Consumption Function and Psychological Law",
+            "file": "Unit 4.2 - Consumption Function and Psychological Law - Study Material.docx",
+            "url": "Materials/SYBCom - Semester III/Module 4 - Basic Concepts of Keynesian Economics/Unit 4.2 - Consumption Function and Psychological Law - Study Material.docx",
+            "size_kb": 185.1,
+            "headings": [
+              "Module Overview and Learning Objectives",
+              "Learning Objectives",
+              "Key Terms and Notation",
+              "1. Keynes’s Psychological Law of Consumption",
+              "Three Interrelated Propositions",
+              "Numerical Consumption Schedule ()",
+              "2. Properties, Assumptions, and Determinants",
+              "Mathematical & Geometric Properties (Figure 4.2)",
+              "Three Key Assumptions",
+              "Subjective vs. Objective Determinants"
+            ],
+            "keywords": "sybcom sem iii business economics undergraduate nep-2020 student undergraduate nep-2020 bcom student consumption function psychological law overview learning objectives because household accounts gdp major economies including india largest pillar keynesian effective demand analyzes technical relationship disposable income apc mpc keynes its properties assumptions subjective objective determinants macroeconomic implications define compute average propensity consume marginal state core propositions explain geometric key short-run proving classify factors shifting evaluate policy terms notation grounded fundamental empirical regularity termed men disposed rule increase increases much ackley 1976 dwivedi 2001 discussion interrelated positive response aggregate rises though smaller amount split every extra rupee divided saving absolute decline rarely causes households spend less save before figure 45-degree line numerical schedule mathematical vertical intercept autonomous left break-even dissave constant slope curve flatter falls dividing gives grows shrinks declines steadily toward while remaining strictly above institutional habits"
+          },
+          {
+            "title": "Unit 4.3 - Investment Function and Marginal Efficiency of Capital",
+            "file": "Unit 4.3 - Investment Function and Marginal Efficiency of Capital - Study Material.docx",
+            "url": "Materials/SYBCom - Semester III/Module 4 - Basic Concepts of Keynesian Economics/Unit 4.3 - Investment Function and Marginal Efficiency of Capital - Study Material.docx",
+            "size_kb": 162.3,
+            "headings": [
+              "Module Overview and Learning Objectives",
+              "Learning Objectives",
+              "Key Terms and Notation",
+              "1. Meaning and Types of Investment",
+              "Autonomous vs. Induced Investment",
+              "2. Marginal Efficiency of Capital (MEC)",
+              "Why the MEC Curve Slopes Downward",
+              "Investment Equilibrium: MEC vs. Rate of Interest ()",
+              "Movements Along vs. Shifts in the MEC Schedule",
+              "3. Practice Exam Bank (40+60 Mark Pattern)"
+            ],
+            "keywords": "sybcom sem iii business economics undergraduate nep-2020 student undergraduate nep-2020 bcom student investment function marginal efficiency capital overview learning objectives while consumption relatively stable short run most dynamic volatile component aggregate demand examines distinguishing autonomous induced keynes mec explaining prospective yields supply price expectations rate interest jointly determine formation define real macroeconomics contrast terms yield explain schedule slopes downward expands distinguish movements along curve changes shifts technology taxes key notation meaning types everyday finance buying tata motors shares second-hand apartment called investing merely financial transfer existing asset ownership means creating new physical factories cnc machines solar plants warehouses net additions inventory productive capacity shapiro 1996 dornbusch 2004 defined highest expected return cost additional ackley 1976 vaish 2010 discussion mathematically exact discount equates present value its notice direct parallel macroeconomic counterpart project internal irr figure shown left right short-run"
+          },
+          {
+            "title": "Unit 4.4 - Investment Multiplier Working Leakages and Criticisms",
+            "file": "Unit 4.4 - Investment Multiplier Working Leakages and Criticisms - Study Material.docx",
+            "url": "Materials/SYBCom - Semester III/Module 4 - Basic Concepts of Keynesian Economics/Unit 4.4 - Investment Multiplier Working Leakages and Criticisms - Study Material.docx",
+            "size_kb": 261.9,
+            "headings": [
+              "Module Overview and Learning Objectives",
+              "Learning Objectives",
+              "Key Terms and Notation",
+              "1. Meaning, Derivation, and Working of the Investment Multiplier",
+              "Dynamic Round-by-Round Propagation ()",
+              "2. Assumptions, Importance, Leakages, and Criticisms",
+              "Key Assumptions",
+              "Importance of the Multiplier",
+              "Six Major Leakages Reducing Real-World Multiplier Size",
+              "Criticisms of the Multiplier"
+            ],
+            "keywords": "sybcom sem iii business economics undergraduate nep-2020 student undergraduate nep-2020 bcom student investment multiplier working leakages criticisms overview learning objectives concludes syllabus keynes most influential tools macroeconomics originally formulated kahn 1931 employment adapted 1936 national income output explains initial rupee autonomous public capex generates multiplied expansion derives traces its round-by-round evaluates assumptions importance define derive algebraically trace dynamic propagation injection numerical schedule keynesian cross diagram state core policy including reverse during downturns identify major dampen real economies evaluate key especially rao supply-bottleneck critique developing terms notation meaning derivation measures multiple equilibrium changes following change ahuja 2004 blanchard 2000 discussion because thus varies directly inversely figure illustrated government private sector invests new highway contractors workers earn round they spend local goods save shopkeepers 625 continuing convergent geometric series notice cumulative saving eventually equals restoring higher level involuntary unemployment excess"
+          }
+        ],
+        "figures": [
+          {
+            "title": "Figure 4.1 - Keynesian Effective Demand (ADF and ASF)",
+            "url": "Materials/SYBCom - Semester III/Module 4 - Basic Concepts of Keynesian Economics/Figures/Figure 4.1 - Keynesian Effective Demand (ADF and ASF).png"
+          },
+          {
+            "title": "Figure 4.2 - Keynesian Consumption Function and 45-Degree Line",
+            "url": "Materials/SYBCom - Semester III/Module 4 - Basic Concepts of Keynesian Economics/Figures/Figure 4.2 - Keynesian Consumption Function and 45-Degree Line.png"
+          },
+          {
+            "title": "Figure 4.3 - Marginal Efficiency of Capital and Investment Demand",
+            "url": "Materials/SYBCom - Semester III/Module 4 - Basic Concepts of Keynesian Economics/Figures/Figure 4.3 - Marginal Efficiency of Capital and Investment Demand.png"
+          },
+          {
+            "title": "Figure 4.4 - Keynesian Investment Multiplier Propagation",
+            "url": "Materials/SYBCom - Semester III/Module 4 - Basic Concepts of Keynesian Economics/Figures/Figure 4.4 - Keynesian Investment Multiplier Propagation.png"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "className": "SYBCom",
     "semester": "Semester IV",
     "subject": "Business Economics IV (U24BE4MI01)",
     "theme": "sy",
@@ -226,7 +589,7 @@
               "Definition and Evolution",
               "Functions of Money",
               ". Concept and RBI Measures of Money Supply in India",
-              "Stock Concept vs.\u00a0Flow Concept",
+              "Stock Concept vs. Flow Concept",
               "Conventional RBI Monetary Aggregates ()",
               ". Determinants of Money Supply and the Money Multiplier"
             ],
@@ -263,7 +626,7 @@
               ". Meaning, Measurement, and Types of Inflation",
               "Definition and Indian Price Indices",
               "Classification by Speed (Degrees of Inflation)",
-              ". Demand-Pull vs.\u00a0Cost-Push Inflation",
+              ". Demand-Pull vs. Cost-Push Inflation",
               "Demand-Pull Inflation",
               "Cost-Push Inflation and Stagflation",
               ". Economic Effects of Inflation"
@@ -314,7 +677,7 @@
               ". Module Overview, Learning Objectives, and Policy Matrix",
               "Learning Objectives",
               "Quantitative Instruments Quick-Reference Matrix",
-              ". Central Banking vs.\u00a0Commercial Banking and RBI Functions",
+              ". Central Banking vs. Commercial Banking and RBI Functions",
               ". Objectives of Monetary Policy and Credit Control Instruments",
               "The RBI Liquidity Adjustment Facility (LAF) Corridor",
               "Qualitative (Selective) Credit Controls",
@@ -382,7 +745,7 @@
               ". Module Overview and Learning Objectives",
               "Learning Objectives",
               ". Meaning, Evolution, and Scope of Public Finance",
-              ". Public Finance vs.\u00a0Private Finance and Musgrave\u2019s Three Branches",
+              ". Public Finance vs. Private Finance and Musgrave’s Three Branches",
               ". SYBCom Exam Problem Bank and Model Answers"
             ],
             "keywords": "sybcom sem business economics u24be4mi01 undergraduate nep-2020 student meaning scope public finance overview learning objectives introduces government revenue expenditure debt financial administration fiscal federalism establishes contrasts private management traces historical shift classical laissez-faire modern welfare-state examines richard musgrave three-branch functional classification alongside india commission architecture mithani singh define explain its core sub-fields contrast across income-expenditure sequencing borrowing currency authority budget balance norms time horizons analyze framework allocation distribution stabilization functions indian policy applications evaluate evolving role adam smith minimal night-watchman state keynesian demand developmental infrastructure provision ahuja evolution investigates operations authorities union local governments macroeconomic impact resource income economic stability branches illustrated organized complementary function correcting market failures providing non-rival non-excludable goods national defence streetlights courts regulating externalities modifying market-determined wealth inequality via progressive taxation targeted welfare transfers pm-kisan system scholarships deploying counter-cyclical monetary maintain high employment during recessions curb"
@@ -395,7 +758,7 @@
             "headings": [
               ". Module Overview and Learning Objectives",
               "Learning Objectives",
-              ". Dalton\u2019s and Musgrave\u2019s Views on Maximum Social Advantage",
+              ". Dalton’s and Musgrave’s Views on Maximum Social Advantage",
               ". The Principle in Practice and Limitations",
               ". SYBCom Exam Problem Bank and Model Answers"
             ],
@@ -446,7 +809,7 @@
             "headings": [
               ". Module Overview and Learning Objectives",
               "Learning Objectives",
-              ". Sources, Canons, and Direct vs.\u00a0Indirect Taxes",
+              ". Sources, Canons, and Direct vs. Indirect Taxes",
               ". Tax Base, Tax Rates, and the Laffer Curve",
               ". SYBCom Exam Problem Bank and Model Answers"
             ],
@@ -474,7 +837,7 @@
             "headings": [
               ". Module Overview and Learning Objectives",
               "Learning Objectives",
-              ". Structure of India\u2019s Union Budget and Deficit Indicators",
+              ". Structure of India’s Union Budget and Deficit Indicators",
               ". Fiscal Policy, Crowding Out, and Anti-Inflation Measures",
               ". SYBCom Exam Problem Bank and Model Answers"
             ],
@@ -550,7 +913,7 @@
               ". Chapter Overview, Learning Outcomes, and Key Terms",
               "Course Outcomes Mapped to Unit 3.3",
               ". Trade in Services, GCCs, Digital Trade, and Trade in Tasks",
-              ". Technology, Competitiveness, and India\u2019s Changing Trade Pattern",
+              ". Technology, Competitiveness, and India’s Changing Trade Pattern",
               ". Semester VI Examination Practice Bank"
             ],
             "keywords": "tybcom sem business economics international trade undergraduate nep-2020 student emerging dimensions chapter overview learning outcomes key terms examines services india exports global capability centres gccs digital cross-border e-commerce tasks technology competitiveness changing patterns carbaugh krugman reserve bank world organization wto course mapped classify across gats modes analyze ites current account deficit cushion explain baldwin second unbundling referencing unctad frameworks evaluate gap vernon product life cycle models salvatore alongside post-1991 shifts ministry finance government under occurs mode supply bengaluru cloud new york consumption abroad medical tourism chennai commercial presence via foreign subsidiaries temporary movement professionals export engine driven stem talent time-zone advantages grown rapidly decades over hyderabad pune ncr now handle core chip design lifting structural surplus cushioning according joint imf-oecd-unctad-world bank-wto report development economy digitally delivered enable msmes enter markets minimal fixed cost while raising policy around data flows consumer"
@@ -602,9 +965,9 @@
               ". Tariffs: Types, Welfare Effects, and Effective Protection",
               "Classification of Tariffs",
               "Partial Equilibrium Welfare Effects of a Tariff (Small Country)",
-              "Nominal Tariff vs.\u00a0Effective Rate of Protection (ERP)",
+              "Nominal Tariff vs. Effective Rate of Protection (ERP)",
               ". Import Quotas, Export Subsidies, and Non-Tariff Barriers",
-              "Import Quotas vs.\u00a0Equivalent Tariffs",
+              "Import Quotas vs. Equivalent Tariffs",
               "Export Subsidies"
             ],
             "keywords": "tybcom sem business economics international trade undergraduate nep-2020 student policy chapter overview learning outcomes key terms opens semester examining governments intervene despite textbook case free tariffs import quotas export subsidies non-tariff barriers ntbs reshape domestic prices consumer welfare producer profits government revenue industry competitiveness geometry presented clearly without mathematical derivations carbaugh krugman salvatore course mapped classify specific valorem compound evaluate partial-equilibrium effects consumers producers deadweight loss compute interpret nominal tariff rate effective protection erp formula value-added manufacturing compare against equivalent highlighting quota rents monopoly-power distortions appleyard analyze sps tbt anti-dumping duties local content requirements licensing global cherunilam formulas types classification customs tax levied goods crossing national border fixed sum per physical easy administer though real erodes during inflation percentage invoice value preserves vulnerable under-invoicing combines components partial equilibrium small country consider importing facing world price under production consumption imports equal"
@@ -618,10 +981,10 @@
               ". Chapter Overview, Learning Outcomes, and Key Terms",
               "Course Outcomes Mapped to Unit 4.2",
               "Five Stages of Regional Economic Integration",
-              ". Viner\u2019s Trade Creation and Trade Diversion",
+              ". Viner’s Trade Creation and Trade Diversion",
               ". Major RTAs, Rules of Origin, and Business Implications",
               "Major Global Blocs",
-              "Business Implications: Rules of Origin and India\u2019s New FTAs",
+              "Business Implications: Rules of Origin and India’s New FTAs",
               ". Worked Numerical (Zero Derivations)",
               ". Semester VI Examination Practice Bank"
             ],
@@ -639,7 +1002,7 @@
               ". Trade Wars, Protectionism, and Supply Chain Disruptions",
               "Trade Wars and New Protectionism",
               "Global Supply Chain Disruptions and Geopolitical Risks",
-              ". Reshoring, Nearshoring, and \u201cChina+1\u201d Diversification",
+              ". Reshoring, Nearshoring, and “China+1” Diversification",
               ". Trade and Environmental Sustainability: The EU CBAM Case",
               "Carbon Leakage and Border Carbon Adjustments",
               ". Worked Case Numerical (Zero Derivations)"
