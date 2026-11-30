@@ -225,7 +225,7 @@
       .theme-toggle span { display: none; }
     }
 
-    /* Linear Hero Section */
+    /* Linear Hero Section (Kinetic Midnight) */
     .hero {
       position: relative;
       padding: 136px 24px 64px;
@@ -235,19 +235,72 @@
     .hero-floor {
       position: absolute;
       inset: 0;
-      background: linear-gradient(180deg, rgba(8, 9, 10, 0) 40%, rgba(208, 214, 224, 0.045) 100%);
+      background:
+        radial-gradient(640px circle at 78% 28%, rgba(2, 184, 204, 0.09), transparent 60%),
+        radial-gradient(520px circle at 20% 80%, rgba(228, 242, 34, 0.06), transparent 60%),
+        linear-gradient(180deg, rgba(8, 9, 10, 0) 40%, rgba(208, 214, 224, 0.045) 100%);
       pointer-events: none;
     }
     body[data-mode="light"] .hero-floor {
       background: linear-gradient(180deg, rgba(247, 248, 249, 0) 40%, rgba(8, 9, 10, 0.03) 100%);
     }
+    .hero-dot-grid {
+      position: absolute;
+      inset: 0;
+      background-image: radial-gradient(rgba(255, 255, 255, 0.14) 1px, transparent 1px);
+      background-size: 24px 24px;
+      mask-image: radial-gradient(340px circle at var(--hx, 50%) var(--hy, 50%), rgba(0,0,0,0.95) 0%, rgba(0,0,0,0.22) 55%, transparent 100%);
+      -webkit-mask-image: radial-gradient(340px circle at var(--hx, 50%) var(--hy, 50%), rgba(0,0,0,0.95) 0%, rgba(0,0,0,0.22) 55%, transparent 100%);
+      pointer-events: none;
+      opacity: 0.7;
+    }
+    body[data-mode="light"] .hero-dot-grid {
+      background-image: radial-gradient(rgba(8, 9, 10, 0.16) 1px, transparent 1px);
+    }
+    .hero-spotlight {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(420px circle at var(--hx, 50%) var(--hy, 50%), rgba(228, 242, 34, 0.09), rgba(2, 184, 204, 0.05) 45%, transparent 72%);
+      opacity: 0;
+      transition: opacity 0.35s ease;
+      pointer-events: none;
+    }
+    .hero:hover .hero-spotlight { opacity: 1; }
     .hero-canvas {
       position: absolute;
       inset: 0;
       width: 100%;
       height: 100%;
       pointer-events: none;
-      opacity: 0.75;
+      opacity: 0.9;
+    }
+    .econ-float-layer {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 1;
+    }
+    .econ-chip {
+      position: absolute;
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      color: rgba(208, 214, 224, 0.42);
+      background: rgba(15, 16, 17, 0.65);
+      border: 1px solid rgba(56, 59, 63, 0.6);
+      padding: 4px 10px;
+      border-radius: var(--radius-pill);
+      backdrop-filter: blur(6px);
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+      user-select: none;
+    }
+    body[data-mode="light"] .econ-chip {
+      color: rgba(35, 37, 42, 0.55);
+      background: rgba(255, 255, 255, 0.72);
+      border-color: rgba(207, 211, 220, 0.8);
+    }
+    @media (max-width: 720px) {
+      .econ-chip { display: none; }
     }
     .hero-inner {
       max-width: 1200px;
@@ -327,8 +380,24 @@
       letter-spacing: -0.011em;
       cursor: pointer;
       text-decoration: none;
+      position: relative;
+      overflow: hidden;
       box-shadow: 0 5px 2px rgba(0,0,0,0.01), 0 3px 2px rgba(0,0,0,0.04), 0 1px 1px rgba(0,0,0,0.07);
-      transition: transform 0.15s ease, filter 0.15s ease;
+      transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), filter 0.15s ease;
+    }
+    .btn-primary::after {
+      content: "";
+      position: absolute;
+      top: -50%; left: -65%;
+      width: 40%; height: 200%;
+      background: linear-gradient(115deg, transparent 20%, rgba(255, 255, 255, 0.6) 50%, transparent 80%);
+      transform: rotate(18deg);
+      animation: ctaSheen 4.8s ease-in-out infinite;
+      pointer-events: none;
+    }
+    @keyframes ctaSheen {
+      0%, 68% { left: -65%; }
+      100% { left: 135%; }
     }
     .btn-primary:hover { transform: translateY(-1px); filter: brightness(0.96); }
     .btn-ghost {
@@ -433,12 +502,27 @@
       padding: 20px;
       cursor: pointer;
       position: relative;
-      transition: border-color 0.18s ease, background 0.18s ease, transform 0.18s ease;
+      overflow: hidden;
+      transform-style: preserve-3d;
+      will-change: transform;
+      transition: border-color 0.18s ease, background 0.18s ease, transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
     }
+    .bento-card::before, .dl-row::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      background: radial-gradient(260px circle at var(--mx, 50%) var(--my, 50%), rgba(228, 242, 34, 0.08), transparent 72%);
+      opacity: 0;
+      transition: opacity 0.22s ease;
+      pointer-events: none;
+    }
+    .bento-card:hover::before, .dl-row:hover::before { opacity: 1; }
+    .dl-row { position: relative; overflow: hidden; }
     .bento-card:hover {
       border-color: var(--border-strong);
       background: var(--bg-elevated);
-      transform: translateY(-2px);
+      transform: translateY(-3px);
     }
     .bento-top {
       display: flex;
@@ -892,6 +976,7 @@
     .cmd-list {
       max-height: 360px;
       overflow-y: auto;
+      overscroll-behavior: contain;
       padding: 8px;
     }
     .cmd-item {
@@ -1008,9 +1093,9 @@
           <a onclick="scrollToSection('#explorer')">Explorer</a>
           <a onclick="scrollToSection('#diagramCard')">Diagrams</a>
         </div>
-        <button class="cmd-trigger" id="cmdTrigger" type="button" title="Search syllabus (Ctrl+K / Cmd+K)">
+        <button class="cmd-trigger" id="cmdTrigger" type="button" title="Search syllabus (Ctrl+K)">
           <span class="cmd-label">Search</span>
-          <span class="kbd">&#8984;K</span>
+          <span class="kbd">Ctrl+K</span>
         </button>
         <button class="faculty-pill" id="facultyBtn" type="button" title="Faculty Lecture Notes & Solutions">
           <span id="facultyBtnLabel">Faculty</span>
@@ -1028,7 +1113,15 @@
 
   <header class="hero" id="heroSection">
     <div class="hero-floor"></div>
+    <div class="hero-dot-grid" aria-hidden="true"></div>
+    <div class="hero-spotlight" aria-hidden="true"></div>
     <canvas id="heroCanvas" class="hero-canvas" aria-hidden="true"></canvas>
+    <div class="econ-float-layer" aria-hidden="true">
+      <span class="econ-chip" data-depth="18" style="top:14%;right:6%;">MC = MR</span>
+      <span class="econ-chip" data-depth="26" style="top:30%;right:14%;">E<sub>d</sub> = %&Delta;Q / %&Delta;P</span>
+      <span class="econ-chip" data-depth="14" style="bottom:28%;right:5%;">k = 1 / (1 &minus; MPC)</span>
+      <span class="econ-chip" data-depth="22" style="bottom:18%;right:18%;">NPV &gt; 0</span>
+    </div>
     <div class="hero-inner">
       <div class="hero-badge"><span class="hero-badge-dot"></span> <span class="mono">NEP-2020</span> &middot; FYBCom &bull; SYBCom &bull; TYBCom</div>
       <div class="hero-grid">
@@ -1037,8 +1130,8 @@
           <p class="hero-sub">Print-ready study guides, solved numericals, 300-DPI diagrams, and exam practice banks organized unit by unit.</p>
         </div>
         <div class="hero-actions">
-          <button class="btn-ghost" onclick="openCmd()">Search Syllabus <span class="kbd">&#8984;K</span></button>
-          <button class="btn-primary" onclick="scrollToSection('#explorer')">Browse Notes &rarr;</button>
+          <button class="btn-ghost" onclick="openCmd()">Search Syllabus <span class="kbd">Ctrl+K</span></button>
+          <button class="btn-primary" id="heroCta" onclick="scrollToSection('#explorer')">Browse Notes &rarr;</button>
         </div>
       </div>
 
@@ -1112,13 +1205,13 @@
   </section>
 
   <!-- Command Palette -->
-  <div class="cmd-overlay" id="cmdOverlay" onclick="closeCmd()">
+  <div class="cmd-overlay" id="cmdOverlay" data-lenis-prevent onclick="closeCmd()">
     <div class="cmd-box" onclick="event.stopPropagation()">
       <div class="cmd-input-row">
         <input type="text" id="cmdInput" placeholder="Search any unit, concept, or theorem..." autocomplete="off" />
         <span class="kbd">ESC</span>
       </div>
-      <div class="cmd-list" id="cmdList"></div>
+      <div class="cmd-list" id="cmdList" data-lenis-prevent></div>
     </div>
   </div>
 
@@ -1329,8 +1422,8 @@
       document.getElementById("lbPrev").disabled = single;
       document.getElementById("lbNext").disabled = single;
     }
-    function openLightbox(idx) { lbIdx = idx; renderLightbox(); document.getElementById("lightbox").classList.add("open"); }
-    function closeLightbox() { document.getElementById("lightbox").classList.remove("open"); }
+    function openLightbox(idx) { lbIdx = idx; renderLightbox(); document.getElementById("lightbox").classList.add("open"); lenis.stop(); }
+    function closeLightbox() { document.getElementById("lightbox").classList.remove("open"); lenis.start(); }
     function stepLightbox(delta) {
       const figs = currentModule().figures || [];
       if (figs.length <= 1) return;
@@ -1446,12 +1539,13 @@
     function openCmd() {
       const ov = document.getElementById("cmdOverlay");
       ov.classList.add("open");
+      lenis.stop();
       const inp = document.getElementById("cmdInput");
       inp.value = "";
       renderCmd("");
       setTimeout(() => inp.focus(), 20);
     }
-    function closeCmd() { document.getElementById("cmdOverlay").classList.remove("open"); }
+    function closeCmd() { document.getElementById("cmdOverlay").classList.remove("open"); lenis.start(); }
     document.getElementById("cmdTrigger").addEventListener("click", openCmd);
     document.getElementById("cmdInput").addEventListener("input", e => renderCmd(e.target.value));
 
@@ -1535,7 +1629,7 @@
       });
     })();
 
-    /* Subtle Hero Precision Canvas (Graphite Nodes + Faint Acid-Lime/Teal Curves) */
+    /* Kinetic Midnight Hero Canvas (Spotlight, Parallax Chips, Ripples, Equilibrium Crosshair) */
     (function initHeroCanvas() {
       const canvas = document.getElementById("heroCanvas");
       const hero = document.getElementById("heroSection");
@@ -1543,8 +1637,10 @@
       const ctx = canvas.getContext("2d");
       if (!ctx) return;
       const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      const chips = Array.from(hero.querySelectorAll(".econ-chip"));
       let w = 0, h = 0, dpr = 1, visible = true, animId = null;
-      const mouse = { x: -9999, y: -9999, active: false };
+      const mouse = { x: -9999, y: -9999, nx: 0.5, ny: 0.5, active: false };
+      const ripples = [];
 
       function resize() {
         dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -1555,17 +1651,40 @@
       resize();
       window.addEventListener("resize", resize);
 
-      const nodes = Array.from({ length: w < 640 ? 18 : 34 }, (_, i) => ({
+      const nodes = Array.from({ length: w < 640 ? 20 : 42 }, (_, i) => ({
         x: Math.random() * w, y: Math.random() * h,
-        vx: (Math.random() - 0.5) * 0.28, vy: (Math.random() - 0.5) * 0.28,
-        r: 1.2 + Math.random() * 1.4, lime: i % 5 === 0
+        vx: (Math.random() - 0.5) * 0.35, vy: (Math.random() - 0.5) * 0.35,
+        r: 1.3 + Math.random() * 1.6,
+        kind: i % 4 === 0 ? "lime" : i % 4 === 1 ? "teal" : "ash"
       }));
 
       hero.addEventListener("mousemove", e => {
         const r = hero.getBoundingClientRect();
-        mouse.x = e.clientX - r.left; mouse.y = e.clientY - r.top; mouse.active = true;
+        mouse.x = e.clientX - r.left;
+        mouse.y = e.clientY - r.top;
+        mouse.nx = mouse.x / Math.max(1, w);
+        mouse.ny = mouse.y / Math.max(1, h);
+        mouse.active = true;
+        hero.style.setProperty("--hx", mouse.x + "px");
+        hero.style.setProperty("--hy", mouse.y + "px");
+        if (!reduced) {
+          chips.forEach(ch => {
+            const d = parseFloat(ch.dataset.depth || "18");
+            const tx = (mouse.nx - 0.5) * d;
+            const ty = (mouse.ny - 0.5) * d;
+            ch.style.transform = `translate3d(${tx.toFixed(1)}px, ${ty.toFixed(1)}px, 0)`;
+          });
+        }
       });
-      hero.addEventListener("mouseleave", () => { mouse.active = false; });
+      hero.addEventListener("mouseleave", () => {
+        mouse.active = false;
+        chips.forEach(ch => { ch.style.transform = ""; });
+      });
+      hero.addEventListener("click", e => {
+        if (e.target.closest("button, a") || reduced) return;
+        const r = hero.getBoundingClientRect();
+        ripples.push({ x: e.clientX - r.left, y: e.clientY - r.top, r: 4, alpha: 0.55 });
+      });
 
       new IntersectionObserver(entries => {
         visible = entries[0].isIntersecting;
@@ -1575,53 +1694,151 @@
       function draw(time) {
         if (!visible) { animId = null; return; }
         ctx.clearRect(0, 0, w, h);
-        const t = (time || 0) * 0.0005;
-        const shift = Math.sin(t) * 14;
+        const t = (time || 0) * 0.0006;
+        const shift = Math.sin(t) * 14 + (mouse.active ? (mouse.ny - 0.5) * 26 : 0);
+        const eqShiftX = mouse.active ? (mouse.nx - 0.5) * 32 : 0;
 
+        // Animated Supply & Demand Curves + Live Equilibrium Crosshair
+        const cx = w * 0.76 + eqShiftX;
+        const cy = h * 0.50 + shift * 0.35;
         ctx.save();
-        ctx.lineWidth = 1;
+        ctx.lineWidth = 1.25;
         ctx.beginPath();
-        ctx.strokeStyle = "rgba(228, 242, 34, 0.08)";
-        ctx.moveTo(w * 0.55, h * 0.18 + shift * 0.5);
-        ctx.quadraticCurveTo(w * 0.75, h * 0.52 + shift, w * 0.96, h * 0.82);
+        ctx.strokeStyle = "rgba(228, 242, 34, 0.14)";
+        ctx.moveTo(w * 0.54, h * 0.16 + shift * 0.4);
+        ctx.quadraticCurveTo(cx, cy + 16, w * 0.96, h * 0.84);
         ctx.stroke();
 
         ctx.beginPath();
-        ctx.strokeStyle = "rgba(2, 184, 204, 0.10)";
-        ctx.moveTo(w * 0.55, h * 0.82 - shift * 0.4);
-        ctx.quadraticCurveTo(w * 0.75, h * 0.50 - shift, w * 0.96, h * 0.20);
+        ctx.strokeStyle = "rgba(2, 184, 204, 0.16)";
+        ctx.moveTo(w * 0.54, h * 0.84 - shift * 0.4);
+        ctx.quadraticCurveTo(cx, cy - 16, w * 0.96, h * 0.18);
         ctx.stroke();
+
+        // Dashed Equilibrium Crosshair
+        ctx.setLineDash([4, 5]);
+        ctx.strokeStyle = "rgba(138, 143, 152, 0.18)";
+        ctx.beginPath();
+        ctx.moveTo(cx, cy); ctx.lineTo(cx, h * 0.9);
+        ctx.moveTo(w * 0.54, cy); ctx.lineTo(cx, cy);
+        ctx.stroke();
+        ctx.setLineDash([]);
+
+        const pulse = 5 + Math.sin((time || 0) * 0.0035) * 2.5;
+        ctx.beginPath();
+        ctx.arc(cx, cy, pulse + 4, 0, Math.PI * 2);
+        ctx.fillStyle = "rgba(228, 242, 34, 0.10)";
+        ctx.fill();
+        ctx.beginPath();
+        ctx.arc(cx, cy, 3, 0, Math.PI * 2);
+        ctx.fillStyle = "rgba(228, 242, 34, 0.65)";
+        ctx.fill();
         ctx.restore();
 
+        // Click Ripples
+        for (let i = ripples.length - 1; i >= 0; i--) {
+          const rp = ripples[i];
+          rp.r += 3.2;
+          rp.alpha *= 0.95;
+          ctx.beginPath();
+          ctx.arc(rp.x, rp.y, rp.r, 0, Math.PI * 2);
+          ctx.strokeStyle = `rgba(228, 242, 34, ${rp.alpha.toFixed(3)})`;
+          ctx.lineWidth = 1.2;
+          ctx.stroke();
+          if (rp.alpha < 0.02) ripples.splice(i, 1);
+        }
+
+        // Pointer Constellation Nodes
         for (let i = 0; i < nodes.length; i++) {
           const n = nodes[i];
           n.x += n.vx; n.y += n.vy;
           if (n.x < 0 || n.x > w) n.vx *= -1;
           if (n.y < 0 || n.y > h) n.vy *= -1;
+          if (mouse.active) {
+            const dx = mouse.x - n.x, dy = mouse.y - n.y, dist = Math.hypot(dx, dy);
+            if (dist < 170 && dist > 24) {
+              n.x += (dx / dist) * 0.35;
+              n.y += (dy / dist) * 0.35;
+            }
+          }
           ctx.beginPath();
           ctx.arc(n.x, n.y, n.r, 0, Math.PI * 2);
-          ctx.fillStyle = n.lime ? "rgba(228, 242, 34, 0.35)" : "rgba(138, 143, 152, 0.25)";
+          ctx.fillStyle = n.kind === "lime" ? "rgba(228, 242, 34, 0.45)" : n.kind === "teal" ? "rgba(2, 184, 204, 0.42)" : "rgba(138, 143, 152, 0.28)";
           ctx.fill();
           for (let j = i + 1; j < nodes.length; j++) {
             const m = nodes[j], dist = Math.hypot(n.x - m.x, n.y - m.y);
-            if (dist < 115) {
+            if (dist < 120) {
               ctx.beginPath(); ctx.moveTo(n.x, n.y); ctx.lineTo(m.x, m.y);
-              ctx.strokeStyle = `rgba(56, 59, 63, ${(1 - dist / 115) * 0.45})`;
-              ctx.lineWidth = 0.7; ctx.stroke();
+              ctx.strokeStyle = `rgba(56, 59, 63, ${(1 - dist / 120) * 0.5})`;
+              ctx.lineWidth = 0.75; ctx.stroke();
             }
           }
           if (mouse.active) {
             const md = Math.hypot(n.x - mouse.x, n.y - mouse.y);
-            if (md < 140) {
+            if (md < 165) {
               ctx.beginPath(); ctx.moveTo(n.x, n.y); ctx.lineTo(mouse.x, mouse.y);
-              ctx.strokeStyle = `rgba(228, 242, 34, ${(1 - md / 140) * 0.24})`;
-              ctx.lineWidth = 0.8; ctx.stroke();
+              ctx.strokeStyle = `rgba(228, 242, 34, ${(1 - md / 165) * 0.34})`;
+              ctx.lineWidth = 0.9; ctx.stroke();
             }
           }
         }
         animId = requestAnimationFrame(draw);
       }
       reduced ? draw(0) : (animId = requestAnimationFrame(draw));
+    })();
+
+    /* Animated Count-Up Metrics + Magnetic CTA + 3D Card Tilt */
+    (function initMicroInteractions() {
+      const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      const fine = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+
+      // Count-up metrics
+      const metricEls = document.querySelectorAll(".metric-val[data-count]");
+      if (!reduced && metricEls.length) {
+        const start = performance.now();
+        const dur = 1100;
+        function tick(now) {
+          const t = Math.min(1, (now - start) / dur);
+          const eased = 1 - Math.pow(1 - t, 3);
+          metricEls.forEach(el => {
+            const target = parseInt(el.dataset.count, 10);
+            el.textContent = String(Math.round(eased * target)).padStart(2, "0");
+          });
+          if (t < 1) requestAnimationFrame(tick);
+        }
+        requestAnimationFrame(tick);
+      }
+
+      // Magnetic Hero CTA
+      const cta = document.getElementById("heroCta");
+      if (cta && fine && !reduced) {
+        cta.addEventListener("mousemove", e => {
+          const r = cta.getBoundingClientRect();
+          const dx = (e.clientX - (r.left + r.width / 2)) * 0.18;
+          const dy = (e.clientY - (r.top + r.height / 2)) * 0.22;
+          cta.style.transform = `translate3d(${dx.toFixed(1)}px, ${dy.toFixed(1)}px, 0)`;
+        });
+        cta.addEventListener("mouseleave", () => { cta.style.transform = ""; });
+      }
+
+      // Delegated 3D Tilt + Radial Spotlight for bento-card & dl-row
+      document.addEventListener("mousemove", e => {
+        const card = e.target.closest(".bento-card, .dl-row");
+        if (!card) return;
+        const rect = card.getBoundingClientRect();
+        const x = e.clientX - rect.left, y = e.clientY - rect.top;
+        card.style.setProperty("--mx", x + "px");
+        card.style.setProperty("--my", y + "px");
+        if (fine && !reduced && card.classList.contains("bento-card")) {
+          const rx = ((y / rect.height) - 0.5) * -6;
+          const ry = ((x / rect.width) - 0.5) * 6;
+          card.style.transform = `perspective(900px) rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg) translateY(-3px)`;
+        }
+      });
+      document.addEventListener("mouseout", e => {
+        const card = e.target.closest(".bento-card");
+        if (card && !card.contains(e.relatedTarget)) card.style.transform = "";
+      });
     })();
 
     /* Faculty Access Gate (Base64-encoded SHA-256 digests) */
@@ -1642,9 +1859,10 @@
     function openFacultyModal() {
       document.getElementById("facErr").style.display = "none";
       document.getElementById("facultyModal").classList.add("open");
+      lenis.stop();
       setTimeout(() => document.getElementById("facUser").focus(), 20);
     }
-    function closeFacultyModal() { document.getElementById("facultyModal").classList.remove("open"); }
+    function closeFacultyModal() { document.getElementById("facultyModal").classList.remove("open"); lenis.start(); }
     document.getElementById("facultyBtn").addEventListener("click", () => {
       if (state.facultyUnlocked) {
         state.facultyUnlocked = false;
