@@ -911,6 +911,124 @@
       }
       .stagger-in { animation: none !important; }
     }
+
+    /* === Toggleable Obsidian Dark Mode === */
+    body, .bento-card, .explorer-wrap, .detail-card, .diagram-card, .step-box, .dl-row, .pill, .search-wrap input, .fig-item, .search-item, .lightbox-inner {
+      transition: background-color 0.28s ease, color 0.22s ease, border-color 0.25s ease;
+    }
+
+    .theme-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.42rem;
+      padding: 0.36rem 0.78rem;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(212, 168, 83, 0.35);
+      color: #F3D58D;
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+      backdrop-filter: blur(8px);
+      transition: background 0.2s ease, border-color 0.2s ease, transform 0.18s ease;
+    }
+    .theme-toggle:hover {
+      background: rgba(212, 168, 83, 0.18);
+      border-color: var(--gold);
+      transform: translateY(-1px);
+    }
+    .theme-toggle svg {
+      width: 15px;
+      height: 15px;
+      flex-shrink: 0;
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .theme-toggle:hover svg { transform: rotate(18deg); }
+    .theme-toggle .icon-sun { display: none; }
+    body[data-mode="dark"] .theme-toggle .icon-sun { display: block; }
+    body[data-mode="dark"] .theme-toggle .icon-moon { display: none; }
+    @media (max-width: 640px) {
+      .theme-toggle { padding: 0.38rem 0.55rem; min-height: 36px; }
+      .theme-toggle-label { display: none; }
+    }
+
+    body[data-mode="dark"] {
+      --ivory: #0B1120;
+      --ivory-card: #111827;
+      --text-dark: #F1F5F9;
+      --muted: #94A3B8;
+      --border: rgba(255, 255, 255, 0.11);
+      --accent: #10B981;
+      --accent-2: #059669;
+      --accent-soft: rgba(16, 185, 129, 0.16);
+      --accent-glow: rgba(16, 185, 129, 0.32);
+    }
+    body[data-mode="dark"][data-theme="sy"] {
+      --accent: #818CF8;
+      --accent-2: #6366F1;
+      --accent-soft: rgba(129, 140, 248, 0.16);
+      --accent-glow: rgba(129, 140, 248, 0.32);
+    }
+    body[data-mode="dark"][data-theme="ty"] {
+      --accent: #F59E0B;
+      --accent-2: #D97706;
+      --accent-soft: rgba(245, 158, 11, 0.16);
+      --accent-glow: rgba(245, 158, 11, 0.32);
+    }
+    body[data-mode="dark"] .explorer-wrap,
+    body[data-mode="dark"] .detail-card,
+    body[data-mode="dark"] .diagram-card {
+      background: #111827;
+      box-shadow: 0 18px 50px rgba(0, 0, 0, 0.42);
+    }
+    body[data-mode="dark"] .bento-card {
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+    }
+    body[data-mode="dark"] .step-box,
+    body[data-mode="dark"] .dl-row,
+    body[data-mode="dark"] .fig-item,
+    body[data-mode="dark"] .search-item,
+    body[data-mode="dark"] .crumb {
+      background: #0F172A;
+    }
+    body[data-mode="dark"] .pill {
+      background: #1E293B;
+      color: #E2E8F0;
+    }
+    body[data-mode="dark"] .pill.active {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #FFFFFF;
+    }
+    body[data-mode="dark"] .search-wrap input {
+      background: #0F172A;
+      color: #F1F5F9;
+    }
+    body[data-mode="dark"] .search-wrap input::placeholder {
+      color: #64748B;
+    }
+    body[data-mode="dark"] .search-wrap input:focus {
+      background: #1E293B;
+    }
+    body[data-mode="dark"] .dl-row.highlighted {
+      background: linear-gradient(90deg, var(--accent-soft), #111827);
+    }
+    body[data-mode="dark"] .fig-item img {
+      background: #FFFFFF;
+      padding: 4px;
+    }
+    body[data-mode="dark"] .lightbox-inner {
+      background: #111827;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+    }
+    body[data-mode="dark"] .lightbox-inner img {
+      background: #FFFFFF;
+      padding: 6px;
+    }
+    body[data-mode="dark"] .lightbox-close,
+    body[data-mode="dark"] .lb-btn {
+      background: #1E293B;
+      color: #F1F5F9;
+    }
   </style>
 </head>
 <body data-theme="fy">
@@ -923,6 +1041,11 @@
       <a onclick="scrollToSection('#overview')">Courses</a>
       <a onclick="scrollToSection('#explorer')">Study Explorer</a>
       <a onclick="scrollToSection('#diagramCard')">Diagrams</a>
+      <button class="theme-toggle" id="themeToggle" type="button" aria-label="Toggle dark mode" aria-pressed="false">
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+        <span class="theme-toggle-label" id="themeToggleLabel">Dark</span>
+      </button>
     </div>
     <div class="scroll-progress" id="scrollProgress"></div>
   </nav>
@@ -1362,6 +1485,35 @@
     /* === Razzle-Dazzle Interactive Engine === */
     const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const isFinePointer = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+
+    // 0. Toggleable Dark Mode (default light, persisted in localStorage)
+    (function initDarkMode() {
+      const STORAGE_KEY = "econ_portal_mode";
+      const btn = document.getElementById("themeToggle");
+      const label = document.getElementById("themeToggleLabel");
+
+      function applyMode(mode) {
+        const isDark = mode === "dark";
+        document.body.setAttribute("data-mode", isDark ? "dark" : "light");
+        if (btn) btn.setAttribute("aria-pressed", String(isDark));
+        if (label) label.textContent = isDark ? "Light" : "Dark";
+      }
+
+      let saved = "light";
+      try {
+        const stored = localStorage.getItem(STORAGE_KEY);
+        if (stored === "dark" || stored === "light") saved = stored;
+      } catch (_) {}
+      applyMode(saved);
+
+      if (btn) {
+        btn.addEventListener("click", () => {
+          const next = document.body.getAttribute("data-mode") === "dark" ? "light" : "dark";
+          applyMode(next);
+          try { localStorage.setItem(STORAGE_KEY, next); } catch (_) {}
+        });
+      }
+    })();
 
     // 1. Navbar Scroll Progress Bar
     (function initScrollProgress() {
