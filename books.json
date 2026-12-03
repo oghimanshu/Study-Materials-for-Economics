@@ -33,35 +33,36 @@
     ]
   },
   {
-    "id": "ignou-egyankosh-ba",
-    "title": "BA Economics Study Materials (eGyanKosh)",
-    "author": "Indira Gandhi National Open University (IGNOU)",
-    "edition": "Open Repository",
-    "year": 2024,
-    "publisher": "IGNOU eGyanKosh",
+    "id": "openstax-macro-3e",
+    "title": "Principles of Macroeconomics 3e",
+    "author": "Steven A. Greenlaw, David Shapiro, & Daniel MacDonald (OpenStax)",
+    "edition": "3rd ed.",
+    "year": 2022,
+    "publisher": "OpenStax, Rice University",
     "access": "Open Access",
-    "drive_url": "https://egyankosh.ac.in/handle/123456789/53610",
+    "drive_url": "https://openstax.org/details/books/principles-macroeconomics-3e",
     "mappings": [
-      { "className": "FYBCom", "semester": "Semester II", "module": "Module 1", "chapters": "Introductory Microeconomics: Demand & Elasticity" },
-      { "className": "SYBCom", "semester": "Semester III", "module": "Module 3", "chapters": "Macroeconomics: National Income & Circular Flow" },
-      { "className": "SYBCom", "semester": "Semester IV", "module": "Module 3", "chapters": "Public Economics: Market Failure & Public Goods" },
-      { "className": "TYBCom", "semester": "Semester VI", "module": "Module 3", "chapters": "International Trade Theory & Indian Trade History" }
+      { "className": "SYBCom", "semester": "Semester III", "module": "Module 3", "chapters": "Ch. 6 (The Macroeconomic Perspective & GDP)" },
+      { "className": "SYBCom", "semester": "Semester III", "module": "Module 4", "chapters": "Ch. 11-12 (Aggregate Demand & Keynesian Perspective)" },
+      { "className": "SYBCom", "semester": "Semester IV", "module": "Module 1", "chapters": "Ch. 14 (Money and Banking)" },
+      { "className": "SYBCom", "semester": "Semester IV", "module": "Module 2", "chapters": "Ch. 15 (Monetary Policy and Bank Regulation)" },
+      { "className": "SYBCom", "semester": "Semester IV", "module": "Module 4", "chapters": "Ch. 17 (Government Budgets and Fiscal Policy)" }
     ]
   },
   {
-    "id": "ignou-egyankosh-ma",
-    "title": "MA Economics (MEC) Study Materials (eGyanKosh)",
-    "author": "Indira Gandhi National Open University (IGNOU)",
-    "edition": "Open Repository",
+    "id": "mit-ocw-econ",
+    "title": "MIT OpenCourseWare: Economics & International Trade",
+    "author": "MIT Department of Economics",
+    "edition": "OpenCourseWare",
     "year": 2024,
-    "publisher": "IGNOU eGyanKosh",
+    "publisher": "Massachusetts Institute of Technology",
     "access": "Open Access",
-    "drive_url": "https://egyankosh.ac.in/handle/123456789/4416",
+    "drive_url": "https://ocw.mit.edu/search/?d=Economics",
     "mappings": [
-      { "className": "MA Business Economics", "semester": "Semester IV", "module": "Module 1", "chapters": "MEC-007: International Trade Theories & Terms of Trade" },
-      { "className": "MA Business Economics", "semester": "Semester IV", "module": "Module 2", "chapters": "MEC-007: Trade Policy, Tariffs & NTBs" },
-      { "className": "MA Business Economics", "semester": "Semester IV", "module": "Module 3", "chapters": "MEC-007: Economic Integration & Multilateral Institutions" },
-      { "className": "MA Business Economics", "semester": "Semester IV", "module": "Module 4", "chapters": "MEC-007: International Capital Flows & Financial Crises" }
+      { "className": "MA Business Economics", "semester": "Semester IV", "module": "Module 1", "chapters": "14.581 International Economics I: Trade Theories & Terms of Trade" },
+      { "className": "MA Business Economics", "semester": "Semester IV", "module": "Module 2", "chapters": "14.581 International Economics I: Tariffs, Quotas & Trade Policy" },
+      { "className": "MA Business Economics", "semester": "Semester IV", "module": "Module 3", "chapters": "14.581 / 14.582: Economic Integration & WTO" },
+      { "className": "MA Business Economics", "semester": "Semester IV", "module": "Module 4", "chapters": "14.582 International Economics II: Capital Flows & Financial Crises" }
     ]
   },
   {
