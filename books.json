@@ -1,0 +1,221 @@
+[
+  {
+    "id": "ahuja-be-2019",
+    "title": "Business Economics",
+    "author": "H. L. Ahuja",
+    "edition": "13th ed.",
+    "year": 2019,
+    "publisher": "S. Chand Publishing",
+    "access": "Textbook Reference",
+    "drive_url": "",
+    "mappings": [
+      { "className": "FYBCom", "semester": "Semester II", "module": "Module 1", "chapters": "Ch. 1-3, 5-10 (Scope, Demand, Elasticity, Forecasting)" },
+      { "className": "FYBCom", "semester": "Semester II", "module": "Module 2", "chapters": "Ch. 11-16 (Production, Isoquants, Cost, Break-Even)" },
+      { "className": "SYBCom", "semester": "Semester III", "module": "Module 1", "chapters": "Market Structures: Perfect Competition, Monopoly, Oligopoly" },
+      { "className": "SYBCom", "semester": "Semester III", "module": "Module 2", "chapters": "Price Discrimination, Dumping & Managerial Pricing" }
+    ]
+  },
+  {
+    "id": "mankiw-micro-2018",
+    "title": "Principles of Microeconomics",
+    "author": "N. Gregory Mankiw",
+    "edition": "8th ed.",
+    "year": 2018,
+    "publisher": "Cengage Learning",
+    "access": "Textbook Reference",
+    "drive_url": "",
+    "mappings": [
+      { "className": "FYBCom", "semester": "Semester II", "module": "Module 1", "chapters": "Ch. 1-2, 4-5 (Thinking Like an Economist, Supply, Demand, Elasticity)" },
+      { "className": "FYBCom", "semester": "Semester II", "module": "Module 2", "chapters": "Ch. 13 (Costs of Production)" },
+      { "className": "SYBCom", "semester": "Semester III", "module": "Module 1", "chapters": "Ch. 14-17 (Competitive Markets, Monopoly, Monopolistic Competition, Oligopoly)" }
+    ]
+  },
+  {
+    "id": "thomas-maurice-2020",
+    "title": "Managerial Economics: Foundations of Business Analysis and Strategy",
+    "author": "Christopher R. Thomas & S. Charles Maurice",
+    "edition": "13th ed.",
+    "year": 2020,
+    "publisher": "McGraw-Hill Education",
+    "access": "Textbook Reference",
+    "drive_url": "",
+    "mappings": [
+      { "className": "FYBCom", "semester": "Semester II", "module": "Module 1", "chapters": "Demand Estimation & Forecasting" },
+      { "className": "FYBCom", "semester": "Semester II", "module": "Module 2", "chapters": "Production, Cost & Break-Even Analysis" },
+      { "className": "SYBCom", "semester": "Semester III", "module": "Module 2", "chapters": "Pricing Practices & Capital Budgeting" }
+    ]
+  },
+  {
+    "id": "koutsoyiannis-1979",
+    "title": "Modern Microeconomics",
+    "author": "A. Koutsoyiannis",
+    "edition": "2nd ed.",
+    "year": 1979,
+    "publisher": "Macmillan",
+    "access": "Textbook Reference",
+    "drive_url": "",
+    "mappings": [
+      { "className": "SYBCom", "semester": "Semester III", "module": "Module 1", "chapters": "Ch. 5-10 (Perfect Competition, Monopoly, Monopolistic Competition, Oligopoly)" },
+      { "className": "SYBCom", "semester": "Semester III", "module": "Module 2", "chapters": "Ch. 11-12 (Price Discrimination & Markup Pricing)" }
+    ]
+  },
+  {
+    "id": "ahuja-macro-2020",
+    "title": "Macroeconomics: Theory and Policy",
+    "author": "H. L. Ahuja",
+    "edition": "20th ed.",
+    "year": 2020,
+    "publisher": "S. Chand Publishing",
+    "access": "Textbook Reference",
+    "drive_url": "",
+    "mappings": [
+      { "className": "SYBCom", "semester": "Semester III", "module": "Module 3", "chapters": "Circular Flow, National Income & Trade Cycles" },
+      { "className": "SYBCom", "semester": "Semester III", "module": "Module 4", "chapters": "Effective Demand, Consumption Function, MEC & Multiplier" },
+      { "className": "SYBCom", "semester": "Semester IV", "module": "Module 1", "chapters": "Money Supply, Velocity & Quantity Theory" },
+      { "className": "SYBCom", "semester": "Semester IV", "module": "Module 2", "chapters": "Inflation, Monetary Policy & Inflation Targeting" }
+    ]
+  },
+  {
+    "id": "mankiw-macro-2025",
+    "title": "Macroeconomics",
+    "author": "N. Gregory Mankiw",
+    "edition": "12th ed.",
+    "year": 2025,
+    "publisher": "Worth Publishers",
+    "access": "Textbook Reference",
+    "drive_url": "",
+    "mappings": [
+      { "className": "SYBCom", "semester": "Semester III", "module": "Module 3", "chapters": "National Income Accounting & Business Cycles" },
+      { "className": "SYBCom", "semester": "Semester III", "module": "Module 4", "chapters": "Aggregate Demand & Keynesian Cross" },
+      { "className": "SYBCom", "semester": "Semester IV", "module": "Module 1", "chapters": "Monetary System, Velocity & Inflation" },
+      { "className": "SYBCom", "semester": "Semester IV", "module": "Module 2", "chapters": "Stabilization Policy & Phillips Curve" }
+    ]
+  },
+  {
+    "id": "stiglitz-2015",
+    "title": "Economics of the Public Sector",
+    "author": "Joseph E. Stiglitz & Jay K. Rosengard",
+    "edition": "4th ed.",
+    "year": 2015,
+    "publisher": "W. W. Norton & Company",
+    "access": "Textbook Reference",
+    "drive_url": "",
+    "mappings": [
+      { "className": "SYBCom", "semester": "Semester IV", "module": "Module 3", "chapters": "Market Failure, Externalities & Public Goods" },
+      { "className": "SYBCom", "semester": "Semester IV", "module": "Module 4", "chapters": "Taxation, Public Expenditure & Fiscal Policy" }
+    ]
+  },
+  {
+    "id": "krugman-2023",
+    "title": "International Economics: Theory and Policy",
+    "author": "Paul R. Krugman, Maurice Obstfeld, & Marc J. Melitz",
+    "edition": "12th Global ed.",
+    "year": 2023,
+    "publisher": "Pearson Education Limited",
+    "access": "Textbook Reference",
+    "drive_url": "",
+    "mappings": [
+      { "className": "TYBCom", "semester": "Semester VI", "module": "Module 3", "chapters": "Ch. 3 (pp. 51-66), Ch. 5 (pp. 114-149), Ch. 8 (pp. 199-245)" },
+      { "className": "TYBCom", "semester": "Semester VI", "module": "Module 4", "chapters": "Ch. 9 (pp. 246-276), Ch. 10 (pp. 277-314)" },
+      { "className": "MA Business Economics", "semester": "Semester IV", "module": "Module 1", "chapters": "Ch. 6 (pp. 150-177), Ch. 8 (pp. 199-245)" },
+      { "className": "MA Business Economics", "semester": "Semester IV", "module": "Module 2", "chapters": "Ch. 9 (pp. 246-276), Ch. 10 (pp. 277-314)" },
+      { "className": "MA Business Economics", "semester": "Semester IV", "module": "Module 3", "chapters": "Ch. 10 (pp. 277-314), Ch. 22 (pp. 750-762)" },
+      { "className": "MA Business Economics", "semester": "Semester IV", "module": "Module 4", "chapters": "Ch. 20 (pp. 654-680), Ch. 21 (p. 716), Ch. 22 (pp. 750-762)" }
+    ]
+  },
+  {
+    "id": "salvatore-2013",
+    "title": "International Economics",
+    "author": "Dominick Salvatore",
+    "edition": "11th ed.",
+    "year": 2013,
+    "publisher": "John Wiley & Sons",
+    "access": "Textbook Reference",
+    "drive_url": "",
+    "mappings": [
+      { "className": "TYBCom", "semester": "Semester VI", "module": "Module 3", "chapters": "Ch. 2 (pp. 31-55), Ch. 3 (p. 63), Ch. 5 (pp. 114-135), Ch. 6 (pp. 167-173)" },
+      { "className": "TYBCom", "semester": "Semester VI", "module": "Module 4", "chapters": "Ch. 8-10 (Tariffs, NTBs, Economic Integration)" },
+      { "className": "MA Business Economics", "semester": "Semester IV", "module": "Module 1", "chapters": "Ch. 4 (pp. 89-104), Ch. 6 (pp. 167-173)" },
+      { "className": "MA Business Economics", "semester": "Semester IV", "module": "Module 2", "chapters": "Ch. 8-9 (Tariffs, Quotas, Dumping)" },
+      { "className": "MA Business Economics", "semester": "Semester IV", "module": "Module 3", "chapters": "Ch. 10 (Customs Unions & Integration)" },
+      { "className": "MA Business Economics", "semester": "Semester IV", "module": "Module 4", "chapters": "Ch. 12 (International Capital Movements & MNCs)" }
+    ]
+  },
+  {
+    "id": "carbaugh-2019",
+    "title": "International Economics",
+    "author": "Robert J. Carbaugh",
+    "edition": "17th ed.",
+    "year": 2019,
+    "publisher": "Cengage Learning",
+    "access": "Textbook Reference",
+    "drive_url": "",
+    "mappings": [
+      { "className": "MA Business Economics", "semester": "Semester IV", "module": "Module 3", "chapters": "Regional Trade Agreements & Multilateral Institutions" }
+    ]
+  },
+  {
+    "id": "openstax-econ-3e",
+    "title": "Principles of Economics 3e",
+    "author": "Steven A. Greenlaw, David Shapiro, & Daniel MacDonald (OpenStax)",
+    "edition": "3rd ed.",
+    "year": 2022,
+    "publisher": "OpenStax, Rice University",
+    "access": "Open Access",
+    "drive_url": "https://openstax.org/details/books/principles-economics-3e",
+    "mappings": [
+      { "className": "FYBCom", "semester": "Semester II", "module": "Module 1", "chapters": "Ch. 2, 3, 5 (Choice, Demand & Supply, Elasticity)" },
+      { "className": "FYBCom", "semester": "Semester II", "module": "Module 2", "chapters": "Ch. 7 (Production, Costs & Industry Structure)" },
+      { "className": "SYBCom", "semester": "Semester III", "module": "Module 1", "chapters": "Ch. 8-10 (Perfect Competition, Monopoly, Oligopoly)" },
+      { "className": "TYBCom", "semester": "Semester VI", "module": "Module 3", "chapters": "Ch. 33 (International Trade & Comparative Advantage)" },
+      { "className": "TYBCom", "semester": "Semester VI", "module": "Module 4", "chapters": "Ch. 34 (Globalization & Protectionism)" }
+    ]
+  },
+  {
+    "id": "rbi-annual-2024",
+    "title": "Annual Report 2023-24 & Handbook of Statistics on the Indian Economy",
+    "author": "Reserve Bank of India",
+    "edition": "Official Publication",
+    "year": 2024,
+    "publisher": "Reserve Bank of India",
+    "access": "Institutional Source",
+    "drive_url": "https://www.rbi.org.in/",
+    "mappings": [
+      { "className": "SYBCom", "semester": "Semester IV", "module": "Module 1", "chapters": "Monetary Aggregates (M0-M4) & Money Multiplier" },
+      { "className": "SYBCom", "semester": "Semester IV", "module": "Module 2", "chapters": "LAF Corridor, MPC & Flexible Inflation Targeting" },
+      { "className": "MA Business Economics", "semester": "Semester IV", "module": "Module 4", "chapters": "FDI, FPI, External Debt & Forex Reserves" }
+    ]
+  },
+  {
+    "id": "mof-survey-2024",
+    "title": "Economic Survey & Union Budget Documents",
+    "author": "Ministry of Finance, Government of India",
+    "edition": "Official Publication",
+    "year": 2024,
+    "publisher": "Department of Economic Affairs",
+    "access": "Institutional Source",
+    "drive_url": "https://www.indiabudget.gov.in/economicsurvey/",
+    "mappings": [
+      { "className": "SYBCom", "semester": "Semester III", "module": "Module 3", "chapters": "GDP, GVA & Macroeconomic Overview" },
+      { "className": "SYBCom", "semester": "Semester IV", "module": "Module 4", "chapters": "Union Budget, FRBM, GST & Fiscal Deficit" },
+      { "className": "TYBCom", "semester": "Semester VI", "module": "Module 3", "chapters": "India Services & Merchandise Trade" },
+      { "className": "TYBCom", "semester": "Semester VI", "module": "Module 4", "chapters": "External Sector, FTAs & Trade Policy" },
+      { "className": "MA Business Economics", "semester": "Semester IV", "module": "Module 2", "chapters": "Tariffs, PLI & Trade Policy" }
+    ]
+  },
+  {
+    "id": "wto-wtr-2023",
+    "title": "World Trade Report & Digital Trade for Development",
+    "author": "World Trade Organization",
+    "edition": "Official Publication",
+    "year": 2023,
+    "publisher": "World Trade Organization",
+    "access": "Institutional Source",
+    "drive_url": "https://www.wto.org/",
+    "mappings": [
+      { "className": "TYBCom", "semester": "Semester VI", "module": "Module 3", "chapters": "Digital Trade, GATS & Global Value Chains" },
+      { "className": "TYBCom", "semester": "Semester VI", "module": "Module 4", "chapters": "Multilateral Trading System & Re-globalization" },
+      { "className": "MA Business Economics", "semester": "Semester IV", "module": "Module 3", "chapters": "WTO Governance, RTAs & Dispute Settlement" }
+    ]
+  }
+]

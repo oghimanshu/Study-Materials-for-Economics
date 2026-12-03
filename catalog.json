@@ -92,7 +92,7 @@
             "title": "Unit 1.2 - Demand, Supply, Equilibrium, and Elasticity",
             "file": "Unit 1.2 - Demand, Supply, Equilibrium, and Elasticity - Study Material.docx",
             "url": "Materials/FYBCom - Semester II/Module 1 - Introduction to Business Economics and Analysis of Demand/Unit 1.2 - Demand, Supply, Equilibrium, and Elasticity - Study Material.docx",
-            "size_kb": 1187.1,
+            "size_kb": 1192.7,
             "headings": [
               "1. Module Overview and Learning Objectives",
               "1.1 Learning Objectives",
@@ -107,56 +107,73 @@
             ],
             "keywords": "fybcom semester ii business economics undergraduate nep-2020 student fybcom sem u24be2mi01 undergraduate nep-2020 student demand supply equilibrium elasticity overview learning objectives forms analytical core course code students builds thorough conceptual graphical algebraic mastery market structures comparative statics managerial elasticities linking them directly revenue concepts indian corporate case studies ahuja 2023 hirschey 2003 mehta 2000 specify individual functions explain law via substitution income effects analyze exceptions including giffen veblen goods contrast slope curves facing firm perfect competition monopoly monopolistic oligopoly sweezy kinked formulate solve linear price-control problems dwivedi 2021 compute price cross promotional percentage arc midpoint point geometric total outlay methods apply revenue-elasticity identity pricing decisions telecom fmcg markets salvatore rastogi 2020 analysis determinants meaning desire backed willingness pay ability given time ceteris paribus quantity demanded varies inversely own due diminishing marginal utility effect entry new buyers lower prices",
             "lecture_url": "Faculty/FYBCom - Semester II/Module 1 - Introduction to Business Economics and Analysis of Demand/Unit 1.2 - Demand, Supply, Equilibrium, and Elasticity - Lecture Notes.docx",
-            "lecture_size_kb": 1187.5,
+            "lecture_size_kb": 1196.3,
             "preview": {
-              "intuition": "Unit 1.2 forms the analytical core of Business Economics I (Course Code: U24BE2MI01) for FYBCom (Semester II) students. It builds a thorough conceptual, graphical, and algebraic mastery of demand, supply, market structures, equilibrium comparative statics, and the four managerial elasticities of demand, linking them directly to revenue concepts and Indian corporate case studies (Ahuja, 2019; Hirschey, 2003; Mehta, 2000).",
+              "intuition": "Unit 1.2 forms the analytical core of Business Economics I (Course Code: U24BE2MI01) for FYBCom (Semester II) students. It builds a complete bridge from individual consumer behaviour and producer supply decisions to market equilibrium, price elasticity, and corporate revenue strategy (Ahuja, 2019; Mankiw, 2018).",
               "concepts": [
                 {
-                  "term": "Perfect Competition",
-                  "def": "Horizontal straight line"
+                  "term": "​",
+                  "def": "Quantity demanded and quantity supplied"
                 },
                 {
-                  "term": "Monopoly",
-                  "def": "Steep downward-sloping"
+                  "term": "​",
+                  "def": "Price elasticity of demand"
                 },
                 {
-                  "term": "Monopolistic Competition",
-                  "def": "Flatter downward-sloping"
+                  "term": "​",
+                  "def": "Income elasticity of demand"
                 },
                 {
-                  "term": "Oligopoly (Sweezy)",
-                  "def": "Kinked at (flat above, steep below)"
+                  "term": "​",
+                  "def": "Cross-price elasticity of demand"
+                },
+                {
+                  "term": "​",
+                  "def": "Promotional (advertising) elasticity"
                 }
               ],
-              "formulas": [],
+              "formulas": [
+                {
+                  "eq": "Q_d=f(P_x,Y,P_r,T,E,N)",
+                  "note": "Here, P_x is the own price of good X, Y is consumer income, P_r represents prices of related goods (substitutes and complements), T denotes tastes and preferences, E captures futur"
+                },
+                {
+                  "eq": "200−4P=20+2P",
+                  "note": ""
+                },
+                {
+                  "eq": "180=6P⟹P^*=INR 30 per kg",
+                  "note": ""
+                }
+              ],
               "quiz": [
                 {
-                  "q": "A Giffen good violates the Law of Demand because:",
+                  "q": "A movement downward along a fixed demand curve is caused by:",
                   "options": [
-                    "High status",
-                    "Negative income effect dominates substitution effect",
-                    "Vertical supply",
-                    "Many substitutes"
+                    "A rise in consumer income",
+                    "A fall in the own price of the good",
+                    "A rise in the price of a substitute",
+                    "A favourable change in tastes"
                   ],
                   "answer": 1
                 },
                 {
-                  "q": "Under Perfect Competition, firm demand is:",
+                  "q": "If price falls by 10% and quantity demanded rises by 25%, Total Revenue will:",
                   "options": [
-                    "Vertical",
-                    "Horizontal (|E_p|=∞)",
-                    "Kinked",
-                    "Steep"
+                    "Decrease",
+                    "Increase",
+                    "Remain unchanged",
+                    "Become zero"
                   ],
                   "answer": 1
                 },
                 {
-                  "q": "If E_xy=−1.8, goods X and Y are:",
+                  "q": "Which market structure features a kinked demand curve and discontinuous marginal revenue?",
                   "options": [
-                    "Substitutes",
-                    "Complements",
-                    "Unrelated",
-                    "Inferior"
+                    "Perfect Competition",
+                    "Oligopoly",
+                    "Monopoly",
+                    "Monopolistic Competition"
                   ],
                   "answer": 1
                 }
@@ -259,43 +276,73 @@
         "figures": [
           {
             "title": "Figure 1.1 - Opportunity Cost PPF",
-            "url": "Materials/FYBCom - Semester II/Module 1 - Introduction to Business Economics and Analysis of Demand/Figures/Figure 1.1 - Opportunity Cost PPF.png"
+            "url": "Materials/FYBCom - Semester II/Module 1 - Introduction to Business Economics and Analysis of Demand/Figures/Figure 1.1 - Opportunity Cost PPF.png",
+            "unitTitle": "",
+            "caption": "Figure 1.1 - Opportunity Cost PPF",
+            "explain": ""
           },
           {
             "title": "Figure 1.10 - OLS Trend Projection",
-            "url": "Materials/FYBCom - Semester II/Module 1 - Introduction to Business Economics and Analysis of Demand/Figures/Figure 1.10 - OLS Trend Projection.png"
+            "url": "Materials/FYBCom - Semester II/Module 1 - Introduction to Business Economics and Analysis of Demand/Figures/Figure 1.10 - OLS Trend Projection.png",
+            "unitTitle": "Unit 1.3 - Demand Estimation and Forecasting",
+            "caption": "Figure 1.10: OLS Trend Projection (Adapted from Dwivedi (2021) and Ahuja (2019))",
+            "explain": "The plotted dots show historical annual sales, and the straight line is the fitted OLS trend (Q_t=a+bt), which minimizes the sum of squared vertical forecast errors ∑(Q_t−Q_t)^2."
           },
           {
             "title": "Figure 1.2 - Marginal Principle",
-            "url": "Materials/FYBCom - Semester II/Module 1 - Introduction to Business Economics and Analysis of Demand/Figures/Figure 1.2 - Marginal Principle.png"
+            "url": "Materials/FYBCom - Semester II/Module 1 - Introduction to Business Economics and Analysis of Demand/Figures/Figure 1.2 - Marginal Principle.png",
+            "unitTitle": "",
+            "caption": "Figure 1.2 - Marginal Principle",
+            "explain": ""
           },
           {
             "title": "Figure 1.3 - Movement vs Shift in Demand",
-            "url": "Materials/FYBCom - Semester II/Module 1 - Introduction to Business Economics and Analysis of Demand/Figures/Figure 1.3 - Movement vs Shift in Demand.png"
+            "url": "Materials/FYBCom - Semester II/Module 1 - Introduction to Business Economics and Analysis of Demand/Figures/Figure 1.3 - Movement vs Shift in Demand.png",
+            "unitTitle": "",
+            "caption": "Figure 1.3 - Movement vs Shift in Demand",
+            "explain": ""
           },
           {
             "title": "Figure 1.4 - Market Demand Curves",
-            "url": "Materials/FYBCom - Semester II/Module 1 - Introduction to Business Economics and Analysis of Demand/Figures/Figure 1.4 - Market Demand Curves.png"
+            "url": "Materials/FYBCom - Semester II/Module 1 - Introduction to Business Economics and Analysis of Demand/Figures/Figure 1.4 - Market Demand Curves.png",
+            "unitTitle": "",
+            "caption": "Figure 1.4 - Market Demand Curves",
+            "explain": ""
           },
           {
             "title": "Figure 1.5 - Supply Shift and Exception",
-            "url": "Materials/FYBCom - Semester II/Module 1 - Introduction to Business Economics and Analysis of Demand/Figures/Figure 1.5 - Supply Shift and Exception.png"
+            "url": "Materials/FYBCom - Semester II/Module 1 - Introduction to Business Economics and Analysis of Demand/Figures/Figure 1.5 - Supply Shift and Exception.png",
+            "unitTitle": "",
+            "caption": "Figure 1.5 - Supply Shift and Exception",
+            "explain": ""
           },
           {
             "title": "Figure 1.6 - Equilibrium and Shifts",
-            "url": "Materials/FYBCom - Semester II/Module 1 - Introduction to Business Economics and Analysis of Demand/Figures/Figure 1.6 - Equilibrium and Shifts.png"
+            "url": "Materials/FYBCom - Semester II/Module 1 - Introduction to Business Economics and Analysis of Demand/Figures/Figure 1.6 - Equilibrium and Shifts.png",
+            "unitTitle": "",
+            "caption": "Figure 1.6 - Equilibrium and Shifts",
+            "explain": ""
           },
           {
             "title": "Figure 1.7 - Five Degrees of Price Elasticity",
-            "url": "Materials/FYBCom - Semester II/Module 1 - Introduction to Business Economics and Analysis of Demand/Figures/Figure 1.7 - Five Degrees of Price Elasticity.png"
+            "url": "Materials/FYBCom - Semester II/Module 1 - Introduction to Business Economics and Analysis of Demand/Figures/Figure 1.7 - Five Degrees of Price Elasticity.png",
+            "unitTitle": "",
+            "caption": "Figure 1.7 - Five Degrees of Price Elasticity",
+            "explain": ""
           },
           {
             "title": "Figure 1.8 - Elasticity and Total Revenue",
-            "url": "Materials/FYBCom - Semester II/Module 1 - Introduction to Business Economics and Analysis of Demand/Figures/Figure 1.8 - Elasticity and Total Revenue.png"
+            "url": "Materials/FYBCom - Semester II/Module 1 - Introduction to Business Economics and Analysis of Demand/Figures/Figure 1.8 - Elasticity and Total Revenue.png",
+            "unitTitle": "",
+            "caption": "Figure 1.8 - Elasticity and Total Revenue",
+            "explain": ""
           },
           {
             "title": "Figure 1.9 - Moving Average Smoothing",
-            "url": "Materials/FYBCom - Semester II/Module 1 - Introduction to Business Economics and Analysis of Demand/Figures/Figure 1.9 - Moving Average Smoothing.png"
+            "url": "Materials/FYBCom - Semester II/Module 1 - Introduction to Business Economics and Analysis of Demand/Figures/Figure 1.9 - Moving Average Smoothing.png",
+            "unitTitle": "Unit 1.3 - Demand Estimation and Forecasting",
+            "caption": "Figure 1.9: Moving Average Smoothing (Adapted from Hirschey (2003) and Salvatore & Rastogi (2020))",
+            "explain": "The jagged line shows actual quarterly/monthly sales (Q_t), which swing sharply due to random noise and seasonal spikes."
           }
         ]
       },
@@ -582,35 +629,59 @@
         "figures": [
           {
             "title": "Figure 2.1 - Law of Variable Proportions",
-            "url": "Materials/FYBCom - Semester II/Module 2 - Analysis of Cost and Production Decisions/Figures/Figure 2.1 - Law of Variable Proportions.png"
+            "url": "Materials/FYBCom - Semester II/Module 2 - Analysis of Cost and Production Decisions/Figures/Figure 2.1 - Law of Variable Proportions.png",
+            "unitTitle": "",
+            "caption": "Figure 2.1 - Law of Variable Proportions",
+            "explain": ""
           },
           {
             "title": "Figure 2.2 - Isoquants and Ridge Lines",
-            "url": "Materials/FYBCom - Semester II/Module 2 - Analysis of Cost and Production Decisions/Figures/Figure 2.2 - Isoquants and Ridge Lines.png"
+            "url": "Materials/FYBCom - Semester II/Module 2 - Analysis of Cost and Production Decisions/Figures/Figure 2.2 - Isoquants and Ridge Lines.png",
+            "unitTitle": "",
+            "caption": "Figure 2.2 - Isoquants and Ridge Lines",
+            "explain": ""
           },
           {
             "title": "Figure 2.3 - Least-Cost Combination and Expansion Path",
-            "url": "Materials/FYBCom - Semester II/Module 2 - Analysis of Cost and Production Decisions/Figures/Figure 2.3 - Least-Cost Combination and Expansion Path.png"
+            "url": "Materials/FYBCom - Semester II/Module 2 - Analysis of Cost and Production Decisions/Figures/Figure 2.3 - Least-Cost Combination and Expansion Path.png",
+            "unitTitle": "",
+            "caption": "Figure 2.3 - Least-Cost Combination and Expansion Path",
+            "explain": ""
           },
           {
             "title": "Figure 2.4 - Short-Run Total Costs",
-            "url": "Materials/FYBCom - Semester II/Module 2 - Analysis of Cost and Production Decisions/Figures/Figure 2.4 - Short-Run Total Costs.png"
+            "url": "Materials/FYBCom - Semester II/Module 2 - Analysis of Cost and Production Decisions/Figures/Figure 2.4 - Short-Run Total Costs.png",
+            "unitTitle": "",
+            "caption": "Figure 2.4 - Short-Run Total Costs",
+            "explain": ""
           },
           {
             "title": "Figure 2.5 - Short-Run Unit Costs",
-            "url": "Materials/FYBCom - Semester II/Module 2 - Analysis of Cost and Production Decisions/Figures/Figure 2.5 - Short-Run Unit Costs.png"
+            "url": "Materials/FYBCom - Semester II/Module 2 - Analysis of Cost and Production Decisions/Figures/Figure 2.5 - Short-Run Unit Costs.png",
+            "unitTitle": "",
+            "caption": "Figure 2.5 - Short-Run Unit Costs",
+            "explain": ""
           },
           {
             "title": "Figure 2.6 - Long-Run Envelope LAC",
-            "url": "Materials/FYBCom - Semester II/Module 2 - Analysis of Cost and Production Decisions/Figures/Figure 2.6 - Long-Run Envelope LAC.png"
+            "url": "Materials/FYBCom - Semester II/Module 2 - Analysis of Cost and Production Decisions/Figures/Figure 2.6 - Long-Run Envelope LAC.png",
+            "unitTitle": "",
+            "caption": "Figure 2.6 - Long-Run Envelope LAC",
+            "explain": ""
           },
           {
             "title": "Figure 2.7 - Learning Curve",
-            "url": "Materials/FYBCom - Semester II/Module 2 - Analysis of Cost and Production Decisions/Figures/Figure 2.7 - Learning Curve.png"
+            "url": "Materials/FYBCom - Semester II/Module 2 - Analysis of Cost and Production Decisions/Figures/Figure 2.7 - Learning Curve.png",
+            "unitTitle": "",
+            "caption": "Figure 2.7 - Learning Curve",
+            "explain": ""
           },
           {
             "title": "Figure 2.8 - Break-Even Chart",
-            "url": "Materials/FYBCom - Semester II/Module 2 - Analysis of Cost and Production Decisions/Figures/Figure 2.8 - Break-Even Chart.png"
+            "url": "Materials/FYBCom - Semester II/Module 2 - Analysis of Cost and Production Decisions/Figures/Figure 2.8 - Break-Even Chart.png",
+            "unitTitle": "",
+            "caption": "Figure 2.8 - Break-Even Chart",
+            "explain": ""
           }
         ]
       }
@@ -793,7 +864,7 @@
             "title": "Unit 1.3 - Monopolistic Competition and Selling Costs",
             "file": "Unit 1.3 - Monopolistic Competition and Selling Costs - Study Material.docx",
             "url": "Materials/SYBCom - Semester III/Module 1 - Market Structures and Pricing Decisions/Unit 1.3 - Monopolistic Competition and Selling Costs - Study Material.docx",
-            "size_kb": 333.4,
+            "size_kb": 336.5,
             "headings": [
               "Module Overview and Learning Objectives",
               "Learning Objectives",
@@ -808,7 +879,7 @@
             ],
             "keywords": "sybcom semester iii business economics undergraduate nep-2020 student sybcom iii undergraduate nep-2020 bcom student monopolistic competition selling costs overview learning objectives most real-world consumer industries sit extremes perfect monopoly develops pioneered edward chamberlin 1933 joan robinson analyzes short-run equilibrium long-run tangency excess capacity economic role advertisements define explain its core features especially product differentiation group analyze monopolistically competitive firm profit loss conditions derive falling slope arises distinguish production evaluate informative versus persuasive roles advertising key terms notation meaning combines elements holds downward-sloping demand curve unique brand many rivals close substitutes free entry ahuja 2023 salvatore rastogi 2020 large number sellers small share market assumes actions will provoke retaliation products imperfect differentiated through physical quality design trademark after-sales service store ambience consequently faces yet relatively elastic exit new firms enter variant incumbents earn supernormal profits losses persist non-price prefer",
             "lecture_url": "Faculty/SYBCom - Semester III/Module 1 - Market Structures and Pricing Decisions/Unit 1.3 - Monopolistic Competition and Selling Costs - Lecture Notes.docx",
-            "lecture_size_kb": 333.9,
+            "lecture_size_kb": 339.0,
             "preview": {
               "intuition": "Most real-world consumer industries sit between the extremes of Perfect Competition and Monopoly. This unit develops Monopolistic Competition, pioneered by Edward H. Chamberlin and Joan Robinson (as cited in Koutsoyiannis, 1979; Ahuja, 2019). It analyzes short-run equilibrium, Chamberlin’s long-run tangency equilibrium and excess capacity, and the economic role of selling costs and advertisements.",
               "concepts": [
@@ -833,7 +904,12 @@
                   "def": "Output gap between minimum- scale and actual long-run output"
                 }
               ],
-              "formulas": [],
+              "formulas": [
+                {
+                  "eq": "MR=LMC and P=AR=LAC",
+                  "note": ""
+                }
+              ],
               "quiz": [
                 {
                   "q": "Who pioneered the theory of Monopolistic Competition?",
@@ -951,19 +1027,31 @@
         "figures": [
           {
             "title": "Figure 1.1 - Perfect Competition Short Run and Long Run Equilibrium",
-            "url": "Materials/SYBCom - Semester III/Module 1 - Market Structures and Pricing Decisions/Figures/Figure 1.1 - Perfect Competition Short Run and Long Run Equilibrium.png"
+            "url": "Materials/SYBCom - Semester III/Module 1 - Market Structures and Pricing Decisions/Figures/Figure 1.1 - Perfect Competition Short Run and Long Run Equilibrium.png",
+            "unitTitle": "Unit 1.1 - Market Structures and Perfect Competition",
+            "caption": "Figure 1.1: Short-Run and Long-Run Equilibrium Under Perfect Competition (Adapted from Ahuja, 2019; Mankiw, 2018)",
+            "explain": "In the short run, plant capacity is fixed and new firms cannot enter. The industry demand and supply curves intersect to fix the market price P. Facing this P, a firm can encounter four outcomes (Ahuja, 2019; Dwivedi, 2021):"
           },
           {
             "title": "Figure 1.2 - Monopoly Equilibrium and Deadweight Loss",
-            "url": "Materials/SYBCom - Semester III/Module 1 - Market Structures and Pricing Decisions/Figures/Figure 1.2 - Monopoly Equilibrium and Deadweight Loss.png"
+            "url": "Materials/SYBCom - Semester III/Module 1 - Market Structures and Pricing Decisions/Figures/Figure 1.2 - Monopoly Equilibrium and Deadweight Loss.png",
+            "unitTitle": "Unit 1.2 - Monopoly and Comparison with Perfect Competition",
+            "caption": "Figure 1.2: Monopoly Equilibrium and Deadweight Loss (Adapted from Ahuja, 2019; Mankiw, 2018)",
+            "explain": "As shown in Figure 1.2, the monopolist maximizes profit where MC=MR and MC cuts MR from below (Ahuja, 2019; Hirschey, 2003):"
           },
           {
             "title": "Figure 1.3 - Monopolistic Competition Equilibrium and Selling Costs",
-            "url": "Materials/SYBCom - Semester III/Module 1 - Market Structures and Pricing Decisions/Figures/Figure 1.3 - Monopolistic Competition Equilibrium and Selling Costs.png"
+            "url": "Materials/SYBCom - Semester III/Module 1 - Market Structures and Pricing Decisions/Figures/Figure 1.3 - Monopolistic Competition Equilibrium and Selling Costs.png",
+            "unitTitle": "Unit 1.3 - Monopolistic Competition and Selling Costs",
+            "caption": "Figure 1.3: Monopolistic Competition Equilibrium and Selling Costs (Adapted from Koutsoyiannis, 1979; Ahuja, 2019)",
+            "explain": "In the short run, plant size and the number of rival brands in the group are fixed. Each firm maximizes profit where SMC=MR and SMC cuts MR from below (Ahuja, 2019; Dwivedi, 2021)."
           },
           {
             "title": "Figure 1.4 - Oligopoly Cartel and Kinked Demand Curve",
-            "url": "Materials/SYBCom - Semester III/Module 1 - Market Structures and Pricing Decisions/Figures/Figure 1.4 - Oligopoly Cartel and Kinked Demand Curve.png"
+            "url": "Materials/SYBCom - Semester III/Module 1 - Market Structures and Pricing Decisions/Figures/Figure 1.4 - Oligopoly Cartel and Kinked Demand Curve.png",
+            "unitTitle": "Unit 1.4 - Oligopoly Cartels and Kinked Demand Curve",
+            "caption": "Figure 1.4: Collusive Cartel and Sweezy Kinked Demand Curve (Adapted from Koutsoyiannis, 1979; Salvatore & Rastogi, 2020)",
+            "explain": "To eliminate uncertainty and avoid ruinous price wars, oligopolists may form a Cartel, an explicit agreement to coordinate prices, divide territories, or assign production quotas (Koutsoyiannis, 1979; Salvatore & Rastogi, 2020)."
           }
         ]
       },
@@ -989,7 +1077,7 @@
             ],
             "keywords": "sybcom semester iii business economics undergraduate nep-2020 student sybcom iii undergraduate nep-2020 bcom student price leadership discrimination dumping overview learning objectives opens pricing practices capital budgeting examines firms market power coordinate prices informally via oligopoly monopolists segment buyers through pigou degrees conditions equilibrium domestic monopolies extend across national borders define distinguish among dominant-firm low-cost firm barometric state necessary its profitability classify first- second- third-degree derive solve price-discriminating monopolist proving less elastic pays higher explain international markets sporadic predatory persistent evaluate indian anti-dumping policy key terms notation because explicit cartels illegal antitrust laws prone cheating oligopolistic often rely informal tacit convention recognized leader announces revisions rival follow suit mehta 2000 ahuja 2023 discussion types meaning occurs sells identical nearly units product different correspond differences marginal cost salvatore rastogi 2020 khan academy must face downward-sloping demand curve impossible perfect competition",
             "lecture_url": "Faculty/SYBCom - Semester III/Module 2 - Pricing Practices and Capital Budgeting/Unit 2.1 - Price Leadership, Price Discrimination, and Dumping - Lecture Notes.docx",
-            "lecture_size_kb": 442.4,
+            "lecture_size_kb": 442.5,
             "preview": {
               "intuition": "This unit opens Module II: Pricing Practices and Capital Budgeting. It examines how firms with market power coordinate prices informally via Price Leadership under Oligopoly, how monopolists segment buyers through Price Discrimination (Pigou’s three degrees, conditions, and equilibrium), and how domestic monopolies extend price discrimination across national borders through Dumping.",
               "concepts": [
@@ -1062,7 +1150,7 @@
             "title": "Unit 2.2 - Managerial Pricing Practices",
             "file": "Unit 2.2 - Managerial Pricing Practices - Study Material.docx",
             "url": "Materials/SYBCom - Semester III/Module 2 - Pricing Practices and Capital Budgeting/Unit 2.2 - Managerial Pricing Practices - Study Material.docx",
-            "size_kb": 201.2,
+            "size_kb": 203.3,
             "headings": [
               "Module Overview and Learning Objectives",
               "Learning Objectives",
@@ -1077,7 +1165,7 @@
             ],
             "keywords": "sybcom semester iii business economics undergraduate nep-2020 student sybcom iii undergraduate nep-2020 bcom student managerial pricing practices overview learning objectives while theoretical emphasizes equating real-world managers operate thousands skus shared overheads decentralized divisions examines practical marginal cost cost-plus full-cost multiple-product transfer contrast compute markup prices accurately evaluate accepting special order below average total increases firm profit explain interrelated-demand products substitutes complements joint fixed proportions determine optimal external market exists versus international arm s-length tax rules key terms notation figure surveyed hall hitch 1939 most widespread corporate rule mehta 2000 dwivedi 2021 calculate variable allocate standard capacity rate typically add target merits simple low-cost administer across large product catalogs ensures full recovery normal output fosters price stability perceived fairness limitations ignores demand elasticity competitor uses historical rather opportunity replacement costs involves circular reasoning because depends sales volume linked directly",
             "lecture_url": "Faculty/SYBCom - Semester III/Module 2 - Pricing Practices and Capital Budgeting/Unit 2.2 - Managerial Pricing Practices - Lecture Notes.docx",
-            "lecture_size_kb": 201.5,
+            "lecture_size_kb": 205.7,
             "preview": {
               "intuition": "While theoretical economics emphasizes equating MR=MC, real-world managers operate with thousands of SKUs, shared overheads, and decentralized divisions. This unit examines four practical Pricing Practices from Module II: Marginal Cost Pricing, Cost-Plus (Full-Cost) Pricing, Multiple-Product Pricing, and Transfer Pricing.",
               "concepts": [
@@ -1161,7 +1249,7 @@
             ],
             "keywords": "sybcom semester iii business economics undergraduate nep-2020 student sybcom iii undergraduate nep-2020 bcom student capital budgeting investment appraisal overview learning objectives concludes introducing long-term framework corporate managers evaluate irreversible expenditures machinery new plants infrastructure covers meaning importance sequential steps followed syllabus techniques payback period net present value npv internal rate return irr complete worked numerical sums case studies define explain its strategic outline process compute interpret uniform uneven cash-flow streams identifying merits limitations calculate discounting factors apply accept reject rule respects time money via linear interpolation compare profiles resolve conflicts mutually exclusive projects key terms notation formal decision-making evaluating ranking selecting proposals whose benefits accrue several years mehta 2000 hirschey 2003 discussion reasons critical substantial commitment often require crores rupees upfront financing irreversibility specialized plant cannot liquidated easily without steep losses impact cost structure fixed asset choices lock",
             "lecture_url": "Faculty/SYBCom - Semester III/Module 2 - Pricing Practices and Capital Budgeting/Unit 2.3 - Capital Budgeting and Investment Appraisal - Lecture Notes.docx",
-            "lecture_size_kb": 185.1,
+            "lecture_size_kb": 185.2,
             "preview": {
               "intuition": "This unit concludes Module II by introducing Capital Budgeting, the long-term investment appraisal framework used by corporate managers to evaluate irreversible capital expenditures in machinery, new plants, R&D, and infrastructure.",
               "concepts": [
@@ -1230,19 +1318,31 @@
         "figures": [
           {
             "title": "Figure 2.1 - Third-Degree Price Discrimination Equilibrium",
-            "url": "Materials/SYBCom - Semester III/Module 2 - Pricing Practices and Capital Budgeting/Figures/Figure 2.1 - Third-Degree Price Discrimination Equilibrium.png"
+            "url": "Materials/SYBCom - Semester III/Module 2 - Pricing Practices and Capital Budgeting/Figures/Figure 2.1 - Third-Degree Price Discrimination Equilibrium.png",
+            "unitTitle": "Unit 2.1 - Price Leadership, Price Discrimination, and Dumping",
+            "caption": "Figure 2.1: Third-Degree Price Discrimination Equilibrium (Adapted from Ahuja, 2019; Salvatore & Rastogi, 2020)",
+            "explain": "Equilibrium of a Price-Discriminating Monopolist"
           },
           {
             "title": "Figure 2.2 - Dumping in International Markets",
-            "url": "Materials/SYBCom - Semester III/Module 2 - Pricing Practices and Capital Budgeting/Figures/Figure 2.2 - Dumping in International Markets.png"
+            "url": "Materials/SYBCom - Semester III/Module 2 - Pricing Practices and Capital Budgeting/Figures/Figure 2.2 - Dumping in International Markets.png",
+            "unitTitle": "Unit 2.1 - Price Leadership, Price Discrimination, and Dumping",
+            "caption": "Figure 2.2: Dumping in International Markets (Adapted from Ahuja, 2019; Salvatore & Rastogi, 2020)",
+            "explain": "As shown in Figure 2.2, the domestic monopolist faces downward-sloping home demand AR_h and horizontal world price P_w=MR_w."
           },
           {
             "title": "Figure 2.3 - Cost-Plus vs Marginal Cost Pricing",
-            "url": "Materials/SYBCom - Semester III/Module 2 - Pricing Practices and Capital Budgeting/Figures/Figure 2.3 - Cost-Plus vs Marginal Cost Pricing.png"
+            "url": "Materials/SYBCom - Semester III/Module 2 - Pricing Practices and Capital Budgeting/Figures/Figure 2.3 - Cost-Plus vs Marginal Cost Pricing.png",
+            "unitTitle": "Unit 2.2 - Managerial Pricing Practices",
+            "caption": "Figure 2.3: Marginal Cost Pricing vs. Cost-Plus Markup Pricing (Adapted from Dwivedi, 2021; Hirschey, 2003)",
+            "explain": "Originally documented by Hall and Hitch (as cited in Dwivedi, 2021; Mehta, 2000), Cost-Plus Pricing is the most widespread corporate pricing rule."
           },
           {
             "title": "Figure 2.4 - NPV Profile and IRR Comparison",
-            "url": "Materials/SYBCom - Semester III/Module 2 - Pricing Practices and Capital Budgeting/Figures/Figure 2.4 - NPV Profile and IRR Comparison.png"
+            "url": "Materials/SYBCom - Semester III/Module 2 - Pricing Practices and Capital Budgeting/Figures/Figure 2.4 - NPV Profile and IRR Comparison.png",
+            "unitTitle": "Unit 2.3 - Capital Budgeting and Investment Appraisal",
+            "caption": "Figure 2.4: NPV Profile and IRR Comparison (Adapted from Brealey, Myers, & Allen, 2020; Damodaran, 2014)",
+            "explain": "As shown in Figure 2.4, Project B has a higher IRR (≈19.8%) than Project A (≈16.6%), and at r=10% Project B also yields a higher NPV."
           }
         ]
       },
@@ -1253,7 +1353,7 @@
             "title": "Unit 3.1 - Macroeconomics and Circular Flow of Income",
             "file": "Unit 3.1 - Macroeconomics and Circular Flow of Income - Study Material.docx",
             "url": "Materials/SYBCom - Semester III/Module 3 - Introduction to Macroeconomics/Unit 3.1 - Macroeconomics and Circular Flow of Income - Study Material.docx",
-            "size_kb": 175.8,
+            "size_kb": 177.6,
             "headings": [
               "Module Overview and Learning Objectives",
               "Learning Objectives",
@@ -1268,7 +1368,7 @@
             ],
             "keywords": "sybcom semester iii business economics undergraduate nep-2020 student sybcom iii undergraduate nep-2020 bcom student macroeconomics circular flow income overview learning objectives opens introduction while modules focused individual firms industries project appraisal microeconomics shift aggregate economy defines outlines its scope importance limitations including fallacy composition develops expenditure across two-sector three-sector closed four-sector open models define contrast explain concrete macroeconomic examples paradox thrift economy-wide wage cuts trace real flows money distinguish leakages injections apply equilibrium identity key terms notation meaning greek makros large analyzes performance structure behaviour entire single system dornbusch 2004 mankiw 2002 discussion rather examining price rice firm output studies general level employment monetary policy external trade balances formulation fiscal enables government india reserve bank rbi calibrate tax rates public capex repo rate combat recession inflation corporate strategic planning businesses rely forecasts gdp growth credit costs exchange before",
             "lecture_url": "Faculty/SYBCom - Semester III/Module 3 - Introduction to Macroeconomics/Unit 3.1 - Macroeconomics and Circular Flow of Income - Lecture Notes.docx",
-            "lecture_size_kb": 176.4,
+            "lecture_size_kb": 180.2,
             "preview": {
               "intuition": "This unit opens Module III: Introduction to Macroeconomics. While Modules I and II focused on individual firms, industries, and project appraisal (microeconomics), Modules III and IV shift to the aggregate economy.",
               "concepts": [
@@ -1332,7 +1432,7 @@
             "title": "Unit 3.2 - National Income Accounting and Green GNP",
             "file": "Unit 3.2 - National Income Accounting and Green GNP - Study Material.docx",
             "url": "Materials/SYBCom - Semester III/Module 3 - Introduction to Macroeconomics/Unit 3.2 - National Income Accounting and Green GNP - Study Material.docx",
-            "size_kb": 124.5,
+            "size_kb": 126.4,
             "headings": [
               "Module Overview and Learning Objectives",
               "Learning Objectives",
@@ -1347,7 +1447,7 @@
             ],
             "keywords": "sybcom semester iii business economics undergraduate nep-2020 student sybcom iii undergraduate nep-2020 bcom student national income accounting green gnp overview learning objectives examines quantitative backbone macroeconomics explains meaning importance core identities gdp nnp market price factor cost contrasts conventional aggregates critically evaluates relationship economic welfare define explain its policy sectoral planning international comparisons convert accurately among nfia depreciation net indirect taxes equivalent measurement methods value-added expenditure double counting avoided showing environmental depletion pollution must deducted output evaluate higher does automatically imply key terms notation concepts money value final goods services produced country normal residents during financial year april march india counted without duplication dwivedi 2001 vaish 2010 discussion product method sums gross added across primary secondary tertiary sectors avoid payments earned compensation employees operating surplus rent interest profit mixed self-employed spending bridge equations measures real growth per-capita tracks",
             "lecture_url": "Faculty/SYBCom - Semester III/Module 3 - Introduction to Macroeconomics/Unit 3.2 - National Income Accounting and Green GNP - Lecture Notes.docx",
-            "lecture_size_kb": 125.1,
+            "lecture_size_kb": 128.6,
             "preview": {
               "intuition": "This unit examines National Income Accounting, the quantitative backbone of macroeconomics. It explains the meaning, importance, and core identities of GDP, GNP, and NNP (at Market Price and Factor Cost), contrasts conventional aggregates with Green GNP and Green NNP, and critically evaluates the relationship between National Income and Economic Welfare.",
               "concepts": [
@@ -1420,7 +1520,7 @@
             "title": "Unit 3.3 - Trade Cycles Features and Phases",
             "file": "Unit 3.3 - Trade Cycles Features and Phases - Study Material.docx",
             "url": "Materials/SYBCom - Semester III/Module 3 - Introduction to Macroeconomics/Unit 3.3 - Trade Cycles Features and Phases - Study Material.docx",
-            "size_kb": 176.9,
+            "size_kb": 179.6,
             "headings": [
               "Module Overview and Learning Objectives",
               "Learning Objectives",
@@ -1435,7 +1535,7 @@
             ],
             "keywords": "sybcom semester iii business economics undergraduate nep-2020 student sybcom iii undergraduate nep-2020 bcom student trade cycles features phases overview learning objectives concludes examining recurrent economy-wide fluctuations real gdp employment industrial production prices around long-term growth trend understanding equips managers policymakers anticipate recessions manage inventory credit risks design counter-cyclical stabilization policies define cycle explain its defining empirical characteristics trace analyze expansion peak boom recession trough depression recovery diagram distinguish among procyclical countercyclical leading coincident lagging indicators evaluate real-world indian episodes 2008 global financial crisis 2020 covid-19 shock policy responses key terms notation meaning wesley clair mitchell defined found aggregate economic activity nations organize work mainly enterprises while keynes emphasized alternating periods rising low unemployment falling high jhingan 2003 ahuja 2004 discussion core wave-like strictly periodic repeat every years though exact duration severity vary episode synchronicity across sectors booms spread",
             "lecture_url": "Faculty/SYBCom - Semester III/Module 3 - Introduction to Macroeconomics/Unit 3.3 - Trade Cycles Features and Phases - Lecture Notes.docx",
-            "lecture_size_kb": 177.5,
+            "lecture_size_kb": 181.9,
             "preview": {
               "intuition": "This unit concludes Module III by examining Trade Cycles (Business Cycles): recurrent, economy-wide fluctuations in real GDP, employment, industrial production, and prices around a long-term growth trend. Understanding trade cycles equips business managers and policymakers to anticipate recessions, manage inventory and credit risks, and design counter-cyclical stabilization policies.",
               "concepts": [
@@ -1499,15 +1599,24 @@
         "figures": [
           {
             "title": "Figure 3.1 - Circular Flow of Income (Closed and Open Economy)",
-            "url": "Materials/SYBCom - Semester III/Module 3 - Introduction to Macroeconomics/Figures/Figure 3.1 - Circular Flow of Income (Closed and Open Economy).png"
+            "url": "Materials/SYBCom - Semester III/Module 3 - Introduction to Macroeconomics/Figures/Figure 3.1 - Circular Flow of Income (Closed and Open Economy).png",
+            "unitTitle": "Unit 3.1 - Macroeconomics and Circular Flow of Income",
+            "caption": "Figure 3.1: Circular Flow of Income (Closed and Open Economy) (Adapted from Ahuja, 2020; Mankiw, 2025)",
+            "explain": "How Leakages and Injections Work in the Indian Economy"
           },
           {
             "title": "Figure 3.2 - Conventional vs Green NNP Adjustment",
-            "url": "Materials/SYBCom - Semester III/Module 3 - Introduction to Macroeconomics/Figures/Figure 3.2 - Conventional vs Green NNP Adjustment.png"
+            "url": "Materials/SYBCom - Semester III/Module 3 - Introduction to Macroeconomics/Figures/Figure 3.2 - Conventional vs Green NNP Adjustment.png",
+            "unitTitle": "Unit 3.2 - National Income Accounting and Green GNP",
+            "caption": "Figure 3.2: Conventional vs. Green NNP Adjustment (Adapted from Ahuja, 2020; Ministry of Statistics and Programme Implementation, 2024)",
+            "explain": "To measure sustainable income, environmental economists (Nordhaus, Tobin, Repetto) developed Green GNP and Green NNP (Figure 3.2) (Ahuja, 2020; Samuelson & Nordhaus, 2002):"
           },
           {
             "title": "Figure 3.3 - Phases of a Trade Cycle",
-            "url": "Materials/SYBCom - Semester III/Module 3 - Introduction to Macroeconomics/Figures/Figure 3.3 - Phases of a Trade Cycle.png"
+            "url": "Materials/SYBCom - Semester III/Module 3 - Introduction to Macroeconomics/Figures/Figure 3.3 - Phases of a Trade Cycle.png",
+            "unitTitle": "Unit 3.3 - Trade Cycles Features and Phases",
+            "caption": "Figure 3.3: Phases of a Trade Cycle (Adapted from Ahuja, 2020; Samuelson & Nordhaus, 2002)",
+            "explain": "As illustrated in Figure 3.3, a trade cycle oscillates around an upward-sloping secular growth trend through five distinct stages (Dornbusch et al., 2004; Samuelson & Nordhaus, 2002):"
           }
         ]
       },
@@ -1518,7 +1627,7 @@
             "title": "Unit 4.1 - Principle of Effective Demand",
             "file": "Unit 4.1 - Principle of Effective Demand - Study Material.docx",
             "url": "Materials/SYBCom - Semester III/Module 4 - Basic Concepts of Keynesian Economics/Unit 4.1 - Principle of Effective Demand - Study Material.docx",
-            "size_kb": 186.0,
+            "size_kb": 189.0,
             "headings": [
               "Module Overview and Learning Objectives",
               "Learning Objectives",
@@ -1533,9 +1642,9 @@
             ],
             "keywords": "sybcom semester iii business economics undergraduate nep-2020 student sybcom iii undergraduate nep-2020 bcom student principle effective demand overview learning objectives opens basic concepts keynesian built around john maynard keynes general theory employment interest money 1936 writing during great depression overturned classical orthodoxy showing market economies remain stuck involuntary unemployment aggregate spending falls short develops through function adf supply asf contrast say law markets define explain slopes determine point underemployment equilibrium arises evaluate treated active short-run policy lever restoring full key terms notation economists pigou ricardo assumed automatic producing goods generates factor incomes equal value output flexible wages rates ensure savings invested 1930s however mass persisted years demonstrated income saved automatically planned investment lags behind saving total leaving unsold workers unemployed ackley 1976 blanchard 2000 discussion mere desire backed actual purchasing power exact entrepreneurs expected proceeds minimum required figure",
             "lecture_url": "Faculty/SYBCom - Semester III/Module 4 - Basic Concepts of Keynesian Economics/Unit 4.1 - Principle of Effective Demand - Lecture Notes.docx",
-            "lecture_size_kb": 186.5,
+            "lecture_size_kb": 192.0,
             "preview": {
-              "intuition": "This unit opens Module IV: Basic Concepts of Keynesian Economics, built around John Maynard Keynes’s The General Theory of Employment, Interest and Money (as cited in Ackley, 1976; Blanchard, 2000). Writing during the Great Depression, Keynes overturned Classical orthodoxy by showing that market economies can remain stuck in involuntary unemployment when aggregate spending falls short.",
+              "intuition": "This unit opens Module IV: Basic Concepts of Keynesian Economics, built around John Maynard Keynes’s The General Theory of Employment, Interest and Money (as cited in Ackley, 1976; Blanchard, 2000). Writing during the Great Depression of the 1930s, Keynes overturned Classical orthodoxy by showing that market economies do not automatically self-correct to full employment.",
               "concepts": [
                 {
                   "term": "Say’s Law",
@@ -1551,7 +1660,7 @@
                 },
                 {
                   "term": "()",
-                  "def": "Expected sales proceeds entrepreneurs anticipate receiving from output of workers"
+                  "def": "Expected sales proceeds entrepreneurs anticipate receiving from selling the output of workers"
                 },
                 {
                   "term": "​",
@@ -1597,7 +1706,7 @@
             "title": "Unit 4.2 - Consumption Function and Psychological Law",
             "file": "Unit 4.2 - Consumption Function and Psychological Law - Study Material.docx",
             "url": "Materials/SYBCom - Semester III/Module 4 - Basic Concepts of Keynesian Economics/Unit 4.2 - Consumption Function and Psychological Law - Study Material.docx",
-            "size_kb": 184.9,
+            "size_kb": 188.1,
             "headings": [
               "Module Overview and Learning Objectives",
               "Learning Objectives",
@@ -1612,17 +1721,17 @@
             ],
             "keywords": "sybcom semester iii business economics undergraduate nep-2020 student sybcom iii undergraduate nep-2020 bcom student consumption function psychological law overview learning objectives because household accounts gdp major economies including india largest pillar keynesian effective demand analyzes technical relationship disposable income apc mpc keynes its properties assumptions subjective objective determinants macroeconomic implications define compute average propensity consume marginal state core propositions explain geometric key short-run proving classify factors shifting evaluate policy terms notation grounded fundamental empirical regularity termed men disposed rule increase increases much ackley 1976 dwivedi 2001 discussion interrelated positive response aggregate rises though smaller amount split every extra rupee divided saving absolute decline rarely causes households spend less save before figure 45-degree line numerical schedule mathematical vertical intercept autonomous left break-even dissave constant slope curve flatter falls dividing gives grows shrinks declines steadily toward while remaining strictly above",
             "lecture_url": "Faculty/SYBCom - Semester III/Module 4 - Basic Concepts of Keynesian Economics/Unit 4.2 - Consumption Function and Psychological Law - Lecture Notes.docx",
-            "lecture_size_kb": 185.4,
+            "lecture_size_kb": 190.5,
             "preview": {
-              "intuition": "Because household consumption accounts for 55% to 65% of GDP in major economies including India, the Consumption Function (C=f(Y)) is the largest pillar of Keynesian Effective Demand. This unit analyzes the technical relationship between disposable income and consumption, APC and MPC, Keynes’s Psychological Law of Consumption, its properties, assumptions, subjective and objective determinants, and macroeconomic implications.",
+              "intuition": "Because household consumption accounts for roughly 55% to 65% of GDP in major economies including India, the Consumption Function (C=f(Y)) is the largest and most stable pillar of Keynesian Effective Demand. Unlike Classical economists who treated saving as purely a function of the interest rate, Keynes argued that short-run household spending depends primarily on current disposable income (Y).",
               "concepts": [
                 {
                   "term": "Consumption Function",
-                  "def": "Functional relationship between aggregate consumption () and disposable income ()"
+                  "def": "Functional schedule showing aggregate consumption () at each level of disposable income ()"
                 },
                 {
                   "term": "(Autonomous )",
-                  "def": "Minimum consumption at zero income (), financed via past savings or borrowing"
+                  "def": "Minimum survival consumption at zero income (), financed via past savings or borrowing"
                 },
                 {
                   "term": "​",
@@ -1630,14 +1739,23 @@
                 },
                 {
                   "term": "​",
-                  "def": "Marginal Propensity to Consume: proportion of additional income spent (, )"
+                  "def": "Marginal Propensity to Consume: proportion of additional income spent (, where )"
                 },
                 {
                   "term": "​",
-                  "def": "Average & Marginal Propensity to Save (; )"
+                  "def": "Average and Marginal Propensity to Save (; )"
                 }
               ],
-              "formulas": [],
+              "formulas": [
+                {
+                  "eq": "APC=C / Y=a / Y+b",
+                  "note": ""
+                },
+                {
+                  "eq": "S=Y−C=Y−(a+bY)=−a+(1−b)Y",
+                  "note": "Here, −a is negative autonomous saving (dissaving at zero income), and (1−b)=MPS is the constant slope of the saving curve. Just as APC falls toward MPC as income rises, the Averag"
+                }
+              ],
               "quiz": [
                 {
                   "q": "The Keynesian consumption function C=a+bY relates consumption primarily to:",
@@ -1676,7 +1794,7 @@
             "title": "Unit 4.3 - Investment Function and Marginal Efficiency of Capital",
             "file": "Unit 4.3 - Investment Function and Marginal Efficiency of Capital - Study Material.docx",
             "url": "Materials/SYBCom - Semester III/Module 4 - Basic Concepts of Keynesian Economics/Unit 4.3 - Investment Function and Marginal Efficiency of Capital - Study Material.docx",
-            "size_kb": 162.1,
+            "size_kb": 164.1,
             "headings": [
               "Module Overview and Learning Objectives",
               "Learning Objectives",
@@ -1691,9 +1809,9 @@
             ],
             "keywords": "sybcom semester iii business economics undergraduate nep-2020 student sybcom iii undergraduate nep-2020 bcom student investment function marginal efficiency capital overview learning objectives while consumption relatively stable short run most dynamic volatile component aggregate demand examines distinguishing autonomous induced keynes mec explaining prospective yields supply price expectations rate interest jointly determine formation define real macroeconomics contrast terms yield explain schedule slopes downward expands distinguish movements along curve changes shifts technology taxes key notation meaning types everyday finance buying tata motors shares second-hand apartment called investing merely financial transfer existing asset ownership means creating new physical factories cnc machines solar plants warehouses net additions inventory productive capacity shapiro 1996 dornbusch 2004 defined highest expected return cost additional ackley 1976 vaish 2010 discussion mathematically exact discount equates present value its notice direct parallel macroeconomic counterpart project internal irr figure shown left",
             "lecture_url": "Faculty/SYBCom - Semester III/Module 4 - Basic Concepts of Keynesian Economics/Unit 4.3 - Investment Function and Marginal Efficiency of Capital - Lecture Notes.docx",
-            "lecture_size_kb": 162.4,
+            "lecture_size_kb": 166.4,
             "preview": {
-              "intuition": "While consumption is relatively stable in the short run, Investment is the most dynamic and volatile component of aggregate demand. This unit examines the Investment Function (distinguishing autonomous from induced investment) and Keynes’s Marginal Efficiency of Capital (MEC), explaining how prospective yields, supply price, business expectations, and the rate of interest jointly determine aggregate capital formation.",
+              "intuition": "While household consumption is relatively stable in the short run, Investment is the most dynamic and volatile component of aggregate demand. Shifts in business confidence and capital expenditure frequently trigger booms or recessions.",
               "concepts": [
                 {
                   "term": "Real Investment",
@@ -1709,11 +1827,11 @@
                 },
                 {
                   "term": "Induced Investment ()",
-                  "def": "Investment driven by rising national income and capacity utilization"
+                  "def": "Investment driven by rising national income, sales, and capacity utilization"
                 },
                 {
                   "term": "Supply Price ()",
-                  "def": "Current replacement cost of producing one new unit of a capital asset"
+                  "def": "Current replacement cost of producing one brand-new unit of a capital asset"
                 }
               ],
               "formulas": [
@@ -1760,7 +1878,7 @@
             "title": "Unit 4.4 - Investment Multiplier Working Leakages and Criticisms",
             "file": "Unit 4.4 - Investment Multiplier Working Leakages and Criticisms - Study Material.docx",
             "url": "Materials/SYBCom - Semester III/Module 4 - Basic Concepts of Keynesian Economics/Unit 4.4 - Investment Multiplier Working Leakages and Criticisms - Study Material.docx",
-            "size_kb": 261.9,
+            "size_kb": 264.0,
             "headings": [
               "Module Overview and Learning Objectives",
               "Learning Objectives",
@@ -1775,9 +1893,9 @@
             ],
             "keywords": "sybcom semester iii business economics undergraduate nep-2020 student sybcom iii undergraduate nep-2020 bcom student investment multiplier working leakages criticisms overview learning objectives concludes syllabus keynes most influential tools macroeconomics originally formulated kahn 1931 employment adapted 1936 national income output explains initial rupee autonomous public capex generates multiplied expansion derives traces its round-by-round evaluates assumptions importance define derive algebraically trace dynamic propagation injection numerical schedule keynesian cross diagram state core policy including reverse during downturns identify major dampen real economies evaluate key especially rao supply-bottleneck critique developing terms notation meaning derivation measures multiple equilibrium changes following change ahuja 2004 blanchard 2000 discussion because thus varies directly inversely figure illustrated government private sector invests new highway contractors workers earn round they spend local goods save shopkeepers 625 continuing convergent geometric series notice cumulative saving eventually equals restoring higher level involuntary",
             "lecture_url": "Faculty/SYBCom - Semester III/Module 4 - Basic Concepts of Keynesian Economics/Unit 4.4 - Investment Multiplier Working Leakages and Criticisms - Lecture Notes.docx",
-            "lecture_size_kb": 262.5,
+            "lecture_size_kb": 266.6,
             "preview": {
-              "intuition": "This unit concludes Module IV and the Business Economics - III syllabus with Keynes’s Investment Multiplier (k), one of the most influential tools in macroeconomics. Originally formulated by R. F.",
+              "intuition": "This unit concludes Module IV and the Business Economics - III syllabus with Keynes’s Investment Multiplier (k), one of the most influential analytical tools in macroeconomics. Originally formulated by R. F.",
               "concepts": [
                 {
                   "term": "Investment Multiplier ()",
@@ -1785,7 +1903,7 @@
                 },
                 {
                   "term": "Multiplier Identity",
-                  "def": "(for a simple closed economy without taxes/imports)"
+                  "def": "(for a simple closed economy without taxes or imports)"
                 },
                 {
                   "term": "Dynamic Propagation",
@@ -1848,19 +1966,31 @@
         "figures": [
           {
             "title": "Figure 4.1 - Keynesian Effective Demand (ADF and ASF)",
-            "url": "Materials/SYBCom - Semester III/Module 4 - Basic Concepts of Keynesian Economics/Figures/Figure 4.1 - Keynesian Effective Demand (ADF and ASF).png"
+            "url": "Materials/SYBCom - Semester III/Module 4 - Basic Concepts of Keynesian Economics/Figures/Figure 4.1 - Keynesian Effective Demand (ADF and ASF).png",
+            "unitTitle": "Unit 4.1 - Principle of Effective Demand",
+            "caption": "Figure 4.1: Keynesian Principle of Effective Demand (ADF and ASF) (Adapted from Ackley, 1976; Ahuja, 2020)",
+            "explain": "2. Aggregate Supply Function (ASF) and Aggregate Demand Function (ADF)"
           },
           {
             "title": "Figure 4.2 - Keynesian Consumption Function and 45-Degree Line",
-            "url": "Materials/SYBCom - Semester III/Module 4 - Basic Concepts of Keynesian Economics/Figures/Figure 4.2 - Keynesian Consumption Function and 45-Degree Line.png"
+            "url": "Materials/SYBCom - Semester III/Module 4 - Basic Concepts of Keynesian Economics/Figures/Figure 4.2 - Keynesian Consumption Function and 45-Degree Line.png",
+            "unitTitle": "Unit 4.2 - Consumption Function and Psychological Law",
+            "caption": "Figure 4.2: Keynesian Consumption Function and 45-Degree Line (Adapted from Ackley, 1976; Shapiro, 1996)",
+            "explain": "Mathematical & Geometric Properties (Figure 4.2)"
           },
           {
             "title": "Figure 4.3 - Marginal Efficiency of Capital and Investment Demand",
-            "url": "Materials/SYBCom - Semester III/Module 4 - Basic Concepts of Keynesian Economics/Figures/Figure 4.3 - Marginal Efficiency of Capital and Investment Demand.png"
+            "url": "Materials/SYBCom - Semester III/Module 4 - Basic Concepts of Keynesian Economics/Figures/Figure 4.3 - Marginal Efficiency of Capital and Investment Demand.png",
+            "unitTitle": "Unit 4.3 - Investment Function and Marginal Efficiency of Capital",
+            "caption": "Figure 4.3: Marginal Efficiency of Capital and Investment Demand (Adapted from Ackley, 1976; Dornbusch, Fischer, & Startz, 2004)",
+            "explain": "As shown in Figure 4.3, the aggregate MEC schedule slopes downward from left to right for two short-run reasons (Ackley, 1976; Shapiro, 1996):"
           },
           {
             "title": "Figure 4.4 - Keynesian Investment Multiplier Propagation",
-            "url": "Materials/SYBCom - Semester III/Module 4 - Basic Concepts of Keynesian Economics/Figures/Figure 4.4 - Keynesian Investment Multiplier Propagation.png"
+            "url": "Materials/SYBCom - Semester III/Module 4 - Basic Concepts of Keynesian Economics/Figures/Figure 4.4 - Keynesian Investment Multiplier Propagation.png",
+            "unitTitle": "Unit 4.4 - Investment Multiplier Working Leakages and Criticisms",
+            "caption": "Figure 4.4: Keynesian Investment Multiplier Propagation (Adapted from Ahuja, 2020; Blanchard, 2000)",
+            "explain": "Dynamic Round-by-Round Propagation (ΔI=Rs. 10 cr,MPC=0.75)"
           }
         ]
       }
@@ -1987,7 +2117,7 @@
             ],
             "keywords": "sybcom semester iv business economics undergraduate nep-2020 student sybcom sem u24be4mi01 undergraduate nep-2020 student demand money quantity theory overview learning objectives key notation investigates side monetary classical-to-modern debate changes supply transmit prices interest rates real economic activity covers classical keynesian friedmanite theories followed rigorous comparison fisher equation exchange cambridge cash balance approach ackley 1976 blanchard 2000 dornbusch 2004 upon completing students should able contrast view solely medium keynes liquidity preference transactions precautionary speculative motives trap ahuja 2023 shapiro 1996 explain inverse relationship bond market drives formulate milton friedman restatement stable portfolio asset function driven permanent income multi-asset yields dwivedi 2001 vaish 2010 derive solve numerical problems compare across behavioural assumptions velocity price-level determination jhingan mankiw 2002 terms mathematical approaches rational households businesses hold zero-interest low-interest balances instead spending every rupee immediately investing everything interest-bearing bonds explaining fundamental question",
             "lecture_url": "Faculty/SYBCom - Semester IV/Module 1 - Money and Prices/Unit 1.2 - Demand for Money and Quantity Theory - Lecture Notes.docx",
-            "lecture_size_kb": 471.9,
+            "lecture_size_kb": 472.1,
             "preview": {
               "intuition": "Unit 1.2 investigates the demand side of monetary theory and the classical-to-modern debate over how changes in the money supply transmit into prices, interest rates, and real economic activity.",
               "concepts": [
@@ -2148,31 +2278,52 @@
         "figures": [
           {
             "title": "Figure 1.1 - Money Multiplier",
-            "url": "Materials/SYBCom - Semester IV/Module 1 - Money and Prices/Figures/Figure 1.1 - Money Multiplier.png"
+            "url": "Materials/SYBCom - Semester IV/Module 1 - Money and Prices/Figures/Figure 1.1 - Money Multiplier.png",
+            "unitTitle": "",
+            "caption": "Figure 1.1 - Money Multiplier",
+            "explain": ""
           },
           {
             "title": "Figure 1.2 - Velocity of Circulation",
-            "url": "Materials/SYBCom - Semester IV/Module 1 - Money and Prices/Figures/Figure 1.2 - Velocity of Circulation.png"
+            "url": "Materials/SYBCom - Semester IV/Module 1 - Money and Prices/Figures/Figure 1.2 - Velocity of Circulation.png",
+            "unitTitle": "",
+            "caption": "Figure 1.2 - Velocity of Circulation",
+            "explain": ""
           },
           {
             "title": "Figure 1.3 - Keynes Liquidity Preference",
-            "url": "Materials/SYBCom - Semester IV/Module 1 - Money and Prices/Figures/Figure 1.3 - Keynes Liquidity Preference.png"
+            "url": "Materials/SYBCom - Semester IV/Module 1 - Money and Prices/Figures/Figure 1.3 - Keynes Liquidity Preference.png",
+            "unitTitle": "",
+            "caption": "Figure 1.3 - Keynes Liquidity Preference",
+            "explain": ""
           },
           {
             "title": "Figure 1.4 - Fisher Proportionality",
-            "url": "Materials/SYBCom - Semester IV/Module 1 - Money and Prices/Figures/Figure 1.4 - Fisher Proportionality.png"
+            "url": "Materials/SYBCom - Semester IV/Module 1 - Money and Prices/Figures/Figure 1.4 - Fisher Proportionality.png",
+            "unitTitle": "",
+            "caption": "Figure 1.4 - Fisher Proportionality",
+            "explain": ""
           },
           {
             "title": "Figure 1.5 - Cambridge Cash Balance",
-            "url": "Materials/SYBCom - Semester IV/Module 1 - Money and Prices/Figures/Figure 1.5 - Cambridge Cash Balance.png"
+            "url": "Materials/SYBCom - Semester IV/Module 1 - Money and Prices/Figures/Figure 1.5 - Cambridge Cash Balance.png",
+            "unitTitle": "",
+            "caption": "Figure 1.5 - Cambridge Cash Balance",
+            "explain": ""
           },
           {
             "title": "Figure 1.6 - Demand-Pull Inflation",
-            "url": "Materials/SYBCom - Semester IV/Module 1 - Money and Prices/Figures/Figure 1.6 - Demand-Pull Inflation.png"
+            "url": "Materials/SYBCom - Semester IV/Module 1 - Money and Prices/Figures/Figure 1.6 - Demand-Pull Inflation.png",
+            "unitTitle": "",
+            "caption": "Figure 1.6 - Demand-Pull Inflation",
+            "explain": ""
           },
           {
             "title": "Figure 1.7 - Cost-Push Inflation",
-            "url": "Materials/SYBCom - Semester IV/Module 1 - Money and Prices/Figures/Figure 1.7 - Cost-Push Inflation.png"
+            "url": "Materials/SYBCom - Semester IV/Module 1 - Money and Prices/Figures/Figure 1.7 - Cost-Push Inflation.png",
+            "unitTitle": "",
+            "caption": "Figure 1.7 - Cost-Push Inflation",
+            "explain": ""
           }
         ]
       },
@@ -2262,7 +2413,7 @@
             "title": "Unit 2.2 - Inflation Targeting and Monetary Measures",
             "file": "Unit 2.2 - Inflation Targeting and Monetary Measures - Study Material.docx",
             "url": "Materials/SYBCom - Semester IV/Module 2 - Inflation and Monetary Policy/Unit 2.2 - Inflation Targeting and Monetary Measures - Study Material.docx",
-            "size_kb": 141.1,
+            "size_kb": 144.8,
             "headings": [
               "1. Module Overview, Learning Objectives, and Key Rules",
               "1.1 Learning Objectives",
@@ -2277,21 +2428,21 @@
             ],
             "keywords": "sybcom semester iv business economics undergraduate nep-2020 student sybcom sem u24be4mi01 undergraduate nep-2020 student monetary policy inflation targeting anti-inflation measures overview learning objectives key rules course code examines anti-inflationary explains central banks transitioned monetary-aggregate explicit analyzes credible targets anchor expectations along phillips curve details india flexible fit architecture committee mpc traces transmission channels alongside limitations blanchard 2000 dornbusch 2004 reserve bank 2024 explain rationale rigid exchange-rate detail mandate headline cpi-combined composition three-quarter statutory accountability rule contrast short-run srpc trade-off vertical long-run lrpc nairu figure mankiw 2002 trace interest rate lending credit exchange curb demand-pull evaluate structural tightening against supply shocks time lags unorganized markets ahuja 2023 benchmarks replaced during 1970s 1980s many targeted broad money growth however financial deregulation atm digital payments new instruments destabilized velocity weakening link beginning zealand 1990 canada adopted anchored pillars numerical target forward-looking",
             "lecture_url": "Faculty/SYBCom - Semester IV/Module 2 - Inflation and Monetary Policy/Unit 2.2 - Inflation Targeting and Monetary Measures - Lecture Notes.docx",
-            "lecture_size_kb": 141.4,
+            "lecture_size_kb": 148.0,
             "preview": {
-              "intuition": "Unit 2.2 of SYBCom Business Economics IV (Course Code: U24BE4MI01) examines Monetary Policy, Inflation Targeting, and Anti-Inflationary Measures.",
+              "intuition": "Unit 2.2 of SYBCom Business Economics IV (Course Code: U24BE4MI01) examines Monetary Policy, Flexible Inflation Targeting (FIT), and Anti-Inflationary Measures. It connects modern central bank policy rules and the expectations-augmented Phillips Curve to the Reserve Bank of India’s (RBI) monetary policy framework (Ahuja, 2020; Mankiw, 2025; Reserve Bank of India, 2024).",
               "concepts": [
                 {
-                  "term": "Inflation Targeting",
-                  "def": "Public commitment to an explicit numerical CPI target"
+                  "term": "India’s FIT Mandate",
+                  "def": "(CPI-Combined)"
                 },
                 {
-                  "term": "India’s FIT Target",
-                  "def": "4.0% Headline CPI-Combined (+/- 2.0% band: 2%–6%)"
+                  "term": "Fisher Equation (Real Rate)",
+                  "def": "​"
                 },
                 {
-                  "term": "NAIRU ()",
-                  "def": "Non-Accelerating Inflation Rate of Unemployment"
+                  "term": "Phillips Curve (Expectations)",
+                  "def": "​"
                 },
                 {
                   "term": "Taylor Rule Benchmark",
@@ -2300,38 +2451,46 @@
               ],
               "formulas": [
                 {
-                  "eq": "i=r^*+π+0.5(π−π^*)+0.5(y−y^*)=1.5+6.4+0.5(6.4−4.0)+0.5(0.6)=7.9+1.2+0.3=9.4%",
+                  "eq": "π=π^e−β(u−u^*)+ν",
+                  "note": "Here, π^e is expected inflation, u^* is the Non-Accelerating Inflation Rate of Unemployment (NAIRU), β>0 measures wage-price sensitivity, and ν captures supply shocks such as oil o"
+                },
+                {
+                  "eq": "π−π^*=5.6%−4.0%=+1.6%, y−y^*=+1.0%",
+                  "note": ""
+                },
+                {
+                  "eq": "i=r^*+π+0.5(π−π^*)+0.5(y−y^*)",
                   "note": ""
                 }
               ],
               "quiz": [
                 {
-                  "q": "India’s statutory FIT tolerance band is:",
+                  "q": "India’s Flexible Inflation Targeting framework uses which price index as its nominal anchor?",
                   "options": [
-                    "1%–3%",
-                    "2%–6%",
-                    "4%–8%",
-                    "0%–5%"
+                    "Wholesale Price Index (WPI)",
+                    "Consumer Price Index (CPI-Combined)",
+                    "GDP Deflator",
+                    "Producer Price Index"
+                  ],
+                  "answer": 1
+                },
+                {
+                  "q": "The RBI must submit a statutory explanation report to the Government if inflation breaches the 2%–6% band for:",
+                  "options": [
+                    "One quarter",
+                    "Three consecutive quarters",
+                    "Six consecutive quarters",
+                    "Two financial years"
                   ],
                   "answer": 1
                 },
                 {
                   "q": "In the long run, the Phillips Curve is:",
                   "options": [
-                    "Horizontal",
-                    "Vertical at NAIRU",
-                    "Downward sloping",
-                    "U-shaped"
-                  ],
-                  "answer": 1
-                },
-                {
-                  "q": "The RBI Monetary Policy Committee (MPC) consists of:",
-                  "options": [
-                    "4 members",
-                    "6 members",
-                    "8 members",
-                    "12 members"
+                    "Horizontal at the target inflation rate",
+                    "Vertical at NAIRU (u^*)",
+                    "Upward-sloping",
+                    "Downward-sloping"
                   ],
                   "answer": 1
                 }
@@ -2342,7 +2501,7 @@
             "title": "Unit 2.3 - Inflation in Developing Economies and India",
             "file": "Unit 2.3 - Inflation in Developing Economies and India - Study Material.docx",
             "url": "Materials/SYBCom - Semester IV/Module 2 - Inflation and Monetary Policy/Unit 2.3 - Inflation in Developing Economies and India - Study Material.docx",
-            "size_kb": 156.3,
+            "size_kb": 156.4,
             "headings": [
               "Module Overview and Learning Objectives",
               "Learning Objectives",
@@ -2434,15 +2593,24 @@
         "figures": [
           {
             "title": "Figure 2.1 - RBI Monetary Policy Corridor",
-            "url": "Materials/SYBCom - Semester IV/Module 2 - Inflation and Monetary Policy/Figures/Figure 2.1 - RBI Monetary Policy Corridor.png"
+            "url": "Materials/SYBCom - Semester IV/Module 2 - Inflation and Monetary Policy/Figures/Figure 2.1 - RBI Monetary Policy Corridor.png",
+            "unitTitle": "",
+            "caption": "Figure 2.1 - RBI Monetary Policy Corridor",
+            "explain": ""
           },
           {
             "title": "Figure 2.2 - Phillips Curve and Inflation Targeting",
-            "url": "Materials/SYBCom - Semester IV/Module 2 - Inflation and Monetary Policy/Figures/Figure 2.2 - Phillips Curve and Inflation Targeting.png"
+            "url": "Materials/SYBCom - Semester IV/Module 2 - Inflation and Monetary Policy/Figures/Figure 2.2 - Phillips Curve and Inflation Targeting.png",
+            "unitTitle": "",
+            "caption": "Figure 2.2 - Phillips Curve and Inflation Targeting",
+            "explain": ""
           },
           {
             "title": "Figure 2.3 - Developing Economy Structural Inflation",
-            "url": "Materials/SYBCom - Semester IV/Module 2 - Inflation and Monetary Policy/Figures/Figure 2.3 - Developing Economy Structural Inflation.png"
+            "url": "Materials/SYBCom - Semester IV/Module 2 - Inflation and Monetary Policy/Figures/Figure 2.3 - Developing Economy Structural Inflation.png",
+            "unitTitle": "Unit 2.3 - Inflation in Developing Economies and India",
+            "caption": "Figure 2.3: Developing Economy Structural Inflation (Adapted from Ahuja, 2020; Reserve Bank of India, 2024)",
+            "explain": ""
           }
         ]
       },
@@ -2453,7 +2621,7 @@
             "title": "Unit 3.1 - Meaning and Scope of Public Finance",
             "file": "Unit 3.1 - Meaning and Scope of Public Finance - Study Material.docx",
             "url": "Materials/SYBCom - Semester IV/Module 3 - Introduction to Public Finance/Unit 3.1 - Meaning and Scope of Public Finance - Study Material.docx",
-            "size_kb": 148.5,
+            "size_kb": 148.6,
             "headings": [
               "Module Overview and Learning Objectives",
               "Learning Objectives",
@@ -2637,7 +2805,7 @@
             "title": "Unit 3.3 - Market Failure and Public Goods",
             "file": "Unit 3.3 - Market Failure and Public Goods - Study Material.docx",
             "url": "Materials/SYBCom - Semester IV/Module 3 - Introduction to Public Finance/Unit 3.3 - Market Failure and Public Goods - Study Material.docx",
-            "size_kb": 338.1,
+            "size_kb": 338.2,
             "headings": [
               "Module Overview and Learning Objectives",
               "Learning Objectives",
@@ -2729,19 +2897,31 @@
         "figures": [
           {
             "title": "Figure 3.0 - Musgrave Three Branches of Public Finance",
-            "url": "Materials/SYBCom - Semester IV/Module 3 - Introduction to Public Finance/Figures/Figure 3.0 - Musgrave Three Branches of Public Finance.png"
+            "url": "Materials/SYBCom - Semester IV/Module 3 - Introduction to Public Finance/Figures/Figure 3.0 - Musgrave Three Branches of Public Finance.png",
+            "unitTitle": "Unit 3.1 - Meaning and Scope of Public Finance",
+            "caption": "Figure 3.0: Musgrave Three Branches of Public Finance (Adapted from Musgrave & Musgrave, 1989)",
+            "explain": "Richard Musgrave organized modern government fiscal activity into three distinct functional branches (Musgrave & Musgrave, 1989). Figure 3.0 maps these branches:"
           },
           {
             "title": "Figure 3.1 - Maximum Social Advantage (Dalton)",
-            "url": "Materials/SYBCom - Semester IV/Module 3 - Introduction to Public Finance/Figures/Figure 3.1 - Maximum Social Advantage (Dalton).png"
+            "url": "Materials/SYBCom - Semester IV/Module 3 - Introduction to Public Finance/Figures/Figure 3.1 - Maximum Social Advantage (Dalton).png",
+            "unitTitle": "Unit 3.2 - Principle of Maximum Social Advantage",
+            "caption": "Figure 3.1: Maximum Social Advantage (Dalton) (Adapted from Dalton, 2003; Musgrave & Musgrave, 1989)",
+            "explain": ""
           },
           {
             "title": "Figure 3.2 - Market Failure Negative Externality",
-            "url": "Materials/SYBCom - Semester IV/Module 3 - Introduction to Public Finance/Figures/Figure 3.2 - Market Failure Negative Externality.png"
+            "url": "Materials/SYBCom - Semester IV/Module 3 - Introduction to Public Finance/Figures/Figure 3.2 - Market Failure Negative Externality.png",
+            "unitTitle": "Unit 3.3 - Market Failure and Public Goods",
+            "caption": "Figure 3.2: Market Failure Negative Externality (Adapted from Stiglitz & Rosengard, 2015; Mankiw, 2025)",
+            "explain": ""
           },
           {
             "title": "Figure 3.3 - Public Goods Vertical Summation",
-            "url": "Materials/SYBCom - Semester IV/Module 3 - Introduction to Public Finance/Figures/Figure 3.3 - Public Goods Vertical Summation.png"
+            "url": "Materials/SYBCom - Semester IV/Module 3 - Introduction to Public Finance/Figures/Figure 3.3 - Public Goods Vertical Summation.png",
+            "unitTitle": "Unit 3.3 - Market Failure and Public Goods",
+            "caption": "Figure 3.3: Public Goods Vertical Summation (Adapted from Samuelson, 1954; Stiglitz & Rosengard, 2015)",
+            "explain": ""
           }
         ]
       },
@@ -3028,15 +3208,24 @@
         "figures": [
           {
             "title": "Figure 4.1 - Tax Rate Structures and Laffer Curve",
-            "url": "Materials/SYBCom - Semester IV/Module 4 - Role of the Government in the Economy - Fiscal Policy/Figures/Figure 4.1 - Tax Rate Structures and Laffer Curve.png"
+            "url": "Materials/SYBCom - Semester IV/Module 4 - Role of the Government in the Economy - Fiscal Policy/Figures/Figure 4.1 - Tax Rate Structures and Laffer Curve.png",
+            "unitTitle": "Unit 4.1 - Public Revenue and Taxation",
+            "caption": "Figure 4.1: Tax Rate Structures and Laffer Curve (Adapted from Mithani (2020) and Ahuja (2020))",
+            "explain": "Let us trace Figure 4.1 panel by panel so you can reproduce and explain it accurately in examinations:"
           },
           {
             "title": "Figure 4.2 - Wagner Law Public Expenditure Growth",
-            "url": "Materials/SYBCom - Semester IV/Module 4 - Role of the Government in the Economy - Fiscal Policy/Figures/Figure 4.2 - Wagner Law Public Expenditure Growth.png"
+            "url": "Materials/SYBCom - Semester IV/Module 4 - Role of the Government in the Economy - Fiscal Policy/Figures/Figure 4.2 - Wagner Law Public Expenditure Growth.png",
+            "unitTitle": "Unit 4.2 - Public Expenditure and Public Debt",
+            "caption": "Figure 4.2: Wagner Law Public Expenditure Growth (Adapted from Mithani (2020) and Singh (2021))",
+            "explain": "The horizontal axis measures Time / Economic Development, and the vertical axis measures Public Expenditure as a percentage of GDP (G/GDP)."
           },
           {
             "title": "Figure 4.3 - Crowding Out and Fiscal Policy",
-            "url": "Materials/SYBCom - Semester IV/Module 4 - Role of the Government in the Economy - Fiscal Policy/Figures/Figure 4.3 - Crowding Out and Fiscal Policy.png"
+            "url": "Materials/SYBCom - Semester IV/Module 4 - Role of the Government in the Economy - Fiscal Policy/Figures/Figure 4.3 - Crowding Out and Fiscal Policy.png",
+            "unitTitle": "Unit 4.3 - Union Budget and Fiscal Policy",
+            "caption": "Figure 4.3: Crowding Out and Fiscal Policy (Adapted from Dornbusch et al. (2018) and Blanchard (2021))",
+            "explain": "Trace Figure 4.3 step-by-step using the IS-LM model (Dornbusch et al., 2018; Blanchard, 2021):"
           }
         ]
       }
@@ -3158,7 +3347,7 @@
             ],
             "keywords": "tybcom semester vi business economics undergraduate nep-2020 student tybcom sem international trade undergraduate nep-2020 student modern global production chapter overview learning outcomes key terms transitions classical comparative advantage theories networks countries similar factor endowments germany france united states japan huge volumes manufactured goods like automobiles pharmaceuticals another have economies scale product differentiation offshoring value chains gvcs multinational enterprises mnes reshaped 21st-century provides rigorous publishing-grade exposition without mathematical derivations carbaugh 2022 krugman 2024 salvatore 2019 course mapped explain heckscher-ohlin endowment theorem factor-price equalization intuition leontief paradox appleyard 2010 discussion contrast traditional inter-industry intra-industry iit showing internal generate gains figure compute interpret grubel-lloyd index distinguish outsourcing analyze firms capture high-margin segments along chain gvc smile curve classify foreign direct investment fdi horizontal vertical greenfield brownfield evaluating impact host india cherunilam 2006 dwivedi 2013 formulas model developed eli heckscher 1919 bertil",
             "lecture_url": "Faculty/TYBCom - Semester VI/Module 3 - International Trade and Global Production/Unit 3.2 - Modern Trade and Global Production - Lecture Notes.docx",
-            "lecture_size_kb": 469.4,
+            "lecture_size_kb": 469.5,
             "preview": {
               "intuition": "TYBCOM SEMESTER VI | BUSINESS ECONOMICS (INTERNATIONAL TRADE) | UNDERGRADUATE (NEP-2020 / BCOM) | STUDENT STUDY MATERIAL",
               "concepts": [
@@ -3327,31 +3516,52 @@
         "figures": [
           {
             "title": "Figure 3.1 - Ricardian Constant Cost PPF and Gains from Trade",
-            "url": "Materials/TYBCom - Semester VI/Module 3 - International Trade and Global Production/Figures/Figure 3.1 - Ricardian Constant Cost PPF and Gains from Trade.png"
+            "url": "Materials/TYBCom - Semester VI/Module 3 - International Trade and Global Production/Figures/Figure 3.1 - Ricardian Constant Cost PPF and Gains from Trade.png",
+            "unitTitle": "Unit 3.1 - Comparative Advantage and Gains from Trade",
+            "caption": "Figure 3.1: Ricardian Constant Cost PPF and Gains from Trade (Adapted from Ricardo, 1817; Krugman, Obstfeld, & Melitz, 2023)",
+            "explain": ""
           },
           {
             "title": "Figure 3.2 - Haberler Increasing Opportunity Cost PPF",
-            "url": "Materials/TYBCom - Semester VI/Module 3 - International Trade and Global Production/Figures/Figure 3.2 - Haberler Increasing Opportunity Cost PPF.png"
+            "url": "Materials/TYBCom - Semester VI/Module 3 - International Trade and Global Production/Figures/Figure 3.2 - Haberler Increasing Opportunity Cost PPF.png",
+            "unitTitle": "Unit 3.1 - Comparative Advantage and Gains from Trade",
+            "caption": "Figure 3.2: Haberler Increasing Opportunity Cost PPF (Adapted from Haberler, 1936; Salvatore, 2013)",
+            "explain": "In the real world, resources are not equally suited to all industries. Moving workers and land from agriculture to software or machinery raises the marginal cost of each extra unit (Haberler, 1936)."
           },
           {
             "title": "Figure 3.3 - Heckscher-Ohlin Factor Endowment Trade",
-            "url": "Materials/TYBCom - Semester VI/Module 3 - International Trade and Global Production/Figures/Figure 3.3 - Heckscher-Ohlin Factor Endowment Trade.png"
+            "url": "Materials/TYBCom - Semester VI/Module 3 - International Trade and Global Production/Figures/Figure 3.3 - Heckscher-Ohlin Factor Endowment Trade.png",
+            "unitTitle": "Unit 3.2 - Modern Trade and Global Production",
+            "caption": "Figure 3.3: Heckscher-Ohlin Factor Endowment Trade (Adapted from Ohlin, 1933; Salvatore, 2013)",
+            "explain": ""
           },
           {
             "title": "Figure 3.4 - Economies of Scale and Intra-Industry Trade",
-            "url": "Materials/TYBCom - Semester VI/Module 3 - International Trade and Global Production/Figures/Figure 3.4 - Economies of Scale and Intra-Industry Trade.png"
+            "url": "Materials/TYBCom - Semester VI/Module 3 - International Trade and Global Production/Figures/Figure 3.4 - Economies of Scale and Intra-Industry Trade.png",
+            "unitTitle": "Unit 3.2 - Modern Trade and Global Production",
+            "caption": "Figure 3.4: Economies of Scale and Intra-Industry Trade (Adapted from Krugman, Obstfeld, & Melitz, 2023; Grubel & Lloyd, 1975)",
+            "explain": ""
           },
           {
             "title": "Figure 3.5 - Global Value Chain Smile Curve",
-            "url": "Materials/TYBCom - Semester VI/Module 3 - International Trade and Global Production/Figures/Figure 3.5 - Global Value Chain Smile Curve.png"
+            "url": "Materials/TYBCom - Semester VI/Module 3 - International Trade and Global Production/Figures/Figure 3.5 - Global Value Chain Smile Curve.png",
+            "unitTitle": "Unit 3.2 - Modern Trade and Global Production",
+            "caption": "Figure 3.5: Global Value Chain Smile Curve (Adapted from Baldwin, 2016; World Bank, 2020)",
+            "explain": ""
           },
           {
             "title": "Figure 3.6 - Vernons Product Life Cycle Theory",
-            "url": "Materials/TYBCom - Semester VI/Module 3 - International Trade and Global Production/Figures/Figure 3.6 - Vernons Product Life Cycle Theory.png"
+            "url": "Materials/TYBCom - Semester VI/Module 3 - International Trade and Global Production/Figures/Figure 3.6 - Vernons Product Life Cycle Theory.png",
+            "unitTitle": "Unit 3.3 - Emerging Dimensions of International Trade",
+            "caption": "Figure 3.6: Vernon’s Product Life Cycle Theory (Adapted from Vernon, 1966; Salvatore, 2013)",
+            "explain": "Raymond Vernon (1966) explained how comparative advantage in a new technology shifts across countries over three stages (Figure 3.6; Salvatore, 2013, Ch. 6, pp. 167–173):"
           },
           {
             "title": "Figure 3.7 - India Goods vs Services Trade Balance",
-            "url": "Materials/TYBCom - Semester VI/Module 3 - International Trade and Global Production/Figures/Figure 3.7 - India Goods vs Services Trade Balance.png"
+            "url": "Materials/TYBCom - Semester VI/Module 3 - International Trade and Global Production/Figures/Figure 3.7 - India Goods vs Services Trade Balance.png",
+            "unitTitle": "Unit 3.3 - Emerging Dimensions of International Trade",
+            "caption": "Figure 3.7: India Goods vs Services Trade Balance (Adapted from Ministry of Finance, Government of India, 2024)",
+            "explain": ""
           }
         ]
       },
@@ -3362,7 +3572,7 @@
             "title": "Unit 4.1 - Trade Policy and Business",
             "file": "Unit 4.1 - Trade Policy and Business - Study Material.docx",
             "url": "Materials/TYBCom - Semester VI/Module 4 - Trade Policy and Contemporary Global Trade/Unit 4.1 - Trade Policy and Business - Study Material.docx",
-            "size_kb": 521.8,
+            "size_kb": 521.9,
             "headings": [
               "1. Chapter Overview, Learning Outcomes, and Key Terms",
               "1.1 Course Outcomes Mapped to Unit 4.1",
@@ -3634,23 +3844,38 @@
         "figures": [
           {
             "title": "Figure 4.1 - Partial Equilibrium Welfare Effects of an Import Tariff",
-            "url": "Materials/TYBCom - Semester VI/Module 4 - Trade Policy and Contemporary Global Trade/Figures/Figure 4.1 - Partial Equilibrium Welfare Effects of an Import Tariff.png"
+            "url": "Materials/TYBCom - Semester VI/Module 4 - Trade Policy and Contemporary Global Trade/Figures/Figure 4.1 - Partial Equilibrium Welfare Effects of an Import Tariff.png",
+            "unitTitle": "Unit 4.1 - Trade Policy and Business",
+            "caption": "Figure 4.1: Partial Equilibrium Welfare Effects of an Import Tariff (Adapted from Krugman, Obstfeld, & Melitz, 2023; Salvatore, 2013)",
+            "explain": "Connecting Figure 4.1 to Indian Policy: In Figure 4.1, area a is the producer surplus gain, area c is tariff revenue, area b is the production distortion, and area d is the consumption distortion. Net national welfare changes by:"
           },
           {
             "title": "Figure 4.2 - Import Quota vs Equivalent Tariff",
-            "url": "Materials/TYBCom - Semester VI/Module 4 - Trade Policy and Contemporary Global Trade/Figures/Figure 4.2 - Import Quota vs Equivalent Tariff.png"
+            "url": "Materials/TYBCom - Semester VI/Module 4 - Trade Policy and Contemporary Global Trade/Figures/Figure 4.2 - Import Quota vs Equivalent Tariff.png",
+            "unitTitle": "Unit 4.1 - Trade Policy and Business",
+            "caption": "Figure 4.2: Import Quota vs Equivalent Tariff (Adapted from Krugman, Obstfeld, & Melitz, 2023; Salvatore, 2013)",
+            "explain": "Identical price and output: Restricting imports to Q_4−Q_3 raises domestic price to P_q, matching the tariff price P_t."
           },
           {
             "title": "Figure 4.3 - Export Subsidy Welfare Effects",
-            "url": "Materials/TYBCom - Semester VI/Module 4 - Trade Policy and Contemporary Global Trade/Figures/Figure 4.3 - Export Subsidy Welfare Effects.png"
+            "url": "Materials/TYBCom - Semester VI/Module 4 - Trade Policy and Contemporary Global Trade/Figures/Figure 4.3 - Export Subsidy Welfare Effects.png",
+            "unitTitle": "Unit 4.1 - Trade Policy and Business",
+            "caption": "Figure 4.3: Export Subsidy Welfare Effects (Adapted from Krugman, Obstfeld, & Melitz, 2023; Salvatore, 2013)",
+            "explain": "Domestic price rises: Because exporters earn P_w+S abroad, they refuse to sell at home for less than P_s=P_w+S."
           },
           {
             "title": "Figure 4.4 - Viner Trade Creation and Trade Diversion",
-            "url": "Materials/TYBCom - Semester VI/Module 4 - Trade Policy and Contemporary Global Trade/Figures/Figure 4.4 - Viner Trade Creation and Trade Diversion.png"
+            "url": "Materials/TYBCom - Semester VI/Module 4 - Trade Policy and Contemporary Global Trade/Figures/Figure 4.4 - Viner Trade Creation and Trade Diversion.png",
+            "unitTitle": "Unit 4.2 - Regional Trade and Economic Integration",
+            "caption": "Figure 4.4: Viner Trade Creation and Trade Diversion (Adapted from Viner, 1950; Salvatore, 2013)",
+            "explain": "Pre-union equilibrium (P_C+T): Non-member Country C is the world’s cheapest producer at P_C, but faces tariff T, so domestic consumers pay P_C+T. Country A imports (Q_2−Q_1) from Country C and collects tariff revenue."
           },
           {
             "title": "Figure 4.5 - Carbon Border Adjustment Mechanism and Green Trade",
-            "url": "Materials/TYBCom - Semester VI/Module 4 - Trade Policy and Contemporary Global Trade/Figures/Figure 4.5 - Carbon Border Adjustment Mechanism and Green Trade.png"
+            "url": "Materials/TYBCom - Semester VI/Module 4 - Trade Policy and Contemporary Global Trade/Figures/Figure 4.5 - Carbon Border Adjustment Mechanism and Green Trade.png",
+            "unitTitle": "Unit 4.3 - Contemporary Issues in Global Trade",
+            "caption": "Figure 4.5: Carbon Border Adjustment Mechanism and Green Trade (Adapted from European Commission, 2023; World Trade Organization, 2023)",
+            "explain": "Equalizing carbon cost: Without CBAM, a high-emission exporter pays P_dom=0 while an EU producer pays P_ETS."
           }
         ]
       }
@@ -3670,7 +3895,7 @@
             "title": "Unit 1.1 - Offer Curves Terms of Trade and Prebisch-Singer Thesis",
             "file": "Unit 1.1 - Offer Curves Terms of Trade and Prebisch-Singer Thesis - Study Material.docx",
             "url": "Materials/MA Business Economics - Semester IV/Module 1 - Development in Trade Theories/Unit 1.1 - Offer Curves Terms of Trade and Prebisch-Singer Thesis - Study Material.docx",
-            "size_kb": 377.4,
+            "size_kb": 377.5,
             "lecture_url": "Faculty/MA Business Economics - Semester IV/Module 1 - Development in Trade Theories/Unit 1.1 - Offer Curves Terms of Trade and Prebisch-Singer Thesis - Lecture Notes.docx",
             "lecture_size_kb": 373.6,
             "headings": [
@@ -3762,7 +3987,7 @@
             "title": "Unit 1.2 - Metzlers Paradox and Tariff-Induced Terms of Trade",
             "file": "Unit 1.2 - Metzlers Paradox and Tariff-Induced Terms of Trade - Study Material.docx",
             "url": "Materials/MA Business Economics - Semester IV/Module 1 - Development in Trade Theories/Unit 1.2 - Metzlers Paradox and Tariff-Induced Terms of Trade - Study Material.docx",
-            "size_kb": 243.4,
+            "size_kb": 243.5,
             "lecture_url": "Faculty/MA Business Economics - Semester IV/Module 1 - Development in Trade Theories/Unit 1.2 - Metzlers Paradox and Tariff-Induced Terms of Trade - Lecture Notes.docx",
             "lecture_size_kb": 240.1,
             "headings": [
@@ -4034,27 +4259,45 @@
         "figures": [
           {
             "title": "Figure 1.1 - Offer Curves and Terms of Trade Equilibrium",
-            "url": "Materials/MA Business Economics - Semester IV/Module 1 - Development in Trade Theories/Figures/Figure 1.1 - Offer Curves and Terms of Trade Equilibrium.png"
+            "url": "Materials/MA Business Economics - Semester IV/Module 1 - Development in Trade Theories/Figures/Figure 1.1 - Offer Curves and Terms of Trade Equilibrium.png",
+            "unitTitle": "Unit 1.1 - Offer Curves Terms of Trade and Prebisch-Singer Thesis",
+            "caption": "Figure 1.1: Marshall-Edgeworth Offer Curves and Terms of Trade Equilibrium (Adapted from Chacholiades, 1990; Salvatore, 2013)",
+            "explain": "Following the standard Marshall-Edgeworth construction (Chacholiades, 1990; Salvatore, 2013):"
           },
           {
             "title": "Figure 1.2 - Prebisch-Singer Secular Deterioration of Terms of Trade",
-            "url": "Materials/MA Business Economics - Semester IV/Module 1 - Development in Trade Theories/Figures/Figure 1.2 - Prebisch-Singer Secular Deterioration of Terms of Trade.png"
+            "url": "Materials/MA Business Economics - Semester IV/Module 1 - Development in Trade Theories/Figures/Figure 1.2 - Prebisch-Singer Secular Deterioration of Terms of Trade.png",
+            "unitTitle": "Unit 1.1 - Offer Curves Terms of Trade and Prebisch-Singer Thesis",
+            "caption": "Figure 1.2: Prebisch-Singer Secular Deterioration of ToT (Adapted from Prebisch, 1950; Singer, 1950)",
+            "explain": "Axes: The horizontal axis tracks historical time, while the vertical axis plots the Net Barter Terms of Trade index for primary commodities relative to manufactured goods."
           },
           {
             "title": "Figure 1.3 - Metzlers Paradox Domestic Price Drop",
-            "url": "Materials/MA Business Economics - Semester IV/Module 1 - Development in Trade Theories/Figures/Figure 1.3 - Metzlers Paradox Domestic Price Drop.png"
+            "url": "Materials/MA Business Economics - Semester IV/Module 1 - Development in Trade Theories/Figures/Figure 1.3 - Metzlers Paradox Domestic Price Drop.png",
+            "unitTitle": "Unit 1.2 - Metzlers Paradox and Tariff-Induced Terms of Trade",
+            "caption": "Figure 1.3: Metzler’s Paradox Domestic Price Drop (Adapted from Metzler, 1949; Bhagwati, Panagariya, & Srinivasan, 1998)",
+            "explain": "Following the Offer Curve geometry of Metzler (1949) and Chacholiades (1990):"
           },
           {
             "title": "Figure 1.4 - Intra-Industry Trade and Economies of Scale",
-            "url": "Materials/MA Business Economics - Semester IV/Module 1 - Development in Trade Theories/Figures/Figure 1.4 - Intra-Industry Trade and Economies of Scale.png"
+            "url": "Materials/MA Business Economics - Semester IV/Module 1 - Development in Trade Theories/Figures/Figure 1.4 - Intra-Industry Trade and Economies of Scale.png",
+            "unitTitle": "Unit 1.3 - Imperfect Competition Product Differentiation and IIT",
+            "caption": "Figure 1.4: Krugman Monopolistic Competition and Intra-Industry Trade (Adapted from Krugman, 1979; Feenstra, 2016)",
+            "explain": "Axes: The horizontal axis measures the number of firms / product varieties (n) available in the market, and the vertical axis measures price (P) and average cost (AC) per unit."
           },
           {
             "title": "Figure 1.5 - Technological Gap and Product Life Cycle",
-            "url": "Materials/MA Business Economics - Semester IV/Module 1 - Development in Trade Theories/Figures/Figure 1.5 - Technological Gap and Product Life Cycle.png"
+            "url": "Materials/MA Business Economics - Semester IV/Module 1 - Development in Trade Theories/Figures/Figure 1.5 - Technological Gap and Product Life Cycle.png",
+            "unitTitle": "Unit 1.4 - Technological Gap Product Cycle and Environmental Standards",
+            "caption": "Figure 1.5: Technological Gap and Product Life Cycle (Adapted from Posner, 1961; Vernon, 1966)",
+            "explain": "Axes: The horizontal axis tracks Time across the product’s life stages; the vertical axis measures Net Trade Balance (Exports minus Imports), where above zero means net exporter and below zero means net importer."
           },
           {
             "title": "Figure 1.6 - Environmental Standards and Pollution Haven vs Porter",
-            "url": "Materials/MA Business Economics - Semester IV/Module 1 - Development in Trade Theories/Figures/Figure 1.6 - Environmental Standards and Pollution Haven vs Porter.png"
+            "url": "Materials/MA Business Economics - Semester IV/Module 1 - Development in Trade Theories/Figures/Figure 1.6 - Environmental Standards and Pollution Haven vs Porter.png",
+            "unitTitle": "Unit 1.4 - Technological Gap Product Cycle and Environmental Standards",
+            "caption": "Figure 1.6: Environmental Standards and Pollution Haven vs Porter (Adapted from Copeland & Taylor, 1994; Porter & van der Linde, 1995)",
+            "explain": "Following Copeland and Taylor (1994) and Porter and van der Linde (1995):"
           }
         ]
       },
@@ -4065,7 +4308,7 @@
             "title": "Unit 2.1 - Free Trade vs Protectionism and Tariff Analysis",
             "file": "Unit 2.1 - Free Trade vs Protectionism and Tariff Analysis - Study Material.docx",
             "url": "Materials/MA Business Economics - Semester IV/Module 2 - Trade Policy/Unit 2.1 - Free Trade vs Protectionism and Tariff Analysis - Study Material.docx",
-            "size_kb": 191.6,
+            "size_kb": 191.7,
             "lecture_url": "Faculty/MA Business Economics - Semester IV/Module 2 - Trade Policy/Unit 2.1 - Free Trade vs Protectionism and Tariff Analysis - Lecture Notes.docx",
             "lecture_size_kb": 185.6,
             "headings": [
@@ -4337,19 +4580,31 @@
         "figures": [
           {
             "title": "Figure 2.1 - Partial Equilibrium Welfare Effects of a Tariff",
-            "url": "Materials/MA Business Economics - Semester IV/Module 2 - Trade Policy/Figures/Figure 2.1 - Partial Equilibrium Welfare Effects of a Tariff.png"
+            "url": "Materials/MA Business Economics - Semester IV/Module 2 - Trade Policy/Figures/Figure 2.1 - Partial Equilibrium Welfare Effects of a Tariff.png",
+            "unitTitle": "Unit 2.1 - Free Trade vs Protectionism and Tariff Analysis",
+            "caption": "Figure 2.1: Partial Equilibrium Welfare Effects of a Tariff (Adapted from Krugman, Obstfeld, & Melitz, 2023; Salvatore, 2013)",
+            "explain": "When drawing and explaining Figure 2.1 in an exam or policy memo, follow this clean four-step sequence (Krugman et al., 2023; Salvatore, 2013):"
           },
           {
             "title": "Figure 2.2 - Import Quota vs Equivalent Tariff and VERs",
-            "url": "Materials/MA Business Economics - Semester IV/Module 2 - Trade Policy/Figures/Figure 2.2 - Import Quota vs Equivalent Tariff and VERs.png"
+            "url": "Materials/MA Business Economics - Semester IV/Module 2 - Trade Policy/Figures/Figure 2.2 - Import Quota vs Equivalent Tariff and VERs.png",
+            "unitTitle": "Unit 2.2 - Non-Tariff Barriers Quotas VERs Subsidies and CVD",
+            "caption": "Figure 2.2: Import Quota vs Equivalent Tariff and VERs (Adapted from Bhagwati, 1965; Krueger, 1974)",
+            "explain": "4.1 Walkthrough of Figure 2.2 (Import Quota vs. Equivalent Tariff and VERs)"
           },
           {
             "title": "Figure 2.3 - Export Subsidy and Countervailing Duty",
-            "url": "Materials/MA Business Economics - Semester IV/Module 2 - Trade Policy/Figures/Figure 2.3 - Export Subsidy and Countervailing Duty.png"
+            "url": "Materials/MA Business Economics - Semester IV/Module 2 - Trade Policy/Figures/Figure 2.3 - Export Subsidy and Countervailing Duty.png",
+            "unitTitle": "Unit 2.2 - Non-Tariff Barriers Quotas VERs Subsidies and CVD",
+            "caption": "Figure 2.3: Export Subsidy and Countervailing Duty (Adapted from Krugman, Obstfeld, & Melitz, 2023; World Trade Organization, 1994)",
+            "explain": "4.2 Walkthrough of Figure 2.3 (Export Subsidy and Countervailing Duty)"
           },
           {
             "title": "Figure 2.4 - Dumping and Anti-Dumping Duty Equilibrium",
-            "url": "Materials/MA Business Economics - Semester IV/Module 2 - Trade Policy/Figures/Figure 2.4 - Dumping and Anti-Dumping Duty Equilibrium.png"
+            "url": "Materials/MA Business Economics - Semester IV/Module 2 - Trade Policy/Figures/Figure 2.4 - Dumping and Anti-Dumping Duty Equilibrium.png",
+            "unitTitle": "Unit 2.3 - Dumping Anti-Dumping Technical Standards and Neo-Protectionism",
+            "caption": "Figure 2.4: Dumping and Anti-Dumping Duty Equilibrium (Adapted from Viner, 1923; Salvatore, 2013)",
+            "explain": "Walk through Figure 2.4 in four clear steps (Salvatore, 2013):"
           }
         ]
       },
@@ -4360,7 +4615,7 @@
             "title": "Unit 3.1 - Forms of Economic Integration and Theory of Customs Union",
             "file": "Unit 3.1 - Forms of Economic Integration and Theory of Customs Union - Study Material.docx",
             "url": "Materials/MA Business Economics - Semester IV/Module 3 - Economics of Integration and International Institutions/Unit 3.1 - Forms of Economic Integration and Theory of Customs Union - Study Material.docx",
-            "size_kb": 199.0,
+            "size_kb": 199.1,
             "lecture_url": "Faculty/MA Business Economics - Semester IV/Module 3 - Economics of Integration and International Institutions/Unit 3.1 - Forms of Economic Integration and Theory of Customs Union - Lecture Notes.docx",
             "lecture_size_kb": 203.3,
             "headings": [
@@ -4628,15 +4883,24 @@
         "figures": [
           {
             "title": "Figure 3.1 - Viner Trade Creation and Trade Diversion",
-            "url": "Materials/MA Business Economics - Semester IV/Module 3 - Economics of Integration and International Institutions/Figures/Figure 3.1 - Viner Trade Creation and Trade Diversion.png"
+            "url": "Materials/MA Business Economics - Semester IV/Module 3 - Economics of Integration and International Institutions/Figures/Figure 3.1 - Viner Trade Creation and Trade Diversion.png",
+            "unitTitle": "Unit 3.1 - Forms of Economic Integration and Theory of Customs Union",
+            "caption": "Figure 3.1: Viner Trade Creation and Trade Diversion (Adapted from Viner, 1950; Lipsey, 1957)",
+            "explain": "Walk through Figure 3.1 step by step to see how Trade Creation and Trade Diversion appear on a standard supply-and-demand diagram (Viner, 1950; Salvatore, 2013):"
           },
           {
             "title": "Figure 3.2 - Global and Regional Trade Blocs Comparison",
-            "url": "Materials/MA Business Economics - Semester IV/Module 3 - Economics of Integration and International Institutions/Figures/Figure 3.2 - Global and Regional Trade Blocs Comparison.png"
+            "url": "Materials/MA Business Economics - Semester IV/Module 3 - Economics of Integration and International Institutions/Figures/Figure 3.2 - Global and Regional Trade Blocs Comparison.png",
+            "unitTitle": "Unit 3.2 - Regional Trade Agreements EU USMCA ASEAN SAARC BRICS OPEC",
+            "caption": "Figure 3.2: Global and Regional Trade Blocs Comparison (Adapted from Carbaugh, 2019; World Trade Organization, 2023)",
+            "explain": "3.1 European Union and Mundell’s Optimal Currency Area (OCA) Theory"
           },
           {
             "title": "Figure 3.3 - Multilateral Architecture IMF World Bank WTO",
-            "url": "Materials/MA Business Economics - Semester IV/Module 3 - Economics of Integration and International Institutions/Figures/Figure 3.3 - Multilateral Architecture IMF World Bank WTO.png"
+            "url": "Materials/MA Business Economics - Semester IV/Module 3 - Economics of Integration and International Institutions/Figures/Figure 3.3 - Multilateral Architecture IMF World Bank WTO.png",
+            "unitTitle": "Unit 3.3 - Multilateral Institutions IMF World Bank and WTO",
+            "caption": "Figure 3.3: Multilateral Architecture IMF World Bank WTO (Adapted from Carbaugh, 2019; World Trade Organization, 2023)",
+            "explain": "2.1 International Monetary Fund (IMF): Mandate, Quotas, SDRs, and Conditionality"
           }
         ]
       },
@@ -4735,7 +4999,7 @@
             "title": "Unit 4.2 - Dutch Disease and Booming-Sector Macroeconomics",
             "file": "Unit 4.2 - Dutch Disease and Booming-Sector Macroeconomics - Study Material.docx",
             "url": "Materials/MA Business Economics - Semester IV/Module 4 - International Capital Movements/Unit 4.2 - Dutch Disease and Booming-Sector Macroeconomics - Study Material.docx",
-            "size_kb": 215.6,
+            "size_kb": 215.7,
             "lecture_url": "Faculty/MA Business Economics - Semester IV/Module 4 - International Capital Movements/Unit 4.2 - Dutch Disease and Booming-Sector Macroeconomics - Lecture Notes.docx",
             "lecture_size_kb": 212.9,
             "headings": [
@@ -4905,7 +5169,7 @@
             "url": "Materials/MA Business Economics - Semester IV/Module 4 - International Capital Movements/Unit 4.4 - Global Financial Crises Asian 1997 GFC 2008 Eurozone - Study Material.docx",
             "size_kb": 160.3,
             "lecture_url": "Faculty/MA Business Economics - Semester IV/Module 4 - International Capital Movements/Unit 4.4 - Global Financial Crises Asian 1997 GFC 2008 Eurozone - Lecture Notes.docx",
-            "lecture_size_kb": 157.2,
+            "lecture_size_kb": 157.3,
             "headings": [
               "Module Overview and Learning Objectives",
               "Learning Objectives",
@@ -4987,19 +5251,31 @@
         "figures": [
           {
             "title": "Figure 4.1 - Welfare Effects of International Capital Flows",
-            "url": "Materials/MA Business Economics - Semester IV/Module 4 - International Capital Movements/Figures/Figure 4.1 - Welfare Effects of International Capital Flows.png"
+            "url": "Materials/MA Business Economics - Semester IV/Module 4 - International Capital Movements/Figures/Figure 4.1 - Welfare Effects of International Capital Flows.png",
+            "unitTitle": "Unit 4.1 - International Capital Flows Types Trends Motives and Effects",
+            "caption": "Figure 4.1: Welfare Effects of International Capital Flows (Adapted from MacDougall, 1960; Kemp, 1964)",
+            "explain": ""
           },
           {
             "title": "Figure 4.2 - Dutch Disease Resource Movement and Spending Effect",
-            "url": "Materials/MA Business Economics - Semester IV/Module 4 - International Capital Movements/Figures/Figure 4.2 - Dutch Disease Resource Movement and Spending Effect.png"
+            "url": "Materials/MA Business Economics - Semester IV/Module 4 - International Capital Movements/Figures/Figure 4.2 - Dutch Disease Resource Movement and Spending Effect.png",
+            "unitTitle": "Unit 4.2 - Dutch Disease and Booming-Sector Macroeconomics",
+            "caption": "Figure 4.2: Dutch Disease Resource Movement and Spending Effect (Adapted from Corden & Neary, 1982; Corden, 1984)",
+            "explain": ""
           },
           {
             "title": "Figure 4.3 - MNC Transfer Pricing Tax Arbitrage",
-            "url": "Materials/MA Business Economics - Semester IV/Module 4 - International Capital Movements/Figures/Figure 4.3 - MNC Transfer Pricing Tax Arbitrage.png"
+            "url": "Materials/MA Business Economics - Semester IV/Module 4 - International Capital Movements/Figures/Figure 4.3 - MNC Transfer Pricing Tax Arbitrage.png",
+            "unitTitle": "Unit 4.3 - Multinational Corporations and Transfer Pricing",
+            "caption": "Figure 4.3: MNC Transfer Pricing Tax Arbitrage (Adapted from Horst, 1971; OECD, 2022)",
+            "explain": ""
           },
           {
             "title": "Figure 4.4 - Comparative Financial Crises 1997 2008 2010",
-            "url": "Materials/MA Business Economics - Semester IV/Module 4 - International Capital Movements/Figures/Figure 4.4 - Comparative Financial Crises 1997 2008 2010.png"
+            "url": "Materials/MA Business Economics - Semester IV/Module 4 - International Capital Movements/Figures/Figure 4.4 - Comparative Financial Crises 1997 2008 2010.png",
+            "unitTitle": "Unit 4.4 - Global Financial Crises Asian 1997 GFC 2008 Eurozone",
+            "caption": "Figure 4.4: Comparative Financial Crises 1997 2008 2010 (Adapted from Kaminsky & Reinhart, 1999; Reinhart & Rogoff, 2009)",
+            "explain": ""
           }
         ]
       }
