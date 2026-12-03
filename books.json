@@ -9,11 +9,36 @@
     "access": "Open Access",
     "drive_url": "https://openstax.org/details/books/principles-economics-3e",
     "mappings": [
-      { "className": "FYBCom", "semester": "Semester II", "module": "Module 1", "chapters": "Ch. 2, 3, 5 (Choice, Demand & Supply, Elasticity)" },
-      { "className": "FYBCom", "semester": "Semester II", "module": "Module 2", "chapters": "Ch. 7 (Production, Costs & Industry Structure)" },
-      { "className": "SYBCom", "semester": "Semester III", "module": "Module 1", "chapters": "Ch. 8-10 (Perfect Competition, Monopoly, Oligopoly)" },
-      { "className": "TYBCom", "semester": "Semester VI", "module": "Module 3", "chapters": "Ch. 33 (International Trade & Comparative Advantage)" },
-      { "className": "TYBCom", "semester": "Semester VI", "module": "Module 4", "chapters": "Ch. 34 (Globalization & Protectionism)" }
+      {
+        "className": "FYBCom",
+        "semester": "Semester II",
+        "module": "Module 1",
+        "chapters": "Ch. 2, 3, 5 (Choice, Demand & Supply, Elasticity)"
+      },
+      {
+        "className": "FYBCom",
+        "semester": "Semester II",
+        "module": "Module 2",
+        "chapters": "Ch. 7 (Production, Costs & Industry Structure)"
+      },
+      {
+        "className": "SYBCom",
+        "semester": "Semester III",
+        "module": "Module 1",
+        "chapters": "Ch. 8-10 (Perfect Competition, Monopoly, Oligopoly)"
+      },
+      {
+        "className": "TYBCom",
+        "semester": "Semester VI",
+        "module": "Module 3",
+        "chapters": "Ch. 33 (International Trade & Comparative Advantage)"
+      },
+      {
+        "className": "TYBCom",
+        "semester": "Semester VI",
+        "module": "Module 4",
+        "chapters": "Ch. 34 (Globalization & Protectionism)"
+      }
     ]
   },
   {
@@ -26,10 +51,30 @@
     "access": "Open Access",
     "drive_url": "https://books.core-econ.org/the-economy/",
     "mappings": [
-      { "className": "FYBCom", "semester": "Semester II", "module": "Module 1", "chapters": "Micro Unit 7 (The Firm and Its Customers)" },
-      { "className": "SYBCom", "semester": "Semester III", "module": "Module 1", "chapters": "Micro Unit 8 (Supply & Demand: Price-Taking & Competitive Markets)" },
-      { "className": "SYBCom", "semester": "Semester III", "module": "Module 4", "chapters": "Macro Unit 3-4 (Aggregate Demand, Multiplier & Fiscal Policy)" },
-      { "className": "SYBCom", "semester": "Semester IV", "module": "Module 2", "chapters": "Macro Unit 5 (Inflation, Unemployment & Monetary Policy)" }
+      {
+        "className": "FYBCom",
+        "semester": "Semester II",
+        "module": "Module 1",
+        "chapters": "Micro Unit 7 (The Firm and Its Customers)"
+      },
+      {
+        "className": "SYBCom",
+        "semester": "Semester III",
+        "module": "Module 1",
+        "chapters": "Micro Unit 8 (Supply & Demand: Price-Taking & Competitive Markets)"
+      },
+      {
+        "className": "SYBCom",
+        "semester": "Semester III",
+        "module": "Module 4",
+        "chapters": "Macro Unit 3-4 (Aggregate Demand, Multiplier & Fiscal Policy)"
+      },
+      {
+        "className": "SYBCom",
+        "semester": "Semester IV",
+        "module": "Module 2",
+        "chapters": "Macro Unit 5 (Inflation, Unemployment & Monetary Policy)"
+      }
     ]
   },
   {
@@ -42,11 +87,36 @@
     "access": "Open Access",
     "drive_url": "https://openstax.org/details/books/principles-macroeconomics-3e",
     "mappings": [
-      { "className": "SYBCom", "semester": "Semester III", "module": "Module 3", "chapters": "Ch. 6 (The Macroeconomic Perspective & GDP)" },
-      { "className": "SYBCom", "semester": "Semester III", "module": "Module 4", "chapters": "Ch. 11-12 (Aggregate Demand & Keynesian Perspective)" },
-      { "className": "SYBCom", "semester": "Semester IV", "module": "Module 1", "chapters": "Ch. 14 (Money and Banking)" },
-      { "className": "SYBCom", "semester": "Semester IV", "module": "Module 2", "chapters": "Ch. 15 (Monetary Policy and Bank Regulation)" },
-      { "className": "SYBCom", "semester": "Semester IV", "module": "Module 4", "chapters": "Ch. 17 (Government Budgets and Fiscal Policy)" }
+      {
+        "className": "SYBCom",
+        "semester": "Semester III",
+        "module": "Module 3",
+        "chapters": "Ch. 6 (The Macroeconomic Perspective & GDP)"
+      },
+      {
+        "className": "SYBCom",
+        "semester": "Semester III",
+        "module": "Module 4",
+        "chapters": "Ch. 11-12 (Aggregate Demand & Keynesian Perspective)"
+      },
+      {
+        "className": "SYBCom",
+        "semester": "Semester IV",
+        "module": "Module 1",
+        "chapters": "Ch. 14 (Money and Banking)"
+      },
+      {
+        "className": "SYBCom",
+        "semester": "Semester IV",
+        "module": "Module 2",
+        "chapters": "Ch. 15 (Monetary Policy and Bank Regulation)"
+      },
+      {
+        "className": "SYBCom",
+        "semester": "Semester IV",
+        "module": "Module 4",
+        "chapters": "Ch. 17 (Government Budgets and Fiscal Policy)"
+      }
     ]
   },
   {
@@ -59,10 +129,30 @@
     "access": "Open Access",
     "drive_url": "https://ocw.mit.edu/search/?d=Economics",
     "mappings": [
-      { "className": "MA Business Economics", "semester": "Semester IV", "module": "Module 1", "chapters": "14.581 International Economics I: Trade Theories & Terms of Trade" },
-      { "className": "MA Business Economics", "semester": "Semester IV", "module": "Module 2", "chapters": "14.581 International Economics I: Tariffs, Quotas & Trade Policy" },
-      { "className": "MA Business Economics", "semester": "Semester IV", "module": "Module 3", "chapters": "14.581 / 14.582: Economic Integration & WTO" },
-      { "className": "MA Business Economics", "semester": "Semester IV", "module": "Module 4", "chapters": "14.582 International Economics II: Capital Flows & Financial Crises" }
+      {
+        "className": "MA Business Economics",
+        "semester": "Semester IV",
+        "module": "Module 1",
+        "chapters": "14.581 International Economics I: Trade Theories & Terms of Trade"
+      },
+      {
+        "className": "MA Business Economics",
+        "semester": "Semester IV",
+        "module": "Module 2",
+        "chapters": "14.581 International Economics I: Tariffs, Quotas & Trade Policy"
+      },
+      {
+        "className": "MA Business Economics",
+        "semester": "Semester IV",
+        "module": "Module 3",
+        "chapters": "14.581 / 14.582: Economic Integration & WTO"
+      },
+      {
+        "className": "MA Business Economics",
+        "semester": "Semester IV",
+        "module": "Module 4",
+        "chapters": "14.582 International Economics II: Capital Flows & Financial Crises"
+      }
     ]
   },
   {
@@ -75,9 +165,24 @@
     "access": "Institutional Source",
     "drive_url": "https://www.rbi.org.in/",
     "mappings": [
-      { "className": "SYBCom", "semester": "Semester IV", "module": "Module 1", "chapters": "Monetary Aggregates (M0-M4) & Money Multiplier" },
-      { "className": "SYBCom", "semester": "Semester IV", "module": "Module 2", "chapters": "LAF Corridor, MPC & Flexible Inflation Targeting" },
-      { "className": "MA Business Economics", "semester": "Semester IV", "module": "Module 4", "chapters": "FDI, FPI, External Debt & Forex Reserves" }
+      {
+        "className": "SYBCom",
+        "semester": "Semester IV",
+        "module": "Module 1",
+        "chapters": "Monetary Aggregates (M0-M4) & Money Multiplier"
+      },
+      {
+        "className": "SYBCom",
+        "semester": "Semester IV",
+        "module": "Module 2",
+        "chapters": "LAF Corridor, MPC & Flexible Inflation Targeting"
+      },
+      {
+        "className": "MA Business Economics",
+        "semester": "Semester IV",
+        "module": "Module 4",
+        "chapters": "FDI, FPI, External Debt & Forex Reserves"
+      }
     ]
   },
   {
@@ -90,11 +195,36 @@
     "access": "Institutional Source",
     "drive_url": "https://www.indiabudget.gov.in/economicsurvey/",
     "mappings": [
-      { "className": "SYBCom", "semester": "Semester III", "module": "Module 3", "chapters": "GDP, GVA & Macroeconomic Overview" },
-      { "className": "SYBCom", "semester": "Semester IV", "module": "Module 4", "chapters": "Union Budget, FRBM, GST & Fiscal Deficit" },
-      { "className": "TYBCom", "semester": "Semester VI", "module": "Module 3", "chapters": "India Services & Merchandise Trade" },
-      { "className": "TYBCom", "semester": "Semester VI", "module": "Module 4", "chapters": "External Sector, FTAs & Trade Policy" },
-      { "className": "MA Business Economics", "semester": "Semester IV", "module": "Module 2", "chapters": "Tariffs, PLI & Trade Policy" }
+      {
+        "className": "SYBCom",
+        "semester": "Semester III",
+        "module": "Module 3",
+        "chapters": "GDP, GVA & Macroeconomic Overview"
+      },
+      {
+        "className": "SYBCom",
+        "semester": "Semester IV",
+        "module": "Module 4",
+        "chapters": "Union Budget, FRBM, GST & Fiscal Deficit"
+      },
+      {
+        "className": "TYBCom",
+        "semester": "Semester VI",
+        "module": "Module 3",
+        "chapters": "India Services & Merchandise Trade"
+      },
+      {
+        "className": "TYBCom",
+        "semester": "Semester VI",
+        "module": "Module 4",
+        "chapters": "External Sector, FTAs & Trade Policy"
+      },
+      {
+        "className": "MA Business Economics",
+        "semester": "Semester IV",
+        "module": "Module 2",
+        "chapters": "Tariffs, PLI & Trade Policy"
+      }
     ]
   },
   {
@@ -107,8 +237,18 @@
     "access": "Institutional Source",
     "drive_url": "https://www.mospi.gov.in/",
     "mappings": [
-      { "className": "SYBCom", "semester": "Semester III", "module": "Module 3", "chapters": "National Income Accounting, GVA & Green Environmental Accounts" },
-      { "className": "SYBCom", "semester": "Semester IV", "module": "Module 2", "chapters": "Consumer Price Index (CPI-Combined) Basket & Inflation Data" }
+      {
+        "className": "SYBCom",
+        "semester": "Semester III",
+        "module": "Module 3",
+        "chapters": "National Income Accounting, GVA & Green Environmental Accounts"
+      },
+      {
+        "className": "SYBCom",
+        "semester": "Semester IV",
+        "module": "Module 2",
+        "chapters": "Consumer Price Index (CPI-Combined) Basket & Inflation Data"
+      }
     ]
   },
   {
@@ -121,9 +261,24 @@
     "access": "Institutional Source",
     "drive_url": "https://www.wto.org/",
     "mappings": [
-      { "className": "TYBCom", "semester": "Semester VI", "module": "Module 3", "chapters": "Digital Trade, GATS & Global Value Chains" },
-      { "className": "TYBCom", "semester": "Semester VI", "module": "Module 4", "chapters": "Multilateral Trading System & Re-globalization" },
-      { "className": "MA Business Economics", "semester": "Semester IV", "module": "Module 3", "chapters": "WTO Governance, RTAs & Dispute Settlement" }
+      {
+        "className": "TYBCom",
+        "semester": "Semester VI",
+        "module": "Module 3",
+        "chapters": "Digital Trade, GATS & Global Value Chains"
+      },
+      {
+        "className": "TYBCom",
+        "semester": "Semester VI",
+        "module": "Module 4",
+        "chapters": "Multilateral Trading System & Re-globalization"
+      },
+      {
+        "className": "MA Business Economics",
+        "semester": "Semester IV",
+        "module": "Module 3",
+        "chapters": "WTO Governance, RTAs & Dispute Settlement"
+      }
     ]
   },
   {
@@ -136,9 +291,24 @@
     "access": "Institutional Source",
     "drive_url": "https://www.imf.org/en/Publications/WEO",
     "mappings": [
-      { "className": "TYBCom", "semester": "Semester VI", "module": "Module 4", "chapters": "Geoeconomic Fragmentation & Global Trade Flows" },
-      { "className": "MA Business Economics", "semester": "Semester IV", "module": "Module 3", "chapters": "IMF Quotas, SDRs & Surveillance" },
-      { "className": "MA Business Economics", "semester": "Semester IV", "module": "Module 4", "chapters": "Capital Flows & Global Financial Crises" }
+      {
+        "className": "TYBCom",
+        "semester": "Semester VI",
+        "module": "Module 4",
+        "chapters": "Geoeconomic Fragmentation & Global Trade Flows"
+      },
+      {
+        "className": "MA Business Economics",
+        "semester": "Semester IV",
+        "module": "Module 3",
+        "chapters": "IMF Quotas, SDRs & Surveillance"
+      },
+      {
+        "className": "MA Business Economics",
+        "semester": "Semester IV",
+        "module": "Module 4",
+        "chapters": "Capital Flows & Global Financial Crises"
+      }
     ]
   },
   {
@@ -151,8 +321,18 @@
     "access": "Institutional Source",
     "drive_url": "https://www.worldbank.org/en/publication/wdr2020",
     "mappings": [
-      { "className": "TYBCom", "semester": "Semester VI", "module": "Module 3", "chapters": "Global Value Chains, Smile Curve & Upgrading" },
-      { "className": "MA Business Economics", "semester": "Semester IV", "module": "Module 3", "chapters": "IBRD, IDA & Trade-Led Development" }
+      {
+        "className": "TYBCom",
+        "semester": "Semester VI",
+        "module": "Module 3",
+        "chapters": "Global Value Chains, Smile Curve & Upgrading"
+      },
+      {
+        "className": "MA Business Economics",
+        "semester": "Semester IV",
+        "module": "Module 3",
+        "chapters": "IBRD, IDA & Trade-Led Development"
+      }
     ]
   },
   {
@@ -165,7 +345,12 @@
     "access": "Institutional Source",
     "drive_url": "https://www.oecd.org/en/topics/base-erosion-and-profit-shifting-beps.html",
     "mappings": [
-      { "className": "MA Business Economics", "semester": "Semester IV", "module": "Module 4", "chapters": "Arm's-Length Principle, Transfer Pricing & Pillar Two" }
+      {
+        "className": "MA Business Economics",
+        "semester": "Semester IV",
+        "module": "Module 4",
+        "chapters": "Arm's-Length Principle, Transfer Pricing & Pillar Two"
+      }
     ]
   },
   {
@@ -176,12 +361,32 @@
     "year": 2019,
     "publisher": "S. Chand Publishing",
     "access": "Textbook Reference",
-    "drive_url": "https://search.worldcat.org/search?q=Business+Economics+H.+L.+Ahuja+S.+Chand",
+    "drive_url": "https://siesnlibrary.ourlib.in/",
     "mappings": [
-      { "className": "FYBCom", "semester": "Semester II", "module": "Module 1", "chapters": "Ch. 1-3, 5-10 (Scope, Demand, Elasticity, Forecasting)" },
-      { "className": "FYBCom", "semester": "Semester II", "module": "Module 2", "chapters": "Ch. 11-16 (Production, Isoquants, Cost, Break-Even)" },
-      { "className": "SYBCom", "semester": "Semester III", "module": "Module 1", "chapters": "Market Structures: Perfect Competition, Monopoly, Oligopoly" },
-      { "className": "SYBCom", "semester": "Semester III", "module": "Module 2", "chapters": "Price Discrimination, Dumping & Managerial Pricing" }
+      {
+        "className": "FYBCom",
+        "semester": "Semester II",
+        "module": "Module 1",
+        "chapters": "Ch. 1-3, 5-10 (Scope, Demand, Elasticity, Forecasting)"
+      },
+      {
+        "className": "FYBCom",
+        "semester": "Semester II",
+        "module": "Module 2",
+        "chapters": "Ch. 11-16 (Production, Isoquants, Cost, Break-Even)"
+      },
+      {
+        "className": "SYBCom",
+        "semester": "Semester III",
+        "module": "Module 1",
+        "chapters": "Market Structures: Perfect Competition, Monopoly, Oligopoly"
+      },
+      {
+        "className": "SYBCom",
+        "semester": "Semester III",
+        "module": "Module 2",
+        "chapters": "Price Discrimination, Dumping & Managerial Pricing"
+      }
     ]
   },
   {
@@ -192,11 +397,26 @@
     "year": 2018,
     "publisher": "Cengage Learning",
     "access": "Textbook Reference",
-    "drive_url": "https://search.worldcat.org/search?q=Principles+of+Microeconomics+N.+Gregory+Mankiw+8th",
+    "drive_url": "https://siesnlibrary.ourlib.in/",
     "mappings": [
-      { "className": "FYBCom", "semester": "Semester II", "module": "Module 1", "chapters": "Ch. 1-2, 4-5 (Thinking Like an Economist, Supply, Demand, Elasticity)" },
-      { "className": "FYBCom", "semester": "Semester II", "module": "Module 2", "chapters": "Ch. 13 (Costs of Production)" },
-      { "className": "SYBCom", "semester": "Semester III", "module": "Module 1", "chapters": "Ch. 14-17 (Competitive Markets, Monopoly, Monopolistic Competition, Oligopoly)" }
+      {
+        "className": "FYBCom",
+        "semester": "Semester II",
+        "module": "Module 1",
+        "chapters": "Ch. 1-2, 4-5 (Thinking Like an Economist, Supply, Demand, Elasticity)"
+      },
+      {
+        "className": "FYBCom",
+        "semester": "Semester II",
+        "module": "Module 2",
+        "chapters": "Ch. 13 (Costs of Production)"
+      },
+      {
+        "className": "SYBCom",
+        "semester": "Semester III",
+        "module": "Module 1",
+        "chapters": "Ch. 14-17 (Competitive Markets, Monopoly, Monopolistic Competition, Oligopoly)"
+      }
     ]
   },
   {
@@ -207,11 +427,26 @@
     "year": 2020,
     "publisher": "McGraw-Hill Education",
     "access": "Textbook Reference",
-    "drive_url": "https://search.worldcat.org/search?q=Managerial+Economics+Thomas+Maurice+13th",
+    "drive_url": "https://siesnlibrary.ourlib.in/",
     "mappings": [
-      { "className": "FYBCom", "semester": "Semester II", "module": "Module 1", "chapters": "Demand Estimation & Forecasting" },
-      { "className": "FYBCom", "semester": "Semester II", "module": "Module 2", "chapters": "Production, Cost & Break-Even Analysis" },
-      { "className": "SYBCom", "semester": "Semester III", "module": "Module 2", "chapters": "Pricing Practices & Capital Budgeting" }
+      {
+        "className": "FYBCom",
+        "semester": "Semester II",
+        "module": "Module 1",
+        "chapters": "Demand Estimation & Forecasting"
+      },
+      {
+        "className": "FYBCom",
+        "semester": "Semester II",
+        "module": "Module 2",
+        "chapters": "Production, Cost & Break-Even Analysis"
+      },
+      {
+        "className": "SYBCom",
+        "semester": "Semester III",
+        "module": "Module 2",
+        "chapters": "Pricing Practices & Capital Budgeting"
+      }
     ]
   },
   {
@@ -222,10 +457,20 @@
     "year": 1979,
     "publisher": "Macmillan",
     "access": "Textbook Reference",
-    "drive_url": "https://search.worldcat.org/search?q=Modern+Microeconomics+Koutsoyiannis",
+    "drive_url": "https://siesnlibrary.ourlib.in/",
     "mappings": [
-      { "className": "SYBCom", "semester": "Semester III", "module": "Module 1", "chapters": "Ch. 5-10 (Perfect Competition, Monopoly, Monopolistic Competition, Oligopoly)" },
-      { "className": "SYBCom", "semester": "Semester III", "module": "Module 2", "chapters": "Ch. 11-12 (Price Discrimination & Markup Pricing)" }
+      {
+        "className": "SYBCom",
+        "semester": "Semester III",
+        "module": "Module 1",
+        "chapters": "Ch. 5-10 (Perfect Competition, Monopoly, Monopolistic Competition, Oligopoly)"
+      },
+      {
+        "className": "SYBCom",
+        "semester": "Semester III",
+        "module": "Module 2",
+        "chapters": "Ch. 11-12 (Price Discrimination & Markup Pricing)"
+      }
     ]
   },
   {
@@ -236,12 +481,32 @@
     "year": 2020,
     "publisher": "S. Chand Publishing",
     "access": "Textbook Reference",
-    "drive_url": "https://search.worldcat.org/search?q=Macroeconomics+Theory+and+Policy+H.+L.+Ahuja",
+    "drive_url": "https://siesnlibrary.ourlib.in/",
     "mappings": [
-      { "className": "SYBCom", "semester": "Semester III", "module": "Module 3", "chapters": "Circular Flow, National Income & Trade Cycles" },
-      { "className": "SYBCom", "semester": "Semester III", "module": "Module 4", "chapters": "Effective Demand, Consumption Function, MEC & Multiplier" },
-      { "className": "SYBCom", "semester": "Semester IV", "module": "Module 1", "chapters": "Money Supply, Velocity & Quantity Theory" },
-      { "className": "SYBCom", "semester": "Semester IV", "module": "Module 2", "chapters": "Inflation, Monetary Policy & Inflation Targeting" }
+      {
+        "className": "SYBCom",
+        "semester": "Semester III",
+        "module": "Module 3",
+        "chapters": "Circular Flow, National Income & Trade Cycles"
+      },
+      {
+        "className": "SYBCom",
+        "semester": "Semester III",
+        "module": "Module 4",
+        "chapters": "Effective Demand, Consumption Function, MEC & Multiplier"
+      },
+      {
+        "className": "SYBCom",
+        "semester": "Semester IV",
+        "module": "Module 1",
+        "chapters": "Money Supply, Velocity & Quantity Theory"
+      },
+      {
+        "className": "SYBCom",
+        "semester": "Semester IV",
+        "module": "Module 2",
+        "chapters": "Inflation, Monetary Policy & Inflation Targeting"
+      }
     ]
   },
   {
@@ -252,12 +517,32 @@
     "year": 2025,
     "publisher": "Worth Publishers",
     "access": "Textbook Reference",
-    "drive_url": "https://search.worldcat.org/search?q=Macroeconomics+N.+Gregory+Mankiw+Worth",
+    "drive_url": "https://siesnlibrary.ourlib.in/",
     "mappings": [
-      { "className": "SYBCom", "semester": "Semester III", "module": "Module 3", "chapters": "National Income Accounting & Business Cycles" },
-      { "className": "SYBCom", "semester": "Semester III", "module": "Module 4", "chapters": "Aggregate Demand & Keynesian Cross" },
-      { "className": "SYBCom", "semester": "Semester IV", "module": "Module 1", "chapters": "Monetary System, Velocity & Inflation" },
-      { "className": "SYBCom", "semester": "Semester IV", "module": "Module 2", "chapters": "Stabilization Policy & Phillips Curve" }
+      {
+        "className": "SYBCom",
+        "semester": "Semester III",
+        "module": "Module 3",
+        "chapters": "National Income Accounting & Business Cycles"
+      },
+      {
+        "className": "SYBCom",
+        "semester": "Semester III",
+        "module": "Module 4",
+        "chapters": "Aggregate Demand & Keynesian Cross"
+      },
+      {
+        "className": "SYBCom",
+        "semester": "Semester IV",
+        "module": "Module 1",
+        "chapters": "Monetary System, Velocity & Inflation"
+      },
+      {
+        "className": "SYBCom",
+        "semester": "Semester IV",
+        "module": "Module 2",
+        "chapters": "Stabilization Policy & Phillips Curve"
+      }
     ]
   },
   {
@@ -268,10 +553,20 @@
     "year": 2015,
     "publisher": "W. W. Norton & Company",
     "access": "Textbook Reference",
-    "drive_url": "https://search.worldcat.org/search?q=Economics+of+the+Public+Sector+Stiglitz+Rosengard",
+    "drive_url": "https://siesnlibrary.ourlib.in/",
     "mappings": [
-      { "className": "SYBCom", "semester": "Semester IV", "module": "Module 3", "chapters": "Market Failure, Externalities & Public Goods" },
-      { "className": "SYBCom", "semester": "Semester IV", "module": "Module 4", "chapters": "Taxation, Public Expenditure & Fiscal Policy" }
+      {
+        "className": "SYBCom",
+        "semester": "Semester IV",
+        "module": "Module 3",
+        "chapters": "Market Failure, Externalities & Public Goods"
+      },
+      {
+        "className": "SYBCom",
+        "semester": "Semester IV",
+        "module": "Module 4",
+        "chapters": "Taxation, Public Expenditure & Fiscal Policy"
+      }
     ]
   },
   {
@@ -282,14 +577,44 @@
     "year": 2023,
     "publisher": "Pearson Education Limited",
     "access": "Textbook Reference",
-    "drive_url": "https://search.worldcat.org/search?q=International+Economics+Theory+and+Policy+Krugman+Obstfeld+Melitz",
+    "drive_url": "https://siesnlibrary.ourlib.in/",
     "mappings": [
-      { "className": "TYBCom", "semester": "Semester VI", "module": "Module 3", "chapters": "Ch. 3 (pp. 51-66), Ch. 5 (pp. 114-149), Ch. 8 (pp. 199-245)" },
-      { "className": "TYBCom", "semester": "Semester VI", "module": "Module 4", "chapters": "Ch. 9 (pp. 246-276), Ch. 10 (pp. 277-314)" },
-      { "className": "MA Business Economics", "semester": "Semester IV", "module": "Module 1", "chapters": "Ch. 6 (pp. 150-177), Ch. 8 (pp. 199-245)" },
-      { "className": "MA Business Economics", "semester": "Semester IV", "module": "Module 2", "chapters": "Ch. 9 (pp. 246-276), Ch. 10 (pp. 277-314)" },
-      { "className": "MA Business Economics", "semester": "Semester IV", "module": "Module 3", "chapters": "Ch. 10 (pp. 277-314), Ch. 22 (pp. 750-762)" },
-      { "className": "MA Business Economics", "semester": "Semester IV", "module": "Module 4", "chapters": "Ch. 20 (pp. 654-680), Ch. 21 (p. 716), Ch. 22 (pp. 750-762)" }
+      {
+        "className": "TYBCom",
+        "semester": "Semester VI",
+        "module": "Module 3",
+        "chapters": "Ch. 3 (pp. 51-66), Ch. 5 (pp. 114-149), Ch. 8 (pp. 199-245)"
+      },
+      {
+        "className": "TYBCom",
+        "semester": "Semester VI",
+        "module": "Module 4",
+        "chapters": "Ch. 9 (pp. 246-276), Ch. 10 (pp. 277-314)"
+      },
+      {
+        "className": "MA Business Economics",
+        "semester": "Semester IV",
+        "module": "Module 1",
+        "chapters": "Ch. 6 (pp. 150-177), Ch. 8 (pp. 199-245)"
+      },
+      {
+        "className": "MA Business Economics",
+        "semester": "Semester IV",
+        "module": "Module 2",
+        "chapters": "Ch. 9 (pp. 246-276), Ch. 10 (pp. 277-314)"
+      },
+      {
+        "className": "MA Business Economics",
+        "semester": "Semester IV",
+        "module": "Module 3",
+        "chapters": "Ch. 10 (pp. 277-314), Ch. 22 (pp. 750-762)"
+      },
+      {
+        "className": "MA Business Economics",
+        "semester": "Semester IV",
+        "module": "Module 4",
+        "chapters": "Ch. 20 (pp. 654-680), Ch. 21 (p. 716), Ch. 22 (pp. 750-762)"
+      }
     ]
   },
   {
@@ -300,14 +625,44 @@
     "year": 2013,
     "publisher": "John Wiley & Sons",
     "access": "Textbook Reference",
-    "drive_url": "https://search.worldcat.org/search?q=International+Economics+Dominick+Salvatore",
+    "drive_url": "https://siesnlibrary.ourlib.in/",
     "mappings": [
-      { "className": "TYBCom", "semester": "Semester VI", "module": "Module 3", "chapters": "Ch. 2 (pp. 31-55), Ch. 3 (p. 63), Ch. 5 (pp. 114-135), Ch. 6 (pp. 167-173)" },
-      { "className": "TYBCom", "semester": "Semester VI", "module": "Module 4", "chapters": "Ch. 8-10 (Tariffs, NTBs, Economic Integration)" },
-      { "className": "MA Business Economics", "semester": "Semester IV", "module": "Module 1", "chapters": "Ch. 4 (pp. 89-104), Ch. 6 (pp. 167-173)" },
-      { "className": "MA Business Economics", "semester": "Semester IV", "module": "Module 2", "chapters": "Ch. 8-9 (Tariffs, Quotas, Dumping)" },
-      { "className": "MA Business Economics", "semester": "Semester IV", "module": "Module 3", "chapters": "Ch. 10 (Customs Unions & Integration)" },
-      { "className": "MA Business Economics", "semester": "Semester IV", "module": "Module 4", "chapters": "Ch. 12 (International Capital Movements & MNCs)" }
+      {
+        "className": "TYBCom",
+        "semester": "Semester VI",
+        "module": "Module 3",
+        "chapters": "Ch. 2 (pp. 31-55), Ch. 3 (p. 63), Ch. 5 (pp. 114-135), Ch. 6 (pp. 167-173)"
+      },
+      {
+        "className": "TYBCom",
+        "semester": "Semester VI",
+        "module": "Module 4",
+        "chapters": "Ch. 8-10 (Tariffs, NTBs, Economic Integration)"
+      },
+      {
+        "className": "MA Business Economics",
+        "semester": "Semester IV",
+        "module": "Module 1",
+        "chapters": "Ch. 4 (pp. 89-104), Ch. 6 (pp. 167-173)"
+      },
+      {
+        "className": "MA Business Economics",
+        "semester": "Semester IV",
+        "module": "Module 2",
+        "chapters": "Ch. 8-9 (Tariffs, Quotas, Dumping)"
+      },
+      {
+        "className": "MA Business Economics",
+        "semester": "Semester IV",
+        "module": "Module 3",
+        "chapters": "Ch. 10 (Customs Unions & Integration)"
+      },
+      {
+        "className": "MA Business Economics",
+        "semester": "Semester IV",
+        "module": "Module 4",
+        "chapters": "Ch. 12 (International Capital Movements & MNCs)"
+      }
     ]
   },
   {
@@ -318,9 +673,14 @@
     "year": 2019,
     "publisher": "Cengage Learning",
     "access": "Textbook Reference",
-    "drive_url": "https://search.worldcat.org/search?q=International+Economics+Robert+Carbaugh+17th",
+    "drive_url": "https://siesnlibrary.ourlib.in/",
     "mappings": [
-      { "className": "MA Business Economics", "semester": "Semester IV", "module": "Module 3", "chapters": "Regional Trade Agreements & Multilateral Institutions" }
+      {
+        "className": "MA Business Economics",
+        "semester": "Semester IV",
+        "module": "Module 3",
+        "chapters": "Regional Trade Agreements & Multilateral Institutions"
+      }
     ]
   }
 ]
