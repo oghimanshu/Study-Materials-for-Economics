@@ -145,7 +145,7 @@ Overview: Market Structures, Pricing Practices, Capital Budgeting, National Inco
 - **Unit 4.3 - Investment Function and Marginal Efficiency of Capital** (162.1 KB)
   - Topics: Module Overview and Learning Objectives; Learning Objectives; Key Terms and Notation; 1. Meaning and Types of Investment; Autonomous vs. Induced Investment; 2. Marginal Efficiency of Capital (MEC); Why the MEC Curve Slopes Downward; Investment Equilibrium: MEC vs. Rate of Interest ()
   - Study Guide (.docx): https://oghimanshu.github.io/Study-Materials-for-Economics/Materials/SYBCom%20-%20Semester%20III/Module%204%20-%20Basic%20Concepts%20of%20Keynesian%20Economics/Unit%204.3%20-%20Investment%20Function%20and%20Marginal%20Efficiency%20of%20Capital%20-%20Study%20Material.docx
-- **Unit 4.4 - Investment Multiplier Working Leakages and Criticisms** (261.8 KB)
+- **Unit 4.4 - Investment Multiplier Working Leakages and Criticisms** (261.9 KB)
   - Topics: Module Overview and Learning Objectives; Learning Objectives; Key Terms and Notation; 1. Meaning, Derivation, and Working of the Investment Multiplier; Dynamic Round-by-Round Propagation (); 2. Assumptions, Importance, Leakages, and Criticisms; Key Assumptions; Importance of the Multiplier
   - Study Guide (.docx): https://oghimanshu.github.io/Study-Materials-for-Economics/Materials/SYBCom%20-%20Semester%20III/Module%204%20-%20Basic%20Concepts%20of%20Keynesian%20Economics/Unit%204.4%20-%20Investment%20Multiplier%20Working%20Leakages%20and%20Criticisms%20-%20Study%20Material.docx
   - Diagrams (4):
@@ -158,10 +158,10 @@ Overview: Market Structures, Pricing Practices, Capital Budgeting, National Inco
 Overview: Money, Banking, Inflation Targeting, Public Finance & Fiscal Policy
 
 #### Module 1 - Money and Prices
-- **Unit 1.1 - Money Supply and Velocity of Circulation** (375.6 KB)
+- **Unit 1.1 - Money Supply and Velocity of Circulation** (375.7 KB)
   - Topics: 1. Module Overview, Learning Objectives, and Key Notation; 1.1 Learning Objectives; 1.2 Key Terms and Mathematical Notation; 2. Meaning, Evolution, and Functions of Money; 2.1 Definition and Evolution; 2.2 Functions of Money; 3. Concept and RBI Measures of Money Supply in India; 3.1 Stock Concept vs. Flow Concept
   - Study Guide (.docx): https://oghimanshu.github.io/Study-Materials-for-Economics/Materials/SYBCom%20-%20Semester%20IV/Module%201%20-%20Money%20and%20Prices/Unit%201.1%20-%20Money%20Supply%20and%20Velocity%20of%20Circulation%20-%20Study%20Material.docx
-- **Unit 1.2 - Demand for Money and Quantity Theory** (456.4 KB)
+- **Unit 1.2 - Demand for Money and Quantity Theory** (456.5 KB)
   - Topics: 1. Module Overview, Learning Objectives, and Key Notation; 1.1 Learning Objectives; 1.2 Key Terms and Mathematical Notation; 2. Demand for Money: Classical, Keynesian, and Friedmanite Approaches; 2.1 The Classical Approach; 2.2 The Keynesian Approach: Liquidity Preference Theory of Interest; 1. The Transactions Motive (); 2. The Precautionary Motive ()
   - Study Guide (.docx): https://oghimanshu.github.io/Study-Materials-for-Economics/Materials/SYBCom%20-%20Semester%20IV/Module%201%20-%20Money%20and%20Prices/Unit%201.2%20-%20Demand%20for%20Money%20and%20Quantity%20Theory%20-%20Study%20Material.docx
 - **Unit 1.3 - Inflation Causes and Effects** (326.8 KB)
@@ -180,7 +180,7 @@ Overview: Money, Banking, Inflation Targeting, Public Finance & Fiscal Policy
 - **Unit 2.1 - Central Banking and Monetary Policy** (142.2 KB)
   - Topics: 1. Module Overview, Learning Objectives, and Policy Matrix; 1.1 Learning Objectives; 1.2 Quantitative Instruments Quick-Reference Matrix; 2. Central Banking vs. Commercial Banking and RBI Functions; 3. Objectives of Monetary Policy and Credit Control Instruments; 3.1 The RBI Liquidity Adjustment Facility (LAF) Corridor; 3.2 Qualitative (Selective) Credit Controls; 4. SYBCom Exam Problem Bank and Model Answers
   - Study Guide (.docx): https://oghimanshu.github.io/Study-Materials-for-Economics/Materials/SYBCom%20-%20Semester%20IV/Module%202%20-%20Inflation%20and%20Monetary%20Policy/Unit%202.1%20-%20Central%20Banking%20and%20Monetary%20Policy%20-%20Study%20Material.docx
-- **Unit 2.2 - Inflation Targeting and Monetary Measures** (141.0 KB)
+- **Unit 2.2 - Inflation Targeting and Monetary Measures** (141.1 KB)
   - Topics: 1. Module Overview, Learning Objectives, and Key Rules; 1.1 Learning Objectives; 1.2 Policy Rules and Benchmarks; 2. Inflation Targeting and the Phillips Curve; 2.1 Why Inflation Targeting Replaced Monetary Targeting; 2.2 The Phillips Curve and Credibility; 2.3 Flexible Inflation Targeting (FIT) in India; 3. Monetary Measures to Curb Inflation and Transmission Channels
   - Study Guide (.docx): https://oghimanshu.github.io/Study-Materials-for-Economics/Materials/SYBCom%20-%20Semester%20IV/Module%202%20-%20Inflation%20and%20Monetary%20Policy/Unit%202.2%20-%20Inflation%20Targeting%20and%20Monetary%20Measures%20-%20Study%20Material.docx
 - **Unit 2.3 - Inflation in Developing Economies and India** (156.3 KB)
@@ -226,13 +226,13 @@ Overview: Money, Banking, Inflation Targeting, Public Finance & Fiscal Policy
 Overview: Comparative Advantage, Global Value Chains, Trade Policy & Contemporary Trade
 
 #### Module 3 - International Trade and Global Production
-- **Unit 3.1 - Comparative Advantage and Gains from Trade** (329.7 KB)
+- **Unit 3.1 - Comparative Advantage and Gains from Trade** (329.9 KB)
   - Topics: 1. Chapter Overview, Learning Outcomes, and Key Terms; 1.1 Course Outcomes Mapped to Unit 3.1; 1.2 Key Terms and Formulas; 2. Theories of Comparative Advantage and Opportunity Cost; 3. Specialisation, Gains from Trade, Terms of Trade, and Distribution; 4. Worked Numericals (Zero Derivations); 5. Semester VI Examination Practice Bank; Answer Key and Model Solutions
   - Study Guide (.docx): https://oghimanshu.github.io/Study-Materials-for-Economics/Materials/TYBCom%20-%20Semester%20VI/Module%203%20-%20International%20Trade%20and%20Global%20Production/Unit%203.1%20-%20Comparative%20Advantage%20and%20Gains%20from%20Trade%20-%20Study%20Material.docx
-- **Unit 3.2 - Modern Trade and Global Production** (466.3 KB)
+- **Unit 3.2 - Modern Trade and Global Production** (466.4 KB)
   - Topics: 1. Chapter Overview, Learning Outcomes, and Key Terms; 1.1 Course Outcomes Mapped to Unit 3.2; 1.2 Key Terms and Formulas; 2. Factor Endowments (Heckscher-Ohlin Model); 3. Economies of Scale, Product Differentiation, and Intra-Industry Trade; 4. Offshoring, Outsourcing, Global Value Chains, and MNEs; 5. Worked Numericals (Zero Derivations); 6. Semester VI Examination Practice Bank
   - Study Guide (.docx): https://oghimanshu.github.io/Study-Materials-for-Economics/Materials/TYBCom%20-%20Semester%20VI/Module%203%20-%20International%20Trade%20and%20Global%20Production/Unit%203.2%20-%20Modern%20Trade%20and%20Global%20Production%20-%20Study%20Material.docx
-- **Unit 3.3 - Emerging Dimensions of International Trade** (342.3 KB)
+- **Unit 3.3 - Emerging Dimensions of International Trade** (342.4 KB)
   - Topics: Module Overview and Learning Objectives; Learning Objectives; Key Terms and Notation; 1. Trade in Services, GATS Modes, and GCCs; 2. Technology, Product Life Cycle, and India’s Changing Trade Pattern; Vernon’s Product Life Cycle (Figure 3.6); India’s Structural Trade Shift (Figure 3.7); 3. Practice Exam Bank
   - Study Guide (.docx): https://oghimanshu.github.io/Study-Materials-for-Economics/Materials/TYBCom%20-%20Semester%20VI/Module%203%20-%20International%20Trade%20and%20Global%20Production/Unit%203.3%20-%20Emerging%20Dimensions%20of%20International%20Trade%20-%20Study%20Material.docx
   - Diagrams (7):
@@ -245,7 +245,7 @@ Overview: Comparative Advantage, Global Value Chains, Trade Policy & Contemporar
     - Figure 3.7 - India Goods vs Services Trade Balance: https://oghimanshu.github.io/Study-Materials-for-Economics/Materials/TYBCom%20-%20Semester%20VI/Module%203%20-%20International%20Trade%20and%20Global%20Production/Figures/Figure%203.7%20-%20India%20Goods%20vs%20Services%20Trade%20Balance.png
 
 #### Module 4 - Trade Policy and Contemporary Global Trade
-- **Unit 4.1 - Trade Policy and Business** (521.7 KB)
+- **Unit 4.1 - Trade Policy and Business** (521.8 KB)
   - Topics: 1. Chapter Overview, Learning Outcomes, and Key Terms; 1.1 Course Outcomes Mapped to Unit 4.1; 1.2 Key Terms and Formulas; 2. Tariffs: Types, Welfare Effects, and Effective Protection; 2.1 Classification of Tariffs; 2.2 Partial Equilibrium Welfare Effects of a Tariff (Small Country); 2.3 Nominal Tariff vs. Effective Rate of Protection (ERP); 3. Import Quotas, Export Subsidies, and Non-Tariff Barriers
   - Study Guide (.docx): https://oghimanshu.github.io/Study-Materials-for-Economics/Materials/TYBCom%20-%20Semester%20VI/Module%204%20-%20Trade%20Policy%20and%20Contemporary%20Global%20Trade/Unit%204.1%20-%20Trade%20Policy%20and%20Business%20-%20Study%20Material.docx
 - **Unit 4.2 - Regional Trade and Economic Integration** (180.2 KB)
@@ -268,13 +268,13 @@ Overview: Advanced Trade Theories, Tariffs & NTBs, Economic Integration, Capital
 - **Unit 1.1 - Offer Curves Terms of Trade and Prebisch-Singer Thesis** (377.4 KB)
   - Topics: Module Overview and Learning Objectives; Learning Objectives; Key Terms and Analytical Notation; 1. Offer Curves and Equilibrium Terms of Trade; Classification of Terms of Trade Concepts; 2. The Prebisch-Singer Thesis; Four Structural Mechanisms Driving Deterioration; Policy Implications and Critiques
   - Study Guide (.docx): https://oghimanshu.github.io/Study-Materials-for-Economics/Materials/MA%20Business%20Economics%20-%20Semester%20IV/Module%201%20-%20Development%20in%20Trade%20Theories/Unit%201.1%20-%20Offer%20Curves%20Terms%20of%20Trade%20and%20Prebisch-Singer%20Thesis%20-%20Study%20Material.docx
-- **Unit 1.2 - Metzlers Paradox and Tariff-Induced Terms of Trade** (243.3 KB)
+- **Unit 1.2 - Metzlers Paradox and Tariff-Induced Terms of Trade** (243.4 KB)
   - Topics: Module Overview and Learning Objectives; Learning Objectives; Key Terms and Analytical Notation; 1. Tariffs, Offer Curves, and Normal Terms-of-Trade Effects; 2. Metzler’s Paradox: Mechanism and Elasticity Intuition; Essential Algebraic Condition; Relationship to Optimum Tariff & Lerner Symmetry; Postgraduate Examination Practice Bank (40+60 Mark Pattern)
   - Study Guide (.docx): https://oghimanshu.github.io/Study-Materials-for-Economics/Materials/MA%20Business%20Economics%20-%20Semester%20IV/Module%201%20-%20Development%20in%20Trade%20Theories/Unit%201.2%20-%20Metzlers%20Paradox%20and%20Tariff-Induced%20Terms%20of%20Trade%20-%20Study%20Material.docx
-- **Unit 1.3 - Imperfect Competition Product Differentiation and IIT** (183.0 KB)
+- **Unit 1.3 - Imperfect Competition Product Differentiation and IIT** (183.1 KB)
   - Topics: Module Overview and Learning Objectives; Learning Objectives; Key Terms and Analytical Notation; 1. Trade Under Imperfectly Competitive Markets; 2. Krugman’s Product Differentiation & Scale Model; Postgraduate Examination Practice Bank (40+60 Mark Pattern); Part A: Internal Assessment Objective Questions (1 Mark Each); Multiple Choice Questions (MCQs)
   - Study Guide (.docx): https://oghimanshu.github.io/Study-Materials-for-Economics/Materials/MA%20Business%20Economics%20-%20Semester%20IV/Module%201%20-%20Development%20in%20Trade%20Theories/Unit%201.3%20-%20Imperfect%20Competition%20Product%20Differentiation%20and%20IIT%20-%20Study%20Material.docx
-- **Unit 1.4 - Technological Gap Product Cycle and Environmental Standards** (315.6 KB)
+- **Unit 1.4 - Technological Gap Product Cycle and Environmental Standards** (315.7 KB)
   - Topics: Module Overview and Learning Objectives; Learning Objectives; Key Terms and Analytical Notation; 1. Technological Gap and Product Life Cycle Models; 2. Environmental Standards and International Trade; Postgraduate Examination Practice Bank (40+60 Mark Pattern); Part A: Internal Assessment Objective Questions (1 Mark Each); Multiple Choice Questions (MCQs)
   - Study Guide (.docx): https://oghimanshu.github.io/Study-Materials-for-Economics/Materials/MA%20Business%20Economics%20-%20Semester%20IV/Module%201%20-%20Development%20in%20Trade%20Theories/Unit%201.4%20-%20Technological%20Gap%20Product%20Cycle%20and%20Environmental%20Standards%20-%20Study%20Material.docx
   - Diagrams (6):
@@ -289,7 +289,7 @@ Overview: Advanced Trade Theories, Tariffs & NTBs, Economic Integration, Capital
 - **Unit 2.1 - Free Trade vs Protectionism and Tariff Analysis** (191.6 KB)
   - Topics: Module Overview and Learning Objectives; Learning Objectives; Key Terms and Analytical Notation; 1. Free Trade vs. Restricted Trade Policy; 2. Economics of Tariff: Partial Equilibrium & Effective Protection; Effective Rate of Protection (ERP); Postgraduate Examination Practice Bank (40+60 Mark Pattern); Part A: Internal Assessment Objective Questions (1 Mark Each)
   - Study Guide (.docx): https://oghimanshu.github.io/Study-Materials-for-Economics/Materials/MA%20Business%20Economics%20-%20Semester%20IV/Module%202%20-%20Trade%20Policy/Unit%202.1%20-%20Free%20Trade%20vs%20Protectionism%20and%20Tariff%20Analysis%20-%20Study%20Material.docx
-- **Unit 2.2 - Non-Tariff Barriers Quotas VERs Subsidies and CVD** (341.0 KB)
+- **Unit 2.2 - Non-Tariff Barriers Quotas VERs Subsidies and CVD** (341.1 KB)
   - Topics: Module Overview and Learning Objectives; Learning Objectives; Key Terms and Analytical Notation; 1. Import Quotas vs. Equivalent Tariffs & VERs; 2. Subsidies and Countervailing Duties (CVDs); Postgraduate Examination Practice Bank (40+60 Mark Pattern); Part A: Internal Assessment Objective Questions (1 Mark Each); Multiple Choice Questions (MCQs)
   - Study Guide (.docx): https://oghimanshu.github.io/Study-Materials-for-Economics/Materials/MA%20Business%20Economics%20-%20Semester%20IV/Module%202%20-%20Trade%20Policy/Unit%202.2%20-%20Non-Tariff%20Barriers%20Quotas%20VERs%20Subsidies%20and%20CVD%20-%20Study%20Material.docx
 - **Unit 2.3 - Dumping Anti-Dumping Technical Standards and Neo-Protectionism** (195.6 KB)
@@ -317,16 +317,16 @@ Overview: Advanced Trade Theories, Tariffs & NTBs, Economic Integration, Capital
     - Figure 3.3 - Multilateral Architecture IMF World Bank WTO: https://oghimanshu.github.io/Study-Materials-for-Economics/Materials/MA%20Business%20Economics%20-%20Semester%20IV/Module%203%20-%20Economics%20of%20Integration%20and%20International%20Institutions/Figures/Figure%203.3%20-%20Multilateral%20Architecture%20IMF%20World%20Bank%20WTO.png
 
 #### Module 4 - International Capital Movements
-- **Unit 4.1 - International Capital Flows Types Trends Motives and Effects** (211.3 KB)
+- **Unit 4.1 - International Capital Flows Types Trends Motives and Effects** (211.4 KB)
   - Topics: Module Overview and Learning Objectives; Learning Objectives; Key Terms and Analytical Notation; 1. Types, Trends, and Motives of International Capital Flows; Key Motives for Capital Flows; 2. Welfare Effects of Capital Flows (MacDougall-Kemp Model); Postgraduate Examination Practice Bank (40+60 Mark Pattern); Part A: Internal Assessment Objective Questions (1 Mark Each)
   - Study Guide (.docx): https://oghimanshu.github.io/Study-Materials-for-Economics/Materials/MA%20Business%20Economics%20-%20Semester%20IV/Module%204%20-%20International%20Capital%20Movements/Unit%204.1%20-%20International%20Capital%20Flows%20Types%20Trends%20Motives%20and%20Effects%20-%20Study%20Material.docx
 - **Unit 4.2 - Dutch Disease and Booming-Sector Macroeconomics** (215.6 KB)
   - Topics: Module Overview and Learning Objectives; Learning Objectives; Key Terms and Analytical Notation; 1. Corden-Neary Model of Dutch Disease; Real Appreciation and Deindustrialization; Policy Remedies; Postgraduate Examination Practice Bank (40+60 Mark Pattern); Part A: Internal Assessment Objective Questions (1 Mark Each)
   - Study Guide (.docx): https://oghimanshu.github.io/Study-Materials-for-Economics/Materials/MA%20Business%20Economics%20-%20Semester%20IV/Module%204%20-%20International%20Capital%20Movements/Unit%204.2%20-%20Dutch%20Disease%20and%20Booming-Sector%20Macroeconomics%20-%20Study%20Material.docx
-- **Unit 4.3 - Multinational Corporations and Transfer Pricing** (108.6 KB)
+- **Unit 4.3 - Multinational Corporations and Transfer Pricing** (108.7 KB)
   - Topics: Module Overview and Learning Objectives; Learning Objectives; Key Terms and Analytical Notation; 1. Multinational Corporations: Advantages and Disadvantages; Host-Country Assessment of MNCs; 2. Cross-Border Transfer Pricing Mechanics; Postgraduate Examination Practice Bank (40+60 Mark Pattern); Part A: Internal Assessment Objective Questions (1 Mark Each)
   - Study Guide (.docx): https://oghimanshu.github.io/Study-Materials-for-Economics/Materials/MA%20Business%20Economics%20-%20Semester%20IV/Module%204%20-%20International%20Capital%20Movements/Unit%204.3%20-%20Multinational%20Corporations%20and%20Transfer%20Pricing%20-%20Study%20Material.docx
-- **Unit 4.4 - Global Financial Crises Asian 1997 GFC 2008 Eurozone** (160.2 KB)
+- **Unit 4.4 - Global Financial Crises Asian 1997 GFC 2008 Eurozone** (160.3 KB)
   - Topics: Module Overview and Learning Objectives; Learning Objectives; Key Terms and Analytical Notation; 1. Comparative Anatomy of Three Landmark Crises; 2. Deep-Dive Lessons; Postgraduate Examination Practice Bank (40+60 Mark Pattern); Part A: Internal Assessment Objective Questions (1 Mark Each); Multiple Choice Questions (MCQs)
   - Study Guide (.docx): https://oghimanshu.github.io/Study-Materials-for-Economics/Materials/MA%20Business%20Economics%20-%20Semester%20IV/Module%204%20-%20International%20Capital%20Movements/Unit%204.4%20-%20Global%20Financial%20Crises%20Asian%201997%20GFC%202008%20Eurozone%20-%20Study%20Material.docx
   - Diagrams (4):
