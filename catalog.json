@@ -167,7 +167,7 @@
             "title": "Unit 1.3 - Demand Estimation and Forecasting",
             "file": "Unit 1.3 - Demand Estimation and Forecasting - Study Material.docx",
             "url": "Materials/FYBCom - Semester II/Module 1 - Introduction to Business Economics and Analysis of Demand/Unit 1.3 - Demand Estimation and Forecasting - Study Material.docx",
-            "size_kb": 314.5,
+            "size_kb": 321.8,
             "headings": [
               "Module Overview and Learning Objectives",
               "Learning Objectives",
@@ -182,65 +182,73 @@
             ],
             "keywords": "fybcom semester ii business economics undergraduate nep-2020 student fybcom u24be2mi01 undergraduate nep-2020 bcom student demand estimation forecasting overview learning objectives concludes bridging theoretical analysis real-world managerial managers rely measure price income elasticities today plan factory capacity raw-material procurement inventory buffers staffing short-term long-term horizons distinguish clearly measuring current sensitivity predicting future sales volume evaluate qualitative survey-based methods complete enumeration sample survey force opinion delphi method test marketing decompose time series trend cyclical seasonal irregular components compute forecasts 3-year 5-year moving averages ordinary least squares ols linear projection without calculus interpret simple econometric equations conceptually apply indian retail manufacturing contexts key terms notation although often confused answers happens cut whereas many units will sell next quarter year hirschey 2003 salvatore rastogi 2020 months guide shift scheduling years plant construction market entry comparison statistical historical data exist quantitative time-series decomposes",
             "lecture_url": "Faculty/FYBCom - Semester II/Module 1 - Introduction to Business Economics and Analysis of Demand/Unit 1.3 - Demand Estimation and Forecasting - Lecture Notes.docx",
-            "lecture_size_kb": 315.0,
+            "lecture_size_kb": 323.6,
             "preview": {
-              "intuition": "This unit concludes Module 1 of Business Economics I (U24BE2MI01) by bridging theoretical demand analysis with real-world managerial Demand Estimation and Demand Forecasting. Managers rely on demand estimation to measure price and income elasticities today, and on demand forecasting to plan factory capacity, raw-material procurement, inventory buffers, and staffing over short-term and long-term horizons (Hirschey, 2003; Salvatore & Rastogi, 2020).",
+              "intuition": "FYBCOM SEMESTER II | BUSINESS ECONOMICS (MICROECONOMICS) | UNDERGRADUATE (NEP-2020 / BCOM) | STUDENT STUDY MATERIAL",
               "concepts": [
                 {
-                  "term": "Demand Estimation",
-                  "def": "Measuring how current quantity demanded responds to price, income, and advertising"
+                  "term": "​",
+                  "def": "Observed sales or quantity demanded in period"
                 },
                 {
-                  "term": "Demand Forecasting",
-                  "def": "Predicting future sales quantities over a specific short- or long-term horizon"
+                  "term": "​",
+                  "def": "Predicted (forecasted) demand in period"
                 },
                 {
-                  "term": "Time Series ()",
-                  "def": "Chronological sequence of sales observations ()"
+                  "term": "​",
+                  "def": "-period Moving Average forecast"
                 },
                 {
-                  "term": "Moving Average",
-                  "def": "Arithmetic mean of consecutive periods used to smooth random noise"
+                  "term": "​",
+                  "def": "Centered time index (chosen so that )"
                 },
                 {
-                  "term": "OLS Trend Line",
-                  "def": "Best-fit straight line minimizing squared forecast errors"
+                  "term": "​",
+                  "def": "OLS intercept (, mean sales) and slope (, trend growth per period)"
                 }
               ],
               "formulas": [
                 {
-                  "eq": "a=∑Y / n and b=∑XY / ∑X^2",
+                  "eq": "MA_k=(Q_t−1+Q_t−2+…+Q_t−k) / k",
+                  "note": ""
+                },
+                {
+                  "eq": "a=∑Q_t / n=Q, b=∑(t⋅Q_t) / ∑t^2",
+                  "note": ""
+                },
+                {
+                  "eq": "Q_Apr=(120+150+135) / 3=405 / 3=135 units",
                   "note": ""
                 }
               ],
               "quiz": [
                 {
-                  "q": "Anonymous iterative expert rounds with controlled feedback characterize:",
+                  "q": "Quantifying how current sales respond to a 5% price cut is an example of:",
                   "options": [
-                    "Test Marketing",
-                    "Delphi Method",
-                    "Complete Enumeration",
-                    "Barometric Index"
+                    "Demand forecasting",
+                    "Demand estimation",
+                    "Delphi polling",
+                    "Moving average smoothing"
                   ],
                   "answer": 1
                 },
                 {
-                  "q": "When centering time X for n=5 odd years, the middle year is assigned:",
+                  "q": "Which qualitative method uses anonymous, multi-round expert feedback to reach consensus?",
                   "options": [
-                    "X=+1​",
-                    "X=0​",
-                    "X=−1​",
-                    "X=5​"
+                    "Consumer survey",
+                    "Sales force opinion",
+                    "Delphi method",
+                    "OLS trend projection"
                   ],
-                  "answer": 1
+                  "answer": 2
                 },
                 {
-                  "q": "Which time-series component captures Diwali or monsoon demand spikes?",
+                  "q": "Given monthly sales of 100,120,140 for Jan, Feb, and Mar, the 3-month Moving Average forecast for April is:",
                   "options": [
-                    "Secular Trend",
-                    "Seasonal Variation",
-                    "Cyclical Fluctuation",
-                    "Irregular Shock"
+                    "110​",
+                    "120​",
+                    "130​",
+                    "140​"
                   ],
                   "answer": 1
                 }
@@ -2334,7 +2342,7 @@
             "title": "Unit 2.3 - Inflation in Developing Economies and India",
             "file": "Unit 2.3 - Inflation in Developing Economies and India - Study Material.docx",
             "url": "Materials/SYBCom - Semester IV/Module 2 - Inflation and Monetary Policy/Unit 2.3 - Inflation in Developing Economies and India - Study Material.docx",
-            "size_kb": 150.4,
+            "size_kb": 156.3,
             "headings": [
               "Module Overview and Learning Objectives",
               "Learning Objectives",
@@ -2349,58 +2357,75 @@
             ],
             "keywords": "sybcom semester iv business economics undergraduate nep-2020 student sybcom u24be4mi01 undergraduate nep-2020 bcom student inflation developing economies india overview learning objectives concludes examining behaves differently mature industrial nations rather pure excess-demand cycles alone face structural supply rigidities monsoon-sensitive agriculture imported energy shocks logistics bottlenecks interact monetary fiscal policy explain structuralist theory contrast monetarist demand-pull views identify key supply-side inelastic agricultural foreign-exchange constraints infrastructure deficit financing analyze composition cpi-combined basket food weight minimum support prices msp crude oil pass-through formulate integrated monetary-fiscal-supply mix maintain price stability alongside high growth terms notation causes economists myrdal prebisch rao argue driven sectoral imbalances institutional dwivedi 2021 discussion fragmented landholdings monsoon dependence weak cold-chain cause sharp spikes tomatoes onions pulses whenever harvests falter port congestion power outages freight costs raise distribution margins across economy import reliance fertilizers edible oils transmits global commodity rupee",
             "lecture_url": "Faculty/SYBCom - Semester IV/Module 2 - Inflation and Monetary Policy/Unit 2.3 - Inflation in Developing Economies and India - Lecture Notes.docx",
-            "lecture_size_kb": 151.0,
+            "lecture_size_kb": 158.1,
             "preview": {
-              "intuition": "This unit concludes Module 2 of Business Economics IV (U24BE4MI01) by examining why inflation in developing economies behaves differently from mature industrial nations. Rather than pure excess-demand cycles alone, developing economies face structural supply rigidities, monsoon-sensitive agriculture, imported energy shocks, and logistics bottlenecks that interact with monetary and fiscal policy (Ahuja, 2023; Dwivedi, 2021).",
+              "intuition": "BUSINESS ECONOMICS IV (U24BE4MI01) | SYBCOM SEMESTER IV | UNDERGRADUATE (NEP-2020 / BCOM) | STUDENT STUDY MATERIAL",
               "concepts": [
                 {
-                  "term": "Structural Inflation",
-                  "def": "Persistent inflation rooted in sectoral supply bottlenecks rather than excess money alone"
+                  "term": "​",
+                  "def": "Headline CPI inflation rate in period (percentage change year-on-year)"
                 },
                 {
-                  "term": "Food-Weight Effect",
-                  "def": "High share (~45.86%) of Food & Beverages in India’s CPI-Combined basket"
+                  "term": "​",
+                  "def": "Food inflation rate and Core inflation rate (excluding food and fuel)"
                 },
                 {
-                  "term": "Import Pass-Through",
-                  "def": "Transmission of global crude oil and edible oil price spikes into domestic inflation"
+                  "term": "​",
+                  "def": "Expenditure weights of food and core baskets in CPI-Combined ()"
                 },
                 {
-                  "term": "Buffer Stocking",
-                  "def": "Government procurement and release of foodgrains to dampen seasonal price spikes"
+                  "term": "​",
+                  "def": "Minimum Support Price announced by the Government of India for major crops"
+                },
+                {
+                  "term": "​",
+                  "def": "Ex-post real interest rate, defined as nominal policy rate minus inflation"
                 }
               ],
-              "formulas": [],
+              "formulas": [
+                {
+                  "eq": "π_headline=w_food⋅π_food+w_fuel⋅π_fuel+w_core⋅π_core",
+                  "note": ""
+                },
+                {
+                  "eq": "r=i−π_headline",
+                  "note": ""
+                },
+                {
+                  "eq": "π_headline=4.1274+0.1368+1.6555=5.9197%≈5.92%",
+                  "note": ""
+                }
+              ],
               "quiz": [
                 {
-                  "q": "Structuralist inflation in developing economies emphasizes:",
+                  "q": "Which of the following is a primary cause of structural inflation in developing economies?",
                   "options": [
-                    "Zero population growth",
-                    "Sectoral supply rigidities and agricultural bottlenecks",
-                    "Purely excessive luxury consumption",
-                    "Fixed exchange rates only"
+                    "Excess supply of agricultural goods",
+                    "Inelastic agricultural supply and infrastructure bottlenecks",
+                    "Zero fiscal deficit",
+                    "Deflationary expectations"
                   ],
                   "answer": 1
                 },
                 {
-                  "q": "Approximately what share of India’s CPI-Combined basket consists of Food and Beverages?",
+                  "q": "Under India’s Flexible Inflation Targeting framework, the official CPI-Combined target and tolerance band are:",
                   "options": [
-                    "10%",
-                    "25%",
+                    "3% +/- 1%",
+                    "4% +/- 2%",
+                    "5% +/- 2%",
+                    "6% +/- 1%"
+                  ],
+                  "answer": 1
+                },
+                {
+                  "q": "Approximately what percentage weight does the “Food and Beverages” group carry in India’s CPI-Combined basket?",
+                  "options": [
+                    "15.2%",
+                    "25.4%",
                     "45.86%",
-                    "80%"
+                    "72.0%"
                   ],
                   "answer": 2
-                },
-                {
-                  "q": "Which policy instrument best addresses a sudden onion or tomato supply shock without slowing industrial growth?",
-                  "options": [
-                    "Doubling corporate taxes",
-                    "Cold-chain investment, buffer releases, and import duty calibration",
-                    "Raising CRR to 25%",
-                    "Freezing exports permanently"
-                  ],
-                  "answer": 1
                 }
               ]
             }
@@ -2428,7 +2453,7 @@
             "title": "Unit 3.1 - Meaning and Scope of Public Finance",
             "file": "Unit 3.1 - Meaning and Scope of Public Finance - Study Material.docx",
             "url": "Materials/SYBCom - Semester IV/Module 3 - Introduction to Public Finance/Unit 3.1 - Meaning and Scope of Public Finance - Study Material.docx",
-            "size_kb": 142.7,
+            "size_kb": 148.5,
             "headings": [
               "Module Overview and Learning Objectives",
               "Learning Objectives",
@@ -2443,56 +2468,73 @@
             ],
             "keywords": "sybcom semester iv business economics undergraduate nep-2020 student sybcom u24be4mi01 undergraduate nep-2020 bcom student meaning scope public finance overview learning objectives opens introduction defines traces its historical shift adam smith minimal night-watchman state modern welfare stabilization contrasts private details richard musgrave three-branch framework alongside india commission federalism define explain core sub-fields revenue expenditure debt financial administration contrast across income-expenditure sequencing borrowing capacity currency authority time horizons branches allocation distribution concrete indian policy examples trace evolving economic role classical laissez-faire keynesian fiscal key terms notation evolution investigates operations authorities union local governments macroeconomic impact resource income stability mithani 2020 singh 2021 figure worked example application classifying policies building national highways nhai funding isro taxing industrial pollution progressive tax slabs pm-kisan transfers subsidized foodgrains nfsa expanding capex during pandemic contraction tightening deficits inflation case 16th cooperative article 280 constitution recommends",
             "lecture_url": "Faculty/SYBCom - Semester IV/Module 3 - Introduction to Public Finance/Unit 3.1 - Meaning and Scope of Public Finance - Lecture Notes.docx",
-            "lecture_size_kb": 143.2,
+            "lecture_size_kb": 149.9,
             "preview": {
-              "intuition": "This unit opens Module 3: Introduction to Public Finance (U24BE4MI01). It defines Public Finance, traces its historical shift from Adam Smith’s minimal night-watchman state to modern welfare and stabilization economics, contrasts Public vs. Private Finance, and details Richard Musgrave’s Three-Branch Framework alongside India’s Finance Commission federalism (Mithani, 2020; Singh, 2021).",
+              "intuition": "BUSINESS ECONOMICS IV (U24BE4MI01) | SYBCOM SEMESTER IV | UNDERGRADUATE (NEP-2020 / BCOM) | STUDENT STUDY MATERIAL",
               "concepts": [
                 {
                   "term": "Public Finance",
-                  "def": "Study of government revenue, expenditure, debt, and macroeconomic stabilization"
+                  "def": "Study of income, expenditure, borrowing, and financial administration of public authorities"
+                },
+                {
+                  "term": "​",
+                  "def": "Government expenditure () and tax/non-tax revenue ()"
+                },
+                {
+                  "term": "​",
+                  "def": "Fiscal Deficit (), Revenue Deficit (), and Primary Deficit ()"
                 },
                 {
                   "term": "Allocation Branch",
-                  "def": "Correcting market failures and supplying public goods (defence, roads, courts)"
+                  "def": "Government provision of public and merit goods where private markets under-provide"
                 },
                 {
                   "term": "Distribution Branch",
-                  "def": "Modifying market income/wealth inequality via progressive taxes and targeted transfers"
-                },
-                {
-                  "term": "Stabilization Branch",
-                  "def": "Counter-cyclical fiscal and monetary policy to maintain employment and price stability"
+                  "def": "Progressive taxation and targeted transfers to reduce excessive inequality"
                 }
               ],
-              "formulas": [],
+              "formulas": [
+                {
+                  "eq": "Revenue Deficit (RD)=Revenue Expenditure−Revenue Receipts",
+                  "note": ""
+                },
+                {
+                  "eq": "Fiscal Deficit (FD)=Total Expenditure−(Revenue Receipts+Non-Debt Capital Receipts)",
+                  "note": ""
+                },
+                {
+                  "eq": "Primary Deficit (PD)=Fiscal Deficit−Interest Payments",
+                  "note": ""
+                }
+              ],
               "quiz": [
                 {
-                  "q": "Which economist formulated the Allocation, Distribution, and Stabilization branches of Public Finance?",
-                  "options": [
-                    "Adam Smith",
-                    "Richard Musgrave",
-                    "David Ricardo",
-                    "Paul Sweezy"
-                  ],
-                  "answer": 1
-                },
-                {
-                  "q": "In Public Finance, unlike Private Finance, the budget sequence usually starts by determining:",
-                  "options": [
-                    "Household pocket money",
-                    "Required public expenditure first, then raising matching revenue",
-                    "Zero borrowing always",
-                    "Private dividends"
-                  ],
-                  "answer": 1
-                },
-                {
-                  "q": "Progressive income taxation and targeted welfare scholarships belong primarily to the:",
+                  "q": "Which of the following is NOT one of Richard Musgrave’s three branches of Public Finance?",
                   "options": [
                     "Allocation Branch",
                     "Distribution Branch",
                     "Stabilization Branch",
-                    "Monetary Branch"
+                    "Speculation Branch"
+                  ],
+                  "answer": 3
+                },
+                {
+                  "q": "In Public Finance, the Primary Deficit equals:",
+                  "options": [
+                    "Revenue Expenditure minus Revenue Receipts",
+                    "Fiscal Deficit minus Interest Payments",
+                    "Total Expenditure minus Total Receipts",
+                    "Capital Expenditure minus Capital Receipts"
+                  ],
+                  "answer": 1
+                },
+                {
+                  "q": "Which principle states that government budgets should be judged by their impact on employment and price stability rather than annual balance?",
+                  "options": [
+                    "Classical Laissez-Faire",
+                    "Functional Finance",
+                    "Benefit Principle",
+                    "Ricardian Equivalence"
                   ],
                   "answer": 1
                 }
@@ -2503,7 +2545,7 @@
             "title": "Unit 3.2 - Principle of Maximum Social Advantage",
             "file": "Unit 3.2 - Principle of Maximum Social Advantage - Study Material.docx",
             "url": "Materials/SYBCom - Semester IV/Module 3 - Introduction to Public Finance/Unit 3.2 - Principle of Maximum Social Advantage - Study Material.docx",
-            "size_kb": 175.4,
+            "size_kb": 181.4,
             "headings": [
               "Module Overview and Learning Objectives",
               "Learning Objectives",
@@ -2518,52 +2560,73 @@
             ],
             "keywords": "sybcom semester iv business economics undergraduate nep-2020 student sybcom u24be4mi01 undergraduate nep-2020 bcom student principle maximum social advantage overview learning objectives examines central normative benchmark public finance msa pioneered hugh dalton refined richard musgrave because taxation imposes welfare sacrifice citizens while expenditure generates utility optimal budget size balances forces margin state explain marginal benefit curve slopes downward upward contrast aggregate view multi-tax multi-expenditure integration evaluate objective tests theoretical institutional limitations practice key terms notation views stated should carried just far community small increase any direction balanced disadvantage corresponding mithani 2020 singh 2021 downward-sloping initial spending law sanitation primary infrastructure yields massive subsequent diminishing returns upward-sloping taxes fall lightly non-essential luxuries higher progressively burdens essential consumption work incentives raising refinement allocation requires equalizing rupee across programmes setting total common proposed preservation internal external security growth productive efficiency output reduction",
             "lecture_url": "Faculty/SYBCom - Semester IV/Module 3 - Introduction to Public Finance/Unit 3.2 - Principle of Maximum Social Advantage - Lecture Notes.docx",
-            "lecture_size_kb": 175.6,
+            "lecture_size_kb": 183.0,
             "preview": {
-              "intuition": "This unit examines the central normative benchmark of Public Finance: the Principle of Maximum Social Advantage (MSA), pioneered by Hugh Dalton and refined by Richard Musgrave. Because taxation imposes a welfare sacrifice on citizens while public expenditure generates social utility, the optimal budget size balances both forces at the margin (Mithani, 2020; Singh, 2021).",
+              "intuition": "BUSINESS ECONOMICS IV (U24BE4MI01) | SYBCOM SEMESTER IV | UNDERGRADUATE (NEP-2020 / BCOM) | STUDENT STUDY MATERIAL",
               "concepts": [
                 {
                   "term": "​",
-                  "def": "Marginal Social Benefit: extra welfare from the last rupee of public expenditure"
+                  "def": "Marginal Social Benefit: additional social utility from one extra rupee of public expenditure"
                 },
                 {
                   "term": "​",
-                  "def": "Marginal Social Sacrifice: extra welfare loss from the last rupee of taxation"
+                  "def": "Marginal Social Sacrifice: additional social disutility from one extra rupee of taxation"
                 },
                 {
                   "term": "​",
-                  "def": "Optimal budget equilibrium where Net Social Advantage () is maximized"
+                  "def": "Net Social Advantage: total social benefit minus total social sacrifice ()"
+                },
+                {
+                  "term": "​",
+                  "def": "Optimal budget size where"
+                },
+                {
+                  "term": "Diminishing",
+                  "def": "Each successive rupee of public spending funds lower-priority projects, reducing marginal gain"
                 }
               ],
-              "formulas": [],
+              "formulas": [
+                {
+                  "eq": "MSB=MSS",
+                  "note": ""
+                },
+                {
+                  "eq": "MSB(Q)=100−2Q and MSS(Q)=20+2Q",
+                  "note": "where Q is the budget size (in units of 100 crore rupees)."
+                },
+                {
+                  "eq": "100−2Q=20+2Q",
+                  "note": ""
+                }
+              ],
               "quiz": [
                 {
-                  "q": "According to Dalton, Maximum Social Advantage is achieved when:",
+                  "q": "Who originally formulated the Principle of Maximum Social Advantage?",
                   "options": [
-                    "MSB>MSS​",
-                    "MSB=MSS​",
-                    "MSB=0​",
-                    "Taxation is zero"
+                    "Adam Smith",
+                    "Hugh Dalton",
+                    "Milton Friedman",
+                    "David Ricardo"
                   ],
                   "answer": 1
                 },
                 {
-                  "q": "Why does the Marginal Social Benefit (MSB) curve slope downward?",
+                  "q": "At the point of Maximum Social Advantage, which condition holds?",
                   "options": [
-                    "Law of Diminishing Marginal Utility of public spending",
-                    "Rising tax evasion",
-                    "Infinite government revenue",
-                    "Constant marginal utility"
+                    "MSB>MSS​",
+                    "MSB<MSS",
+                    "MSB=MSS",
+                    "TSB=0"
                   ],
-                  "answer": 0
+                  "answer": 2
                 },
                 {
-                  "q": "Which is a major practical limitation of the Principle of Maximum Social Advantage?",
+                  "q": "Why does the Marginal Social Sacrifice (MSS) curve slope upward?",
                   "options": [
-                    "It ignores taxes completely",
-                    "Utility and sacrifice cannot be measured objectively across individuals",
-                    "It requires zero public expenditure",
-                    "It only applies to private firms"
+                    "Diminishing marginal utility of public goods",
+                    "Rising disutility as taxes increasingly reduce essential private consumption",
+                    "Falling tax rates at higher income levels",
+                    "Zero administrative cost of taxation"
                   ],
                   "answer": 1
                 }
@@ -2574,7 +2637,7 @@
             "title": "Unit 3.3 - Market Failure and Public Goods",
             "file": "Unit 3.3 - Market Failure and Public Goods - Study Material.docx",
             "url": "Materials/SYBCom - Semester IV/Module 3 - Introduction to Public Finance/Unit 3.3 - Market Failure and Public Goods - Study Material.docx",
-            "size_kb": 331.9,
+            "size_kb": 338.1,
             "headings": [
               "Module Overview and Learning Objectives",
               "Learning Objectives",
@@ -2589,58 +2652,75 @@
             ],
             "keywords": "sybcom semester iv business economics undergraduate nep-2020 student sybcom u24be4mi01 undergraduate nep-2020 bcom student market failure public goods overview learning objectives concludes examining while competitive markets achieve pareto efficiency idealized assumptions real-world economies experience externalities monopoly power asymmetric information non-excludable justify targeted government intervention define identify major causes analyze negative positive explain pigouvian taxes subsidies classify rivalry excludability private common club free-rider problem samuelson vertical summation pure key terms notation fails whenever prices omit social costs benefits ahuja 2023 mankiw 2024 khan academy uncompensated spillovers production externality factory pollution figure firms over-produce creating deadweight loss tax equal marginal external cost internalizes vaccination requiring price exceeds restricting output adverse selection insurance credit moral hazard distort contracts non-rival cannot profitably sold classification because rational consumers free-ride collapsing voluntary provision shown demand good derived individual willingness pay worked example numerical citizens",
             "lecture_url": "Faculty/SYBCom - Semester IV/Module 3 - Introduction to Public Finance/Unit 3.3 - Market Failure and Public Goods - Lecture Notes.docx",
-            "lecture_size_kb": 332.4,
+            "lecture_size_kb": 339.5,
             "preview": {
-              "intuition": "This unit concludes Module 3 by examining Market Failure and Public Goods (U24BE4MI01). While competitive markets achieve Pareto efficiency under idealized assumptions, real-world economies experience externalities, monopoly power, asymmetric information, and non-excludable public goods that justify targeted government intervention (Ahuja, 2023; Mankiw, 2024).",
+              "intuition": "BUSINESS ECONOMICS IV (U24BE4MI01) | SYBCOM SEMESTER IV | UNDERGRADUATE (NEP-2020 / BCOM) | STUDENT STUDY MATERIAL",
               "concepts": [
                 {
-                  "term": "Market Failure",
-                  "def": "Situation where decentralized markets fail to allocate resources Pareto-efficiently"
+                  "term": "​",
+                  "def": "Marginal Private Cost and Marginal Social Cost ()"
                 },
                 {
-                  "term": "Negative Externality",
-                  "def": "Uncompensated third-party cost (), causing over-production"
+                  "term": "​",
+                  "def": "Marginal External Cost: uncompensated harm imposed on third parties per unit of output"
                 },
                 {
-                  "term": "Non-Rivalry",
-                  "def": "One person’s consumption does not reduce availability for others"
+                  "term": "​",
+                  "def": "Marginal Private Benefit and Marginal Social Benefit"
                 },
                 {
-                  "term": "Non-Excludability",
-                  "def": "Impossible or prohibitively costly to exclude non-payers (causes Free-Rider Problem)"
+                  "term": "​",
+                  "def": "Optimal Pigouvian tax per unit, set equal to at the socially optimal output"
+                },
+                {
+                  "term": "Rivalry",
+                  "def": "Consumption by one person reduces the quantity available for others"
                 }
               ],
-              "formulas": [],
+              "formulas": [
+                {
+                  "eq": "120−Q=20+Q⟹2Q=100⟹Q_m=50 units",
+                  "note": ""
+                },
+                {
+                  "eq": "MSC=MPC+MEC=(20+Q)+20=40+Q",
+                  "note": ""
+                },
+                {
+                  "eq": "120−Q=40+Q⟹2Q=80⟹Q^*=40 units",
+                  "note": ""
+                }
+              ],
               "quiz": [
                 {
-                  "q": "A pure public good is defined by being both:",
+                  "q": "Which of the following is an example of a pure public good?",
                   "options": [
-                    "Rival and excludable",
-                    "Non-rival and non-excludable",
-                    "Rival and non-excludable",
-                    "Excludable and free"
+                    "A cinema ticket",
+                    "National defence",
+                    "A bottle of mineral water",
+                    "A toll expressway"
                   ],
                   "answer": 1
                 },
                 {
-                  "q": "When a factory emits untreated smoke into air, its Marginal Social Cost (MSC) is:",
+                  "q": "In the presence of a negative production externality, an unregulated competitive market produces:",
                   "options": [
-                    "Less than MPC",
-                    "Greater than MPC (MSC=MPC+MEC)",
-                    "Equal to zero",
-                    "Always below price"
+                    "Less than the socially optimal output",
+                    "Exactly the socially optimal output",
+                    "More than the socially optimal output",
+                    "Zero output"
                   ],
-                  "answer": 1
+                  "answer": 2
                 },
                 {
-                  "q": "Market demand for a pure public good is obtained by:",
+                  "q": "A Pigouvian tax on a polluting firm should ideally be set equal to:",
                   "options": [
-                    "Horizontal summation of individual demands",
-                    "Vertical summation of individual marginal benefits (MB_1+MB_2)",
-                    "Multiplying prices by zero",
-                    "Ignoring marginal cost"
+                    "Marginal Private Cost at Q_m",
+                    "Average Fixed Cost",
+                    "Marginal External Cost at the socially optimal output Q^*",
+                    "Total Revenue"
                   ],
-                  "answer": 1
+                  "answer": 2
                 }
               ]
             }
@@ -2672,7 +2752,7 @@
             "title": "Unit 4.1 - Public Revenue and Taxation",
             "file": "Unit 4.1 - Public Revenue and Taxation - Study Material.docx",
             "url": "Materials/SYBCom - Semester IV/Module 4 - Role of the Government in the Economy - Fiscal Policy/Unit 4.1 - Public Revenue and Taxation - Study Material.docx",
-            "size_kb": 234.1,
+            "size_kb": 243.1,
             "headings": [
               "Module Overview and Learning Objectives",
               "Learning Objectives",
@@ -2687,58 +2767,75 @@
             ],
             "keywords": "sybcom semester iv business economics undergraduate nep-2020 student sybcom u24be4mi01 undergraduate nep-2020 bcom student public revenue taxation overview learning objectives opens role government economy fiscal policy classifies tax non-tax sources explains adam smith canons compares direct indirect taxes including india gst analyzes base rates laffer curve classify rbi surplus psu dividends spectrum auctions user fees explain classical modern productivity elasticity simplicity contrast impact incidence progressivity mechanics compare progressive proportional regressive digressive structures key terms notation comprises compulsory unrequited payments transfer mithani 2020 singh 2021 equity ability pay certainty clear time manner amount convenience tds source low administrative collection cost supplemented illustrated figure schedules may rate rises income flat burden falls lower incomes limit then demonstrates raising beyond revenue-maximizing peak reduces discouraging work saving compliance ahuja 2023 worked example numerical slab problem citizen earns 000 system 10l compute total",
             "lecture_url": "Faculty/SYBCom - Semester IV/Module 4 - Role of the Government in the Economy - Fiscal Policy/Unit 4.1 - Public Revenue and Taxation - Lecture Notes.docx",
-            "lecture_size_kb": 234.6,
+            "lecture_size_kb": 244.9,
             "preview": {
-              "intuition": "This unit opens Module 4: Role of the Government in the Economy - Fiscal Policy (U24BE4MI01). It classifies tax and non-tax revenue sources, explains Adam Smith’s Canons of Taxation, compares Direct vs. Indirect Taxes (including India’s GST), and analyzes Tax Base, Tax Rates, and the Laffer Curve (Mithani, 2020; Singh, 2021).",
+              "intuition": "SYBCOM SEMESTER IV | BUSINESS ECONOMICS (PUBLIC FINANCE) | UNDERGRADUATE (NEP-2020 / BCOM) | STUDENT STUDY MATERIAL",
               "concepts": [
                 {
-                  "term": "Impact vs. Incidence",
-                  "def": "Impact = person legally paying tax initially; Incidence = person bearing final real burden"
+                  "term": "​",
+                  "def": "Taxable income or tax base (in Rs.)"
                 },
                 {
-                  "term": "Direct Tax",
-                  "def": "Impact and incidence fall on the same person (Income Tax, Corporate Tax)"
+                  "term": "​",
+                  "def": "Total tax liability or tax revenue collected (in Rs.)"
                 },
                 {
-                  "term": "Indirect Tax",
-                  "def": "Impact on seller, incidence shifted forward to consumer (GST, Customs)"
+                  "term": "​",
+                  "def": "Statutory tax rate (decimal or percentage)"
                 },
                 {
-                  "term": "Laffer Curve",
-                  "def": "Inverted-U curve showing tax revenue rises then falls if marginal tax rates become punitive"
+                  "term": "​",
+                  "def": "Average Tax Rate:"
+                },
+                {
+                  "term": "​",
+                  "def": "Marginal Tax Rate:"
                 }
               ],
-              "formulas": [],
+              "formulas": [
+                {
+                  "eq": "ATR_Ananya=30,000 / 6,00,000=0.05=5%",
+                  "note": ""
+                },
+                {
+                  "eq": "ATR_Rohan=1,00,000 / 10,00,000=0.10=10%",
+                  "note": ""
+                },
+                {
+                  "eq": "ΔT=38.42−34.00=4.42 lakh crore",
+                  "note": ""
+                }
+              ],
               "quiz": [
                 {
-                  "q": "A tax whose impact and incidence fall on the same person is a:",
+                  "q": "Which of the following is a non-tax revenue receipt of the Government of India?",
                   "options": [
-                    "Direct tax",
-                    "Indirect tax",
-                    "Tariff",
-                    "User fee"
+                    "Personal Income Tax",
+                    "Goods and Services Tax (GST)",
+                    "Dividend surplus transferred by the Reserve Bank of India (RBI)",
+                    "Basic Customs Duty"
                   ],
-                  "answer": 0
+                  "answer": 2
                 },
                 {
-                  "q": "Which of Adam Smith’s canons is reflected in Tax Deducted at Source (TDS)?",
+                  "q": "Under a progressive tax system, as taxable income increases:",
                   "options": [
-                    "Economy",
-                    "Convenience",
-                    "Elasticity",
-                    "Regressivity"
+                    "Average Tax Rate (ATR) falls",
+                    "Marginal Tax Rate (MTR) is strictly less than ATR",
+                    "Average Tax Rate (ATR) rises and MTR>ATR",
+                    "Total tax paid stays constant"
                   ],
-                  "answer": 1
+                  "answer": 2
                 },
                 {
-                  "q": "The Laffer Curve shows that beyond an optimal tax rate t^*, further rate hikes:",
+                  "q": "If nominal GDP grows by 10% and Gross Tax Revenue grows by 12.5%, the tax buoyancy is:",
                   "options": [
-                    "Double tax revenue",
-                    "Reduce total tax revenue due to disincentives and evasion",
-                    "Eliminate the tax base",
-                    "Make taxes proportional"
+                    "0.80​",
+                    "1.00​",
+                    "1.25​",
+                    "2.25​"
                   ],
-                  "answer": 1
+                  "answer": 2
                 }
               ]
             }
@@ -2747,7 +2844,7 @@
             "title": "Unit 4.2 - Public Expenditure and Public Debt",
             "file": "Unit 4.2 - Public Expenditure and Public Debt - Study Material.docx",
             "url": "Materials/SYBCom - Semester IV/Module 4 - Role of the Government in the Economy - Fiscal Policy/Unit 4.2 - Public Expenditure and Public Debt - Study Material.docx",
-            "size_kb": 144.9,
+            "size_kb": 153.2,
             "headings": [
               "Module Overview and Learning Objectives",
               "Learning Objectives",
@@ -2762,56 +2859,73 @@
             ],
             "keywords": "sybcom semester iv business economics undergraduate nep-2020 student sybcom u24be4mi01 undergraduate nep-2020 bcom student public expenditure debt overview learning objectives examines borrowing side government budgets classified its economic effects production distribution theories explaining secular growth wagner law peacock-wiseman hypothesis classification real burden classify revenue capital developmental non-developmental transfer exhaustive explain affects capacity income macroeconomic stabilization compare increasing state activities displacement effect figure distinguish internal external productive unproductive evaluate key terms notation governments outlays salaries interest subsidies roads power grids equity payments pensions scholarships spending direct purchase goods services mithani 2020 singh 2021 adolph observed per-capita rises during industrialization demand administration infrastructure education social protection grows more proportionally gdp smoothly step-like jumps wars pandemics citizens accept higher tax thresholds rarely fall back completely afterward inspection non-debt receipts short borrow domestically g-secs treasury bills externally redistributes purchasing taxpayers domestic bondholders",
             "lecture_url": "Faculty/SYBCom - Semester IV/Module 4 - Role of the Government in the Economy - Fiscal Policy/Unit 4.2 - Public Expenditure and Public Debt - Lecture Notes.docx",
-            "lecture_size_kb": 145.1,
+            "lecture_size_kb": 154.8,
             "preview": {
-              "intuition": "This unit examines the expenditure and borrowing side of government budgets (U24BE4MI01): how Public Expenditure is classified, its economic effects on production and distribution, theories explaining its secular growth (Wagner’s Law and Peacock-Wiseman Hypothesis), and the classification and real burden of Public Debt (Mithani, 2020; Singh, 2021).",
+              "intuition": "SYBCOM SEMESTER IV | BUSINESS ECONOMICS (PUBLIC FINANCE) | UNDERGRADUATE (NEP-2020 / BCOM) | STUDENT STUDY MATERIAL",
               "concepts": [
                 {
-                  "term": "Capital Expenditure",
-                  "def": "Asset-creating spending (highways, railways, ports) with high fiscal multiplier"
+                  "term": "​",
+                  "def": "Total government (public) expenditure"
                 },
                 {
-                  "term": "Wagner’s Law",
-                  "def": "Public expenditure grows faster than GDP as economies industrialize and urbanize"
+                  "term": "​",
+                  "def": "Revenue expenditure (consumption/interest) vs. Capital expenditure (asset creation)"
                 },
                 {
-                  "term": "Displacement Effect",
-                  "def": "Crises (wars, pandemics) shift tolerable tax/spending ceilings upward in discrete steps"
+                  "term": "​",
+                  "def": "Stock of outstanding public debt"
                 },
                 {
-                  "term": "Internal vs. External Debt",
-                  "def": "Internal is owed to domestic residents; External involves real resource transfer abroad"
+                  "term": "​",
+                  "def": "Public debt-to-GDP ratio"
+                },
+                {
+                  "term": "​",
+                  "def": "Real interest rate on public debt () and real GDP growth rate ()"
                 }
               ],
-              "formulas": [],
-              "quiz": [
+              "formulas": [
                 {
-                  "q": "Which economist proposed that public expenditure grows faster than national income as economies industrialize?",
-                  "options": [
-                    "Adolph Wagner",
-                    "Paul Sweezy",
-                    "Arthur Laffer",
-                    "Hugh Dalton"
-                  ],
-                  "answer": 0
+                  "eq": "(r−g)d_0=(0.035−0.065)×80%=(−0.030)×80%=−2.4% of GDP",
+                  "note": ""
                 },
                 {
-                  "q": "Step-like upward jumps in public spending during major crises are explained by:",
+                  "eq": "Δd≈−2.4%−(−1.5%)=−0.9% of GDP",
+                  "note": ""
+                },
+                {
+                  "eq": "ΔY_rev=0.9×1,00,000=Rs. 90,000 crore",
+                  "note": ""
+                }
+              ],
+              "quiz": [
+                {
+                  "q": "Which of the following is classified as capital expenditure in India’s Union Budget?",
                   "options": [
-                    "Laffer Curve",
-                    "Peacock-Wiseman Displacement Effect",
-                    "Say’s Law",
-                    "Purchasing Power Parity"
+                    "Interest payments on past government bonds",
+                    "Food and fertilizer subsidies",
+                    "Construction of national highways and railway tracks",
+                    "Salaries of central government employees"
+                  ],
+                  "answer": 2
+                },
+                {
+                  "q": "According to Wagner’s Law, the share of public expenditure in GDP rises over time mainly due to:",
+                  "options": [
+                    "Hyperinflation and currency collapse",
+                    "Industrialization, urbanization, and rising demand for public services",
+                    "Zero tax collection",
+                    "External wars only"
                   ],
                   "answer": 1
                 },
                 {
-                  "q": "Borrowing for building a toll-earning expressway or metro rail is classified as:",
+                  "q": "In the Peacock-Wiseman Hypothesis (Figure 4.2), the permanent upward shift in public spending after a crisis is called the:",
                   "options": [
-                    "Unproductive debt",
-                    "Productive debt",
-                    "Irredeemable loss",
-                    "External transfer"
+                    "Laffer Effect",
+                    "Displacement Effect",
+                    "Crowding-Out Effect",
+                    "Multiplier Effect"
                   ],
                   "answer": 1
                 }
@@ -2822,7 +2936,7 @@
             "title": "Unit 4.3 - Union Budget and Fiscal Policy",
             "file": "Unit 4.3 - Union Budget and Fiscal Policy - Study Material.docx",
             "url": "Materials/SYBCom - Semester IV/Module 4 - Role of the Government in the Economy - Fiscal Policy/Unit 4.3 - Union Budget and Fiscal Policy - Study Material.docx",
-            "size_kb": 152.9,
+            "size_kb": 159.8,
             "headings": [
               "Module Overview and Learning Objectives",
               "Learning Objectives",
@@ -2837,56 +2951,73 @@
             ],
             "keywords": "sybcom semester iv business economics undergraduate nep-2020 student sybcom u24be4mi01 undergraduate nep-2020 bcom student union budget fiscal policy overview learning objectives concludes examining india key deficit indicators revenue primary counter-cyclical crowding out fiscal-monetary coordination frbm framework describe constitutional basis article 112 structure account capital compute interpret explain expansionary contractionary interest-rate mechanism figure evaluate act glide path terms notation constitution annual financial statement presents estimated receipts expenditures april march across accounts ministry finance 2024 mithani 2020 tax non-tax routine operating expenditure salaries interest subsidies market borrowings disinvestment loan recoveries infrastructure capex debt repayment anti-inflation measures during recessions cutting taxes raising public shifts rightward gdp via keynesian multiplier however heavy sovereign borrowing bids bond yields partially offsets private investment dornbusch 2018 blanchard 2021 inflation trims non-essential spending absorbs purchasing power worked example numerical computing deficits problem lakh crore non-debt payments",
             "lecture_url": "Faculty/SYBCom - Semester IV/Module 4 - Role of the Government in the Economy - Fiscal Policy/Unit 4.3 - Union Budget and Fiscal Policy - Lecture Notes.docx",
-            "lecture_size_kb": 153.2,
+            "lecture_size_kb": 161.2,
             "preview": {
-              "intuition": "This unit concludes Module 4 (U24BE4MI01) by examining India’s Union Budget, key Deficit Indicators (Revenue, Fiscal, Primary), Counter-Cyclical Fiscal Policy, Crowding Out, and Fiscal-Monetary Coordination under the FRBM Framework (Dwivedi, 2021; Mithani, 2020).",
+              "intuition": "SYBCOM SEMESTER IV | BUSINESS ECONOMICS (PUBLIC FINANCE) | UNDERGRADUATE (NEP-2020 / BCOM) | STUDENT STUDY MATERIAL",
               "concepts": [
                 {
-                  "term": "Revenue Deficit",
-                  "def": "(core dissaving on routine operations)"
+                  "term": "​",
+                  "def": "Revenue Deficit:"
                 },
                 {
-                  "term": "Fiscal Deficit",
-                  "def": "(total government borrowing requirement)"
+                  "term": "​",
+                  "def": "Effective Revenue Deficit:"
                 },
                 {
-                  "term": "Primary Deficit",
-                  "def": "(current-year fiscal stance net of legacy debt)"
+                  "term": "​",
+                  "def": "Fiscal Deficit:"
                 },
                 {
-                  "term": "Crowding Out",
-                  "def": "Rise in interest rates from heavy government borrowing that reduces private investment"
+                  "term": "​",
+                  "def": "Primary Deficit:"
+                },
+                {
+                  "term": "​",
+                  "def": "Goods-market equilibrium curve () and Money-market equilibrium curve ()"
                 }
               ],
-              "formulas": [],
+              "formulas": [
+                {
+                  "eq": "RD=37.5−31.0=Rs. 6.5 lakh crore",
+                  "note": ""
+                },
+                {
+                  "eq": "ERD=RD−Capital Grants=6.5−3.8=Rs. 2.7 lakh crore",
+                  "note": ""
+                },
+                {
+                  "eq": "FD=48.7−31.8=Rs. 16.9 lakh crore",
+                  "note": ""
+                }
+              ],
               "quiz": [
                 {
-                  "q": "Which deficit indicator measures the government’s total borrowing requirement in a fiscal year?",
+                  "q": "Primary Deficit equals:",
                   "options": [
-                    "Revenue Deficit",
-                    "Fiscal Deficit",
-                    "Primary Deficit",
-                    "Trade Deficit"
+                    "Revenue Deficit minus Grants for Capital Assets",
+                    "Fiscal Deficit minus Interest Payments",
+                    "Total Expenditure minus Revenue Receipts",
+                    "Capital Expenditure minus Disinvestment"
                   ],
                   "answer": 1
                 },
                 {
-                  "q": "Primary Deficit equals Fiscal Deficit minus:",
+                  "q": "Which receipt is a non-debt capital receipt in the Union Budget?",
                   "options": [
-                    "Capital expenditure",
-                    "Interest payments",
-                    "Disinvestment receipts",
-                    "Tax revenue"
+                    "Market borrowings via dated G-Secs",
+                    "Goods and Services Tax (GST)",
+                    "Disinvestment proceeds from selling PSU equity",
+                    "Dividends from the RBI"
                   ],
-                  "answer": 1
+                  "answer": 2
                 },
                 {
-                  "q": "Crowding out occurs when heavy government borrowing:",
+                  "q": "In the IS-LM diagram (Figure 4.3), an expansionary fiscal policy shifts the:",
                   "options": [
-                    "Lowers interest rates to zero",
-                    "Raises interest rates and reduces private investment",
-                    "Eliminates inflation",
-                    "Doubles private exports"
+                    "LM curve leftward",
+                    "IS curve rightward, raising both Y and i",
+                    "IS curve leftward, lowering Y and i",
+                    "LM curve rightward, lowering i"
                   ],
                   "answer": 1
                 }
@@ -2925,7 +3056,7 @@
             "title": "Unit 3.1 - Comparative Advantage and Gains from Trade",
             "file": "Unit 3.1 - Comparative Advantage and Gains from Trade - Study Material.docx",
             "url": "Materials/TYBCom - Semester VI/Module 3 - International Trade and Global Production/Unit 3.1 - Comparative Advantage and Gains from Trade - Study Material.docx",
-            "size_kb": 323.9,
+            "size_kb": 329.7,
             "headings": [
               "1. Chapter Overview, Learning Outcomes, and Key Terms",
               "1.1 Course Outcomes Mapped to Unit 3.1",
@@ -2939,62 +3070,71 @@
             ],
             "keywords": "tybcom semester vi business economics undergraduate nep-2020 student tybcom sem international trade undergraduate nep-2020 student theories comparative advantage gains chapter overview learning outcomes key terms introduces classical neoclassical foundations nations export certain goods import others does raise national welfare while creating distinct winners losers economy examines absolute adam smith david ricardo opportunity cost gottfried haberler specialisation net barter gross income distributional effects without heavy mathematical derivations appleyard 2010 krugman 2024 salvatore 2019 course mapped contrast labour-productivity schedules constant-cost production possibility frontiers ppfs explain reformulation distinguishing complete constant costs incomplete increasing cherunilam 2006 decompose exchange consumption determine mutually beneficial range compute interpret commodity indices dwivedi 2013 jhingan 1997 evaluate domestic consumers export-oriented firms import-competing industries scarce abundant factors mankiw 2022 formulas wealth 1776 argued country should specialize producing requires fewer labour hours its trading partner carbaugh principles political taxation",
             "lecture_url": "Faculty/TYBCom - Semester VI/Module 3 - International Trade and Global Production/Unit 3.1 - Comparative Advantage and Gains from Trade - Lecture Notes.docx",
-            "lecture_size_kb": 324.2,
+            "lecture_size_kb": 333.1,
             "preview": {
-              "intuition": "Unit 3.1 introduces the classical and neoclassical foundations of International Trade for Semester VI Business Economics. Why do nations export certain goods and import others, and how does trade raise national welfare while creating distinct winners and losers within an economy? This chapter examines Absolute Advantage (Adam Smith), Comparative Advantage (David Ricardo), Opportunity Cost (Gottfried Haberler), Specialisation and Gains from...",
+              "intuition": "TYBCOM SEMESTER VI | BUSINESS ECONOMICS (INTERNATIONAL TRADE) | UNDERGRADUATE (NEP-2020 / BCOM) | STUDENT STUDY MATERIAL",
               "concepts": [
                 {
-                  "term": "Absolute Advantage",
-                  "def": "Ability to produce a good using fewer labour hours per unit than another country"
+                  "term": "​",
+                  "def": "Unit labour requirement (hours needed to produce 1 unit of Good or Good )"
                 },
                 {
-                  "term": "Comparative Advantage",
-                  "def": "Ability to produce a good at a lower domestic opportunity cost than another country"
+                  "term": "​",
+                  "def": "Opportunity cost of producing 1 additional unit of Good in terms of Good forgone"
                 },
                 {
-                  "term": "Opportunity Cost",
-                  "def": "Quantity of Good Y sacrificed to produce one additional unit of Good X"
+                  "term": "​",
+                  "def": "Production Possibilities Frontier showing maximum feasible output combinations"
                 },
                 {
-                  "term": "Net Barter TOT ()",
-                  "def": "Ratio of export price index to import price index"
+                  "term": "​",
+                  "def": "Terms of Trade, defined as the price ratio of exports to imports ()"
                 },
                 {
-                  "term": "Gross Barter TOT ()",
-                  "def": "Ratio of physical import quantity index to physical export quantity index"
+                  "term": "Autarky",
+                  "def": "State of economic self-sufficiency with zero international trade"
                 }
               ],
-              "formulas": [],
+              "formulas": [
+                {
+                  "eq": "OC_X^A=a_LX^A / a_LY^A<a_LX^B / a_LY^B=OC_X^B",
+                  "note": ""
+                },
+                {
+                  "eq": "TOT=P_X / P_M×100",
+                  "note": ""
+                }
+              ],
               "quiz": [
                 {
-                  "q": "MCQ: Under Haberler’s increasing opportunity cost, the PPF is:",
+                  "q": "Which economist formulated the Law of Comparative Advantage in 1817?",
                   "options": [
-                    "Convex",
-                    "Concave to the origin",
-                    "Vertical",
-                    "Horizontal"
+                    "Adam Smith",
+                    "David Ricardo",
+                    "Gottfried Haberler",
+                    "Eli Heckscher"
                   ],
                   "answer": 1
                 },
                 {
-                  "q": "MCQ: Income Terms of Trade (I) equals:",
+                  "q": "A straight-line Production Possibilities Frontier (PPF) reflects:",
                   "options": [
-                    "P_X/P_M",
-                    "(P_X/P_M)×Q_X",
-                    "Q_M/Q_X",
-                    "P_M⋅Q_M"
-                  ],
-                  "answer": 1
-                },
-                {
-                  "q": "MCQ: Opening an economy to free trade generally hurts:",
-                  "options": [
-                    "Consumers",
-                    "Exporters",
-                    "Import-competing producers",
-                    "Abundant factor owners"
+                    "Increasing opportunity cost",
+                    "Decreasing opportunity cost",
+                    "Constant opportunity cost",
+                    "Zero opportunity cost"
                   ],
                   "answer": 2
+                },
+                {
+                  "q": "In Figure 3.1, if Home produces at P(100,0) and exports 45 units of X at TOT=1.0, its consumption point C is:",
+                  "options": [
+                    "(50,40)",
+                    "(55,45)",
+                    "(45,55)",
+                    "(100,45)"
+                  ],
+                  "answer": 1
                 }
               ]
             }
@@ -3003,7 +3143,7 @@
             "title": "Unit 3.2 - Modern Trade and Global Production",
             "file": "Unit 3.2 - Modern Trade and Global Production - Study Material.docx",
             "url": "Materials/TYBCom - Semester VI/Module 3 - International Trade and Global Production/Unit 3.2 - Modern Trade and Global Production - Study Material.docx",
-            "size_kb": 463.5,
+            "size_kb": 466.3,
             "headings": [
               "1. Chapter Overview, Learning Outcomes, and Key Terms",
               "1.1 Course Outcomes Mapped to Unit 3.2",
@@ -3018,67 +3158,75 @@
             ],
             "keywords": "tybcom semester vi business economics undergraduate nep-2020 student tybcom sem international trade undergraduate nep-2020 student modern global production chapter overview learning outcomes key terms transitions classical comparative advantage theories networks countries similar factor endowments germany france united states japan huge volumes manufactured goods like automobiles pharmaceuticals another have economies scale product differentiation offshoring value chains gvcs multinational enterprises mnes reshaped 21st-century provides rigorous publishing-grade exposition without mathematical derivations carbaugh 2022 krugman 2024 salvatore 2019 course mapped explain heckscher-ohlin endowment theorem factor-price equalization intuition leontief paradox appleyard 2010 discussion contrast traditional inter-industry intra-industry iit showing internal generate gains figure compute interpret grubel-lloyd index distinguish outsourcing analyze firms capture high-margin segments along chain gvc smile curve classify foreign direct investment fdi horizontal vertical greenfield brownfield evaluating impact host india cherunilam 2006 dwivedi 2013 formulas model developed eli heckscher 1919 bertil",
             "lecture_url": "Faculty/TYBCom - Semester VI/Module 3 - International Trade and Global Production/Unit 3.2 - Modern Trade and Global Production - Lecture Notes.docx",
-            "lecture_size_kb": 463.9,
+            "lecture_size_kb": 469.3,
             "preview": {
-              "intuition": "Unit 3.2 transitions from classical comparative advantage to Modern Trade Theories and Global Production Networks. Why do countries with similar factor endowments (such as Germany and France, or the United States and Japan) trade huge volumes of similar manufactured goods like automobiles and pharmaceuticals with one another? How have economies of scale, product differentiation, offshoring, Global Value Chains (GVCs), and Multinational...",
+              "intuition": "TYBCOM SEMESTER VI | BUSINESS ECONOMICS (INTERNATIONAL TRADE) | UNDERGRADUATE (NEP-2020 / BCOM) | STUDENT STUDY MATERIAL",
               "concepts": [
                 {
-                  "term": "Factor Endowments (H-O)",
-                  "def": "Relative abundance of labour, capital, land, and human capital"
+                  "term": "​",
+                  "def": "Capital-to-labour ratio measuring relative factor abundance or factor intensity"
                 },
                 {
-                  "term": "Intra-Industry Trade (IIT)",
-                  "def": "Simultaneous export and import of goods within the same industry"
+                  "term": "H-O Theorem",
+                  "def": "Countries export goods using their abundant factor intensively and import goods using their scarce factor"
                 },
                 {
-                  "term": "Grubel-Lloyd Index ()",
-                  "def": "Share of two-way trade in an industry’s total trade"
+                  "term": "​",
+                  "def": "Intra-Industry Trade: simultaneous export and import of goods within the same industry"
                 },
                 {
-                  "term": "Offshoring",
-                  "def": "Relocating a firm’s production or service task to another country"
+                  "term": "​",
+                  "def": "Grubel-Lloyd Index measuring the share of intra-industry trade in industry ()"
                 },
                 {
-                  "term": "Outsourcing",
-                  "def": "Contracting a task to an external third-party vendor"
+                  "term": "​",
+                  "def": "Long-Run Average Cost, which falls as output scale expands under internal economies of scale"
                 }
               ],
               "formulas": [
                 {
-                  "eq": "IIT_i=1−|X_i−M_i| / (X_i+M_i)",
+                  "eq": "GL_i=1−|X_i−M_i| / (X_i+M_i)",
+                  "note": "where X_i is exports and M_i is imports in industry i. If trade is purely one-way (X_i=0 or M_i=0), then GL_i=0 (pure inter-industry trade). If X_i=M_i, then GL_i=1 (100% intra-ind"
+                },
+                {
+                  "eq": "|X_i−M_i|=|12−8|=4",
+                  "note": ""
+                },
+                {
+                  "eq": "X_i+M_i=12+8=20",
                   "note": ""
                 }
               ],
               "quiz": [
                 {
-                  "q": "MCQ: According to the Heckscher-Ohlin theorem, a labour-abundant country exports goods that are:",
+                  "q": "According to the Heckscher-Ohlin model (Figure 3.3), a labour-abundant country exports:",
                   "options": [
-                    "Capital-intensive",
-                    "Labour-intensive",
-                    "Land-intensive",
-                    "Non-traded"
+                    "Capital-intensive goods",
+                    "Labour-intensive goods",
+                    "Only raw materials",
+                    "Zero goods"
                   ],
                   "answer": 1
                 },
                 {
-                  "q": "MCQ: Simultaneous export and import of differentiated cars between two countries is called:",
+                  "q": "Simultaneous export and import of cars between Germany and Japan is an example of:",
                   "options": [
                     "Inter-industry trade",
+                    "Mercantilism",
                     "Intra-industry trade",
-                    "Barter trade",
-                    "Mercantilism"
+                    "Autarky"
                   ],
-                  "answer": 1
+                  "answer": 2
                 },
                 {
-                  "q": "MCQ: On the GVC Smile Curve, the lowest share of value added typically lies in:",
+                  "q": "If exports X_i=50 and imports M_i=50 in an industry, the Grubel-Lloyd Index (GL_i) equals:",
                   "options": [
-                    "R&D & Design",
-                    "Midstream Assembly",
-                    "Branding & Marketing",
-                    "Intellectual Property"
+                    "0.0",
+                    "0.5",
+                    "1.0",
+                    "100.0"
                   ],
-                  "answer": 1
+                  "answer": 2
                 }
               ]
             }
@@ -3087,7 +3235,7 @@
             "title": "Unit 3.3 - Emerging Dimensions of International Trade",
             "file": "Unit 3.3 - Emerging Dimensions of International Trade - Study Material.docx",
             "url": "Materials/TYBCom - Semester VI/Module 3 - International Trade and Global Production/Unit 3.3 - Emerging Dimensions of International Trade - Study Material.docx",
-            "size_kb": 344.5,
+            "size_kb": 342.3,
             "headings": [
               "Module Overview and Learning Objectives",
               "Learning Objectives",
@@ -3102,75 +3250,75 @@
             ],
             "keywords": "tybcom semester vi business economics undergraduate nep-2020 student tybcom international trade undergraduate nep-2020 bcom student emerging dimensions overview learning objectives concludes global production modern extends far beyond physical goods digital capability centres gccs tasks technology-driven product cycles have reshaped india external sector classifies services wto gats modes analyzes vernon life cycle baldwin second unbundling evaluates structural surplus cushioning its merchandise deficit classify across indian examples explain connectivity enables offshoring white-collar analyze plc posner technological gap models figure evaluate changing pattern gcc policy challenges around data flows msme exports key terms notation unlike intangible traded via general agreement krugman 2022 salvatore 2020 evolved low-cost back offices high-value semiconductor design hubs lifting net export cushion current account cad ministry finance 2024 technology theory balance raymond 1966 explained shifting comparative advantage dynamically stages new innovated produced high-income country maturing expand other",
             "lecture_url": "Faculty/TYBCom - Semester VI/Module 3 - International Trade and Global Production/Unit 3.3 - Emerging Dimensions of International Trade - Lecture Notes.docx",
-            "lecture_size_kb": 347.8,
+            "lecture_size_kb": 345.2,
             "preview": {
-              "intuition": "Imagine sitting in a Pune cafe: you pay via UPI, stream music from a Singapore server, and join a video call with a Bengaluru team debugging code for a London bank. In the twentieth century, international trade meant physical crates of cotton, steel, or machinery loaded onto ships at Mumbai Port.",
+              "intuition": "TYBCOM SEMESTER VI | BUSINESS ECONOMICS (INTERNATIONAL TRADE) | UNDERGRADUATE (NEP-2020 / BCOM) | STUDENT STUDY MATERIAL",
               "concepts": [
                 {
                   "term": "Digital Trade",
-                  "def": "Cross-border commerce in digitally ordered goods and digitally delivered services (cloud, SaaS, AI, fintech)"
+                  "def": "Cross-border transactions digitally ordered (e-commerce) or digitally delivered (cloud, SaaS, fintech)"
                 },
                 {
-                  "term": "GATS Modes 1 to 4",
-                  "def": "WTO classification of services trade: cross-border supply, consumption abroad, commercial presence, movement of natural persons"
+                  "term": "GATS",
+                  "def": "General Agreement on Trade in Services under the WTO, classifying trade into four modes"
                 },
                 {
-                  "term": "GCCs",
-                  "def": "Global Capability Centres in India performing R&D, chip design, cybersecurity, and analytics for global MNEs"
+                  "term": "GCC",
+                  "def": "Global Capability Centre: offshore R&D, engineering, and analytics hub operated by an MNE in India"
                 },
                 {
-                  "term": "Trade in Tasks",
-                  "def": "Offshoring specific production or white-collar service tasks rather than entire factories (Baldwin, 2016)"
+                  "term": "CBAM",
+                  "def": "EU Carbon Border Adjustment Mechanism: carbon border levy on embedded emissions in imports"
                 },
                 {
-                  "term": "EU CBAM",
-                  "def": "Carbon Border Adjustment Mechanism: a carbon tariff equalizing EU ETS carbon prices with embedded emissions of imports"
+                  "term": "China+1",
+                  "def": "Diversification strategy where MNEs add a second manufacturing base outside China (e.g., India, Vietnam)"
                 }
               ],
               "formulas": [
                 {
                   "eq": "RCA_ij=X_ij/X_i / X_wj/X_w",
-                  "note": "where X_ij is country i’s exports of sector j, X_i is country i’s total exports, X_wj is world exports of sector j, and X_w is total world exports. If RCA_ij>1, the country has a r"
+                  "note": ""
                 },
                 {
-                  "eq": "τ_CBAM=max0, P_ETS−P_dom×E_specific",
-                  "note": "where τ_CBAM is the CBAM tariff per tonne of product (EUR/tonne), P_ETS is the EU ETS carbon price (EUR per tonne of CO_2), P_dom is the verified domestic carbon price paid in the "
+                  "eq": "(X_India, IT) / X_India=200 / 800=0.25 (or 25%)",
+                  "note": ""
                 },
                 {
-                  "eq": "Cushion Share=160 / 240×100=66.67%",
+                  "eq": "(X_World, IT) / X_World=1,500 / 30,000=0.05 (or 5%)",
                   "note": ""
                 }
               ],
               "quiz": [
                 {
-                  "q": "Foreign patients travelling to Chennai for cardiac surgery represent:",
+                  "q": "An Indian software engineer in Bengaluru delivering cloud analytics to a client in Paris falls under WTO GATS:",
                   "options": [
-                    "GATS Mode 1",
-                    "GATS Mode 2",
-                    "GATS Mode 3",
-                    "GATS Mode 4"
+                    "Mode 1 (Cross-border supply)",
+                    "Mode 2 (Consumption abroad)",
+                    "Mode 3 (Commercial presence)",
+                    "Mode 4 (Presence of natural persons)"
+                  ],
+                  "answer": 0
+                },
+                {
+                  "q": "The EU Carbon Border Adjustment Mechanism (CBAM) directly prices:",
+                  "options": [
+                    "Labour hours used in production",
+                    "Embedded greenhouse gas emissions in imports",
+                    "Domestic GST rates",
+                    "Shipping container weights"
                   ],
                   "answer": 1
                 },
                 {
-                  "q": "Richard Baldwin’s “Second Unbundling” is primarily driven by:",
+                  "q": "In Figure 3.6 (Vernon’s Product Life Cycle), the original innovating country becomes a net importer during:",
                   "options": [
-                    "Steamships and railways lowering freight costs",
-                    "High-speed digital connectivity enabling offshoring of specific tasks",
-                    "Gold standard exchange rate stability",
-                    "Agricultural tariff reductions"
+                    "Stage 1 (New Product)",
+                    "Stage 2 (Maturing Product)",
+                    "Stage 3 (Standardized Product)",
+                    "Pre-invention stage"
                   ],
-                  "answer": 1
-                },
-                {
-                  "q": "Under the EU Carbon Border Adjustment Mechanism (CBAM), the border tariff per tonne depends on:",
-                  "options": [
-                    "The exporter’s corporate income tax rate",
-                    "The difference between EU ETS and domestic carbon prices multiplied by embedded emissions",
-                    "The weight of shipping containers only",
-                    "Bilateral currency swap ratios"
-                  ],
-                  "answer": 1
+                  "answer": 2
                 }
               ]
             }
@@ -3214,7 +3362,7 @@
             "title": "Unit 4.1 - Trade Policy and Business",
             "file": "Unit 4.1 - Trade Policy and Business - Study Material.docx",
             "url": "Materials/TYBCom - Semester VI/Module 4 - Trade Policy and Contemporary Global Trade/Unit 4.1 - Trade Policy and Business - Study Material.docx",
-            "size_kb": 485.9,
+            "size_kb": 521.7,
             "headings": [
               "1. Chapter Overview, Learning Outcomes, and Key Terms",
               "1.1 Course Outcomes Mapped to Unit 4.1",
@@ -3229,75 +3377,75 @@
             ],
             "keywords": "tybcom semester vi business economics undergraduate nep-2020 student tybcom sem international trade undergraduate nep-2020 student policy chapter overview learning outcomes key terms opens examining governments intervene despite textbook case free tariffs import quotas export subsidies non-tariff barriers ntbs reshape domestic prices consumer welfare producer profits government revenue industry competitiveness geometry presented clearly without mathematical derivations carbaugh 2022 krugman 2024 salvatore 2019 course mapped classify specific valorem compound evaluate partial-equilibrium effects consumers producers deadweight loss figure compute interpret nominal tariff rate effective protection erp formula value-added manufacturing compare against equivalent highlighting quota rents monopoly-power distortions appleyard 2010 analyze sps tbt anti-dumping duties local content requirements licensing global cherunilam 2006 formulas types classification customs tax levied goods crossing national border fixed sum physical easy administer though real erodes during inflation percentage invoice value preserves vulnerable under-invoicing combines components partial equilibrium",
             "lecture_url": "Faculty/TYBCom - Semester VI/Module 4 - Trade Policy and Contemporary Global Trade/Unit 4.1 - Trade Policy and Business - Lecture Notes.docx",
-            "lecture_size_kb": 486.1,
+            "lecture_size_kb": 523.8,
             "preview": {
-              "intuition": "Unit 4.1 opens Module 4 of Semester VI Business Economics by examining Trade Policy and Business: why governments intervene in international trade despite the textbook case for free trade, and how Tariffs, Import Quotas, Export Subsidies, and Non-Tariff Barriers (NTBs) reshape domestic prices, consumer welfare, producer profits, government revenue, and industry competitiveness.",
+              "intuition": "TYBCOM SEMESTER VI | BUSINESS ECONOMICS (INTERNATIONAL TRADE) | UNDERGRADUATE (NEP-2020 / BCOM) | STUDENT STUDY MATERIAL",
               "concepts": [
                 {
-                  "term": "Specific Tariff",
-                  "def": "Fixed rupee/dollar tax per physical unit imported"
+                  "term": "​",
+                  "def": "World free-trade price of the good"
                 },
                 {
-                  "term": "Ad Valorem Tariff",
-                  "def": "Fixed percentage tax on the CIF value of imports"
+                  "term": "​",
+                  "def": "Domestic price after tariff or quota ( for an ad valorem tariff)"
                 },
                 {
-                  "term": "Effective Rate of Protection ()",
-                  "def": "Percentage protection granted to domestic value added"
+                  "term": "​",
+                  "def": "Ad valorem tariff rate on the final good (or for a specific per-unit tariff)"
                 },
                 {
-                  "term": "Consumer Surplus (CS)",
-                  "def": "Buyer willingness-to-pay minus market price paid"
+                  "term": "​",
+                  "def": "Ad valorem tariff rate on an imported intermediate input"
                 },
                 {
-                  "term": "Producer Surplus (PS)",
-                  "def": "Market price received minus marginal production cost"
+                  "term": "​",
+                  "def": "Value share of imported input in the final good at free-trade prices"
                 }
               ],
               "formulas": [
                 {
-                  "eq": "g=t_f−a_it_i / 1−a_i",
-                  "note": "where a_i is the free-trade share of imported inputs in final product price. Notice two vital business rules:"
-                },
-                {
-                  "eq": "g=0.20−(0.60)(0.05) / 1−0.60=0.20−0.03 / 0.40=0.17 / 0.40=+42.5%",
+                  "eq": "ΔW=−(a+b+c+d)+a+c=−(b+d)<0",
                   "note": ""
                 },
                 {
-                  "eq": "g=0.10−(0.60)(0.25) / 0.40=0.10−0.15 / 0.40=−0.05 / 0.40=−12.5%",
+                  "eq": "g=t_f−a_it_i / 1−a_i",
+                  "note": ""
+                },
+                {
+                  "eq": "ΔCS=−1 / 2×(120+100)×(120−100)=−110×20=−Rs. 2,200 million",
                   "note": ""
                 }
               ],
               "quiz": [
                 {
-                  "q": "MCQ: An import quota differs from an equivalent tariff primarily because:",
+                  "q": "In the partial equilibrium tariff diagram for a small country, the deadweight loss equals:",
                   "options": [
-                    "Quotas lower domestic prices",
-                    "Quota rents accrue to private licence holders rather than the government",
-                    "Quotas have zero deadweight loss",
-                    "Quotas increase imports"
+                    "Area a+c",
+                    "Area b+d",
+                    "Area a+b+c+d",
+                    "Area c only"
                   ],
                   "answer": 1
                 },
                 {
-                  "q": "MCQ: When the tariff on imported intermediate inputs (t_i) exceeds the tariff on the final good (t_f), the industry faces:",
+                  "q": "If t_f=0.15, t_i=0.05, and imported input share a_i=0.50, the Effective Rate of Protection (g) is:",
                   "options": [
-                    "Tariff escalation",
-                    "Inverted duty structure",
-                    "Export subsidy",
-                    "Free trade"
+                    "10%",
+                    "15%",
+                    "25%",
+                    "30%"
                   ],
-                  "answer": 1
+                  "answer": 2
                 },
                 {
-                  "q": "MCQ: Sanitary and Phytosanitary (SPS) standards are an example of:",
+                  "q": "Under an unauctioned import quota, the rectangle corresponding to tariff revenue (c) is captured by:",
                   "options": [
-                    "Ad valorem tariff",
-                    "Non-Tariff Barrier",
-                    "Export subsidy",
-                    "Specific tariff"
+                    "The central bank",
+                    "Domestic consumers",
+                    "Import licence holders as quota rent",
+                    "Export subsidy recipients"
                   ],
-                  "answer": 1
+                  "answer": 2
                 }
               ]
             }
@@ -3306,7 +3454,7 @@
             "title": "Unit 4.2 - Regional Trade and Economic Integration",
             "file": "Unit 4.2 - Regional Trade and Economic Integration - Study Material.docx",
             "url": "Materials/TYBCom - Semester VI/Module 4 - Trade Policy and Contemporary Global Trade/Unit 4.2 - Regional Trade and Economic Integration - Study Material.docx",
-            "size_kb": 177.7,
+            "size_kb": 180.2,
             "headings": [
               "1. Chapter Overview, Learning Outcomes, and Key Terms",
               "1.1 Course Outcomes Mapped to Unit 4.2",
@@ -3321,37 +3469,50 @@
             ],
             "keywords": "tybcom semester vi business economics undergraduate nep-2020 student tybcom sem international trade undergraduate nep-2020 student regional economic integration chapter overview learning outcomes key terms examines while world organization wto promotes multilateral non-discrimination most-favoured-nation mfn principle nations increasingly sign agreements rtas grant preferential market access partner countries classifies stages analyzes jacob viner creation diversion framework figure profiles major global blocs usmca asean rcep evaluates implications including rules origin india recent ftas india-uae cepa india-australia ecta carbaugh 2022 krugman 2024 salvatore 2019 course mapped classify progressive pta fta customs union common explain 1950 distinction welfare-enhancing welfare-reducing partial-equilibrium geometry analyze strategic roo spaghetti-bowl compliance costs investment hubs appleyard 2010 evaluate shift toward high-standard bilateral ministry finance government before economists assumed any tariff reduction automatically raised welfare step free issue proved second-best policy generates opposing effects welfare-improving occurs forming replaces high-cost domestic",
             "lecture_url": "Faculty/TYBCom - Semester VI/Module 4 - Trade Policy and Contemporary Global Trade/Unit 4.2 - Regional Trade and Economic Integration - Lecture Notes.docx",
-            "lecture_size_kb": 178.0,
+            "lecture_size_kb": 182.2,
             "preview": {
-              "intuition": "Unit 4.2 examines Regional Trade and Economic Integration. While the World Trade Organization (WTO) promotes multilateral non-discrimination under the Most-Favoured-Nation (MFN) principle, nations increasingly sign Regional Trade Agreements (RTAs) that grant preferential market access to partner countries.",
+              "intuition": "TYBCOM SEMESTER VI | BUSINESS ECONOMICS (INTERNATIONAL TRADE) | UNDERGRADUATE (NEP-2020 / BCOM) | STUDENT STUDY MATERIAL",
               "concepts": [
                 {
-                  "term": "1. Preferential Trade Area (PTA)",
-                  "def": "Partial tariff cuts"
+                  "term": "FTA",
+                  "def": "Free Trade Area: members abolish internal tariffs but keep independent external tariffs"
                 },
                 {
-                  "term": "2. Free Trade Area (FTA)",
-                  "def": "Yes (100% on qualifying goods)"
+                  "term": "Customs Union",
+                  "def": "FTA plus a Common External Tariff (CET) against non-members (Balassa, 1961)"
                 },
                 {
-                  "term": "3. Customs Union (CU)",
-                  "def": "Yes"
+                  "term": "Trade Creation",
+                  "def": "Shifting consumption from high-cost domestic production to a lower-cost union partner (welfare-improving)"
                 },
                 {
-                  "term": "4. Common Market",
-                  "def": "Yes"
+                  "term": "Trade Diversion",
+                  "def": "Shifting imports from the lowest-cost non-member to a higher-cost union partner (welfare-reducing)"
                 },
                 {
-                  "term": "5. Economic & Monetary Union",
-                  "def": "Yes"
+                  "term": "Rules of Origin (RoO)",
+                  "def": "Local content and value-addition criteria proving a good qualifies for preferential FTA duty"
                 }
               ],
-              "formulas": [],
+              "formulas": [
+                {
+                  "eq": "ΔW_CU=(b+d)−e",
+                  "note": ""
+                },
+                {
+                  "eq": "b=1 / 2×(Q_1−Q_3)×(1,500−1,200)=1 / 2×(30−10)×300=Rs. 3,000",
+                  "note": ""
+                },
+                {
+                  "eq": "d=1 / 2×(Q_4−Q_2)×(1,500−1,200)=1 / 2×(90−70)×300=Rs. 3,000",
+                  "note": ""
+                }
+              ],
               "quiz": [
                 {
-                  "q": "MCQ: Which stage of economic integration removes internal tariffs AND adopts a Common External Tariff, without free labour mobility?",
+                  "q": "Which stage of economic integration introduces a Common External Tariff (CET) without free factor mobility?",
                   "options": [
-                    "FTA",
+                    "Free Trade Area",
                     "Customs Union",
                     "Common Market",
                     "Economic Union"
@@ -3359,14 +3520,24 @@
                   "answer": 1
                 },
                 {
-                  "q": "MCQ: Switching imports from a lower-cost non-member to a higher-cost FTA partner is called:",
+                  "q": "Who introduced the analytical distinction between trade creation and trade diversion?",
                   "options": [
-                    "Trade Creation",
-                    "Trade Diversion",
-                    "Dumping",
-                    "Economies of Scale"
+                    "Bela Balassa",
+                    "Jacob Viner",
+                    "Max Corden",
+                    "Paul Krugman"
                   ],
                   "answer": 1
+                },
+                {
+                  "q": "In Figure 4.4, rectangle e=(P_B−P_C)(Q_2−Q_1) represents:",
+                  "options": [
+                    "Production distortion gain",
+                    "Consumer surplus gain",
+                    "Trade diversion loss",
+                    "Export subsidy cost"
+                  ],
+                  "answer": 2
                 }
               ]
             }
@@ -3375,7 +3546,7 @@
             "title": "Unit 4.3 - Contemporary Issues in Global Trade",
             "file": "Unit 4.3 - Contemporary Issues in Global Trade - Study Material.docx",
             "url": "Materials/TYBCom - Semester VI/Module 4 - Trade Policy and Contemporary Global Trade/Unit 4.3 - Contemporary Issues in Global Trade - Study Material.docx",
-            "size_kb": 164.3,
+            "size_kb": 166.9,
             "headings": [
               "1. Chapter Overview, Learning Outcomes, and Key Terms",
               "1.1 Course Outcomes Mapped to Unit 4.3",
@@ -3390,62 +3561,71 @@
             ],
             "keywords": "tybcom semester vi business economics undergraduate nep-2020 student tybcom sem international trade undergraduate nep-2020 student contemporary issues global chapter overview learning outcomes key terms concludes examining past decade multilateral trading system has faced unprecedented shocks escalating wars protectionism pandemic geopolitical supply chain disruptions corporate reshoring nearshoring china diversification collision environmental sustainability exemplified european union carbon border adjustment mechanism cbam carbaugh 2022 krugman 2024 ministry finance government india course mapped evaluate causes consequences modern new retaliatory tariffs technology export controls industrial subsidies analyze risks lockdowns red sea maritime bottlenecks distinguishing efficiency just-in-time resilience just-in-case contrast friend-shoring strategies assessing competitive opportunity pli scheme explain including leakage wto compatibility debates credit ccts matrix since 2018 us-china conflict marked decisive departure post-1995 liberalization rather relying solely traditional combines broad critical technologies advanced semiconductors chips rare-earth minerals massive domestic inflation reduction act businesses",
             "lecture_url": "Faculty/TYBCom - Semester VI/Module 4 - Trade Policy and Contemporary Global Trade/Unit 4.3 - Contemporary Issues in Global Trade - Lecture Notes.docx",
-            "lecture_size_kb": 164.7,
+            "lecture_size_kb": 168.4,
             "preview": {
-              "intuition": "Unit 4.3 concludes Semester VI Business Economics by examining Contemporary Issues in Global Trade. Over the past decade, the multilateral trading system has faced unprecedented shocks: escalating trade wars and protectionism, pandemic and geopolitical supply chain disruptions, corporate reshoring, nearshoring, and “China+1” diversification, and the collision between international trade and environmental sustainability exemplified by the...",
+              "intuition": "TYBCOM SEMESTER VI | BUSINESS ECONOMICS (INTERNATIONAL TRADE) | UNDERGRADUATE (NEP-2020 / BCOM) | STUDENT STUDY MATERIAL",
               "concepts": [
                 {
-                  "term": "Trade War / Retaliation",
-                  "def": "Tit-for-tat escalation of tariffs and tech restrictions between major powers"
+                  "term": "WTO Appellate Body",
+                  "def": "Seven-member panel hearing appeals on WTO trade disputes; non-functional since December 2019"
                 },
                 {
-                  "term": "Geopolitical Risk",
-                  "def": "Disruption to trade routes or investment from sanctions, conflicts, or chokepoints"
-                },
-                {
-                  "term": "Reshoring",
-                  "def": "Bringing previously offshored manufacturing back to the home country"
-                },
-                {
-                  "term": "Nearshoring / Friend-Shoring",
-                  "def": "Relocating supply chains to geographically close or geopolitically aligned nations"
+                  "term": "E-Commerce Moratorium",
+                  "def": "1998 WTO pledge not to impose customs duties on electronic transmissions; lapsed March 2026"
                 },
                 {
                   "term": "Carbon Leakage",
-                  "def": "Firms shifting carbon-intensive production to countries with laxer climate rules"
+                  "def": "Relocation of carbon-intensive factories to countries with laxer climate regulations (EC, 2023)"
+                },
+                {
+                  "term": "EU CBAM",
+                  "def": "Carbon Border Adjustment Mechanism pricing embedded carbon in EU imports from 2026"
                 }
               ],
-              "formulas": [],
+              "formulas": [
+                {
+                  "eq": "τ_CBAM=max0, P_ETS−P_dom×E_specific",
+                  "note": ""
+                },
+                {
+                  "eq": "τ_A=(80−0)×2.2=EUR 176 per tonne of steel",
+                  "note": ""
+                },
+                {
+                  "eq": "τ_B=(80−0)×0.6=EUR 48 per tonne of steel",
+                  "note": ""
+                }
+              ],
               "quiz": [
                 {
-                  "q": "MCQ: Shifting carbon-intensive production to countries with weaker climate regulations is called:",
+                  "q": "The EU Carbon Border Adjustment Mechanism (CBAM) entered its definitive financial regime on:",
                   "options": [
-                    "Trade Creation",
-                    "Carbon Leakage",
-                    "Reshoring",
-                    "Intra-Industry Trade"
+                    "January 1, 2023",
+                    "January 1, 2026",
+                    "March 30, 2026",
+                    "January 1, 2030"
                   ],
                   "answer": 1
                 },
                 {
-                  "q": "MCQ: The EU Carbon Border Adjustment Mechanism (CBAM) entered its transitional reporting phase in:",
+                  "q": "In the CBAM formula τ_CBAM=max(0,P_ETS−P_dom)×E_specific, E_specific stands for:",
                   "options": [
-                    "2017",
-                    "October 2023",
-                    "2010",
-                    "2005"
+                    "Exchange rate",
+                    "Embedded CO_2 emissions per tonne of product",
+                    "Export subsidy rate",
+                    "Elasticity of demand"
                   ],
                   "answer": 1
                 },
                 {
-                  "q": "MCQ: Relocating factories from distant hubs to geographically close partner nations (e.g., US firms moving to Mexico) is called:",
+                  "q": "Moving factories from distant low-cost hubs to geopolitically aligned allies is called:",
                   "options": [
-                    "Nearshoring",
                     "Dumping",
-                    "Quota Rent",
-                    "Autarky"
+                    "Friend-shoring",
+                    "Tariff escalation",
+                    "Trade deflection"
                   ],
-                  "answer": 0
+                  "answer": 1
                 }
               ]
             }
@@ -3885,9 +4065,9 @@
             "title": "Unit 2.1 - Free Trade vs Protectionism and Tariff Analysis",
             "file": "Unit 2.1 - Free Trade vs Protectionism and Tariff Analysis - Study Material.docx",
             "url": "Materials/MA Business Economics - Semester IV/Module 2 - Trade Policy/Unit 2.1 - Free Trade vs Protectionism and Tariff Analysis - Study Material.docx",
-            "size_kb": 191.3,
+            "size_kb": 191.6,
             "lecture_url": "Faculty/MA Business Economics - Semester IV/Module 2 - Trade Policy/Unit 2.1 - Free Trade vs Protectionism and Tariff Analysis - Lecture Notes.docx",
-            "lecture_size_kb": 185.3,
+            "lecture_size_kb": 185.5,
             "headings": [
               "Module Overview and Learning Objectives",
               "Learning Objectives",
@@ -3902,7 +4082,7 @@
             ],
             "keywords": "ma business economics sem iv international economics m24be4mj02 postgraduate pg sem international economics-ii m24be4mj02 postgraduate student free trade protectionism tariff analysis overview learning objectives opens policy evaluates classic debate restricted including infant industry strategic national security arguments classifies tariffs analyzes partial equilibrium welfare effects consumer surplus producer revenue deadweight loss computes nominal effective rate protection erp critically evaluate economic terms classify specific valorem compound prohibitive derive compute small country figure interpret intermediate inputs taxed key analytical notation maximizes global allocative efficiency fosters competition exploits economies scale chacholiades 1990 krugman obstfeld 1994 yet governments routinely restrict major valid conditional argument temporary while dynamic learning-by-doing lowers optimum large only brander-spencer profit-shifting oligopolies like aircraft semiconductors flawed second-best protecting domestic jobs indiscriminately offsetting foreign low wages ignores productivity-adjusted labour costs shown levies raising price falls rises redistribution consumers producers government equals net dwl",
             "preview": {
-              "intuition": "Imagine a mid-sized economy that can buy high-efficiency solar panels on the global market for ₹1,000 each. Local factories, however, need ₹1,300 worth of domestic labour, glass, and electricity to build the exact same panel. Under free trade, households and power utilities buy imported panels at ₹1,000, saving ₹300 on every single panel. That ₹300 stays in citizens’ pockets to spend on education, healthcare, or competitive export industries.",
+              "intuition": "Imagine a mid-sized economy that can buy high-efficiency solar panels on the global market for ₹1,000 each. Local factories, however, need ₹1,300 worth of domestic labour, glass, and electricity to build the exact same panel. Under free trade, households and power utilities buy imported panels at ₹1,000, saving ₹300 on every unit. That ₹300 stays in citizens’ pockets to spend on education, healthcare, or competitive export industries.",
               "concepts": [
                 {
                   "term": "Free Trade Price (Pw)",
@@ -3928,15 +4108,15 @@
               "formulas": [
                 {
                   "eq": "DWL=0.5×t×(dC+dP)",
-                  "note": "The total economic waste from a tariff equals half of the tariff per unit multiplied by the combined drop in consumer purchases and rise in higher-cost local production. Notice that consumer losses are much larger than this, but most of what consumers pay extra goes to domestic producers (Area a) or the government treasury (Area c). Only triangles b and d vanish into thin air as pure waste (Salvatore, 2020)."
+                  "note": "The total economic waste from a tariff equals half of the tariff per unit multiplied by the combined drop in consumer purchases and rise in higher-cost local production."
                 },
                 {
                   "eq": "t^*=1 / e_f",
-                  "note": "A large country’s welfare-maximizing tariff rate equals one divided by the elasticity of foreign export supply (e_f). If foreign exporters have few alternative markets and cannot easily cut production (low elasticity), a large buyer can squeeze a big price discount out of them. For a small country that faces a flat world supply curve (infinite elasticity), 1 / infinity = 0, confirming that free trade is always best for a small economy."
+                  "note": "A large country’s welfare-maximizing tariff rate equals one divided by the elasticity of foreign export supply (e_f). If foreign exporters have few alternative markets and cannot easily cut production (low elasticity), a large buyer can squeeze a big price discount out of them."
                 },
                 {
                   "eq": "g=t−a⋅t_i / 1−a",
-                  "note": "True protection for local factories (g) depends on the tariff on the finished good (t) minus the tariff on imported inputs (t_i) weighted by the input cost share (a), all divided by the domestic value-added share (1 - a). Three vital patterns follow immediately: 1. Uniform Tariff (t = t_i): Effective protection equals the nominal tariff (g = t). 2. Tariff Escalation (t > t_i): Effective protection is higher than the headline tariff (g > t), strongly encouraging domestic assembly. 3. Inverted Duty Structure (t_i > t): Effective protection drops below the headline tariff (g < t), and if input tariffs are heavy enough (a * t_i > t), g turns negative! That means the tariff system actually punishes local factories compared to free trade."
+                  "note": "True protection for local factories (g) depends on the tariff on the finished good (t) minus the tariff on imported inputs (t_i) weighted by the input cost share (a), all divided by the domestic value-added share (1 - a). Three vital patterns follow immediately:"
                 }
               ],
               "quiz": [
@@ -3977,9 +4157,9 @@
             "title": "Unit 2.2 - Non-Tariff Barriers Quotas VERs Subsidies and CVD",
             "file": "Unit 2.2 - Non-Tariff Barriers Quotas VERs Subsidies and CVD - Study Material.docx",
             "url": "Materials/MA Business Economics - Semester IV/Module 2 - Trade Policy/Unit 2.2 - Non-Tariff Barriers Quotas VERs Subsidies and CVD - Study Material.docx",
-            "size_kb": 340.8,
+            "size_kb": 341.0,
             "lecture_url": "Faculty/MA Business Economics - Semester IV/Module 2 - Trade Policy/Unit 2.2 - Non-Tariff Barriers Quotas VERs Subsidies and CVD - Lecture Notes.docx",
-            "lecture_size_kb": 336.1,
+            "lecture_size_kb": 336.6,
             "headings": [
               "Module Overview and Learning Objectives",
               "Learning Objectives",
@@ -4028,7 +4208,7 @@
                 },
                 {
                   "eq": "Loss_sub=−(b+d)",
-                  "note": "Even though producers gain a large windfall (a + b + c), that gain is completely paid for by domestic consumers and taxpayers, leaving the country as a whole strictly poorer by the two deadweight loss triangles (b + d). If the subsidizing country is large, its extra exports push the world price down from Pw to Pw', adding a Terms-of-Trade loss (Area e) so the total national loss grows to -(b + d + e). Unlike an optimal tariff, an export subsidy always reduces national welfare under perfect competition (Krugman et al., 2018; Salvatore, 2020)."
+                  "note": "Even though producers gain a large windfall (a + b + c), that gain is completely paid for by domestic consumers and taxpayers, leaving the country as a whole strictly poorer by the two deadweight loss triangles (b + d)."
                 }
               ],
               "quiz": [
@@ -4069,9 +4249,9 @@
             "title": "Unit 2.3 - Dumping Anti-Dumping Technical Standards and Neo-Protectionism",
             "file": "Unit 2.3 - Dumping Anti-Dumping Technical Standards and Neo-Protectionism - Study Material.docx",
             "url": "Materials/MA Business Economics - Semester IV/Module 2 - Trade Policy/Unit 2.3 - Dumping Anti-Dumping Technical Standards and Neo-Protectionism - Study Material.docx",
-            "size_kb": 195.4,
+            "size_kb": 195.6,
             "lecture_url": "Faculty/MA Business Economics - Semester IV/Module 2 - Trade Policy/Unit 2.3 - Dumping Anti-Dumping Technical Standards and Neo-Protectionism - Lecture Notes.docx",
-            "lecture_size_kb": 191.3,
+            "lecture_size_kb": 191.7,
             "headings": [
               "Module Overview and Learning Objectives",
               "Learning Objectives",
@@ -4116,7 +4296,7 @@
                 },
                 {
                   "eq": "IM=NIP−Landed Value",
-                  "note": "The Injury Margin (IM) equals the fair Non-Injurious Price (NIP) that efficient Indian factories need to cover costs and earn a reasonable profit, minus the Landed Value of the import (its CIF price plus Indian customs duty and port handling). Under the Lesser Duty Rule, DGTR recommends an Anti-Dumping Duty equal to the smaller of the Dumping Margin or the Injury Margin (DGTR, 2024). That protects local factories from real harm without over-taxing downstream Indian businesses that buy those imports as raw materials."
+                  "note": "The Injury Margin (IM) equals the fair Non-Injurious Price (NIP) that efficient Indian factories need to cover costs and earn a reasonable profit, minus the Landed Value of the import (its CIF price plus Indian customs duty and port handling)."
                 }
               ],
               "quiz": [
@@ -4180,9 +4360,9 @@
             "title": "Unit 3.1 - Forms of Economic Integration and Theory of Customs Union",
             "file": "Unit 3.1 - Forms of Economic Integration and Theory of Customs Union - Study Material.docx",
             "url": "Materials/MA Business Economics - Semester IV/Module 3 - Economics of Integration and International Institutions/Unit 3.1 - Forms of Economic Integration and Theory of Customs Union - Study Material.docx",
-            "size_kb": 198.8,
+            "size_kb": 199.0,
             "lecture_url": "Faculty/MA Business Economics - Semester IV/Module 3 - Economics of Integration and International Institutions/Unit 3.1 - Forms of Economic Integration and Theory of Customs Union - Lecture Notes.docx",
-            "lecture_size_kb": 203.0,
+            "lecture_size_kb": 203.3,
             "headings": [
               "Module Overview and Learning Objectives",
               "Learning Objectives",
@@ -4197,7 +4377,7 @@
             ],
             "keywords": "ma business economics sem iv international economics m24be4mj02 postgraduate pg sem international economics-ii m24be4mj02 postgraduate student forms economic integration theory customs union overview learning objectives opens iii institutions classifies progressive analyzes static dynamic benefits regionalism develops jacob viner 1950 trade creation diversion classic application second best classify stages pta fta common market monetary analyze partial equilibrium geometry figure explain second-best policy lipsey-lancaster whose net welfare depends member cost differentials initial tariff heights evaluate gains economies scale competition fdi inflows investment certainty key terms analytical notation regional progresses through nested tiers balassa 1961 salvatore 1997 before economists assumed any removal automatically improved proved combines free among members protectionism against non-members generating opposing forces chacholiades 1990 kenen 1994 welfare-improving dropping internal tariffs lowers domestic price partner expanding consumption replacing inefficient home production triangles welfare-reducing because still face cet imports shift lowest-cost world",
             "preview": {
-              "intuition": "Suppose India charges a 20% import duty on smartphones from every country in the world. Before any trade deal, South Korea produces phones at USD 100 (so they sell in India for USD 120 after the USD 20 tariff), and Vietnam produces them at USD 110 (so they sell in India for USD 132). Indian consumers naturally buy from South Korea because USD 120 is cheaper than USD 132.",
+              "intuition": "Suppose India charges a 20% import duty on smartphones from every country in the world. Before any trade deal, South Korea produces phones at USD 100 (selling in India for USD 120 after the USD 20 tariff), and Vietnam produces them at USD 110 (selling for USD 132). Indian consumers naturally buy from South Korea because USD 120 is cheaper than USD 132.",
               "concepts": [
                 {
                   "term": "Economic Integration",
@@ -4223,7 +4403,7 @@
               "formulas": [
                 {
                   "eq": "Net Customs Union Welfare=Trade Creation Gain−Trade Diversion Loss",
-                  "note": "Forming a Customs Union is neither automatically good nor automatically bad. You add up the efficiency gains from replacing high-cost local production and letting consumers buy more (Trade Creation), and you subtract the extra real-resource cost of buying existing imports from a less-efficient partner instead of the world’s cheapest supplier (Trade Diversion). If Trade Creation is larger than Trade Diversion, the country gains; if Trade Diversion is larger, the country actually loses welfare."
+                  "note": "Forming a Customs Union is neither automatically good nor automatically bad. You add up the efficiency gains from replacing high-cost local production and letting consumers buy more (Trade Creation), and subtract the extra real-resource cost of buying existing imports from a less-efficient partner (Trade Diversion)."
                 },
                 {
                   "eq": "Trade Creation Gain=1 / 2×Price Drop×(Domestic Output Cut+Consumption Increase)",
