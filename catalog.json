@@ -97,6 +97,16 @@
                     "Marginal cost"
                   ],
                   "answer": 2
+                },
+                {
+                  "q": "At a discount rate of 10%, the Present Value of Rs. 1,210 received two years from now is:",
+                  "options": [
+                    "Rs. 1,000",
+                    "Rs. 1,100",
+                    "Rs. 1,210",
+                    "Rs. 900"
+                  ],
+                  "answer": 0
                 }
               ]
             }
@@ -189,6 +199,26 @@
                     "Perfectly inelastic (|E_p|=0)"
                   ],
                   "answer": 2
+                },
+                {
+                  "q": "When demand is inelastic (|E_p|<1), a price increase will:",
+                  "options": [
+                    "Increase Total Revenue",
+                    "Decrease Total Revenue",
+                    "Leave Total Revenue unchanged",
+                    "Reduce profit to zero"
+                  ],
+                  "answer": 0
+                },
+                {
+                  "q": "If the cross-price elasticity between Good X and Good Y is −1.5, the two goods are:",
+                  "options": [
+                    "Substitutes",
+                    "Complements",
+                    "Unrelated",
+                    "Inferior goods"
+                  ],
+                  "answer": 1
                 }
               ]
             }
@@ -281,6 +311,16 @@
                     "Competitors set the forecast"
                   ],
                   "answer": 0
+                },
+                {
+                  "q": "If Y=10+4X (where X=1 for 2023), the forecast for 2026 (X=4) is:",
+                  "options": [
+                    "14",
+                    "22",
+                    "26",
+                    "40"
+                  ],
+                  "answer": 2
                 }
               ]
             }
@@ -450,6 +490,26 @@
                     "TP_L/K"
                   ],
                   "answer": 1
+                },
+                {
+                  "q": "A firm achieves least-cost input combination when:",
+                  "options": [
+                    "MP_L=MP_K",
+                    "w=r",
+                    "MP_L/w=MP_K/r",
+                    "TP_L=TP_K"
+                  ],
+                  "answer": 2
+                },
+                {
+                  "q": "Cost reductions enjoyed by all firms in Tiruppur due to a shared skilled labour pool are:",
+                  "options": [
+                    "Internal economies",
+                    "External economies",
+                    "Decreasing returns to scale",
+                    "Short-run fixed economies"
+                  ],
+                  "answer": 1
                 }
               ]
             }
@@ -542,6 +602,26 @@
                     "Where AFC=AVC"
                   ],
                   "answer": 1
+                },
+                {
+                  "q": "If w=Rs. 400 and AP_L=20, then AVC equals:",
+                  "options": [
+                    "Rs. 20",
+                    "Rs. 8,000",
+                    "Rs. 0.05",
+                    "Rs. 420"
+                  ],
+                  "answer": 0
+                },
+                {
+                  "q": "A past expenditure that cannot be recovered is called:",
+                  "options": [
+                    "Incremental cost",
+                    "Replacement cost",
+                    "Sunk cost",
+                    "Social cost"
+                  ],
+                  "answer": 2
                 }
               ]
             }
@@ -634,6 +714,26 @@
                     "2,500"
                   ],
                   "answer": 2
+                },
+                {
+                  "q": "A wider angle of incidence on a Break-Even Chart indicates:",
+                  "options": [
+                    "Higher fixed cost",
+                    "Lower P/V ratio",
+                    "Higher P/V ratio",
+                    "Higher break-even point"
+                  ],
+                  "answer": 2
+                },
+                {
+                  "q": "Margin of Safety is defined as:",
+                  "options": [
+                    "BEP−Actual Sales",
+                    "Actual Sales−BEP",
+                    "F/CM",
+                    "P−V"
+                  ],
+                  "answer": 1
                 }
               ]
             }
@@ -798,6 +898,26 @@
                     "Marginal Cost (MC)"
                   ],
                   "answer": 1
+                },
+                {
+                  "q": "In long-run equilibrium under perfect competition, a firm earns:",
+                  "options": [
+                    "Supernormal profit",
+                    "Normal profit",
+                    "Economic loss",
+                    "Monopoly rent"
+                  ],
+                  "answer": 1
+                },
+                {
+                  "q": "Which Indian market comes closest to perfect competition?",
+                  "options": [
+                    "Passenger railway services",
+                    "Mobile telecommunications",
+                    "Agricultural commodity mandis",
+                    "Commercial aircraft manufacturing"
+                  ],
+                  "answer": 2
                 }
               ]
             }
@@ -888,6 +1008,26 @@
                     "AR=AC",
                     "MC=MR and MC is rising",
                     "TR is maximum"
+                  ],
+                  "answer": 2
+                },
+                {
+                  "q": "Charging different electricity rates for different consumption slabs (e.g., 0 to 100 units vs. 101 to 300 units) is an example of:",
+                  "options": [
+                    "First-degree price discrimination",
+                    "Second-degree price discrimination",
+                    "Third-degree price discrimination",
+                    "Perfect competition"
+                  ],
+                  "answer": 1
+                },
+                {
+                  "q": "Deadweight loss under monopoly arises because:",
+                  "options": [
+                    "P<MC",
+                    "P=MC",
+                    "P>MC, so output is restricted below the competitive level",
+                    "Fixed costs are zero"
                   ],
                   "answer": 2
                 }
@@ -982,6 +1122,16 @@
                     "Electricity used in manufacturing"
                   ],
                   "answer": 2
+                },
+                {
+                  "q": "Who developed the theory of monopolistic competition in 1933?",
+                  "options": [
+                    "Adam Smith",
+                    "Edward Chamberlin",
+                    "John Maynard Keynes",
+                    "Paul Sweezy"
+                  ],
+                  "answer": 1
                 }
               ]
             }
@@ -1049,6 +1199,26 @@
                     "Productive efficiency"
                   ],
                   "answer": 1
+                },
+                {
+                  "q": "Which Indian regulatory body penalises illegal cartels under the Competition Act, 2002?",
+                  "options": [
+                    "SEBI",
+                    "RBI",
+                    "CCI (Competition Commission of India)",
+                    "TRAI"
+                  ],
+                  "answer": 2
+                },
+                {
+                  "q": "Why do cartels often break down?",
+                  "options": [
+                    "Because member firms have an incentive to cheat by secretly cutting prices",
+                    "Because MR is always negative",
+                    "Because entry is completely free",
+                    "Because consumers have no substitutes"
+                  ],
+                  "answer": 0
                 }
               ]
             }
@@ -1172,6 +1342,26 @@
                     "Unit elastic"
                   ],
                   "answer": 2
+                },
+                {
+                  "q": "Which of the following is NOT a necessary condition for price discrimination?",
+                  "options": [
+                    "Market power",
+                    "Ability to segment markets",
+                    "Prevention of resale (arbitrage)",
+                    "Identical price elasticity in all markets"
+                  ],
+                  "answer": 3
+                },
+                {
+                  "q": "In India, which authority investigates dumping complaints and recommends anti-dumping duties?",
+                  "options": [
+                    "Reserve Bank of India (RBI)",
+                    "Securities and Exchange Board of India (SEBI)",
+                    "Directorate General of Trade Remedies (DGTR)",
+                    "NITI Aayog"
+                  ],
+                  "answer": 2
                 }
               ]
             }
@@ -1264,6 +1454,26 @@
                     "Double the marginal cost"
                   ],
                   "answer": 2
+                },
+                {
+                  "q": "A factory with idle capacity should accept a one-time special order as long as the offered price exceeds:",
+                  "options": [
+                    "Average fixed cost",
+                    "Average total cost",
+                    "Marginal cost (or average variable cost)",
+                    "Historical sunk cost"
+                  ],
+                  "answer": 2
+                },
+                {
+                  "q": "Charging Rs. 999 instead of Rs. 1,000 for a pair of shoes is an example of:",
+                  "options": [
+                    "Peak-load pricing",
+                    "Psychological pricing",
+                    "Transfer pricing",
+                    "Predatory pricing"
+                  ],
+                  "answer": 1
                 }
               ]
             }
@@ -1348,6 +1558,26 @@
                     "Payback Period equals 1 year"
                   ],
                   "answer": 1
+                },
+                {
+                  "q": "When evaluating mutually exclusive projects that differ in scale, which criterion is theoretically superior?",
+                  "options": [
+                    "Net Present Value (NPV)",
+                    "Internal Rate of Return (IRR)",
+                    "Accounting Rate of Return (ARR)",
+                    "Payback Period (PBP)"
+                  ],
+                  "answer": 0
+                },
+                {
+                  "q": "If a project’s initial investment is Rs. 5,00,000 and the present value of its future cash inflows is Rs. 6,00,000, its Profitability Index (PI) is:",
+                  "options": [
+                    "0.83",
+                    "1.00",
+                    "1.20",
+                    "1.50"
+                  ],
+                  "answer": 2
                 }
               ]
             }
@@ -1475,6 +1705,26 @@
                     "Business investment in new machinery"
                   ],
                   "answer": 2
+                },
+                {
+                  "q": "In a four-sector open economy, the equilibrium condition is:",
+                  "options": [
+                    "S=I​",
+                    "S+T=I+G​",
+                    "S+T+M=I+G+X​",
+                    "C+S=G+X​"
+                  ],
+                  "answer": 2
+                },
+                {
+                  "q": "If total injections (I+G+X) exceed total leakages (S+T+M), the level of national income will:",
+                  "options": [
+                    "Decrease",
+                    "Remain unchanged",
+                    "Increase",
+                    "Fall to zero"
+                  ],
+                  "answer": 2
                 }
               ]
             }
@@ -1563,6 +1813,26 @@
                     "Rs. -380 crore"
                   ],
                   "answer": 1
+                },
+                {
+                  "q": "Green NNP is obtained by subtracting which of the following from conventional NNP?",
+                  "options": [
+                    "Net Indirect Taxes",
+                    "Transfer payments",
+                    "Natural resource depletion and environmental degradation",
+                    "Exports"
+                  ],
+                  "answer": 2
+                },
+                {
+                  "q": "Disposable Income (DI) is equal to:",
+                  "options": [
+                    "Personal Income minus Personal Income Taxes",
+                    "GDP minus Depreciation",
+                    "GNP plus NFIA",
+                    "National Income plus Subsidies"
+                  ],
+                  "answer": 0
                 }
               ]
             }
@@ -1640,6 +1910,26 @@
                     "Medicines",
                     "Capital goods and consumer durables",
                     "Municipal water supply"
+                  ],
+                  "answer": 2
+                },
+                {
+                  "q": "A variable that moves in the opposite direction to real GDP (such as the unemployment rate) is called:",
+                  "options": [
+                    "Procyclical",
+                    "Countercyclical",
+                    "Acyclical",
+                    "Secular"
+                  ],
+                  "answer": 1
+                },
+                {
+                  "q": "Which policy action is countercyclical during a recession?",
+                  "options": [
+                    "Raising income taxes",
+                    "Cutting government spending",
+                    "Lowering central bank interest rates",
+                    "Increasing import tariffs"
                   ],
                   "answer": 2
                 }
@@ -1758,6 +2048,26 @@
                     "ASP=0​"
                   ],
                   "answer": 2
+                },
+                {
+                  "q": "Once the economy reaches full employment (N_f), the Aggregate Supply Function (ASF) curve becomes:",
+                  "options": [
+                    "Horizontal",
+                    "Downward sloping",
+                    "Vertical (perfectly inelastic)",
+                    "Negatively sloped"
+                  ],
+                  "answer": 2
+                },
+                {
+                  "q": "If ADP>ASP at a given level of employment, entrepreneurs will:",
+                  "options": [
+                    "Lay off workers and reduce output",
+                    "Keep employment unchanged",
+                    "Hire more workers and expand output",
+                    "Cut money wages immediately"
+                  ],
+                  "answer": 2
                 }
               ]
             }
@@ -1850,6 +2160,26 @@
                     "APC=0​"
                   ],
                   "answer": 1
+                },
+                {
+                  "q": "If MPC=0.80, then MPS is equal to:",
+                  "options": [
+                    "0.80",
+                    "1.20",
+                    "0.20",
+                    "0.25"
+                  ],
+                  "answer": 2
+                },
+                {
+                  "q": "Which of the following will shift the consumption function upward?",
+                  "options": [
+                    "A sharp fall in stock market wealth",
+                    "An increase in personal income tax",
+                    "Easy availability of consumer credit and EMIs",
+                    "A rise in precautionary saving"
+                  ],
+                  "answer": 2
                 }
               ]
             }
@@ -1930,6 +2260,26 @@
                     "Exports to imports"
                   ],
                   "answer": 0
+                },
+                {
+                  "q": "A firm will undertake an investment project if:",
+                  "options": [
+                    "MEC<r​",
+                    "MEC=0​",
+                    "MEC>r​",
+                    "r>10%​"
+                  ],
+                  "answer": 2
+                },
+                {
+                  "q": "The MEC curve slopes downward from left to right because:",
+                  "options": [
+                    "Interest rates always fall",
+                    "Prospective yields fall and supply prices rise as investment increases",
+                    "Households save less at higher incomes",
+                    "Government spending crowds out all private firms"
+                  ],
+                  "answer": 1
                 }
               ]
             }
@@ -2020,6 +2370,26 @@
                     "Private factory investment",
                     "Imports of foreign goods",
                     "Exports of Indian IT services"
+                  ],
+                  "answer": 2
+                },
+                {
+                  "q": "At the end of the multiplier process, total induced saving (ΔS) is equal to:",
+                  "options": [
+                    "Zero",
+                    "Total national income (ΔY)",
+                    "Initial autonomous investment (ΔI)",
+                    "Half of ΔI"
+                  ],
+                  "answer": 2
+                },
+                {
+                  "q": "If MPS=0.25 and autonomous investment increases by Rs. 200 Crore, national income will increase by:",
+                  "options": [
+                    "Rs. 200 Crore",
+                    "Rs. 400 Crore",
+                    "Rs. 800 Crore",
+                    "Rs. 1,000 Crore"
                   ],
                   "answer": 2
                 }
@@ -2145,6 +2515,16 @@
                     "(1+c)/(c+r)"
                   ],
                   "answer": 1
+                },
+                {
+                  "q": "Which of the following would cause the velocity of circulation of money to decrease?",
+                  "options": [
+                    "Rapid adoption of UPI payments",
+                    "Shift from monthly to weekly wage payments",
+                    "Widespread precautionary hoarding of cash during a crisis",
+                    "Rise in market interest rates"
+                  ],
+                  "answer": 2
                 }
               ]
             }
@@ -2229,6 +2609,26 @@
                     "Always zero"
                   ],
                   "answer": 1
+                },
+                {
+                  "q": "When the market rate of interest falls, the market price of an existing fixed-coupon bond:",
+                  "options": [
+                    "Falls |",
+                    "Rises |",
+                    "Stays constant |",
+                    "Becomes zero"
+                  ],
+                  "answer": 1
+                },
+                {
+                  "q": "In a Keynesian Liquidity Trap, the money demand curve is:",
+                  "options": [
+                    "Vertical |",
+                    "Upward sloping |",
+                    "Horizontal (perfectly elastic) |",
+                    "Backward bending"
+                  ],
+                  "answer": 2
                 }
               ]
             }
@@ -2308,6 +2708,26 @@
                     "Stagflation"
                   ],
                   "answer": 1
+                },
+                {
+                  "q": "Stagflation refers to a situation of:",
+                  "options": [
+                    "High inflation and high growth |",
+                    "Low inflation and low unemployment |",
+                    "High inflation and stagnant output/unemployment |",
+                    "Falling prices and rising output"
+                  ],
+                  "answer": 2
+                },
+                {
+                  "q": "During unexpected inflation, who among the following generally gains?",
+                  "options": [
+                    "Fixed-income pensioners |",
+                    "Creditors/lenders |",
+                    "Debtors/borrowers |",
+                    "Savers holding cash"
+                  ],
+                  "answer": 2
                 }
               ]
             }
@@ -2456,6 +2876,26 @@
                     "Policy Repo Rate"
                   ],
                   "answer": 2
+                },
+                {
+                  "q": "According to the Impossible Trinity, a country cannot simultaneously maintain free capital mobility, a fixed exchange rate, and:",
+                  "options": [
+                    "Fiscal surplus",
+                    "Independent monetary policy",
+                    "Zero inflation",
+                    "Full employment"
+                  ],
+                  "answer": 1
+                },
+                {
+                  "q": "When the RBI buys government securities in the open market, banking system liquidity:",
+                  "options": [
+                    "Decreases",
+                    "Increases",
+                    "Remains unchanged",
+                    "Turns negative"
+                  ],
+                  "answer": 1
                 }
               ]
             }
@@ -2548,6 +2988,26 @@
                     "Vertical at the natural rate of unemployment"
                   ],
                   "answer": 3
+                },
+                {
+                  "q": "Stagflation refers to the simultaneous occurrence of:",
+                  "options": [
+                    "Low inflation and low unemployment",
+                    "High inflation and high unemployment",
+                    "Deflation and high growth",
+                    "High growth and low inflation"
+                  ],
+                  "answer": 1
+                },
+                {
+                  "q": "Which of the following is a supply-side anti-inflation measure?",
+                  "options": [
+                    "Raising the Repo Rate",
+                    "Increasing CRR",
+                    "Releasing food grains from FCI buffer stocks",
+                    "Raising personal income tax"
+                  ],
+                  "answer": 2
                 }
               ]
             }
@@ -2628,6 +3088,26 @@
                     "GDP Deflator"
                   ],
                   "answer": 2
+                },
+                {
+                  "q": "According to the structuralist theory, inflation in developing economies is primarily caused by:",
+                  "options": [
+                    "Excess bank credit alone",
+                    "Supply-side rigidities and bottlenecks",
+                    "Zero interest rates",
+                    "Trade surpluses"
+                  ],
+                  "answer": 1
+                },
+                {
+                  "q": "High food inflation acts as a regressive tax because:",
+                  "options": [
+                    "The rich spend more on food as a share of income",
+                    "The poor spend a larger share of their income on food",
+                    "Banks pay higher interest to the poor",
+                    "Exports rise automatically"
+                  ],
+                  "answer": 1
                 }
               ]
             }
@@ -2748,6 +3228,26 @@
                     "Total Expenditure - Revenue Receipts"
                   ],
                   "answer": 2
+                },
+                {
+                  "q": "Unlike private finance, public finance generally:",
+                  "options": [
+                    "Determines income first and then adjusts expenditure",
+                    "Relies on voluntary market sales for all revenue",
+                    "Assesses expenditure needs first and then raises revenue",
+                    "Aims to maximize shareholder profit"
+                  ],
+                  "answer": 2
+                },
+                {
+                  "q": "During a severe economic recession, counter-cyclical fiscal policy recommends:",
+                  "options": [
+                    "Cutting public capital expenditure to balance the budget",
+                    "Increasing taxes on households",
+                    "Increasing government spending or cutting taxes to support demand",
+                    "Freezing all transfer payments"
+                  ],
+                  "answer": 2
                 }
               ]
             }
@@ -2836,6 +3336,26 @@
                     "Taxes are too low"
                   ],
                   "answer": 1
+                },
+                {
+                  "q": "Musgrave’s extension of Dalton’s principle requires:",
+                  "options": [
+                    "Raising all revenue from a single tax",
+                    "Equalizing MSB across all expenditure programmes and MSS across all taxes",
+                    "Eliminating all capital expenditure",
+                    "Running a permanent fiscal deficit"
+                  ],
+                  "answer": 1
+                },
+                {
+                  "q": "Which of the following is a major limitation of the MSA principle?",
+                  "options": [
+                    "It ignores taxation completely",
+                    "MSB and MSS cannot be measured objectively in practice",
+                    "It only applies to private firms",
+                    "It assumes MSB is constant"
+                  ],
+                  "answer": 1
                 }
               ]
             }
@@ -2916,6 +3436,26 @@
                     "Pure Public Goods"
                   ],
                   "answer": 2
+                },
+                {
+                  "q": "According to Samuelson, the social marginal benefit of a pure public good is obtained by:",
+                  "options": [
+                    "Horizontal summation of individual demand curves",
+                    "Vertical summation of individual marginal benefit curves",
+                    "Multiplying MPC by MEC",
+                    "Setting MC=0"
+                  ],
+                  "answer": 1
+                },
+                {
+                  "q": "Coasean bargaining fails in real-world urban air pollution primarily because:",
+                  "options": [
+                    "Property rights are always equal",
+                    "Transaction costs among millions of people are prohibitively high",
+                    "Marginal external cost is zero",
+                    "Firms prefer paying Pigouvian taxes"
+                  ],
+                  "answer": 1
                 }
               ]
             }
@@ -3043,6 +3583,26 @@
                     "On the government"
                   ],
                   "answer": 1
+                },
+                {
+                  "q": "In the Laffer Curve (Figure 4.1), raising the tax rate in the prohibitive range (t>t^*) leads to:",
+                  "options": [
+                    "Higher total tax revenue",
+                    "Lower total tax revenue",
+                    "Zero change in the tax base",
+                    "A proportional tax schedule"
+                  ],
+                  "answer": 1
+                },
+                {
+                  "q": "If nominal GDP grows by 10% and tax revenue grows by 12%, tax buoyancy is:",
+                  "options": [
+                    "0.83",
+                    "1.00",
+                    "1.20",
+                    "2.00​"
+                  ],
+                  "answer": 2
                 }
               ]
             }
@@ -3135,6 +3695,26 @@
                     "Laffer Effect"
                   ],
                   "answer": 1
+                },
+                {
+                  "q": "Which type of public debt involves a direct transfer of real resources to foreign creditors?",
+                  "options": [
+                    "Internal productive debt",
+                    "Marketable internal debt",
+                    "External debt",
+                    "Sinking fund debt"
+                  ],
+                  "answer": 2
+                },
+                {
+                  "q": "Ricardian Equivalence breaks down when households:",
+                  "options": [
+                    "Are perfectly forward-looking",
+                    "Face borrowing constraints or myopia",
+                    "Live infinitely",
+                    "Save 100% of any tax cut"
+                  ],
+                  "answer": 1
                 }
               ]
             }
@@ -3225,6 +3805,26 @@
                     "IS curve rightward",
                     "IS curve leftward",
                     "LM curve rightward"
+                  ],
+                  "answer": 1
+                },
+                {
+                  "q": "In Union Budget 2025-26, the Government of India targeted a fiscal deficit of:",
+                  "options": [
+                    "5.6% of GDP",
+                    "4.8% of GDP",
+                    "4.4% of GDP",
+                    "3.0% of GDP"
+                  ],
+                  "answer": 2
+                },
+                {
+                  "q": "Crowding in is most likely when government borrowing funds:",
+                  "options": [
+                    "Untargeted consumption subsidies",
+                    "Productive public infrastructure (capex)",
+                    "Higher interest payments",
+                    "Administrative salaries"
                   ],
                   "answer": 1
                 }
@@ -3330,6 +3930,26 @@
                     "Horizontal"
                   ],
                   "answer": 1
+                },
+                {
+                  "q": "According to the Heckscher-Ohlin theorem, a labour-abundant country like India will export:",
+                  "options": [
+                    "Capital-intensive goods",
+                    "Labour-intensive goods",
+                    "Only agricultural raw materials",
+                    "Goods with the highest transport costs"
+                  ],
+                  "answer": 1
+                },
+                {
+                  "q": "The Leontief Paradox refers to the empirical finding that in 1947, the capital-abundant United States:",
+                  "options": [
+                    "Did not trade with developing countries",
+                    "Exported labour-intensive goods and imported capital-intensive goods",
+                    "Had zero comparative advantage in agriculture",
+                    "Experienced falling wages due to free trade"
+                  ],
+                  "answer": 1
                 }
               ]
             }
@@ -3408,6 +4028,26 @@
                     "External economies of scale",
                     "Constant returns to scale",
                     "Diseconomies of scale"
+                  ],
+                  "answer": 1
+                },
+                {
+                  "q": "On the Global Value Chain Smile Curve, which stage typically captures the LOWEST value added?",
+                  "options": [
+                    "Research and Development (R&D)",
+                    "Branding and Marketing",
+                    "Routine Assembly and Manufacturing",
+                    "Product Design"
+                  ],
+                  "answer": 2
+                },
+                {
+                  "q": "According to Raymond Vernon’s Product Life Cycle theory, in the standardized product stage, production shifts to:",
+                  "options": [
+                    "Only the original innovating country",
+                    "Lower-wage developing countries",
+                    "Countries with no labour force",
+                    "Countries with the highest tariffs"
                   ],
                   "answer": 1
                 }
@@ -3496,6 +4136,26 @@
                     "India runs a deficit in goods trade and a surplus in services trade.",
                     "India runs a surplus in goods trade and a deficit in services trade.",
                     "India does not participate in digital trade."
+                  ],
+                  "answer": 1
+                },
+                {
+                  "q": "The European Union’s Carbon Border Adjustment Mechanism (CBAM) is primarily designed to prevent:",
+                  "options": [
+                    "Intra-industry trade",
+                    "Carbon leakage",
+                    "Digital piracy",
+                    "Currency appreciation"
+                  ],
+                  "answer": 1
+                },
+                {
+                  "q": "The “China Plus One” strategy refers to multinational firms:",
+                  "options": [
+                    "Moving all factories back to Europe",
+                    "Diversifying manufacturing beyond China to countries like India and Vietnam",
+                    "Banning all imports from Asia",
+                    "Eliminating Global Value Chains"
                   ],
                   "answer": 1
                 }
@@ -3812,6 +4472,26 @@
                     "Complete factor-price equalization"
                   ],
                   "answer": 1
+                },
+                {
+                  "q": "If the Export Price Index is 110, Import Price Index is 100, and Domestic Export Productivity Index is 120, the Single Factoral Terms of Trade equal:",
+                  "options": [
+                    "110​",
+                    "120​",
+                    "132​",
+                    "91.7​"
+                  ],
+                  "answer": 2
+                },
+                {
+                  "q": "Home’s Offer Curve bends backward toward the import axis when Home’s import demand is:",
+                  "options": [
+                    "Elastic (responsiveness greater than 1)",
+                    "Infinitely elastic",
+                    "Inelastic (responsiveness less than 1)",
+                    "Perfectly competitive"
+                  ],
+                  "answer": 2
                 }
               ]
             }
@@ -3900,6 +4580,26 @@
                     "Greater than 2"
                   ],
                   "answer": 1
+                },
+                {
+                  "q": "If Foreign’s import-demand elasticity is e^*=5.0, Home’s Optimum Tariff equals:",
+                  "options": [
+                    "20%​",
+                    "25%​",
+                    "50%​",
+                    "80%​"
+                  ],
+                  "answer": 1
+                },
+                {
+                  "q": "According to Lerner’s Symmetry Theorem, a 20% import tariff has the same real general-equilibrium effects as:",
+                  "options": [
+                    "A 20% import subsidy",
+                    "A 20% export subsidy",
+                    "A 20% export tax",
+                    "A 40% sales tax"
+                  ],
+                  "answer": 2
                 }
               ]
             }
@@ -3992,6 +4692,26 @@
                     "1.00​"
                   ],
                   "answer": 2
+                },
+                {
+                  "q": "External economies of scale differ from internal economies of scale because external economies:",
+                  "options": [
+                    "Depend on a single firm’s output rather than the industry cluster",
+                    "Always create pure monopoly",
+                    "Are compatible with perfect competition among many clustered firms",
+                    "Eliminate gains from trade"
+                  ],
+                  "answer": 2
+                },
+                {
+                  "q": "In the Brander-Krugman reciprocal dumping model, two-way trade happens in:",
+                  "options": [
+                    "Differentiated luxury goods only",
+                    "Homogeneous (identical) goods under segmented oligopoly",
+                    "Primary agricultural crops under perfect competition",
+                    "Non-traded public services"
+                  ],
+                  "answer": 1
                 }
               ]
             }
@@ -4084,6 +4804,26 @@
                     "Stolper-Samuelson Theorem"
                   ],
                   "answer": 1
+                },
+                {
+                  "q": "If an exporter’s carbon intensity is 2.0 tCO_2/tonne, the EU carbon price is €80/tCO_2, and no free allowances or domestic carbon price exist, the full EU CBAM levy per tonne equals:",
+                  "options": [
+                    "€40​",
+                    "€80​",
+                    "€160​",
+                    "€200​"
+                  ],
+                  "answer": 2
+                },
+                {
+                  "q": "Carbon leakage occurs when:",
+                  "options": [
+                    "Strict climate rules in one region push dirty production to regions with weaker rules",
+                    "Carbon prices fall to zero everywhere",
+                    "Every country adopts identical carbon taxes",
+                    "Renewable energy replaces all fossil fuels"
+                  ],
+                  "answer": 0
                 }
               ]
             }
@@ -4225,6 +4965,26 @@
                     "A voluntary export restraint"
                   ],
                   "answer": 2
+                },
+                {
+                  "q": "A large country’s optimal tariff increases when foreign export supply becomes:",
+                  "options": [
+                    "Infinitely elastic",
+                    "Less elastic (foreigners have fewer alternative markets)",
+                    "Completely free of customs checks",
+                    "Matched by immediate foreign retaliation"
+                  ],
+                  "answer": 1
+                },
+                {
+                  "q": "Which tariff type best preserves its real percentage protection during rapid global price inflation?",
+                  "options": [
+                    "Specific tariff",
+                    "Ad valorem tariff",
+                    "Fixed per-tonne fee",
+                    "Export ban"
+                  ],
+                  "answer": 1
                 }
               ]
             }
@@ -4317,6 +5077,26 @@
                     "Revenue tariff"
                   ],
                   "answer": 1
+                },
+                {
+                  "q": "Under the Bhagwati-Ramaswami Targeting Principle, supporting local factories with a production subsidy instead of a tariff eliminates:",
+                  "options": [
+                    "Production distortion (b)",
+                    "Consumption distortion (d)",
+                    "Government budget spending",
+                    "Producer surplus"
+                  ],
+                  "answer": 1
+                },
+                {
+                  "q": "For a large exporting country, an export subsidy reduces national welfare by:",
+                  "options": [
+                    "b + d only",
+                    "b + d + e (domestic deadweight loss plus Terms-of-Trade loss)",
+                    "Zero",
+                    "Area a only"
+                  ],
+                  "answer": 1
                 }
               ]
             }
@@ -4403,6 +5183,26 @@
                     "DGTR (Directorate General of Trade Remedies)",
                     "RBI",
                     "NITI Aayog"
+                  ],
+                  "answer": 1
+                },
+                {
+                  "q": "Persistent dumping can continue in the long run only when:",
+                  "options": [
+                    "Domestic demand is more price-sensitive than foreign demand",
+                    "Domestic demand is less price-sensitive than foreign demand and markets are segmented",
+                    "Marginal cost is zero",
+                    "Both countries have zero tariffs"
+                  ],
+                  "answer": 1
+                },
+                {
+                  "q": "Unlike Anti-Dumping Duties, Safeguard Measures under GATT Article XIX:",
+                  "options": [
+                    "Require proof of unfair foreign pricing",
+                    "Apply on a non-discriminatory MFN basis and require serious injury",
+                    "Are permanent",
+                    "Apply only to farm goods"
                   ],
                   "answer": 1
                 }
@@ -4532,6 +5332,26 @@
                     "Factor-price equalization"
                   ],
                   "answer": 1
+                },
+                {
+                  "q": "According to the Lipsey-Lancaster Theory of the Second Best, forming a Customs Union:",
+                  "options": [
+                    "Always increases global welfare",
+                    "Always reduces member welfare",
+                    "May increase or decrease welfare depending on whether Trade Creation outweighs Trade Diversion",
+                    "Eliminates all global trade distortions"
+                  ],
+                  "answer": 2
+                },
+                {
+                  "q": "Jagdish Bhagwati’s “spaghetti bowl” metaphor refers to:",
+                  "options": [
+                    "Excessive agricultural subsidies in the WTO",
+                    "Overlapping FTAs with conflicting Rules of Origin that raise compliance costs",
+                    "Currency contagion across emerging markets",
+                    "Unilateral tariff reductions under MFN"
+                  ],
+                  "answer": 1
                 }
               ]
             }
@@ -4620,6 +5440,26 @@
                     "Eliminated all Rules of Origin"
                   ],
                   "answer": 1
+                },
+                {
+                  "q": "Intra-regional trade within SAARC remains stalled at approximately:",
+                  "options": [
+                    "62%",
+                    "42%",
+                    "23%",
+                    "6%"
+                  ],
+                  "answer": 3
+                },
+                {
+                  "q": "Which institution was established by the BRICS nations to finance infrastructure and sustainable development?",
+                  "options": [
+                    "Asian Infrastructure Investment Bank (AIIB)",
+                    "New Development Bank (NDB)",
+                    "European Investment Bank (EIB)",
+                    "International Finance Corporation (IFC)"
+                  ],
+                  "answer": 1
                 }
               ]
             }
@@ -4706,6 +5546,26 @@
                     "International Monetary Fund",
                     "World Bank (IBRD)",
                     "Bank for International Settlements"
+                  ],
+                  "answer": 1
+                },
+                {
+                  "q": "Under the WTO Agreement on Agriculture, the de minimis cap on trade-distorting Amber Box support for developing countries is:",
+                  "options": [
+                    "5% of agricultural production value",
+                    "10% of agricultural production value",
+                    "25% of agricultural production value",
+                    "0% (completely prohibited)"
+                  ],
+                  "answer": 1
+                },
+                {
+                  "q": "The WTO’s Dispute Settlement Appellate Body has been effectively paralyzed since December 2019 because:",
+                  "options": [
+                    "India vetoed all trade panels",
+                    "The US blocked new judge appointments, leaving fewer than the 3-judge quorum",
+                    "The Marrakesh Agreement expired",
+                    "The IMF suspended WTO funding"
                   ],
                   "answer": 1
                 }
@@ -4824,6 +5684,26 @@
                     "Tariff autonomy"
                   ],
                   "answer": 1
+                },
+                {
+                  "q": "Which of the following best explains the Lucas Paradox (Lucas, 1990)?",
+                  "options": [
+                    "Capital flows excessively to poor countries because of high inflation",
+                    "Human capital gaps, weak institutions, and sovereign risk reduce effective returns in poor nations",
+                    "Rich countries always impose 100% taxes on capital exports",
+                    "Developing countries have no need for physical capital"
+                  ],
+                  "answer": 1
+                },
+                {
+                  "q": "When the RBI buys USD inflows to prevent sharp rupee appreciation and simultaneously sells government bonds to absorb excess rupee liquidity, the operation is called:",
+                  "options": [
+                    "Quantitative Easing",
+                    "Sterilized foreign exchange intervention",
+                    "Competitive devaluation",
+                    "Debt monetization"
+                  ],
+                  "answer": 1
                 }
               ]
             }
@@ -4908,6 +5788,26 @@
                     "Neither curve shifts"
                   ],
                   "answer": 0
+                },
+                {
+                  "q": "When a boom is an “enclave” (such as offshore oil using foreign rigs or pure diaspora remittances), which Dutch Disease channel operates?",
+                  "options": [
+                    "Only the Resource-Movement Effect",
+                    "Only the Spending Effect (indirect deindustrialization)",
+                    "Neither effect operates",
+                    "Direct deindustrialization only"
+                  ],
+                  "answer": 1
+                },
+                {
+                  "q": "Norway shields its domestic manufacturing base from North Sea oil windfalls primarily by:",
+                  "options": [
+                    "Imposing a 100% tariff on manufactured imports",
+                    "Investing oil surpluses abroad in an offshore Sovereign Wealth Fund and spending only the ~3% real return",
+                    "Freezing all domestic wages by law",
+                    "Printing money to fund consumption subsidies"
+                  ],
+                  "answer": 1
                 }
               ]
             }
@@ -4992,6 +5892,26 @@
                     "Eliminate all internal trade"
                   ],
                   "answer": 1
+                },
+                {
+                  "q": "Which OECD Arm’s-Length method adds an appropriate market markup to a captive R&D centre’s direct and indirect costs?",
+                  "options": [
+                    "Comparable Uncontrolled Price (CUP)",
+                    "Cost Plus Method (CPM)",
+                    "Resale Price Method (RPM)",
+                    "Profit Split Method (PSM)"
+                  ],
+                  "answer": 1
+                },
+                {
+                  "q": "Under OECD BEPS Pillar Two, if an eligible MNC books USD 100 million profit in a country with a 6% effective tax rate, the Top-Up Tax rate needed to reach the 15% global floor is:",
+                  "options": [
+                    "6%",
+                    "9%",
+                    "15%",
+                    "21%"
+                  ],
+                  "answer": 1
                 }
               ]
             }
@@ -5074,6 +5994,26 @@
                     "Unhedged short-term foreign currency debt (“double mismatch”) under rigid dollar pegs",
                     "Toxic European sovereign bond holdings",
                     "Excessively high Basel III capital buffers"
+                  ],
+                  "answer": 1
+                },
+                {
+                  "q": "Which structural flaw lay at the core of the 2010–2012 Eurozone Crisis?",
+                  "options": [
+                    "Excessive independent currency devaluations by Greece",
+                    "Sharing a common currency and monetary policy without a fiscal union or banking union",
+                    "Zero capital mobility within Europe",
+                    "Hyperinflation driven by the European Central Bank"
+                  ],
+                  "answer": 1
+                },
+                {
+                  "q": "Under Basel III, the Liquidity Coverage Ratio (LCR) requires banks to hold enough High-Quality Liquid Assets to survive:",
+                  "options": [
+                    "A 1-day interbank freeze",
+                    "A 30-day acute liquidity stress scenario",
+                    "A 10-year sovereign default",
+                    "A 5% stock market dip"
                   ],
                   "answer": 1
                 }

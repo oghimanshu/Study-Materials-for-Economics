@@ -369,6 +369,11 @@ fun PracticeScreen(mcqs: List<McqQuestion>) {
     var streak by remember { mutableIntStateOf(0) }
     var timedExamMode by remember { mutableStateOf(false) }
     var secondsLeft by remember { mutableIntStateOf(300) }
+    var questionLimit by remember { mutableStateOf<Int?>(10) }
+
+    val activeMcqs = remember(mcqs, questionLimit) {
+        if (questionLimit == null) mcqs else mcqs.take(questionLimit!!)
+    }
 
     LaunchedEffect(timedExamMode, secondsLeft) {
         if (timedExamMode && secondsLeft > 0) {
@@ -384,7 +389,7 @@ fun PracticeScreen(mcqs: List<McqQuestion>) {
         return
     }
 
-    val currentQ = mcqs[currentIndex % mcqs.size]
+    val currentQ = activeMcqs[currentIndex % activeMcqs.size]
     val accuracy = if (answeredCount == 0) 0 else (correctCount * 100) / answeredCount
 
     Column(
@@ -393,6 +398,22 @@ fun PracticeScreen(mcqs: List<McqQuestion>) {
             .padding(16.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp)
     ) {
+        // MCQ Count Selector (5, 10, 15, 25, All)
+        LazyRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            val limits: List<Pair<String, Int?>> = listOf("5 MCQs" to 5, "10 MCQs" to 10, "15 MCQs" to 15, "25 MCQs" to 25, "All (${mcqs.size})" to null)
+            items(limits) { (label, lim) ->
+                FilterChip(
+                    selected = questionLimit == lim,
+                    onClick = {
+                        questionLimit = lim
+                        currentIndex = 0
+                        selectedOption = null
+                    },
+                    label = { Text(label) }
+                )
+            }
+        }
+
         // Stats + Timed Exam toggle
         Row(
             modifier = Modifier.fillMaxWidth(),
@@ -493,7 +514,7 @@ fun PracticeScreen(mcqs: List<McqQuestion>) {
             Button(
                 onClick = {
                     selectedOption = null
-                    currentIndex = (currentIndex + 1) % mcqs.size
+                    currentIndex = (currentIndex + 1) % activeMcqs.size
                 }
             ) {
                 Text("Next Question")

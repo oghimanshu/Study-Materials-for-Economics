@@ -280,8 +280,8 @@ fun EconStudyPortalApp(
                                 mod.hazeChild(
                                     state = hazeState,
                                     style = HazeStyle(
-                                        backgroundColor = MaterialTheme.colorScheme.surface.copy(alpha = 0.55f),
-                                        blurRadius = 28.dp,
+                                        backgroundColor = MaterialTheme.colorScheme.surface.copy(alpha = 0.42f),
+                                        blurRadius = 36.dp,
                                         tint = null
                                     )
                                 )
@@ -339,8 +339,8 @@ fun EconStudyPortalApp(
                         Modifier.hazeChild(
                             state = hazeState,
                             style = HazeStyle(
-                                backgroundColor = MaterialTheme.colorScheme.surface.copy(alpha = 0.55f),
-                                blurRadius = 28.dp,
+                                backgroundColor = MaterialTheme.colorScheme.surface.copy(alpha = 0.42f),
+                                blurRadius = 36.dp,
                                 tint = null
                             )
                         )

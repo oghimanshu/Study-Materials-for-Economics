@@ -175,6 +175,32 @@ class DataRepo(private val context: Context) {
                                     summary = unit.optString("summary", unit.optString("description", ""))
                                 )
                             )
+                            val quizArr = unit.optJSONObject("preview")?.optJSONArray("quiz")
+                            if (quizArr != null) {
+                                val chapId = unit.optString("id", "${progName}_${modName}_$k".hashCode().toString())
+                                val intuition = unit.optJSONObject("preview")?.optString("intuition", "") ?: ""
+                                for (m in 0 until quizArr.length()) {
+                                    val qObj = quizArr.optJSONObject(m) ?: continue
+                                    val qText = qObj.optString("q", "")
+                                    val optsArr = qObj.optJSONArray("options") ?: continue
+                                    val opts = (0 until optsArr.length()).map { optsArr.optString(it) }
+                                    val ansIdx = qObj.optInt("answer", 0)
+                                    if (qText.isNotBlank() && opts.size >= 2) {
+                                        mcqs.add(
+                                            McqQuestion(
+                                                id = "${chapId}_q$m",
+                                                chapterId = chapId,
+                                                chapterTitle = title,
+                                                programme = progName,
+                                                question = qText,
+                                                options = opts,
+                                                correctIndex = ansIdx,
+                                                explanation = intuition
+                                            )
+                                        )
+                                    }
+                                }
+                            }
                         }
                     }
                 }
