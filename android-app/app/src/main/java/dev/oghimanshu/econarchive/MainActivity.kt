@@ -201,7 +201,10 @@ fun EconStudyPortalApp(
     LaunchedEffect(Unit) {
         loadCatalog(forceRefresh = false)
         val release = repo.checkLatestRelease()
-        val currentVersion = "v${BuildConfig.VERSION_NAME}"
+        val pkgVer = try {
+            context.packageManager.getPackageInfo(context.packageName, 0).versionName ?: "0.1"
+        } catch (_: Exception) { "0.1" }
+        val currentVersion = "v$pkgVer"
         if (release != null && release.tagName.isNotBlank() && release.tagName != currentVersion) {
             availableRelease = release
         }
