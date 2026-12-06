@@ -126,8 +126,11 @@ fn render_docx_to_html(app: tauri::AppHandle, unit_id: String) -> Result<String,
     let mut in_tbl = false;
     let mut in_tr = false;
     let mut in_tc = false;
+    let mut in_omath_para = false;
+    let mut in_omath = false;
     let mut p_style = String::new();
     let mut p_buf = String::new();
+    let mut math_buf = String::new();
 
     loop {
         match reader.read_event() {
@@ -136,6 +139,13 @@ fn render_docx_to_html(app: tauri::AppHandle, unit_id: String) -> Result<String,
                     in_p = true;
                     p_style.clear();
                     p_buf.clear();
+                }
+                b"m:oMathPara" if in_p => {
+                    in_omath_para = true;
+                }
+                b"m:oMath" if in_p => {
+                    in_omath = true;
+                    math_buf.clear();
                 }
                 b"w:tbl" => {
                     in_tbl = true;
@@ -163,11 +173,28 @@ fn render_docx_to_html(app: tauri::AppHandle, unit_id: String) -> Result<String,
             Ok(Event::Text(e)) => {
                 if in_p {
                     if let Ok(txt) = e.unescape() {
-                        p_buf.push_str(&escape_html(&txt));
+                        if in_omath {
+                            math_buf.push_str(&escape_html(&txt));
+                        } else {
+                            p_buf.push_str(&escape_html(&txt));
+                        }
                     }
                 }
             }
             Ok(Event::End(ref e)) => match e.name().as_ref() {
+                b"m:oMath" if in_omath => {
+                    if !math_buf.trim().is_empty() {
+                        if in_omath_para {
+                            p_buf.push_str(&format!("<div class=\"docx-math-display\">$${}$$</div>", math_buf.trim()));
+                        } else {
+                            p_buf.push_str(&format!("<span class=\"docx-math\">${}$</span>", math_buf.trim()));
+                        }
+                    }
+                    in_omath = false;
+                }
+                b"m:oMathPara" => {
+                    in_omath_para = false;
+                }
                 b"w:p" => {
                     if !p_buf.trim().is_empty() {
                         let tag = if p_style.contains("Heading1") || p_style == "Title" {
