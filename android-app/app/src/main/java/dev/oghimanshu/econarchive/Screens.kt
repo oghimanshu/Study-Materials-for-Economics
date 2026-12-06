@@ -1,4 +1,4 @@
-package `in`.edu.sies.econstudyportal
+package dev.oghimanshu.econarchive
 
 import android.graphics.BitmapFactory
 import androidx.compose.foundation.Image
