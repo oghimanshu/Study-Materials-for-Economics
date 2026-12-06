@@ -204,7 +204,7 @@ fun EconStudyPortalApp(
                             .fillMaxWidth()
                             .padding(horizontal = 16.dp, vertical = 8.dp)
                             .clip(pillShape)
-                            .hazeChild(state = hazeState, shape = pillShape)
+                            .hazeChild(state = hazeState)
                             .clickable { openChapter(resumeChapter) },
                         shape = pillShape,
                         color = MaterialTheme.colorScheme.surfaceContainerHigh.copy(alpha = 0.72f),
