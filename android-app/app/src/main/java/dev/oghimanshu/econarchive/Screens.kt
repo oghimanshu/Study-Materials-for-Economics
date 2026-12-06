@@ -374,6 +374,7 @@ fun PracticeScreen(mcqs: List<McqQuestion>) {
     var secondsLeft by remember { mutableIntStateOf(300) }
     var questionLimit by remember { mutableStateOf<Int?>(10) }
     var selectedChapter by remember { mutableStateOf("All") }
+    var showSetupDialog by remember { mutableStateOf(true) }
     val mistakeIds = remember { mutableStateListOf<String>() }
     var retryMistakesOnly by remember { mutableStateOf(false) }
     var showSummary by remember { mutableStateOf(false) }
@@ -384,13 +385,17 @@ fun PracticeScreen(mcqs: List<McqQuestion>) {
     val filteredByChapter = remember(mcqs, selectedChapter) {
         if (selectedChapter == "All") mcqs else mcqs.filter { it.chapterTitle == selectedChapter }
     }
-    val activeMcqs = remember(filteredByChapter, questionLimit, retryMistakesOnly, mistakeIds.size) {
-        if (retryMistakesOnly) {
+    val activeMcqs = remember(filteredByChapter, questionLimit, retryMistakesOnly, mistakeIds.size, showSetupDialog) {
+        val pool = if (retryMistakesOnly) {
             mcqs.filter { it.id in mistakeIds }
-        } else if (questionLimit == null) {
-            filteredByChapter
         } else {
-            filteredByChapter.take(questionLimit!!)
+            val shuffled = filteredByChapter.shuffled()
+            if (questionLimit == null) shuffled else shuffled.take(questionLimit!!)
+        }
+        pool.map { q ->
+            val indexed = q.options.mapIndexed { idx, opt -> idx to opt }.shuffled()
+            val newCorrect = indexed.indexOfFirst { it.first == q.correctIndex }.coerceAtLeast(0)
+            q.copy(options = indexed.map { it.second }, correctIndex = newCorrect)
         }
     }
 
@@ -408,6 +413,41 @@ fun PracticeScreen(mcqs: List<McqQuestion>) {
         return
     }
 
+    if (showSetupDialog) {
+        AlertDialog(
+            onDismissRequest = { showSetupDialog = false },
+            title = { Text("Setup Practice") },
+            text = {
+                Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                    Text("Select Chapter / Unit", style = MaterialTheme.typography.labelMedium)
+                    LazyRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                        items(chapterTitles) { ch ->
+                            FilterChip(
+                                selected = selectedChapter == ch,
+                                onClick = { selectedChapter = ch; currentIndex = 0; selectedOption = null },
+                                label = { Text(if (ch == "All") "All Chapters" else ch.take(28), maxLines = 1) }
+                            )
+                        }
+                    }
+                    Text("Number of MCQs", style = MaterialTheme.typography.labelMedium)
+                    LazyRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                        val limits: List<Pair<String, Int?>> = listOf("5" to 5, "10" to 10, "15" to 15, "25" to 25, "All" to null)
+                        items(limits) { (label, lim) ->
+                            FilterChip(
+                                selected = questionLimit == lim,
+                                onClick = { questionLimit = lim; currentIndex = 0; selectedOption = null },
+                                label = { Text(label) }
+                            )
+                        }
+                    }
+                }
+            },
+            confirmButton = {
+                Button(onClick = { showSetupDialog = false }) { Text("Start Practice") }
+            }
+        )
+    }
+
     val currentQ = activeMcqs[currentIndex % activeMcqs.size]
     val accuracy = if (answeredCount == 0) 0 else (correctCount * 100) / answeredCount
 
@@ -417,6 +457,9 @@ fun PracticeScreen(mcqs: List<McqQuestion>) {
             .padding(16.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp)
     ) {
+        OutlinedButton(onClick = { showSetupDialog = true }) {
+            Text(if (selectedChapter == "All") "Topic: All Chapters · Change" else "Topic: ${selectedChapter.take(24)} · Change")
+        }
         // Chapter Filter
         LazyRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             items(chapterTitles) { ch ->

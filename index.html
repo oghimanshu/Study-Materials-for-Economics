@@ -2948,7 +2948,7 @@
         const b = document.createElement("button");
         b.className = "pill" + (d.className === entry.className ? " active" : "");
         b.textContent = d.className;
-        b.onclick = () => { state.classIdx = idx; state.modIdx = 0; state.subIdx = -1; renderAll(); scrollToWorkspace(); };
+        b.onclick = () => { state.classIdx = idx; state.modIdx = 0; state.subIdx = -1; renderAll(); scrollToWorkspace("#semPills"); };
         cPills.appendChild(b);
       });
 
@@ -2959,7 +2959,7 @@
         const b = document.createElement("button");
         b.className = "pill" + (idx === state.classIdx ? " active" : "");
         b.textContent = d.semester;
-        b.onclick = () => { state.classIdx = idx; state.modIdx = 0; state.subIdx = -1; renderAll(); scrollToWorkspace(); };
+        b.onclick = () => { state.classIdx = idx; state.modIdx = 0; state.subIdx = -1; renderAll(); scrollToWorkspace("#semPills"); };
         semPills.appendChild(b);
       });
 
@@ -2971,7 +2971,7 @@
         const b = document.createElement("button");
         b.className = "pill" + (idx === state.modIdx ? " active" : "");
         b.textContent = m.module;
-        b.onclick = () => { state.modIdx = idx; state.subIdx = -1; renderAll(); scrollToWorkspace(); };
+        b.onclick = () => { state.modIdx = idx; state.subIdx = -1; renderAll(); scrollToWorkspace("#unitPills"); };
         mPills.appendChild(b);
       });
 
@@ -4184,8 +4184,8 @@
       `).join("");
     }
 
-    function scrollToWorkspace() {
-      const el = document.getElementById("detailCard");
+    function scrollToWorkspace(targetSel) {
+      const el = document.querySelector(targetSel || "#detailCard");
       if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
     }
     function renderAll() { renderSelectors(); renderWorkspace(); }
