@@ -1,9 +1,0 @@
-/mnt/6FDF-B44C/Teaching & College Years/Teaching Notes/Student Portal Website/Study-Materials-for-Economics/src-tauri/target/debug/build/potential_utf/72bdfca5fc5fca40/out/potential_utf-72bdfca5fc5fca40.d: /home/himanshu/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/potential_utf-0.1.6/src/lib.rs /home/himanshu/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/potential_utf-0.1.6/src/uchar.rs /home/himanshu/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/potential_utf-0.1.6/src/ustr.rs
-
-/mnt/6FDF-B44C/Teaching & College Years/Teaching Notes/Student Portal Website/Study-Materials-for-Economics/src-tauri/target/debug/build/potential_utf/72bdfca5fc5fca40/out/libpotential_utf-72bdfca5fc5fca40.rlib: /home/himanshu/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/potential_utf-0.1.6/src/lib.rs /home/himanshu/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/potential_utf-0.1.6/src/uchar.rs /home/himanshu/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/potential_utf-0.1.6/src/ustr.rs
-
-/mnt/6FDF-B44C/Teaching & College Years/Teaching Notes/Student Portal Website/Study-Materials-for-Economics/src-tauri/target/debug/build/potential_utf/72bdfca5fc5fca40/out/libpotential_utf-72bdfca5fc5fca40.rmeta: /home/himanshu/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/potential_utf-0.1.6/src/lib.rs /home/himanshu/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/potential_utf-0.1.6/src/uchar.rs /home/himanshu/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/potential_utf-0.1.6/src/ustr.rs
-
-/home/himanshu/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/potential_utf-0.1.6/src/lib.rs:
-/home/himanshu/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/potential_utf-0.1.6/src/uchar.rs:
-/home/himanshu/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/potential_utf-0.1.6/src/ustr.rs:

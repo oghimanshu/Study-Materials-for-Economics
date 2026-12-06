@@ -1,9 +1,0 @@
-/mnt/6FDF-B44C/Teaching & College Years/Teaching Notes/Student Portal Website/Study-Materials-for-Economics/src-tauri/target/debug/build/find-msvc-tools/76d7b1b79221ad41/out/find_msvc_tools-76d7b1b79221ad41.d: /home/himanshu/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/find-msvc-tools-0.1.17/src/lib.rs /home/himanshu/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/find-msvc-tools-0.1.17/src/find_tools.rs /home/himanshu/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/find-msvc-tools-0.1.17/src/tool.rs
-
-/mnt/6FDF-B44C/Teaching & College Years/Teaching Notes/Student Portal Website/Study-Materials-for-Economics/src-tauri/target/debug/build/find-msvc-tools/76d7b1b79221ad41/out/libfind_msvc_tools-76d7b1b79221ad41.rlib: /home/himanshu/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/find-msvc-tools-0.1.17/src/lib.rs /home/himanshu/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/find-msvc-tools-0.1.17/src/find_tools.rs /home/himanshu/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/find-msvc-tools-0.1.17/src/tool.rs
-
-/mnt/6FDF-B44C/Teaching & College Years/Teaching Notes/Student Portal Website/Study-Materials-for-Economics/src-tauri/target/debug/build/find-msvc-tools/76d7b1b79221ad41/out/libfind_msvc_tools-76d7b1b79221ad41.rmeta: /home/himanshu/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/find-msvc-tools-0.1.17/src/lib.rs /home/himanshu/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/find-msvc-tools-0.1.17/src/find_tools.rs /home/himanshu/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/find-msvc-tools-0.1.17/src/tool.rs
-
-/home/himanshu/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/find-msvc-tools-0.1.17/src/lib.rs:
-/home/himanshu/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/find-msvc-tools-0.1.17/src/find_tools.rs:
-/home/himanshu/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/find-msvc-tools-0.1.17/src/tool.rs:
