@@ -77,6 +77,14 @@ jobs:
             "$ANDROID_HOME/build-tools/34.0.0/apksigner" verify "$out"
           done
 
+      - name: Verify All Release APKs Are Signed
+        run: |
+          ls -lh release-apks/*.apk
+          for apk in release-apks/*.apk; do
+            echo "Verifying signature: $apk"
+            "$ANDROID_HOME/build-tools/34.0.0/apksigner" verify --verbose "$apk"
+          done
+
       - name: Upload APK Artifacts
         uses: actions/upload-artifact@v4
         with:
