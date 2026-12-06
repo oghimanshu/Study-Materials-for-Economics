@@ -36,12 +36,10 @@ jobs:
       - name: Install Android Build-Tools 34
         run: sdkmanager "platforms;android-34" "build-tools;34.0.0"
 
-      - name: Compute Auto Version (1.1, 1.2 ... 1.9, 2.0)
+      - name: Compute Auto Version (0.1, 0.2 ... 0.x)
         run: |
           N=${{ github.run_number }}
-          MAJOR=$((1 + N / 10))
-          MINOR=$((N % 10))
-          echo "APP_VERSION=${MAJOR}.${MINOR}" >> $GITHUB_ENV
+          echo "APP_VERSION=0.${N}" >> $GITHUB_ENV
           echo "VERSION_CODE=${N}" >> $GITHUB_ENV
 
       - name: Setup Gradle
@@ -76,7 +74,9 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           TAG="${{ github.event.inputs.release_tag || (startsWith(github.ref, 'refs/tags/v') && github.ref_name) || 'latest' }}"
-          gh release delete-asset "$TAG" Econ-Study-Portal.apk --yes || true
+          for asset in $(gh release view "$TAG" --json assets -q '.assets[].name' 2>/dev/null || true); do
+            gh release delete-asset "$TAG" "$asset" --yes || true
+          done
 
       - name: Publish to GitHub Releases
         uses: softprops/action-gh-release@v2

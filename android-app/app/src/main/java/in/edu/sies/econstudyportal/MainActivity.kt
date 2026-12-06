@@ -61,6 +61,19 @@ class MainActivity : ComponentActivity() {
             }
         }
 
+        Thread.setDefaultUncaughtExceptionHandler { _, throwable ->
+            val stack = android.util.Log.getStackTraceString(throwable)
+            runOnUiThread {
+                val tv = android.widget.TextView(this).apply {
+                    text = "Crash Report:\n\n$stack"
+                    setPadding(32, 64, 32, 32)
+                    setTextIsSelectable(true)
+                }
+                val sv = android.widget.ScrollView(this).apply { addView(tv) }
+                setContentView(sv)
+            }
+        }
+
         setContent {
             var selectedProgramme by remember { mutableStateOf("All") }
             EconStudyPortalTheme(selectedProgramme = selectedProgramme) {
