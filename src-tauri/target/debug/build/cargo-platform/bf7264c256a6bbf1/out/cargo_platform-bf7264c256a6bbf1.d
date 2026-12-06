@@ -1,0 +1,9 @@
+/mnt/6FDF-B44C/Teaching & College Years/Teaching Notes/Student Portal Website/Study-Materials-for-Economics/src-tauri/target/debug/build/cargo-platform/bf7264c256a6bbf1/out/cargo_platform-bf7264c256a6bbf1.d: /home/himanshu/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/cargo-platform-0.3.3/src/lib.rs /home/himanshu/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/cargo-platform-0.3.3/src/cfg.rs /home/himanshu/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/cargo-platform-0.3.3/src/error.rs
+
+/mnt/6FDF-B44C/Teaching & College Years/Teaching Notes/Student Portal Website/Study-Materials-for-Economics/src-tauri/target/debug/build/cargo-platform/bf7264c256a6bbf1/out/libcargo_platform-bf7264c256a6bbf1.rlib: /home/himanshu/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/cargo-platform-0.3.3/src/lib.rs /home/himanshu/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/cargo-platform-0.3.3/src/cfg.rs /home/himanshu/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/cargo-platform-0.3.3/src/error.rs
+
+/mnt/6FDF-B44C/Teaching & College Years/Teaching Notes/Student Portal Website/Study-Materials-for-Economics/src-tauri/target/debug/build/cargo-platform/bf7264c256a6bbf1/out/libcargo_platform-bf7264c256a6bbf1.rmeta: /home/himanshu/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/cargo-platform-0.3.3/src/lib.rs /home/himanshu/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/cargo-platform-0.3.3/src/cfg.rs /home/himanshu/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/cargo-platform-0.3.3/src/error.rs
+
+/home/himanshu/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/cargo-platform-0.3.3/src/lib.rs:
+/home/himanshu/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/cargo-platform-0.3.3/src/cfg.rs:
+/home/himanshu/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/cargo-platform-0.3.3/src/error.rs:

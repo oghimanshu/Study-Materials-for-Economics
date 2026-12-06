@@ -1,0 +1,8 @@
+/mnt/6FDF-B44C/Teaching & College Years/Teaching Notes/Student Portal Website/Study-Materials-for-Economics/src-tauri/target/debug/build/gtk3-macros/4156df1bb17053df/out/gtk3_macros-4156df1bb17053df.d: /home/himanshu/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/gtk3-macros-0.19.0/src/lib.rs /home/himanshu/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/gtk3-macros-0.19.0/src/attribute_parser.rs /home/himanshu/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/gtk3-macros-0.19.0/src/composite_template_derive.rs /home/himanshu/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/gtk3-macros-0.19.0/src/util.rs
+
+/mnt/6FDF-B44C/Teaching & College Years/Teaching Notes/Student Portal Website/Study-Materials-for-Economics/src-tauri/target/debug/build/gtk3-macros/4156df1bb17053df/out/libgtk3_macros-4156df1bb17053df.so: /home/himanshu/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/gtk3-macros-0.19.0/src/lib.rs /home/himanshu/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/gtk3-macros-0.19.0/src/attribute_parser.rs /home/himanshu/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/gtk3-macros-0.19.0/src/composite_template_derive.rs /home/himanshu/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/gtk3-macros-0.19.0/src/util.rs
+
+/home/himanshu/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/gtk3-macros-0.19.0/src/lib.rs:
+/home/himanshu/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/gtk3-macros-0.19.0/src/attribute_parser.rs:
+/home/himanshu/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/gtk3-macros-0.19.0/src/composite_template_derive.rs:
+/home/himanshu/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/gtk3-macros-0.19.0/src/util.rs:

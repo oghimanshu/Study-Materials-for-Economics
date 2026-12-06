@@ -1,0 +1,10 @@
+/mnt/6FDF-B44C/Teaching & College Years/Teaching Notes/Student Portal Website/Study-Materials-for-Economics/src-tauri/target/debug/build/log/41038288a5177628/out/log-41038288a5177628.d: /home/himanshu/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/log-0.4.35/src/lib.rs /home/himanshu/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/log-0.4.35/src/macros.rs /home/himanshu/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/log-0.4.35/src/serde.rs /home/himanshu/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/log-0.4.35/src/__private_api.rs
+
+/mnt/6FDF-B44C/Teaching & College Years/Teaching Notes/Student Portal Website/Study-Materials-for-Economics/src-tauri/target/debug/build/log/41038288a5177628/out/liblog-41038288a5177628.rlib: /home/himanshu/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/log-0.4.35/src/lib.rs /home/himanshu/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/log-0.4.35/src/macros.rs /home/himanshu/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/log-0.4.35/src/serde.rs /home/himanshu/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/log-0.4.35/src/__private_api.rs
+
+/mnt/6FDF-B44C/Teaching & College Years/Teaching Notes/Student Portal Website/Study-Materials-for-Economics/src-tauri/target/debug/build/log/41038288a5177628/out/liblog-41038288a5177628.rmeta: /home/himanshu/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/log-0.4.35/src/lib.rs /home/himanshu/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/log-0.4.35/src/macros.rs /home/himanshu/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/log-0.4.35/src/serde.rs /home/himanshu/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/log-0.4.35/src/__private_api.rs
+
+/home/himanshu/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/log-0.4.35/src/lib.rs:
+/home/himanshu/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/log-0.4.35/src/macros.rs:
+/home/himanshu/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/log-0.4.35/src/serde.rs:
+/home/himanshu/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/log-0.4.35/src/__private_api.rs:
