@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>Economics Portal - Study notes</title>
   <meta name="description" content="Free Economics study notes, diagrams, solved numericals, and practice questions for FYBCom, SYBCom, TYBCom &amp; MA Economics." />
   <meta property="og:type" content="website" />
@@ -278,10 +278,14 @@
       position: fixed;
       top: 0; left: 0; right: 0;
       z-index: 100;
+      padding-top: max(16px, env(safe-area-inset-top));
       background: rgba(8, 9, 10, 0.78);
       backdrop-filter: blur(14px);
       -webkit-backdrop-filter: blur(14px);
       border-bottom: 1px solid var(--border-hairline);
+    }
+    .navbar.top-safe-app {
+      padding-top: max(28px, env(safe-area-inset-top));
     }
     body[data-mode="light"] .navbar {
       background: rgba(247, 248, 249, 0.85);
@@ -407,6 +411,105 @@
       .nav-inner, .hero-inner, .section { max-width: 1360px; }
     }
 
+    .mobile-search-bar { display: none; }
+    .mobile-bottom-nav { display: none; }
+    #detailCard { scroll-margin-top: 88px; }
+
+    @media (max-width: 768px) {
+      body { padding-bottom: calc(70px + env(safe-area-inset-bottom)); }
+      .mobile-search-bar {
+        display: block;
+        position: sticky;
+        top: calc(58px + max(16px, env(safe-area-inset-top)));
+        z-index: 90;
+        padding: 10px 14px;
+        background: rgba(8, 9, 10, 0.86);
+        backdrop-filter: blur(14px);
+        -webkit-backdrop-filter: blur(14px);
+        border-bottom: 1px solid var(--border-hairline);
+      }
+      body.top-safe-app .mobile-search-bar {
+        top: calc(58px + max(28px, env(safe-area-inset-top)));
+      }
+      body[data-mode="light"] .mobile-search-bar {
+        background: rgba(247, 248, 249, 0.9);
+      }
+      .mobile-search-bar input {
+        width: 100%;
+        min-height: 44px;
+        padding: 10px 16px;
+        border-radius: 999px;
+        border: 1px solid var(--border-strong);
+        background: var(--bg-surface);
+        color: var(--text-primary);
+        font-size: 16px;
+        outline: none;
+      }
+      .hero { padding: 92px 16px 36px !important; }
+      .section { padding: 36px 16px !important; }
+      .explorer-frame { padding: 14px !important; }
+      .steps-grid { gap: 10px !important; }
+      .step-box { padding: 12px !important; }
+      .step-box .step-label {
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        min-height: 44px;
+      }
+      .step-box .step-label::after {
+        content: "▾";
+        font-size: 12px;
+        color: var(--text-dim);
+        transition: transform 0.2s ease;
+      }
+      .step-box.collapsed .step-label::after {
+        transform: rotate(-90deg);
+      }
+      .step-box.collapsed .pill-group {
+        display: none !important;
+      }
+      .pill, button, .btn-read, .btn-preview, .btn-offline, .btn-download, .btn-lecture, .chapter-tab, .diag-filter-btn, .book-link-btn {
+        min-height: 44px;
+      }
+      .mobile-bottom-nav {
+        display: flex;
+        position: fixed;
+        bottom: 0; left: 0; right: 0;
+        z-index: 120;
+        background: rgba(12, 14, 18, 0.84);
+        backdrop-filter: blur(18px);
+        -webkit-backdrop-filter: blur(18px);
+        border-top: 1px solid var(--border-hairline);
+        padding: 6px 8px calc(6px + env(safe-area-inset-bottom));
+        justify-content: space-around;
+        align-items: center;
+      }
+      body[data-mode="light"] .mobile-bottom-nav {
+        background: rgba(247, 248, 249, 0.9);
+      }
+      .mbn-item {
+        flex: 1;
+        min-height: 44px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 2px;
+        color: var(--text-body);
+        text-decoration: none;
+        font-size: 11px;
+        font-weight: 500;
+        background: none;
+        border: none;
+        cursor: pointer;
+        padding: 4px 2px;
+      }
+      .mbn-item.active, .mbn-item:active {
+        color: var(--text-primary);
+      }
+    }
+
     @media (max-width: 720px) {
       .nav-inner { padding: 10px max(14px, env(safe-area-inset-left)) 10px max(14px, env(safe-area-inset-right)); gap: 8px; }
       .brand { font-size: 13.5px; gap: 7px; white-space: nowrap; }
@@ -514,6 +617,105 @@
       background: rgba(255, 255, 255, 0.72);
       border-color: rgba(207, 211, 220, 0.8);
     }
+    .mobile-search-bar { display: none; }
+    .mobile-bottom-nav { display: none; }
+    #detailCard { scroll-margin-top: 88px; }
+
+    @media (max-width: 768px) {
+      body { padding-bottom: calc(70px + env(safe-area-inset-bottom)); }
+      .mobile-search-bar {
+        display: block;
+        position: sticky;
+        top: calc(58px + max(16px, env(safe-area-inset-top)));
+        z-index: 90;
+        padding: 10px 14px;
+        background: rgba(8, 9, 10, 0.86);
+        backdrop-filter: blur(14px);
+        -webkit-backdrop-filter: blur(14px);
+        border-bottom: 1px solid var(--border-hairline);
+      }
+      body.top-safe-app .mobile-search-bar {
+        top: calc(58px + max(28px, env(safe-area-inset-top)));
+      }
+      body[data-mode="light"] .mobile-search-bar {
+        background: rgba(247, 248, 249, 0.9);
+      }
+      .mobile-search-bar input {
+        width: 100%;
+        min-height: 44px;
+        padding: 10px 16px;
+        border-radius: 999px;
+        border: 1px solid var(--border-strong);
+        background: var(--bg-surface);
+        color: var(--text-primary);
+        font-size: 16px;
+        outline: none;
+      }
+      .hero { padding: 92px 16px 36px !important; }
+      .section { padding: 36px 16px !important; }
+      .explorer-frame { padding: 14px !important; }
+      .steps-grid { gap: 10px !important; }
+      .step-box { padding: 12px !important; }
+      .step-box .step-label {
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        min-height: 44px;
+      }
+      .step-box .step-label::after {
+        content: "▾";
+        font-size: 12px;
+        color: var(--text-dim);
+        transition: transform 0.2s ease;
+      }
+      .step-box.collapsed .step-label::after {
+        transform: rotate(-90deg);
+      }
+      .step-box.collapsed .pill-group {
+        display: none !important;
+      }
+      .pill, button, .btn-read, .btn-preview, .btn-offline, .btn-download, .btn-lecture, .chapter-tab, .diag-filter-btn, .book-link-btn {
+        min-height: 44px;
+      }
+      .mobile-bottom-nav {
+        display: flex;
+        position: fixed;
+        bottom: 0; left: 0; right: 0;
+        z-index: 120;
+        background: rgba(12, 14, 18, 0.84);
+        backdrop-filter: blur(18px);
+        -webkit-backdrop-filter: blur(18px);
+        border-top: 1px solid var(--border-hairline);
+        padding: 6px 8px calc(6px + env(safe-area-inset-bottom));
+        justify-content: space-around;
+        align-items: center;
+      }
+      body[data-mode="light"] .mobile-bottom-nav {
+        background: rgba(247, 248, 249, 0.9);
+      }
+      .mbn-item {
+        flex: 1;
+        min-height: 44px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 2px;
+        color: var(--text-body);
+        text-decoration: none;
+        font-size: 11px;
+        font-weight: 500;
+        background: none;
+        border: none;
+        cursor: pointer;
+        padding: 4px 2px;
+      }
+      .mbn-item.active, .mbn-item:active {
+        color: var(--text-primary);
+      }
+    }
+
     @media (max-width: 720px) {
       .econ-chip { display: none; }
     }
@@ -1922,6 +2124,154 @@
       padding: 16px;
       margin-bottom: 14px;
     }
+
+    /* Crisp Material You / Native Academic Card UI (Mobile <= 768px & Tauri Android App) */
+    @media (max-width: 768px) {
+      html, body {
+        overscroll-behavior-y: contain;
+        -webkit-overflow-scrolling: touch;
+        touch-action: manipulation;
+        background: #0F172A !important;
+      }
+      body[data-mode="light"] {
+        background: #F8FAFC !important;
+      }
+      #liquid-bg, .liquid-bg-fallback, .hero-spotlight {
+        display: none !important;
+      }
+      .navbar, .mobile-search-bar, .mobile-bottom-nav,
+      .bento-card, .explorer-frame, .detail-card, .diagram-card, .book-card,
+      .mcq-card, .exam-scorecard, .modal-box, .vault-reader-box, .lightbox, .modal {
+        backdrop-filter: none !important;
+        -webkit-backdrop-filter: none !important;
+        will-change: transform !important;
+      }
+      .bento-card, .explorer-frame, .detail-card, .diagram-card, .book-card,
+      .mcq-card, .exam-scorecard, .modal-box, .vault-reader-box {
+        background: #1E293B !important;
+        border: 1px solid #334155 !important;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.28) !important;
+      }
+      body[data-mode="light"] .bento-card,
+      body[data-mode="light"] .explorer-frame,
+      body[data-mode="light"] .detail-card,
+      body[data-mode="light"] .diagram-card,
+      body[data-mode="light"] .book-card,
+      body[data-mode="light"] .mcq-card,
+      body[data-mode="light"] .exam-scorecard,
+      body[data-mode="light"] .modal-box,
+      body[data-mode="light"] .vault-reader-box {
+        background: #FFFFFF !important;
+        border: 1px solid #E2E8F0 !important;
+        box-shadow: 0 2px 10px rgba(15, 23, 42, 0.06) !important;
+      }
+      .navbar, .mobile-search-bar, .mobile-bottom-nav {
+        background: #0F172A !important;
+        border-color: #334155 !important;
+      }
+      body[data-mode="light"] .navbar,
+      body[data-mode="light"] .mobile-search-bar,
+      body[data-mode="light"] .mobile-bottom-nav {
+        background: #FFFFFF !important;
+        border-color: #E2E8F0 !important;
+      }
+      button, a, input, select, .pill, .mcq-opt, .bento-card, .detail-card, .diagram-card, .book-card {
+        touch-action: manipulation;
+        transition: transform 140ms cubic-bezier(0.2, 0, 0, 1), opacity 140ms cubic-bezier(0.2, 0, 0, 1) !important;
+      }
+      .modal-box, .vault-reader-body, .lightbox-stage {
+        -webkit-overflow-scrolling: touch;
+      }
+    }
+
+    body.tauri-app {
+      overscroll-behavior-y: contain;
+      -webkit-overflow-scrolling: touch;
+      touch-action: manipulation;
+      background: #0F172A !important;
+    }
+    body.tauri-app[data-mode="light"] {
+      background: #F8FAFC !important;
+    }
+    body.tauri-app #liquid-bg,
+    body.tauri-app .liquid-bg-fallback,
+    body.tauri-app .hero-spotlight {
+      display: none !important;
+    }
+    body.tauri-app .navbar,
+    body.tauri-app .mobile-search-bar,
+    body.tauri-app .mobile-bottom-nav,
+    body.tauri-app .bento-card,
+    body.tauri-app .explorer-frame,
+    body.tauri-app .detail-card,
+    body.tauri-app .diagram-card,
+    body.tauri-app .book-card,
+    body.tauri-app .mcq-card,
+    body.tauri-app .exam-scorecard,
+    body.tauri-app .modal-box,
+    body.tauri-app .vault-reader-box,
+    body.tauri-app .lightbox,
+    body.tauri-app .modal {
+      backdrop-filter: none !important;
+      -webkit-backdrop-filter: none !important;
+      will-change: transform !important;
+    }
+    body.tauri-app .bento-card,
+    body.tauri-app .explorer-frame,
+    body.tauri-app .detail-card,
+    body.tauri-app .diagram-card,
+    body.tauri-app .book-card,
+    body.tauri-app .mcq-card,
+    body.tauri-app .exam-scorecard,
+    body.tauri-app .modal-box,
+    body.tauri-app .vault-reader-box {
+      background: #1E293B !important;
+      border: 1px solid #334155 !important;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.28) !important;
+    }
+    body.tauri-app[data-mode="light"] .bento-card,
+    body.tauri-app[data-mode="light"] .explorer-frame,
+    body.tauri-app[data-mode="light"] .detail-card,
+    body.tauri-app[data-mode="light"] .diagram-card,
+    body.tauri-app[data-mode="light"] .book-card,
+    body.tauri-app[data-mode="light"] .mcq-card,
+    body.tauri-app[data-mode="light"] .exam-scorecard,
+    body.tauri-app[data-mode="light"] .modal-box,
+    body.tauri-app[data-mode="light"] .vault-reader-box {
+      background: #FFFFFF !important;
+      border: 1px solid #E2E8F0 !important;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.06) !important;
+    }
+    body.tauri-app .navbar,
+    body.tauri-app .mobile-search-bar,
+    body.tauri-app .mobile-bottom-nav {
+      background: #0F172A !important;
+      border-color: #334155 !important;
+    }
+    body.tauri-app[data-mode="light"] .navbar,
+    body.tauri-app[data-mode="light"] .mobile-search-bar,
+    body.tauri-app[data-mode="light"] .mobile-bottom-nav {
+      background: #FFFFFF !important;
+      border-color: #E2E8F0 !important;
+    }
+    body.tauri-app button,
+    body.tauri-app a,
+    body.tauri-app input,
+    body.tauri-app select,
+    body.tauri-app .pill,
+    body.tauri-app .mcq-opt,
+    body.tauri-app .bento-card,
+    body.tauri-app .detail-card,
+    body.tauri-app .diagram-card,
+    body.tauri-app .book-card {
+      touch-action: manipulation;
+      transition: transform 140ms cubic-bezier(0.2, 0, 0, 1), opacity 140ms cubic-bezier(0.2, 0, 0, 1) !important;
+    }
+    body.tauri-app .modal-box,
+    body.tauri-app .vault-reader-body,
+    body.tauri-app .lightbox-stage {
+      -webkit-overflow-scrolling: touch;
+    }
   </style>
 </head>
 <body data-theme="fy" data-mode="light">
@@ -1961,6 +2311,9 @@
     </div>
     <div class="scroll-progress" id="scrollProgress"></div>
   </nav>
+  <div class="mobile-search-bar">
+    <input type="search" id="mobileSearchInput" placeholder="Search topics, units, diagrams..." oninput="handleSearch(this.value); document.getElementById('searchInput').value = this.value;" />
+  </div>
 
   <header class="hero" id="heroSection">
     <div class="hero-floor"></div>
@@ -2594,7 +2947,7 @@
         const b = document.createElement("button");
         b.className = "pill" + (d.className === entry.className ? " active" : "");
         b.textContent = d.className;
-        b.onclick = () => { state.classIdx = idx; state.modIdx = 0; state.subIdx = -1; renderAll(); };
+        b.onclick = () => { state.classIdx = idx; state.modIdx = 0; state.subIdx = -1; renderAll(); scrollToWorkspace(); };
         cPills.appendChild(b);
       });
 
@@ -2605,7 +2958,7 @@
         const b = document.createElement("button");
         b.className = "pill" + (idx === state.classIdx ? " active" : "");
         b.textContent = d.semester;
-        b.onclick = () => { state.classIdx = idx; state.modIdx = 0; state.subIdx = -1; renderAll(); };
+        b.onclick = () => { state.classIdx = idx; state.modIdx = 0; state.subIdx = -1; renderAll(); scrollToWorkspace(); };
         semPills.appendChild(b);
       });
 
@@ -2617,7 +2970,7 @@
         const b = document.createElement("button");
         b.className = "pill" + (idx === state.modIdx ? " active" : "");
         b.textContent = m.module;
-        b.onclick = () => { state.modIdx = idx; state.subIdx = -1; renderAll(); };
+        b.onclick = () => { state.modIdx = idx; state.subIdx = -1; renderAll(); scrollToWorkspace(); };
         mPills.appendChild(b);
       });
 
@@ -2626,14 +2979,14 @@
       const allB = document.createElement("button");
       allB.className = "pill" + (state.subIdx === -1 ? " active" : "");
       allB.textContent = `All Units (${mod.units.length})`;
-      allB.onclick = () => { state.subIdx = -1; renderAll(); };
+      allB.onclick = () => { state.subIdx = -1; renderAll(); scrollToWorkspace(); };
       smPills.appendChild(allB);
 
       mod.units.forEach((u, idx) => {
         const b = document.createElement("button");
         b.className = "pill" + (idx === state.subIdx ? " active" : "");
         b.textContent = u.title;
-        b.onclick = () => { state.subIdx = idx; renderAll(); };
+        b.onclick = () => { state.subIdx = idx; renderAll(); scrollToWorkspace(); };
         smPills.appendChild(b);
       });
     }
@@ -2934,7 +3287,12 @@
       const canvas = document.getElementById("liquid-bg");
       if (!canvas) return;
       const reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-      const gl = !reduced ? canvas.getContext("webgl2", { alpha: true, antialias: false, powerPreference: "low-power" }) : null;
+      const isMobileOrApp = Boolean(window.__TAURI__) || (window.matchMedia && window.matchMedia("(max-width: 768px)").matches);
+      if (reduced || isMobileOrApp) {
+        canvas.style.display = "none";
+        return;
+      }
+      const gl = canvas.getContext("webgl2", { alpha: true, antialias: false, powerPreference: "low-power" });
       if (!gl) {
         canvas.classList.add("liquid-bg-fallback");
         return;
@@ -3557,23 +3915,8 @@
     syncFacultyBtn();
 
     /* PWA Service Worker & Install Prompt */
-    if ("serviceWorker" in navigator && !window.__TAURI__) {
+    if ("serviceWorker" in navigator) {
       navigator.serviceWorker.register("./sw.js").catch(() => {});
-    }
-    if (window.__TAURI__ && window.__APP_VERSION__) {
-      fetch("https://api.github.com/repos/oghimanshu/Study-Materials-for-Economics/releases/tags/latest")
-        .then(r => r.ok ? r.json() : null)
-        .then(rel => {
-          if (!rel || !rel.name) return;
-          const m = rel.name.match(/v(\d+\.\d+)/);
-          if (!m || parseFloat(m[1]) <= parseFloat(window.__APP_VERSION__)) return;
-          const asset = (rel.assets || []).find(a => a.name.includes("universal")) || (rel.assets || [])[0];
-          if (!asset) return;
-          const bar = document.createElement("div");
-          bar.style.cssText = "position:fixed;bottom:76px;left:50%;transform:translateX(-50%);z-index:9999;padding:12px 18px;border-radius:16px;background:rgba(15,23,42,0.88);backdrop-filter:blur(18px);color:#f8fafc;border:1px solid rgba(96,165,250,0.45);display:flex;align-items:center;gap:12px;box-shadow:0 12px 32px rgba(0,0,0,0.45);font-size:13px;";
-          bar.innerHTML = `<span>Update <b>v${m[1]}</b> available</span><a href="${asset.browser_download_url}" style="background:#2563eb;color:#fff;padding:6px 12px;border-radius:10px;text-decoration:none;font-weight:600;">Update</a><button onclick="this.parentElement.remove()" style="background:none;border:none;color:#94a3b8;cursor:pointer;font-size:16px;">×</button>`;
-          document.body.appendChild(bar);
-        }).catch(() => {});
     }
     let deferredInstall = null;
     const installBtn = document.getElementById("pwaInstallBtn");
@@ -3840,11 +4183,55 @@
       `).join("");
     }
 
+    function scrollToWorkspace() {
+      const el = document.getElementById("detailCard");
+      if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
     function renderAll() { renderSelectors(); renderWorkspace(); }
-    document.getElementById("searchInput").addEventListener("input", e => handleSearch(e.target.value));
+    document.getElementById("searchInput").addEventListener("input", e => {
+      handleSearch(e.target.value);
+      const mob = document.getElementById("mobileSearchInput");
+      if (mob && mob.value !== e.target.value) mob.value = e.target.value;
+    });
+    if (window.__TAURI__) {
+      document.querySelector(".navbar")?.classList.add("top-safe-app");
+      document.body.classList.add("top-safe-app", "tauri-app");
+    }
+    if (window.__TAURI__ && window.__APP_VERSION__) {
+      fetch("https://api.github.com/repos/oghimanshu/Study-Materials-for-Economics/releases/tags/latest")
+        .then(r => r.ok ? r.json() : null)
+        .then(rel => {
+          if (!rel || !rel.name) return;
+          const m = rel.name.match(/v(\d+\.\d+)/);
+          if (!m || parseFloat(m[1]) <= parseFloat(window.__APP_VERSION__)) return;
+          const asset = (rel.assets || []).find(a => a.name.includes("universal")) || (rel.assets || [])[0];
+          if (!asset) return;
+          const bar = document.createElement("div");
+          bar.style.cssText = "position:fixed;bottom:76px;left:50%;transform:translateX(-50%);z-index:9999;padding:12px 18px;border-radius:16px;background:#1E293B;color:#f8fafc;border:1px solid #334155;display:flex;align-items:center;gap:12px;box-shadow:0 8px 24px rgba(0,0,0,0.45);font-size:13px;";
+          bar.innerHTML = `<span>Update <b>v${m[1]}</b> available</span><a href="${asset.browser_download_url}" style="background:#2563eb;color:#fff;padding:6px 12px;border-radius:10px;text-decoration:none;font-weight:600;">Update</a><button onclick="this.parentElement.remove()" style="background:none;border:none;color:#94a3b8;cursor:pointer;font-size:16px;">×</button>`;
+          document.body.appendChild(bar);
+        }).catch(() => {});
+    }
+    (function initMobileAccordion() {
+      const boxes = document.querySelectorAll(".explorer-frame .step-box");
+      boxes.forEach((box, idx) => {
+        if (window.innerWidth <= 768 && idx > 0) box.classList.add("collapsed");
+        const lbl = box.querySelector(".step-label");
+        if (lbl) lbl.addEventListener("click", () => {
+          if (window.innerWidth <= 768) box.classList.toggle("collapsed");
+        });
+      });
+    })();
     renderBento();
     renderLibrary();
     renderAll();
   </script>
+  <nav class="mobile-bottom-nav" aria-label="Mobile Navigation">
+    <a class="mbn-item active" href="#explorer"><span>&#128214;</span><span>Learn</span></a>
+    <button class="mbn-item" type="button" onclick="document.getElementById('offlineModal')?.classList.add('open') || document.getElementById('explorer')?.scrollIntoView({behavior:'smooth'})"><span>&#128229;</span><span>Offline</span></button>
+    <button class="mbn-item" type="button" onclick="state.chapterMode='mcqs';renderWorkspace();scrollToWorkspace();"><span>&#9997;&#65039;</span><span>Practice</span></button>
+    <a class="mbn-item" href="#diagrams"><span>&#128202;</span><span>Diagrams</span></a>
+    <a class="mbn-item" href="#library"><span>&#128218;</span><span>Library</span></a>
+  </nav>
 </body>
 </html>

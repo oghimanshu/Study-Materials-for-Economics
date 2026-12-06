@@ -66,6 +66,17 @@ jobs:
           sed -i "s|</head>|<script>window.__APP_VERSION__='${APP_VERSION}';</script></head>|" dist/index.html
           [ -d Figures ] && cp -r Figures dist/ || true
           cargo tauri android init --ci
+          MAIN_KT=$(find src-tauri/gen/android -name "MainActivity.kt" | head -n 1)
+          if [ -n "$MAIN_KT" ]; then
+            python3 -c '
+import sys
+p = sys.argv[1]
+s = open(p).read()
+if "setBackgroundBlurRadius" not in s:
+    s = s.replace("super.onCreate(savedInstanceState)", "super.onCreate(savedInstanceState)\n        if (android.os.Build.VERSION.SDK_INT >= 31) {\n            window.addFlags(android.view.WindowManager.LayoutParams.FLAG_BLUR_BEHIND)\n            window.attributes.blurBehindRadius = 32\n        }")
+    open(p, "w").write(s)
+' "$MAIN_KT"
+          fi
           cargo tauri android build --apk
           keytool -genkey -v -keystore release.keystore -alias econportal -keyalg RSA -keysize 2048 -validity 10000 -storepass econportal123 -keypass econportal123 -dname "CN=Econ Study Portal, OU=Economics, O=SIES, L=Navi Mumbai, S=MH, C=IN"
           mkdir -p release-apks
