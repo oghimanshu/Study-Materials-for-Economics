@@ -1,13 +1,26 @@
-name: Build Android APK (Tauri 2 + Rust)
+name: Build & Release Android APK (Tauri 2 + Rust)
 
 on:
   workflow_dispatch:
+    inputs:
+      release_tag:
+        description: "Optional release tag (e.g. v1.0.0) to publish on GitHub Releases"
+        required: false
+        default: ""
   push:
-    branches: [ main ]
+    tags:
+      - 'v*'
+    branches:
+      - main
     paths:
       - 'src-tauri/**'
       - 'index.html'
+      - 'manifest.webmanifest'
+      - 'sw.js'
       - '.github/workflows/build-apk.yml'
+
+permissions:
+  contents: write
 
 jobs:
   build-android-apk:
@@ -40,9 +53,20 @@ jobs:
         run: |
           cargo tauri android init --ci
           cargo tauri android build --apk
+          APK_PATH=$(find src-tauri/gen/android/app/build/outputs/apk -name "*.apk" | head -n 1)
+          cp "$APK_PATH" Econ-Study-Portal.apk
 
       - name: Upload APK Artifact
         uses: actions/upload-artifact@v4
         with:
           name: econ-study-portal-apk
-          path: src-tauri/gen/android/app/build/outputs/apk/**/*.apk
+          path: Econ-Study-Portal.apk
+
+      - name: Publish to GitHub Releases
+        if: startsWith(github.ref, 'refs/tags/v') || github.event.inputs.release_tag != ''
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ github.event.inputs.release_tag || github.ref_name }}
+          name: Economics Study Portal ${{ github.event.inputs.release_tag || github.ref_name }}
+          files: Econ-Study-Portal.apk
+          generate_release_notes: true
