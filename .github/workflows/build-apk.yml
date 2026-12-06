@@ -51,8 +51,11 @@ jobs:
       - name: Install Tauri CLI
         run: cargo install tauri-cli --version "^2" --locked
 
-      - name: Initialize & Build Universal APK
+      - name: Prepare Web Assets & Build Universal APK
         run: |
+          mkdir -p dist
+          cp index.html manifest.webmanifest sw.js dist/
+          cp -r Figures dist/
           cargo tauri android init --ci
           cargo tauri android build --apk
           APK_PATH=$(find src-tauri/gen/android/app/build/outputs/apk -name "*.apk" | head -n 1)
