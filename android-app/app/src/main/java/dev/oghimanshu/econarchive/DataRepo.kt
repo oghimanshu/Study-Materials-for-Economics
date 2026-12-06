@@ -189,9 +189,7 @@ class DataRepo(private val context: Context) {
                                         mcqs.add(
                                             McqQuestion(
                                                 id = "${chapId}_q$m",
-                                                chapterId = chapId,
                                                 chapterTitle = title,
-                                                programme = progName,
                                                 question = qText,
                                                 options = opts,
                                                 correctIndex = ansIdx,
