@@ -287,8 +287,8 @@ fun EconStudyPortalApp(
     LaunchedEffect(Unit) {
         loadCatalog(forceRefresh = false)
         val release = repo.checkLatestRelease()
-        val currentVersion = "v$pkgVer"
-        if (release != null && release.tagName.isNotBlank() && release.tagName != currentVersion) {
+        val remoteVer = Regex("""v(\d+\.\d+)""").find(release?.name ?: "")?.groupValues?.getOrNull(1)
+        if (release != null && remoteVer != null && remoteVer != pkgVer) {
             availableRelease = release
         }
     }
