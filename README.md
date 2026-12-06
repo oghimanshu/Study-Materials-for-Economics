@@ -4,6 +4,9 @@ All your Economics notes, diagrams, and exam prep in one place — built for bot
 
 **Live Student Portal:** [oghimanshu.github.io/Study-Materials-for-Economics](https://oghimanshu.github.io/Study-Materials-for-Economics/)
 
+**Android App (APK):** [Download Latest APK](https://github.com/oghimanshu/Study-Materials-for-Economics/releases/latest/download/Econ-Study-Portal.apk) · [Release Page](https://github.com/oghimanshu/Study-Materials-for-Economics/releases/tag/latest)
+- Built with **Tauri 2 + Rust** (GPU Liquid Glass UI, YouTube-style in-app offline `.docx` reader, and chapter-based MCQ practice with live feedback).
+
 ---
 
 ## What's Inside
