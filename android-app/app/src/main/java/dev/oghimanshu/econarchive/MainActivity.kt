@@ -11,7 +11,13 @@ import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.tween
+import android.graphics.RenderEffect
+import android.graphics.RuntimeShader
+import androidx.compose.ui.graphics.asComposeRenderEffect
+import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
+import androidx.compose.ui.graphics.Brush
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -114,6 +120,28 @@ class MainActivity : ComponentActivity() {
                 )
             }
         }
+    }
+}
+
+fun Modifier.liquidGlassRefraction(enabled: Boolean): Modifier {
+    if (!enabled || Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU) return this
+    val agsl = """
+        uniform shader content;
+        uniform float2 size;
+        half4 main(float2 coord) {
+            float2 uv = coord / max(size, float2(1.0));
+            float2 center = uv - 0.5;
+            float dist = length(center);
+            float edge = smoothstep(0.32, 0.5, dist);
+            float2 refracted = coord + center * edge * 6.0;
+            return content.eval(clamp(refracted, float2(0.0), size));
+        }
+    """.trimIndent()
+    return this.graphicsLayer {
+        val shader = RuntimeShader(agsl)
+        shader.setFloatUniform("size", size.width, size.height)
+        renderEffect = RenderEffect.createRuntimeShaderEffect(shader, "content").asComposeRenderEffect()
+        clip = true
     }
 }
 
@@ -284,7 +312,13 @@ fun EconStudyPortalApp(
                                         blurRadius = 36.dp,
                                         tint = null
                                     )
-                                )
+                                ).border(
+                                    width = 1.dp,
+                                    brush = Brush.verticalGradient(
+                                        listOf(Color.White.copy(alpha = 0.35f), Color.White.copy(alpha = 0.05f))
+                                    ),
+                                    shape = pillShape
+                                ).liquidGlassRefraction(liquidGlass)
                             } else {
                                 mod
                             }
@@ -343,7 +377,7 @@ fun EconStudyPortalApp(
                                 blurRadius = 36.dp,
                                 tint = null
                             )
-                        )
+                        ).liquidGlassRefraction(liquidGlass)
                     } else {
                         Modifier
                     },

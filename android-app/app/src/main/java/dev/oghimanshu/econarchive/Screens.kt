@@ -25,8 +25,10 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
@@ -362,6 +364,7 @@ fun ChapterReaderSheet(
 
 @Composable
 fun PracticeScreen(mcqs: List<McqQuestion>) {
+    val haptic = LocalHapticFeedback.current
     var currentIndex by remember { mutableIntStateOf(0) }
     var selectedOption by remember { mutableStateOf<Int?>(null) }
     var correctCount by remember { mutableIntStateOf(0) }
@@ -370,9 +373,25 @@ fun PracticeScreen(mcqs: List<McqQuestion>) {
     var timedExamMode by remember { mutableStateOf(false) }
     var secondsLeft by remember { mutableIntStateOf(300) }
     var questionLimit by remember { mutableStateOf<Int?>(10) }
+    var selectedChapter by remember { mutableStateOf("All") }
+    val mistakeIds = remember { mutableStateListOf<String>() }
+    var retryMistakesOnly by remember { mutableStateOf(false) }
+    var showSummary by remember { mutableStateOf(false) }
 
-    val activeMcqs = remember(mcqs, questionLimit) {
-        if (questionLimit == null) mcqs else mcqs.take(questionLimit!!)
+    val chapterTitles = remember(mcqs) {
+        listOf("All") + mcqs.map { it.chapterTitle }.distinct()
+    }
+    val filteredByChapter = remember(mcqs, selectedChapter) {
+        if (selectedChapter == "All") mcqs else mcqs.filter { it.chapterTitle == selectedChapter }
+    }
+    val activeMcqs = remember(filteredByChapter, questionLimit, retryMistakesOnly, mistakeIds.size) {
+        if (retryMistakesOnly) {
+            mcqs.filter { it.id in mistakeIds }
+        } else if (questionLimit == null) {
+            filteredByChapter
+        } else {
+            filteredByChapter.take(questionLimit!!)
+        }
     }
 
     LaunchedEffect(timedExamMode, secondsLeft) {
@@ -398,6 +417,27 @@ fun PracticeScreen(mcqs: List<McqQuestion>) {
             .padding(16.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp)
     ) {
+        // Chapter Filter
+        LazyRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            items(chapterTitles) { ch ->
+                FilterChip(
+                    selected = selectedChapter == ch,
+                    onClick = {
+                        selectedChapter = ch
+                        currentIndex = 0
+                        selectedOption = null
+                        correctCount = 0
+                        answeredCount = 0
+                        streak = 0
+                        retryMistakesOnly = false
+                        showSummary = false
+                        mistakeIds.clear()
+                    },
+                    label = { Text(if (ch == "All") "All Chapters" else ch.take(28), maxLines = 1) }
+                )
+            }
+        }
+
         // MCQ Count Selector (5, 10, 15, 25, All)
         LazyRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             val limits: List<Pair<String, Int?>> = listOf("5 MCQs" to 5, "10 MCQs" to 10, "15 MCQs" to 15, "25 MCQs" to 25, "All (${mcqs.size})" to null)
@@ -408,6 +448,12 @@ fun PracticeScreen(mcqs: List<McqQuestion>) {
                         questionLimit = lim
                         currentIndex = 0
                         selectedOption = null
+                        correctCount = 0
+                        answeredCount = 0
+                        streak = 0
+                        retryMistakesOnly = false
+                        showSummary = false
+                        mistakeIds.clear()
                     },
                     label = { Text(label) }
                 )
@@ -440,11 +486,98 @@ fun PracticeScreen(mcqs: List<McqQuestion>) {
             )
         }
 
+        if (showSummary) {
+            ElevatedCard(
+                modifier = Modifier.fillMaxWidth(),
+                shape = RoundedCornerShape(16.dp)
+            ) {
+                Column(
+                    modifier = Modifier.padding(24.dp),
+                    verticalArrangement = Arrangement.spacedBy(16.dp),
+                    horizontalAlignment = Alignment.CenterHorizontally
+                ) {
+                    Icon(
+                        imageVector = Icons.Default.CheckCircle,
+                        contentDescription = null,
+                        tint = MaterialTheme.colorScheme.primary,
+                        modifier = Modifier.size(48.dp)
+                    )
+                    Text(
+                        text = "Quiz Complete!",
+                        style = MaterialTheme.typography.headlineSmall,
+                        fontWeight = FontWeight.Bold
+                    )
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.SpaceEvenly
+                    ) {
+                        Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                            Text(
+                                text = "$correctCount / ${activeMcqs.size}",
+                                style = MaterialTheme.typography.titleLarge,
+                                fontWeight = FontWeight.Bold,
+                                color = MaterialTheme.colorScheme.primary
+                            )
+                            Text("Score", style = MaterialTheme.typography.labelMedium)
+                        }
+                        Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                            Text(
+                                text = "$accuracy%",
+                                style = MaterialTheme.typography.titleLarge,
+                                fontWeight = FontWeight.Bold,
+                                color = MaterialTheme.colorScheme.primary
+                            )
+                            Text("Accuracy", style = MaterialTheme.typography.labelMedium)
+                        }
+                    }
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.spacedBy(12.dp, Alignment.CenterHorizontally)
+                    ) {
+                        if (mistakeIds.isNotEmpty()) {
+                            OutlinedButton(
+                                onClick = {
+                                    retryMistakesOnly = true
+                                    currentIndex = 0
+                                    selectedOption = null
+                                    correctCount = 0
+                                    answeredCount = 0
+                                    streak = 0
+                                    showSummary = false
+                                }
+                            ) {
+                                Text("Retry Mistakes (${mistakeIds.size})")
+                            }
+                        }
+                        Button(
+                            onClick = {
+                                retryMistakesOnly = false
+                                mistakeIds.clear()
+                                currentIndex = 0
+                                selectedOption = null
+                                correctCount = 0
+                                answeredCount = 0
+                                streak = 0
+                                showSummary = false
+                            }
+                        ) {
+                            Text("Practice Again")
+                        }
+                    }
+                }
+            }
+        } else {
         ElevatedCard(
             modifier = Modifier.fillMaxWidth(),
             shape = RoundedCornerShape(16.dp)
         ) {
             Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                LinearProgressIndicator(
+                    progress = { (currentIndex + 1f) / activeMcqs.size.coerceAtLeast(1) },
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .clip(RoundedCornerShape(4.dp))
+                )
                 Text(
                     text = currentQ.chapterTitle,
                     style = MaterialTheme.typography.labelMedium,
@@ -479,6 +612,7 @@ fun PracticeScreen(mcqs: List<McqQuestion>) {
                             .fillMaxWidth()
                             .border(1.5.dp, borderColor, RoundedCornerShape(12.dp))
                             .clickable(enabled = selectedOption == null) {
+                                haptic.performHapticFeedback(HapticFeedbackType.LongPress)
                                 selectedOption = idx
                                 answeredCount += 1
                                 if (idx == currentQ.correctIndex) {
@@ -486,6 +620,9 @@ fun PracticeScreen(mcqs: List<McqQuestion>) {
                                     streak += 1
                                 } else {
                                     streak = 0
+                                    if (currentQ.id !in mistakeIds) {
+                                        mistakeIds.add(currentQ.id)
+                                    }
                                 }
                             }
                     ) {
@@ -498,11 +635,37 @@ fun PracticeScreen(mcqs: List<McqQuestion>) {
                 }
 
                 if (selectedOption != null && currentQ.explanation.isNotBlank()) {
-                    Text(
-                        text = currentQ.explanation,
-                        style = MaterialTheme.typography.bodySmall,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant
-                    )
+                    Surface(
+                        color = MaterialTheme.colorScheme.secondaryContainer,
+                        shape = RoundedCornerShape(12.dp),
+                        modifier = Modifier.fillMaxWidth()
+                    ) {
+                        Row(
+                            modifier = Modifier.padding(12.dp),
+                            horizontalArrangement = Arrangement.spacedBy(10.dp),
+                            verticalAlignment = Alignment.Top
+                        ) {
+                            Icon(
+                                imageVector = Icons.Default.Lightbulb,
+                                contentDescription = null,
+                                tint = MaterialTheme.colorScheme.onSecondaryContainer,
+                                modifier = Modifier.size(20.dp)
+                            )
+                            Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                                Text(
+                                    text = "Why this is right",
+                                    style = MaterialTheme.typography.labelMedium,
+                                    fontWeight = FontWeight.SemiBold,
+                                    color = MaterialTheme.colorScheme.onSecondaryContainer
+                                )
+                                Text(
+                                    text = currentQ.explanation,
+                                    style = MaterialTheme.typography.bodySmall,
+                                    color = MaterialTheme.colorScheme.onSecondaryContainer
+                                )
+                            }
+                        }
+                    }
                 }
             }
         }
@@ -513,14 +676,19 @@ fun PracticeScreen(mcqs: List<McqQuestion>) {
         ) {
             Button(
                 onClick = {
-                    selectedOption = null
-                    currentIndex = (currentIndex + 1) % activeMcqs.size
+                    if (currentIndex >= activeMcqs.lastIndex) {
+                        showSummary = true
+                    } else {
+                        selectedOption = null
+                        currentIndex += 1
+                    }
                 }
             ) {
-                Text("Next Question")
+                Text(if (currentIndex >= activeMcqs.lastIndex) "Finish Quiz" else "Next Question")
                 Spacer(modifier = Modifier.width(6.dp))
                 Icon(Icons.Default.ArrowForward, contentDescription = null)
             }
+        }
         }
     }
 }

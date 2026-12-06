@@ -175,6 +175,23 @@ class DataRepo(private val context: Context) {
                                     summary = unit.optString("summary", unit.optString("description", ""))
                                 )
                             )
+                            val figsArr = unit.optJSONArray("figures")
+                            if (figsArr != null) {
+                                for (f in 0 until figsArr.length()) {
+                                    val fig = figsArr.optJSONObject(f) ?: continue
+                                    val figUrl = fig.optString("url", "")
+                                    if (figUrl.isNotBlank()) {
+                                        diagrams.add(
+                                            DiagramItem(
+                                                title = fig.optString("title", fig.optString("caption", "Diagram")),
+                                                programme = progName,
+                                                imageUrl = resolveUrl(figUrl),
+                                                caption = fig.optString("explanation", fig.optString("caption", ""))
+                                            )
+                                        )
+                                    }
+                                }
+                            }
                             val quizArr = unit.optJSONObject("preview")?.optJSONArray("quiz")
                             if (quizArr != null) {
                                 val chapId = unit.optString("id", "${progName}_${modName}_$k".hashCode().toString())
@@ -430,7 +447,7 @@ class DataRepo(private val context: Context) {
                             inTableCell = false
                         }
                         "w:tr" -> if (inTableRow) {
-                            if (currentRow.isNotEmpty()) currentTable.add(currentRow.toList())
+                            if (currentRow.any { it.isNotBlank() }) currentTable.add(currentRow.toList())
                             inTableRow = false
                         }
                         "w:tbl" -> if (inTable) {
