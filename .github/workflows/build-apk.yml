@@ -59,7 +59,10 @@ jobs:
           cargo tauri android init --ci
           cargo tauri android build --apk
           APK_PATH=$(find src-tauri/gen/android/app/build/outputs/apk -name "*.apk" | head -n 1)
-          cp "$APK_PATH" Econ-Study-Portal.apk
+          keytool -genkey -v -keystore release.keystore -alias econportal -keyalg RSA -keysize 2048 -validity 10000 -storepass econportal123 -keypass econportal123 -dname "CN=Econ Study Portal, OU=Economics, O=SIES, L=Navi Mumbai, S=MH, C=IN"
+          "$ANDROID_HOME/build-tools/34.0.0/zipalign" -f 4 "$APK_PATH" aligned.apk
+          "$ANDROID_HOME/build-tools/34.0.0/apksigner" sign --ks release.keystore --ks-pass pass:econportal123 --key-pass pass:econportal123 --out Econ-Study-Portal.apk aligned.apk
+          "$ANDROID_HOME/build-tools/34.0.0/apksigner" verify Econ-Study-Portal.apk
 
       - name: Upload APK Artifact
         uses: actions/upload-artifact@v4
