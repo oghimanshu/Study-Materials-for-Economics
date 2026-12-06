@@ -2735,7 +2735,7 @@
       titleEl.textContent = title || "Chapter Reader";
       contentEl.innerHTML = `<p style="color:var(--text-muted);">Loading chapter...</p>`;
       modal.classList.add("open");
-      if (typeof lenis !== "undefined") lenis.stop();
+      if (typeof lenis !== "undefined") if (typeof lenis !== "undefined" && lenis) lenis.stop();
 
       const notesMap = getReaderNotes();
       notesInput.value = notesMap[unitId] || "";
@@ -2777,7 +2777,7 @@
       document.getElementById("chapterReaderModal")?.classList.remove("open");
       document.getElementById("readerNotesPane")?.classList.remove("mobile-open");
       activeReaderUnitId = null;
-      if (typeof lenis !== "undefined") lenis.start();
+      if (typeof lenis !== "undefined") if (typeof lenis !== "undefined" && lenis) lenis.start();
     }
 
     /* Chapter-based MCQ Practice State & Mastery (Live Practice, Mistakes Queue, Timed Exam) */
@@ -2896,7 +2896,7 @@
       function raf(time) { lenis.raf(time); requestAnimationFrame(raf); }
       requestAnimationFrame(raf);
     }
-    function scrollToSection(sel) { const el = document.querySelector(sel); if (el) lenis.scrollTo(el, { offset: -64 }); }
+    function scrollToSection(sel) { const el = document.querySelector(sel); if (el) if (typeof lenis !== "undefined" && lenis) lenis.scrollTo(el, { offset: -64 }); else el.scrollIntoView({ behavior: "smooth" }); }
 
     function currentEntry() { return DATA[state.classIdx]; }
     function currentModule() { return currentEntry().modules[state.modIdx] || currentEntry().modules[0]; }
@@ -3186,7 +3186,7 @@
       }
       document.getElementById("prevBody").innerHTML = html;
       document.getElementById("previewModal").classList.add("open");
-      lenis.stop();
+      if (typeof lenis !== "undefined" && lenis) lenis.stop();
     }
     function answerPreviewQuiz(qIdx, optIdx) {
       const q = activeQuizData[qIdx];
@@ -3209,7 +3209,7 @@
     }
     function closePreview() {
       document.getElementById("previewModal").classList.remove("open");
-      lenis.start();
+      if (typeof lenis !== "undefined" && lenis) lenis.start();
     }
 
     /* Lightbox */
@@ -3273,8 +3273,8 @@
       stage.addEventListener("pointerup", () => { lbDragging = false; });
       stage.addEventListener("pointercancel", () => { lbDragging = false; });
     })();
-    function openLightbox(idx) { lbIdx = idx; renderLightbox(); document.getElementById("lightbox").classList.add("open"); lenis.stop(); }
-    function closeLightbox() { document.getElementById("lightbox").classList.remove("open"); lenis.start(); }
+    function openLightbox(idx) { lbIdx = idx; renderLightbox(); document.getElementById("lightbox").classList.add("open"); if (typeof lenis !== "undefined" && lenis) lenis.stop(); }
+    function closeLightbox() { document.getElementById("lightbox").classList.remove("open"); if (typeof lenis !== "undefined" && lenis) lenis.start(); }
     function stepLightbox(delta) {
       const figs = currentModule().figures || [];
       if (figs.length <= 1) return;
@@ -3429,7 +3429,7 @@
       document.getElementById("searchResults").classList.remove("active");
       closeCmd();
       renderAll();
-      setTimeout(() => { const card = document.getElementById("detailCard"); if (card) lenis.scrollTo(card, { offset: -72 }); }, 50);
+      setTimeout(() => { const card = document.getElementById("detailCard"); if (card) if (typeof lenis !== "undefined" && lenis) lenis.scrollTo(card, { offset: -72 }); else card.scrollIntoView({ behavior: "smooth" }); }, 50);
     }
 
     function handleSearch(q) {
@@ -3475,13 +3475,13 @@
     function openCmd() {
       const ov = document.getElementById("cmdOverlay");
       ov.classList.add("open");
-      lenis.stop();
+      if (typeof lenis !== "undefined" && lenis) lenis.stop();
       const inp = document.getElementById("cmdInput");
       inp.value = "";
       renderCmd("");
       setTimeout(() => inp.focus(), 20);
     }
-    function closeCmd() { document.getElementById("cmdOverlay").classList.remove("open"); lenis.start(); }
+    function closeCmd() { document.getElementById("cmdOverlay").classList.remove("open"); if (typeof lenis !== "undefined" && lenis) lenis.start(); }
     document.getElementById("cmdTrigger").addEventListener("click", openCmd);
     document.getElementById("cmdInput").addEventListener("input", e => renderCmd(e.target.value));
 
@@ -3882,10 +3882,10 @@
     function openFacultyModal() {
       document.getElementById("facErr").style.display = "none";
       document.getElementById("facultyModal").classList.add("open");
-      lenis.stop();
+      if (typeof lenis !== "undefined" && lenis) lenis.stop();
       setTimeout(() => document.getElementById("facUser").focus(), 20);
     }
-    function closeFacultyModal() { document.getElementById("facultyModal").classList.remove("open"); lenis.start(); }
+    function closeFacultyModal() { document.getElementById("facultyModal").classList.remove("open"); if (typeof lenis !== "undefined" && lenis) lenis.start(); }
     document.getElementById("facultyBtn").addEventListener("click", () => {
       if (state.facultyUnlocked) {
         state.facultyUnlocked = false;
