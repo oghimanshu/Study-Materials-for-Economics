@@ -5,11 +5,11 @@ plugins {
 }
 
 android {
-    namespace = "in.edu.sies.econstudyportal"
+    namespace = "dev.oghimanshu.econarchive"
     compileSdk = 34
 
     defaultConfig {
-        applicationId = "in.edu.sies.econstudyportal"
+        applicationId = "dev.oghimanshu.econarchive"
         minSdk = 24
         targetSdk = 34
         versionCode = 1

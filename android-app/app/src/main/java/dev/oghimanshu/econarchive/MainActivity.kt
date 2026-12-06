@@ -220,7 +220,10 @@ fun EconStudyPortalApp(
                             .clip(pillShape)
                             .hazeChild(
                                 state = hazeState,
-                                style = HazeStyle(backgroundColor = MaterialTheme.colorScheme.surfaceContainerHigh)
+                                style = HazeStyle(
+                                    backgroundColor = MaterialTheme.colorScheme.surfaceContainerHigh,
+                                    tint = null
+                                )
                             )
                             .clickable { openChapter(resumeChapter) },
                         shape = pillShape,
@@ -268,7 +271,10 @@ fun EconStudyPortalApp(
                 NavigationBar(
                     modifier = Modifier.hazeChild(
                         state = hazeState,
-                        style = HazeStyle(backgroundColor = MaterialTheme.colorScheme.surface)
+                        style = HazeStyle(
+                            backgroundColor = MaterialTheme.colorScheme.surface,
+                            tint = null
+                        )
                     ),
                     containerColor = NavigationBarDefaults.containerColor.copy(alpha = 0.72f)
                 ) {
