@@ -434,10 +434,11 @@
       body[data-mode="light"] .mobile-search-bar {
         background: rgba(247, 248, 249, 0.9);
       }
-      .mobile-search-bar input {
+      .mobile-search-bar input,
+      #searchInput {
         width: 100%;
-        min-height: 44px;
-        padding: 10px 16px;
+        min-height: 50px;
+        padding: 12px 16px;
         border-radius: 999px;
         border: 1px solid var(--border-strong);
         background: var(--bg-surface);
@@ -640,10 +641,11 @@
       body[data-mode="light"] .mobile-search-bar {
         background: rgba(247, 248, 249, 0.9);
       }
-      .mobile-search-bar input {
+      .mobile-search-bar input,
+      #searchInput {
         width: 100%;
-        min-height: 44px;
-        padding: 10px 16px;
+        min-height: 50px;
+        padding: 12px 16px;
         border-radius: 999px;
         border: 1px solid var(--border-strong);
         background: var(--bg-surface);
@@ -1673,7 +1675,7 @@
       background: rgba(8, 9, 10, 0.88);
       backdrop-filter: blur(8px);
       align-items: center; justify-content: center;
-      padding: 16px; z-index: 1000;
+      padding: 16px; z-index: 10000;
     }
     .lightbox.open { display: flex; }
     .lightbox-inner {
@@ -2281,7 +2283,7 @@
 
   <nav class="navbar">
     <div class="nav-inner">
-      <a class="brand" onclick="scrollToSection('#heroSection')">
+      <a class="brand" onclick="window.scrollTo({ top: 0, behavior: 'smooth' })">
         <svg class="brand-glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
           <path d="M4 19L19 4M4 12L12 4M12 20L20 12"/>
         </svg>
@@ -4227,10 +4229,11 @@
     renderAll();
   </script>
   <nav class="mobile-bottom-nav" aria-label="Mobile Navigation">
+    <button class="mbn-item" type="button" onclick="window.scrollTo({ top: 0, behavior: 'smooth' })"><span>&#127968;</span><span>Home</span></button>
     <a class="mbn-item active" href="#explorer"><span>&#128214;</span><span>Learn</span></a>
     <button class="mbn-item" type="button" onclick="document.getElementById('offlineModal')?.classList.add('open') || document.getElementById('explorer')?.scrollIntoView({behavior:'smooth'})"><span>&#128229;</span><span>Offline</span></button>
     <button class="mbn-item" type="button" onclick="state.chapterMode='mcqs';renderWorkspace();scrollToWorkspace();"><span>&#9997;&#65039;</span><span>Practice</span></button>
-    <a class="mbn-item" href="#diagrams"><span>&#128202;</span><span>Diagrams</span></a>
+    <button class="mbn-item" type="button" onclick="scrollToSection('#diagramCard')"><span>&#128202;</span><span>Diagrams</span></button>
     <a class="mbn-item" href="#library"><span>&#128218;</span><span>Library</span></a>
   </nav>
 </body>
