@@ -1,0 +1,475 @@
+package `in`.edu.sies.econstudyportal
+
+import android.content.Context
+import android.util.Xml
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
+import okhttp3.OkHttpClient
+import okhttp3.Request
+import org.json.JSONArray
+import org.json.JSONObject
+import org.xmlpull.v1.XmlPullParser
+import java.io.ByteArrayInputStream
+import java.io.File
+import java.util.concurrent.TimeUnit
+import java.util.zip.ZipInputStream
+
+data class CatalogChapter(
+    val id: String,
+    val title: String,
+    val programme: String,
+    val module: String,
+    val unit: String,
+    val docxUrl: String,
+    val summary: String = ""
+)
+
+data class DiagramItem(
+    val id: String,
+    val title: String,
+    val category: String,
+    val imageUrl: String
+)
+
+data class McqQuestion(
+    val id: String,
+    val chapterTitle: String,
+    val question: String,
+    val options: List<String>,
+    val correctIndex: Int,
+    val explanation: String = ""
+)
+
+data class CatalogData(
+    val chapters: List<CatalogChapter>,
+    val diagrams: List<DiagramItem>,
+    val mcqs: List<McqQuestion>,
+    val fromCache: Boolean = false
+)
+
+data class ReleaseInfo(
+    val tagName: String,
+    val htmlUrl: String,
+    val body: String
+)
+
+sealed class DocxBlock {
+    data class Heading(val level: Int, val text: String) : DocxBlock()
+    data class Paragraph(val text: String, val isBold: Boolean = false) : DocxBlock()
+    data class Table(val rows: List<List<String>>) : DocxBlock()
+    data class ImageBlock(val bytes: ByteArray, val name: String) : DocxBlock() {
+        override fun equals(other: Any?): Boolean {
+            if (this === other) return true
+            if (other !is ImageBlock) return false
+            return name == other.name && bytes.contentEquals(other.bytes)
+        }
+        override fun hashCode(): Int = 31 * bytes.contentHashCode() + name.hashCode()
+    }
+}
+
+class DataRepo(private val context: Context) {
+
+    companion object {
+        const val BASE_URL = "https://oghimanshu.github.io/Study-Materials-for-Economics/"
+        const val CATALOG_URL = "${BASE_URL}catalog.json"
+        const val GITHUB_RELEASE_API = "https://api.github.com/repos/oghimanshu/Study-Materials-for-Economics/releases/latest"
+    }
+
+    private val client = OkHttpClient.Builder()
+        .connectTimeout(15, TimeUnit.SECONDS)
+        .readTimeout(30, TimeUnit.SECONDS)
+        .build()
+
+    private val catalogCacheFile: File
+        get() = File(context.filesDir, "catalog_cache.json")
+
+    private val offlineDocxDir: File
+        get() = File(context.filesDir, "offline_docx").apply { mkdirs() }
+
+    suspend fun fetchCatalog(forceRefresh: Boolean = false): Result<CatalogData> = withContext(Dispatchers.IO) {
+        try {
+            val jsonText: String
+            var fromCache = false
+
+            if (!forceRefresh && catalogCacheFile.exists()) {
+                // Try network first, fallback to cache on failure
+                val netResult = runCatching { downloadText(CATALOG_URL) }
+                if (netResult.isSuccess) {
+                    jsonText = netResult.getOrThrow()
+                    catalogCacheFile.writeText(jsonText)
+                } else {
+                    jsonText = catalogCacheFile.readText()
+                    fromCache = true
+                }
+            } else {
+                val netResult = runCatching { downloadText(CATALOG_URL) }
+                if (netResult.isSuccess) {
+                    jsonText = netResult.getOrThrow()
+                    catalogCacheFile.writeText(jsonText)
+                } else if (catalogCacheFile.exists()) {
+                    jsonText = catalogCacheFile.readText()
+                    fromCache = true
+                } else {
+                    return@withContext Result.failure(netResult.exceptionOrNull() ?: Exception("Unable to load catalog"))
+                }
+            }
+
+            Result.success(parseCatalogJson(jsonText, fromCache))
+        } catch (e: Exception) {
+            Result.failure(e)
+        }
+    }
+
+    private fun downloadText(url: String): String {
+        val request = Request.Builder().url(url).build()
+        client.newCall(request).execute().use { response ->
+            if (!response.isSuccessful) throw Exception("HTTP ${response.code}")
+            return response.body?.string() ?: throw Exception("Empty response")
+        }
+    }
+
+    private fun resolveUrl(path: String): String {
+        if (path.startsWith("http://") || path.startsWith("https://")) return path
+        return BASE_URL + path.trimStart('/')
+    }
+
+    private fun parseCatalogJson(raw: String, fromCache: Boolean): CatalogData {
+        val chapters = mutableListOf<CatalogChapter>()
+        val diagrams = mutableListOf<DiagramItem>()
+        val mcqs = mutableListOf<McqQuestion>()
+
+        val root = JSONObject(raw)
+
+        // Parse programmes -> modules -> units/chapters
+        val programmes = root.optJSONArray("programmes") ?: root.optJSONArray("programs")
+        if (programmes != null) {
+            for (i in 0 until programmes.length()) {
+                val prog = programmes.optJSONObject(i) ?: continue
+                val progName = prog.optString("name", prog.optString("title", "Economics"))
+                val modules = prog.optJSONArray("modules") ?: prog.optJSONArray("courses") ?: JSONArray()
+                for (j in 0 until modules.length()) {
+                    val mod = modules.optJSONObject(j) ?: continue
+                    val modName = mod.optString("name", mod.optString("title", "Module ${j + 1}"))
+                    val units = mod.optJSONArray("units") ?: mod.optJSONArray("chapters") ?: mod.optJSONArray("items") ?: JSONArray()
+                    for (k in 0 until units.length()) {
+                        val unit = units.optJSONObject(k) ?: continue
+                        val title = unit.optString("title", unit.optString("name", "Unit ${k + 1}"))
+                        val rawUrl = unit.optString("docx", unit.optString("url", unit.optString("path", "")))
+                        if (rawUrl.isNotBlank()) {
+                            val fullUrl = resolveUrl(rawUrl)
+                            chapters.add(
+                                CatalogChapter(
+                                    id = unit.optString("id", "${progName}_${modName}_$k".hashCode().toString()),
+                                    title = title,
+                                    programme = progName,
+                                    module = modName,
+                                    unit = unit.optString("unit", "Unit ${k + 1}"),
+                                    docxUrl = fullUrl,
+                                    summary = unit.optString("summary", unit.optString("description", ""))
+                                )
+                            )
+                        }
+                    }
+                }
+            }
+        }
+
+        // Fallback if catalog.json has a flat "chapters" or "materials" array
+        if (chapters.isEmpty()) {
+            val flat = root.optJSONArray("chapters") ?: root.optJSONArray("materials") ?: JSONArray()
+            for (i in 0 until flat.length()) {
+                val item = flat.optJSONObject(i) ?: continue
+                val rawUrl = item.optString("docx", item.optString("url", item.optString("path", "")))
+                if (rawUrl.isNotBlank()) {
+                    chapters.add(
+                        CatalogChapter(
+                            id = item.optString("id", "ch_$i"),
+                            title = item.optString("title", "Chapter ${i + 1}"),
+                            programme = item.optString("programme", "Economics"),
+                            module = item.optString("module", "Core"),
+                            unit = item.optString("unit", "Unit ${i + 1}"),
+                            docxUrl = resolveUrl(rawUrl),
+                            summary = item.optString("summary", "")
+                        )
+                    )
+                }
+            }
+        }
+
+        // Parse diagrams
+        val diagArray = root.optJSONArray("diagrams") ?: JSONArray()
+        for (i in 0 until diagArray.length()) {
+            val d = diagArray.optJSONObject(i) ?: continue
+            val img = d.optString("url", d.optString("path", d.optString("image", "")))
+            if (img.isNotBlank()) {
+                diagrams.add(
+                    DiagramItem(
+                        id = d.optString("id", "diag_$i"),
+                        title = d.optString("title", d.optString("name", "Diagram ${i + 1}")),
+                        category = d.optString("category", d.optString("topic", "Economics")),
+                        imageUrl = resolveUrl(img)
+                    )
+                )
+            }
+        }
+
+        // Parse MCQs if present
+        val mcqArray = root.optJSONArray("mcqs") ?: root.optJSONArray("questions") ?: JSONArray()
+        for (i in 0 until mcqArray.length()) {
+            val q = mcqArray.optJSONObject(i) ?: continue
+            val opts = mutableListOf<String>()
+            val optArr = q.optJSONArray("options") ?: JSONArray()
+            for (o in 0 until optArr.length()) {
+                opts.add(optArr.optString(o))
+            }
+            if (opts.isNotEmpty()) {
+                mcqs.add(
+                    McqQuestion(
+                        id = q.optString("id", "mcq_$i"),
+                        chapterTitle = q.optString("chapter", "General Economics"),
+                        question = q.optString("question", ""),
+                        options = opts,
+                        correctIndex = q.optInt("answer", q.optInt("correctIndex", 0)),
+                        explanation = q.optString("explanation", "")
+                    )
+                )
+            }
+        }
+
+        return CatalogData(
+            chapters = chapters,
+            diagrams = diagrams,
+            mcqs = if (mcqs.isNotEmpty()) mcqs else defaultPracticeMcqs(),
+            fromCache = fromCache
+        )
+    }
+
+    fun getOfflineFile(chapter: CatalogChapter): File {
+        val safeName = chapter.id.replace(Regex("[^a-zA-Z0-9._-]"), "_") + ".docx"
+        return File(offlineDocxDir, safeName)
+    }
+
+    fun isChapterSavedOffline(chapter: CatalogChapter): Boolean {
+        val f = getOfflineFile(chapter)
+        return f.exists() && f.length() > 0
+    }
+
+    fun listOfflineFiles(): List<File> {
+        return offlineDocxDir.listFiles()?.filter { it.isFile && it.extension == "docx" } ?: emptyList()
+    }
+
+    fun deleteOfflineChapter(chapter: CatalogChapter): Boolean {
+        val f = getOfflineFile(chapter)
+        return if (f.exists()) f.delete() else false
+    }
+
+    suspend fun downloadChapterForOffline(chapter: CatalogChapter): Result<File> = withContext(Dispatchers.IO) {
+        try {
+            val target = getOfflineFile(chapter)
+            val request = Request.Builder().url(chapter.docxUrl).build()
+            client.newCall(request).execute().use { response ->
+                if (!response.isSuccessful) throw Exception("Download failed: HTTP ${response.code}")
+                val bytes = response.body?.bytes() ?: throw Exception("Empty file")
+                target.writeBytes(bytes)
+            }
+            Result.success(target)
+        } catch (e: Exception) {
+            Result.failure(e)
+        }
+    }
+
+    suspend fun loadAndParseDocx(chapter: CatalogChapter): Result<List<DocxBlock>> = withContext(Dispatchers.IO) {
+        try {
+            val file = getOfflineFile(chapter)
+            val bytes = if (file.exists() && file.length() > 0) {
+                file.readBytes()
+            } else {
+                val request = Request.Builder().url(chapter.docxUrl).build()
+                client.newCall(request).execute().use { response ->
+                    if (!response.isSuccessful) throw Exception("HTTP ${response.code}")
+                    response.body?.bytes() ?: throw Exception("Empty DOCX")
+                }
+            }
+            Result.success(parseDocxBytes(bytes))
+        } catch (e: Exception) {
+            Result.failure(e)
+        }
+    }
+
+    private fun parseDocxBytes(docxBytes: ByteArray): List<DocxBlock> {
+        var documentXml: ByteArray? = null
+        val mediaMap = mutableMapOf<String, ByteArray>()
+
+        ZipInputStream(ByteArrayInputStream(docxBytes)).use { zis ->
+            var entry = zis.nextEntry
+            while (entry != null) {
+                if (!entry.isDirectory) {
+                    when {
+                        entry.name == "word/document.xml" -> documentXml = zis.readBytes()
+                        entry.name.startsWith("word/media/") -> {
+                            val name = entry.name.substringAfterLast('/')
+                            mediaMap[name] = zis.readBytes()
+                        }
+                    }
+                }
+                entry = zis.nextEntry
+            }
+        }
+
+        val blocks = mutableListOf<DocxBlock>()
+        val xmlBytes = documentXml ?: return blocks
+
+        val parser = Xml.newPullParser()
+        parser.setFeature(XmlPullParser.FEATURE_PROCESS_NAMESPACES, false)
+        parser.setInput(ByteArrayInputStream(xmlBytes), "UTF-8")
+
+        var inParagraph = false
+        var inTable = false
+        var inTableRow = false
+        var inTableCell = false
+        var currentStyle = ""
+        var isBold = false
+        val paraText = StringBuilder()
+        val cellText = StringBuilder()
+        var currentRow = mutableListOf<String>()
+        var currentTable = mutableListOf<List<String>>()
+
+        var eventType = parser.eventType
+        while (eventType != XmlPullParser.END_DOCUMENT) {
+            val tag = parser.name
+            when (eventType) {
+                XmlPullParser.START_TAG -> {
+                    when (tag) {
+                        "w:tbl" -> {
+                            inTable = true
+                            currentTable = mutableListOf()
+                        }
+                        "w:tr" -> if (inTable) {
+                            inTableRow = true
+                            currentRow = mutableListOf()
+                        }
+                        "w:tc" -> if (inTableRow) {
+                            inTableCell = true
+                            cellText.clear()
+                        }
+                        "w:p" -> if (!inTable) {
+                            inParagraph = true
+                            paraText.clear()
+                            currentStyle = ""
+                            isBold = false
+                        }
+                        "w:pStyle" -> if (inParagraph) {
+                            currentStyle = parser.getAttributeValue(null, "w:val") ?: ""
+                        }
+                        "w:b" -> if (inParagraph) {
+                            isBold = true
+                        }
+                        "w:t" -> {
+                            val text = parser.nextText()
+                            if (inTableCell) cellText.append(text)
+                            else if (inParagraph) paraText.append(text)
+                        }
+                        "w:br" -> {
+                            if (inTableCell) cellText.append("\n")
+                            else if (inParagraph) paraText.append("\n")
+                        }
+                    }
+                }
+                XmlPullParser.END_TAG -> {
+                    when (tag) {
+                        "w:p" -> if (inParagraph && !inTable) {
+                            val text = paraText.toString().trim()
+                            if (text.isNotEmpty()) {
+                                val headingLevel = when {
+                                    currentStyle.contains("Heading1", ignoreCase = true) || currentStyle == "Title" -> 1
+                                    currentStyle.contains("Heading2", ignoreCase = true) -> 2
+                                    currentStyle.contains("Heading3", ignoreCase = true) -> 3
+                                    else -> 0
+                                }
+                                if (headingLevel > 0) {
+                                    blocks.add(DocxBlock.Heading(headingLevel, text))
+                                } else {
+                                    blocks.add(DocxBlock.Paragraph(text, isBold))
+                                }
+                            }
+                            inParagraph = false
+                        }
+                        "w:tc" -> if (inTableCell) {
+                            currentRow.add(cellText.toString().trim())
+                            inTableCell = false
+                        }
+                        "w:tr" -> if (inTableRow) {
+                            if (currentRow.isNotEmpty()) currentTable.add(currentRow.toList())
+                            inTableRow = false
+                        }
+                        "w:tbl" -> if (inTable) {
+                            if (currentTable.isNotEmpty()) blocks.add(DocxBlock.Table(currentTable.toList()))
+                            inTable = false
+                        }
+                    }
+                }
+            }
+            eventType = parser.next()
+        }
+
+        // Append embedded media images at the end if any were extracted
+        mediaMap.forEach { (name, imgBytes) ->
+            blocks.add(DocxBlock.ImageBlock(imgBytes, name))
+        }
+
+        return blocks
+    }
+
+    suspend fun checkLatestRelease(): ReleaseInfo? = withContext(Dispatchers.IO) {
+        runCatching {
+            val json = JSONObject(downloadText(GITHUB_RELEASE_API))
+            ReleaseInfo(
+                tagName = json.optString("tag_name", ""),
+                htmlUrl = json.optString("html_url", ""),
+                body = json.optString("body", "")
+            )
+        }.getOrNull()
+    }
+
+    private fun defaultPracticeMcqs(): List<McqQuestion> = listOf(
+        McqQuestion(
+            id = "mcq_1",
+            chapterTitle = "Microeconomics: Demand & Supply",
+            question = "When the price of a substitute good increases, what happens to the demand curve for the original good?",
+            options = listOf(
+                "Shifts to the right",
+                "Shifts to the left",
+                "Movement along the same curve",
+                "Becomes perfectly inelastic"
+            ),
+            correctIndex = 0,
+            explanation = "Higher price of a substitute makes the original good relatively cheaper, increasing its demand (rightward shift)."
+        ),
+        McqQuestion(
+            id = "mcq_2",
+            chapterTitle = "Macroeconomics: National Income",
+            question = "Which of the following is included in GDP at Market Price?",
+            options = listOf(
+                "Transfer payments",
+                "Intermediate goods",
+                "Final goods and services produced domestically",
+                "Sale of second-hand goods"
+            ),
+            correctIndex = 2,
+            explanation = "GDP measures the market value of all final goods and services produced within domestic territory in a given period."
+        ),
+        McqQuestion(
+            id = "mcq_3",
+            chapterTitle = "Monetary Economics",
+            question = "An increase in the Cash Reserve Ratio (CRR) by the central bank leads to:",
+            options = listOf(
+                "Increase in money supply",
+                "Decrease in commercial banks' lending capacity",
+                "Decrease in interest rates",
+                "Higher fiscal deficit"
+            ),
+            correctIndex = 1,
+            explanation = "Higher CRR requires banks to hold more reserves, reducing funds available for credit creation."
+        )
+    )
+}

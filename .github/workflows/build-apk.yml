@@ -1,4 +1,4 @@
-name: Build & Release Android APK (Tauri 2 + Rust)
+name: Build & Release Native Android APK (Kotlin + Jetpack Compose)
 
 on:
   workflow_dispatch:
@@ -13,10 +13,7 @@ on:
     branches:
       - main
     paths:
-      - 'src-tauri/**'
-      - 'index.html'
-      - 'manifest.webmanifest'
-      - 'sw.js'
+      - 'android-app/**'
       - '.github/workflows/build-apk.yml'
 
 permissions:
@@ -34,66 +31,41 @@ jobs:
           distribution: temurin
           java-version: 17
 
-      - name: Setup Android SDK & NDK
+      - name: Setup Android SDK
         uses: android-actions/setup-android@v3
         with:
           packages: platform-tools
-      - name: Install Android NDK & build-tools
-        run: |
-          sdkmanager "platform-tools" "platforms;android-34" "build-tools;34.0.0" "ndk;26.1.10909125"
-          echo "NDK_HOME=$ANDROID_HOME/ndk/26.1.10909125" >> $GITHUB_ENV
 
-      - name: Setup Rust + Android targets
-        uses: dtolnay/rust-toolchain@stable
-        with:
-          targets: aarch64-linux-android,armv7-linux-androideabi,x86_64-linux-android
+      - name: Install Android Build-Tools 34
+        run: sdkmanager "platforms;android-34" "build-tools;34.0.0"
 
-      - name: Install Tauri CLI
-        run: cargo install tauri-cli --version "^2" --locked
-
-      - name: Compute Auto Version (1.0, 1.1 ... 1.9, 2.0)
+      - name: Compute Auto Version (1.1, 1.2 ... 1.9, 2.0)
         run: |
           N=${{ github.run_number }}
           MAJOR=$((1 + N / 10))
           MINOR=$((N % 10))
           echo "APP_VERSION=${MAJOR}.${MINOR}" >> $GITHUB_ENV
-          sed -i "s/\"version\": \"[^\"]*\"/\"version\": \"${MAJOR}.${MINOR}.0\"/" src-tauri/tauri.conf.json
+          echo "VERSION_CODE=${N}" >> $GITHUB_ENV
 
-      - name: Prepare Web Assets & Build Universal APK
+      - name: Setup Gradle
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.7'
+
+      - name: Build Native Release APKs
+        working-directory: android-app
+        run: gradle assembleRelease -PversionName=${{ env.APP_VERSION }} -PversionCode=${{ env.VERSION_CODE }}
+
+      - name: Sign & Verify All Architecture APKs
         run: |
-          mkdir -p dist
-          cp index.html manifest.webmanifest sw.js dist/
-          sed -i "s|</head>|<script>window.__APP_VERSION__='${APP_VERSION}';</script></head>|" dist/index.html
-          [ -d Figures ] && cp -r Figures dist/ || true
-          cargo tauri android init --ci
-          MAIN_KT=$(find src-tauri/gen/android -name "MainActivity.kt" | head -n 1)
-          if [ -n "$MAIN_KT" ]; then
-            python3 -c '
-import sys
-p = sys.argv[1]
-s = open(p).read()
-if "setBackgroundBlurRadius" not in s:
-    s = s.replace("super.onCreate(savedInstanceState)", "super.onCreate(savedInstanceState)\n        if (android.os.Build.VERSION.SDK_INT >= 31) {\n            window.addFlags(android.view.WindowManager.LayoutParams.FLAG_BLUR_BEHIND)\n            window.attributes.blurBehindRadius = 32\n        }")
-    open(p, "w").write(s)
-' "$MAIN_KT"
-          fi
-          cargo tauri android build --apk
           keytool -genkey -v -keystore release.keystore -alias econportal -keyalg RSA -keysize 2048 -validity 10000 -storepass econportal123 -keypass econportal123 -dname "CN=Econ Study Portal, OU=Economics, O=SIES, L=Navi Mumbai, S=MH, C=IN"
           mkdir -p release-apks
-          for apk in $(find src-tauri/gen/android/app/build/outputs/apk -name "*.apk"); do
+          for apk in $(find android-app/app/build/outputs/apk/release -name "*.apk"); do
             arch=$(basename "$apk" .apk | sed 's/app-//;s/-release.*//;s/-unsigned//')
             out="release-apks/Econ-Study-Portal-${arch}.apk"
             "$ANDROID_HOME/build-tools/34.0.0/zipalign" -f 4 "$apk" aligned.apk
             "$ANDROID_HOME/build-tools/34.0.0/apksigner" sign --ks release.keystore --ks-pass pass:econportal123 --key-pass pass:econportal123 --out "$out" aligned.apk
-            "$ANDROID_HOME/build-tools/34.0.0/apksigner" verify "$out"
-          done
-
-      - name: Verify All Release APKs Are Signed
-        run: |
-          ls -lh release-apks/*.apk
-          for apk in release-apks/*.apk; do
-            echo "Verifying signature: $apk"
-            "$ANDROID_HOME/build-tools/34.0.0/apksigner" verify --verbose "$apk"
+            "$ANDROID_HOME/build-tools/34.0.0/apksigner" verify --verbose "$out"
           done
 
       - name: Upload APK Artifacts

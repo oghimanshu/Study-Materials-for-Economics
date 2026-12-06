@@ -1,0 +1,92 @@
+{
+  "project": "Study Materials for Economics — Learning Platform & Android App",
+  "repository": "https://github.com/oghimanshu/Study-Materials-for-Economics",
+  "live_portal": "https://oghimanshu.github.io/Study-Materials-for-Economics/",
+  "apk_release": "https://github.com/oghimanshu/Study-Materials-for-Economics/releases/tag/latest",
+  "curriculum": {
+    "total_programmes": 5,
+    "total_modules": 16,
+    "total_units": 52,
+    "total_docx_files": 104,
+    "total_diagrams": 79,
+    "qa_status": "QA PASSED (zero em dashes, zero horizontal rules, native OMML equations, APA 7th references)",
+    "programmes": [
+      {
+        "name": "MA Business Economics - Semester IV",
+        "units": 14,
+        "docx_files": 28,
+        "level": "PG (Feenstra / Krugman-Obstfeld rigor, formal proofs, empirical Indian/global data tables, MA/UGC-NET problem sets)",
+        "study_material_word_range": "3453-5959"
+      },
+      {
+        "name": "SYBCom - Semester IV",
+        "units": 12,
+        "docx_files": 24,
+        "level": "UG (B.Com-friendly algebra, worked numericals, Indian macro/monetary/fiscal examples)"
+      },
+      {
+        "name": "FYBCom - Semester II",
+        "units": 6,
+        "docx_files": 12,
+        "level": "UG (B.Com-friendly microeconomics, worked numericals, Indian business examples)",
+        "study_material_word_range": "1547-3507"
+      },
+      {
+        "name": "TYBCom - Semester VI",
+        "units": 6,
+        "docx_files": 12,
+        "level": "UG (International trade, trade policy, FTAs, Indian trade examples)",
+        "study_material_word_range": "1814-3057"
+      },
+      {
+        "name": "SYBCom - Semester III",
+        "units": 14,
+        "docx_files": 28,
+        "level": "UG (Market structures, pricing, capital budgeting, circular flow, Keynesian economics)",
+        "study_material_word_range": "1521-3240"
+      }
+    ],
+    "ai_educator_context": ["llms.txt", "AI_CONTEXT.md", "catalog.json"]
+  },
+  "web_and_pwa": {
+    "files": ["index.html", "manifest.webmanifest", "sw.js"],
+    "desktop_ui": {
+      "style": "GPU-accelerated Liquid Glass",
+      "shader": "WebGL2 GLSL fluid caustics (<canvas id='liquid-bg'>) with static-gradient fallback",
+      "glass": "backdrop-filter: blur(18px) saturate(160%)"
+    },
+    "mobile_and_app_ui": {
+      "style": "Crisp Material You / Native Academic Card UI (zero blur & zero WebGL2 overhead)",
+      "refresh_rate": "120Hz-240Hz tuned (compositor-only transform/opacity, touch-action: manipulation, overscroll-behavior-y: contain)",
+      "safe_area": "viewport-fit=cover, env(safe-area-inset-top), top-safe-app class in Tauri",
+      "navigation": "Always-visible sticky mobile search bar, collapsible module accordions, smooth auto-scroll on selection, bottom navigation bar",
+      "diagram_framing": "Solid-white matted canvas frame for all 79 diagrams in Light and Dark modes"
+    },
+    "learning_features": [
+      "YouTube-style Offline Vault (IndexedDB econ_offline_vault + mammoth.js + DOMPurify in browser; Rust cache in Tauri)",
+      "In-app Chapter Reader with text highlighting (econ_reader_highlights) and personal margin notes (econ_reader_notes)",
+      "Chapter MCQ Practice with live green/red feedback, accuracy %, streak counter, and Mistakes queue",
+      "Timed Exam Mode with countdown timer and post-test scorecard",
+      "Zoomable Diagram Studio Lightbox (-/+/Reset, mouse-wheel zoom, double-click 2x, drag-to-pan)"
+    ]
+  },
+  "android_app_tauri_rust": {
+    "framework": "Tauri 2 + Rust",
+    "files": ["src-tauri/Cargo.toml", "src-tauri/tauri.conf.json", "src-tauri/build.rs", "src-tauri/src/lib.rs", "src-tauri/icons/icon.png"],
+    "rust_commands": [
+      "download_and_cache_docx",
+      "list_cached_docx",
+      "delete_cached_docx",
+      "render_docx_to_html (zip + quick-xml: headings, tables, base64 images, Word OMML <m:oMath>/<m:oMathPara> to KaTeX)"
+    ],
+    "android_native_chrome": "Android 12+ (API 31+) FLAG_BLUR_BEHIND (blurBehindRadius=32) in MainActivity.kt; Material You solid surfaces on Android < 12",
+    "in_app_updater": "Checks GitHub Releases API (latest) against window.__APP_VERSION__ on launch"
+  },
+  "ci_cd_github_actions": {
+    "workflow": ".github/workflows/build-apk.yml",
+    "versioning": "Auto-bumps 1.1, 1.2 ... 1.9, 2.0 via github.run_number",
+    "apks_built": ["arm64-v8a", "armeabi-v7a", "x86_64", "universal"],
+    "signing_and_verification": "keytool + zipalign -f 4 + apksigner sign + apksigner verify --verbose",
+    "release_target": "Rolling GitHub Release tag 'latest' via softprops/action-gh-release@v2"
+  }
+}

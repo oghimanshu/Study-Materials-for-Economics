@@ -8,9 +8,8 @@ All your Economics notes, diagrams, and exam prep in one place — built for bot
 
 ### Android App (`Econ-Study-Portal.apk`)
 
-[![Download Android APK](https://img.shields.io/badge/GET_IT_ON-Android_APK-0F172A?style=for-the-badge&logo=android&logoColor=38BDF8)](https://github.com/oghimanshu/Study-Materials-for-Economics/releases/latest/download/Econ-Study-Portal.apk)
-[![Release](https://img.shields.io/badge/Release-Latest-1D4ED8?style=for-the-badge&logo=github&logoColor=white)](https://github.com/oghimanshu/Study-Materials-for-Economics/releases/tag/latest)
-[![Built With](https://img.shields.io/badge/Tauri_2_+_Rust-GPU_Liquid_Glass-334155?style=for-the-badge&logo=rust&logoColor=white)](./src-tauri)
+[![Available on Android](https://cdn.jsdelivr.net/gh/JMcrafter26/badges@main/src/assets/supported/android/cozy.svg)](https://github.com/oghimanshu/Study-Materials-for-Economics/releases/tag/latest)
+[![Built With](https://img.shields.io/badge/Kotlin_+_Jetpack_Compose-Material_3-334155?style=for-the-badge&logo=android&logoColor=38BDF8)](./android-app)
 
 > **Offline-First Study Companion:** Save `.docx` chapters inside the app without cluttering your phone's Downloads folder, read with built-in LaTeX/OMML equation rendering, and practice chapter MCQs with live feedback.
 
