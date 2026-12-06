@@ -55,7 +55,7 @@ jobs:
         run: |
           mkdir -p dist
           cp index.html manifest.webmanifest sw.js dist/
-          cp -r Figures dist/
+          [ -d Figures ] && cp -r Figures dist/ || true
           cargo tauri android init --ci
           cargo tauri android build --apk
           APK_PATH=$(find src-tauri/gen/android/app/build/outputs/apk -name "*.apk" | head -n 1)
