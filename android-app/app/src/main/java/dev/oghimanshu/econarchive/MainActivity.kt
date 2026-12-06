@@ -1,5 +1,6 @@
 package dev.oghimanshu.econarchive
 
+import android.content.Context
 import android.content.Intent
 import android.net.Uri
 import android.os.Build
@@ -42,6 +43,13 @@ import dev.chrisbanes.haze.haze
 import dev.chrisbanes.haze.hazeChild
 import kotlinx.coroutines.launch
 
+enum class ThemeMode(val label: String) {
+    System("System"),
+    Light("Light"),
+    Dark("Dark"),
+    AMOLED("AMOLED")
+}
+
 enum class PortalTab(val label: String) {
     Learn("Learn"),
     Practice("Practice"),
@@ -76,11 +84,33 @@ class MainActivity : ComponentActivity() {
         }
 
         setContent {
+            val prefs = remember { getSharedPreferences("econ_prefs", Context.MODE_PRIVATE) }
             var selectedProgramme by remember { mutableStateOf("All") }
-            EconStudyPortalTheme(selectedProgramme = selectedProgramme) {
+            var themeMode by remember {
+                val saved = prefs.getString("theme_mode", ThemeMode.System.name)
+                mutableStateOf(ThemeMode.entries.find { it.name == saved } ?: ThemeMode.System)
+            }
+            var liquidGlass by remember {
+                mutableStateOf(prefs.getBoolean("liquid_glass", true))
+            }
+
+            EconStudyPortalTheme(
+                selectedProgramme = selectedProgramme,
+                themeMode = themeMode
+            ) {
                 EconStudyPortalApp(
                     selectedProgramme = selectedProgramme,
-                    onProgrammeSelected = { selectedProgramme = it }
+                    onProgrammeSelected = { selectedProgramme = it },
+                    themeMode = themeMode,
+                    onThemeModeChange = { mode ->
+                        themeMode = mode
+                        prefs.edit().putString("theme_mode", mode.name).apply()
+                    },
+                    liquidGlass = liquidGlass,
+                    onLiquidGlassChange = { enabled ->
+                        liquidGlass = enabled
+                        prefs.edit().putBoolean("liquid_glass", enabled).apply()
+                    }
                 )
             }
         }
@@ -99,10 +129,15 @@ fun programmeAccentColor(programme: String): Color = when (programme) {
 @Composable
 fun EconStudyPortalTheme(
     selectedProgramme: String = "All",
-    darkTheme: Boolean = isSystemInDarkTheme(),
+    themeMode: ThemeMode = ThemeMode.System,
     content: @Composable () -> Unit
 ) {
     val context = LocalContext.current
+    val darkTheme = when (themeMode) {
+        ThemeMode.System -> isSystemInDarkTheme()
+        ThemeMode.Light -> false
+        ThemeMode.Dark, ThemeMode.AMOLED -> true
+    }
     val baseScheme = when {
         Build.VERSION.SDK_INT >= Build.VERSION_CODES.S -> {
             if (darkTheme) dynamicDarkColorScheme(context) else dynamicLightColorScheme(context)
@@ -110,9 +145,18 @@ fun EconStudyPortalTheme(
         darkTheme -> darkColorScheme()
         else -> lightColorScheme()
     }
+    val surfaceAdjustedScheme = if (themeMode == ThemeMode.AMOLED) {
+        baseScheme.copy(
+            background = Color.Black,
+            surface = Color.Black,
+            surfaceContainerHigh = Color(0xFF0B0F19)
+        )
+    } else {
+        baseScheme
+    }
 
     val targetAccent = if (selectedProgramme == "All") {
-        baseScheme.primary
+        surfaceAdjustedScheme.primary
     } else {
         programmeAccentColor(selectedProgramme)
     }
@@ -127,7 +171,7 @@ fun EconStudyPortalTheme(
         label = "programmeContainer"
     )
 
-    val colorScheme = baseScheme.copy(
+    val colorScheme = surfaceAdjustedScheme.copy(
         primary = animatedPrimary,
         primaryContainer = animatedContainer
     )
@@ -138,10 +182,15 @@ fun EconStudyPortalTheme(
     )
 }
 
+@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun EconStudyPortalApp(
     selectedProgramme: String = "All",
-    onProgrammeSelected: (String) -> Unit = {}
+    onProgrammeSelected: (String) -> Unit = {},
+    themeMode: ThemeMode = ThemeMode.System,
+    onThemeModeChange: (ThemeMode) -> Unit = {},
+    liquidGlass: Boolean = true,
+    onLiquidGlassChange: (Boolean) -> Unit = {}
 ) {
     val context = LocalContext.current
     val repo = remember { DataRepo(context) }
@@ -163,6 +212,15 @@ fun EconStudyPortalApp(
 
     // GitHub Release update dialog
     var availableRelease by remember { mutableStateOf<ReleaseInfo?>(null) }
+
+    // Settings modal sheet
+    var showSettingsSheet by remember { mutableStateOf(false) }
+
+    val pkgVer = remember {
+        try {
+            context.packageManager.getPackageInfo(context.packageName, 0).versionName ?: "0.1"
+        } catch (_: Exception) { "0.1" }
+    }
 
     fun syncOfflineIds(chapters: List<CatalogChapter>) {
         offlineIds = chapters.filter { repo.isChapterSavedOffline(it) }.map { it.id }.toSet()
@@ -201,9 +259,6 @@ fun EconStudyPortalApp(
     LaunchedEffect(Unit) {
         loadCatalog(forceRefresh = false)
         val release = repo.checkLatestRelease()
-        val pkgVer = try {
-            context.packageManager.getPackageInfo(context.packageName, 0).versionName ?: "0.1"
-        } catch (_: Exception) { "0.1" }
         val currentVersion = "v$pkgVer"
         if (release != null && release.tagName.isNotBlank() && release.tagName != currentVersion) {
             availableRelease = release
@@ -216,22 +271,30 @@ fun EconStudyPortalApp(
             Column {
                 lastOpenedChapter?.let { resumeChapter ->
                     val pillShape = RoundedCornerShape(24.dp)
-                    Surface(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .padding(horizontal = 16.dp, vertical = 8.dp)
-                            .clip(pillShape)
-                            .hazeChild(
-                                state = hazeState,
-                                style = HazeStyle(
-                                    backgroundColor = MaterialTheme.colorScheme.surfaceContainerHigh,
-                                    tint = null
+                    val miniBarModifier = Modifier
+                        .fillMaxWidth()
+                        .padding(horizontal = 16.dp, vertical = 8.dp)
+                        .clip(pillShape)
+                        .let { mod ->
+                            if (liquidGlass) {
+                                mod.hazeChild(
+                                    state = hazeState,
+                                    style = HazeStyle(
+                                        backgroundColor = MaterialTheme.colorScheme.surface.copy(alpha = 0.55f),
+                                        blurRadius = 28.dp,
+                                        tint = null
+                                    )
                                 )
-                            )
-                            .clickable { openChapter(resumeChapter) },
+                            } else {
+                                mod
+                            }
+                        }
+                        .clickable { openChapter(resumeChapter) }
+                    Surface(
+                        modifier = miniBarModifier,
                         shape = pillShape,
-                        color = MaterialTheme.colorScheme.surfaceContainerHigh.copy(alpha = 0.72f),
-                        tonalElevation = 2.dp
+                        color = if (liquidGlass) Color.Transparent else MaterialTheme.colorScheme.surface,
+                        tonalElevation = if (liquidGlass) 0.dp else 2.dp
                     ) {
                         Row(
                             modifier = Modifier
@@ -272,14 +335,19 @@ fun EconStudyPortalApp(
                 }
 
                 NavigationBar(
-                    modifier = Modifier.hazeChild(
-                        state = hazeState,
-                        style = HazeStyle(
-                            backgroundColor = MaterialTheme.colorScheme.surface,
-                            tint = null
+                    modifier = if (liquidGlass) {
+                        Modifier.hazeChild(
+                            state = hazeState,
+                            style = HazeStyle(
+                                backgroundColor = MaterialTheme.colorScheme.surface.copy(alpha = 0.55f),
+                                blurRadius = 28.dp,
+                                tint = null
+                            )
                         )
-                    ),
-                    containerColor = NavigationBarDefaults.containerColor.copy(alpha = 0.72f)
+                    } else {
+                        Modifier
+                    },
+                    containerColor = if (liquidGlass) Color.Transparent else MaterialTheme.colorScheme.surface
                 ) {
                     PortalTab.entries.forEach { tab ->
                         val icon = when (tab) {
@@ -335,7 +403,8 @@ fun EconStudyPortalApp(
                     onOpenChapter = { chapter -> openChapter(chapter) },
                     isLoading = isLoading,
                     fromCache = catalogData?.fromCache == true,
-                    onRefresh = { loadCatalog(forceRefresh = true) }
+                    onRefresh = { loadCatalog(forceRefresh = true) },
+                    onOpenSettings = { showSettingsSheet = true }
                 )
 
                 PortalTab.Practice -> PracticeScreen(mcqs = mcqs)
@@ -363,6 +432,93 @@ fun EconStudyPortalApp(
             error = readerError,
             onDismiss = { activeChapter = null }
         )
+    }
+
+    if (showSettingsSheet) {
+        ModalBottomSheet(onDismissRequest = { showSettingsSheet = false }) {
+            Column(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(horizontal = 24.dp, vertical = 8.dp)
+                    .padding(bottom = 24.dp),
+                verticalArrangement = Arrangement.spacedBy(16.dp)
+            ) {
+                Text(
+                    text = "Settings",
+                    style = MaterialTheme.typography.titleLarge,
+                    fontWeight = FontWeight.Bold
+                )
+
+                Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                    Text(
+                        text = "Theme Mode",
+                        style = MaterialTheme.typography.titleSmall,
+                        fontWeight = FontWeight.SemiBold
+                    )
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.spacedBy(8.dp)
+                    ) {
+                        ThemeMode.entries.forEach { mode ->
+                            FilterChip(
+                                selected = themeMode == mode,
+                                onClick = { onThemeModeChange(mode) },
+                                label = { Text(mode.label) }
+                            )
+                        }
+                    }
+                }
+
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.SpaceBetween
+                ) {
+                    Column(modifier = Modifier.weight(1f)) {
+                        Text(
+                            text = "Liquid Glass (Haze Blur)",
+                            style = MaterialTheme.typography.titleSmall,
+                            fontWeight = FontWeight.SemiBold
+                        )
+                        Text(
+                            text = "Frosted glass blur on navigation and mini-bar",
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant
+                        )
+                    }
+                    Switch(
+                        checked = liquidGlass,
+                        onCheckedChange = onLiquidGlassChange
+                    )
+                }
+
+                HorizontalDivider()
+
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.SpaceBetween
+                ) {
+                    Text(
+                        text = "App Version: v$pkgVer",
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                    )
+                    OutlinedButton(
+                        onClick = {
+                            repo.listOfflineFiles().forEach { it.delete() }
+                            syncOfflineIds(catalogData?.chapters ?: emptyList())
+                            showSettingsSheet = false
+                            scope.launch {
+                                snackbarHostState.showSnackbar("Offline cache cleared")
+                            }
+                        }
+                    ) {
+                        Text("Clear Offline Cache")
+                    }
+                }
+            }
+        }
     }
 
     availableRelease?.let { release ->

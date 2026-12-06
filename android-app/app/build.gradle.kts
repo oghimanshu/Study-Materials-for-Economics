@@ -12,8 +12,8 @@ android {
         applicationId = "dev.oghimanshu.econarchive"
         minSdk = 24
         targetSdk = 34
-        versionCode = 1
-        versionName = "1.0.0"
+        versionCode = (project.findProperty("versionCode")?.toString()?.toIntOrNull() ?: 1)
+        versionName = (project.findProperty("versionName")?.toString() ?: "0.1")
 
         vectorDrawables {
             useSupportLibrary = true

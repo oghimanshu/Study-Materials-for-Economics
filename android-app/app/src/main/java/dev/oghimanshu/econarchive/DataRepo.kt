@@ -161,7 +161,7 @@ class DataRepo(private val context: Context) {
                     for (k in 0 until units.length()) {
                         val unit = units.optJSONObject(k) ?: continue
                         val title = unit.optString("title", unit.optString("name", "Unit ${k + 1}"))
-                        val rawUrl = unit.optString("studyFile", unit.optString("file", unit.optString("docx", unit.optString("url", unit.optString("path", "")))))
+                        val rawUrl = unit.optString("url", unit.optString("studyFile", unit.optString("docx", unit.optString("file", unit.optString("path", "")))))
                         if (rawUrl.isNotBlank()) {
                             val fullUrl = resolveUrl(rawUrl)
                             chapters.add(
