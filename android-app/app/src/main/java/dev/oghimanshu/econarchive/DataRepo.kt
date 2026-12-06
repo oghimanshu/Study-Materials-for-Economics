@@ -183,10 +183,10 @@ class DataRepo(private val context: Context) {
                                     if (figUrl.isNotBlank()) {
                                         diagrams.add(
                                             DiagramItem(
+                                                id = "${progName}_${k}_fig$f".hashCode().toString(),
                                                 title = fig.optString("title", fig.optString("caption", "Diagram")),
-                                                programme = progName,
                                                 imageUrl = resolveUrl(figUrl),
-                                                caption = fig.optString("explanation", fig.optString("caption", ""))
+                                                category = progName
                                             )
                                         )
                                     }
