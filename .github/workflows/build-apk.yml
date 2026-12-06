@@ -51,29 +51,42 @@ jobs:
       - name: Install Tauri CLI
         run: cargo install tauri-cli --version "^2" --locked
 
+      - name: Compute Auto Version (1.0, 1.1 ... 1.9, 2.0)
+        run: |
+          N=${{ github.run_number }}
+          MAJOR=$((1 + N / 10))
+          MINOR=$((N % 10))
+          echo "APP_VERSION=${MAJOR}.${MINOR}" >> $GITHUB_ENV
+          sed -i "s/\"version\": \"[^\"]*\"/\"version\": \"${MAJOR}.${MINOR}.0\"/" src-tauri/tauri.conf.json
+
       - name: Prepare Web Assets & Build Universal APK
         run: |
           mkdir -p dist
           cp index.html manifest.webmanifest sw.js dist/
+          sed -i "s|</head>|<script>window.__APP_VERSION__='${APP_VERSION}';</script></head>|" dist/index.html
           [ -d Figures ] && cp -r Figures dist/ || true
           cargo tauri android init --ci
           cargo tauri android build --apk
-          APK_PATH=$(find src-tauri/gen/android/app/build/outputs/apk -name "*.apk" | head -n 1)
           keytool -genkey -v -keystore release.keystore -alias econportal -keyalg RSA -keysize 2048 -validity 10000 -storepass econportal123 -keypass econportal123 -dname "CN=Econ Study Portal, OU=Economics, O=SIES, L=Navi Mumbai, S=MH, C=IN"
-          "$ANDROID_HOME/build-tools/34.0.0/zipalign" -f 4 "$APK_PATH" aligned.apk
-          "$ANDROID_HOME/build-tools/34.0.0/apksigner" sign --ks release.keystore --ks-pass pass:econportal123 --key-pass pass:econportal123 --out Econ-Study-Portal.apk aligned.apk
-          "$ANDROID_HOME/build-tools/34.0.0/apksigner" verify Econ-Study-Portal.apk
+          mkdir -p release-apks
+          for apk in $(find src-tauri/gen/android/app/build/outputs/apk -name "*.apk"); do
+            arch=$(basename "$apk" .apk | sed 's/app-//;s/-release.*//;s/-unsigned//')
+            out="release-apks/Econ-Study-Portal-${arch}.apk"
+            "$ANDROID_HOME/build-tools/34.0.0/zipalign" -f 4 "$apk" aligned.apk
+            "$ANDROID_HOME/build-tools/34.0.0/apksigner" sign --ks release.keystore --ks-pass pass:econportal123 --key-pass pass:econportal123 --out "$out" aligned.apk
+            "$ANDROID_HOME/build-tools/34.0.0/apksigner" verify "$out"
+          done
 
-      - name: Upload APK Artifact
+      - name: Upload APK Artifacts
         uses: actions/upload-artifact@v4
         with:
-          name: econ-study-portal-apk
-          path: Econ-Study-Portal.apk
+          name: econ-study-portal-apks
+          path: release-apks/*.apk
 
       - name: Publish to GitHub Releases
         uses: softprops/action-gh-release@v2
         with:
           tag_name: ${{ github.event.inputs.release_tag || (startsWith(github.ref, 'refs/tags/v') && github.ref_name) || 'latest' }}
-          name: Economics Study Portal (${{ github.event.inputs.release_tag || (startsWith(github.ref, 'refs/tags/v') && github.ref_name) || 'Latest' }})
-          files: Econ-Study-Portal.apk
+          name: Economics Study Portal v${{ env.APP_VERSION }} (${{ github.event.inputs.release_tag || (startsWith(github.ref, 'refs/tags/v') && github.ref_name) || 'Latest' }})
+          files: release-apks/*.apk
           generate_release_notes: true

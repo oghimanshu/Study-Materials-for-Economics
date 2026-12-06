@@ -3557,8 +3557,23 @@
     syncFacultyBtn();
 
     /* PWA Service Worker & Install Prompt */
-    if ("serviceWorker" in navigator) {
+    if ("serviceWorker" in navigator && !window.__TAURI__) {
       navigator.serviceWorker.register("./sw.js").catch(() => {});
+    }
+    if (window.__TAURI__ && window.__APP_VERSION__) {
+      fetch("https://api.github.com/repos/oghimanshu/Study-Materials-for-Economics/releases/tags/latest")
+        .then(r => r.ok ? r.json() : null)
+        .then(rel => {
+          if (!rel || !rel.name) return;
+          const m = rel.name.match(/v(\d+\.\d+)/);
+          if (!m || parseFloat(m[1]) <= parseFloat(window.__APP_VERSION__)) return;
+          const asset = (rel.assets || []).find(a => a.name.includes("universal")) || (rel.assets || [])[0];
+          if (!asset) return;
+          const bar = document.createElement("div");
+          bar.style.cssText = "position:fixed;bottom:76px;left:50%;transform:translateX(-50%);z-index:9999;padding:12px 18px;border-radius:16px;background:rgba(15,23,42,0.88);backdrop-filter:blur(18px);color:#f8fafc;border:1px solid rgba(96,165,250,0.45);display:flex;align-items:center;gap:12px;box-shadow:0 12px 32px rgba(0,0,0,0.45);font-size:13px;";
+          bar.innerHTML = `<span>Update <b>v${m[1]}</b> available</span><a href="${asset.browser_download_url}" style="background:#2563eb;color:#fff;padding:6px 12px;border-radius:10px;text-decoration:none;font-weight:600;">Update</a><button onclick="this.parentElement.remove()" style="background:none;border:none;color:#94a3b8;cursor:pointer;font-size:16px;">×</button>`;
+          document.body.appendChild(bar);
+        }).catch(() => {});
     }
     let deferredInstall = null;
     const installBtn = document.getElementById("pwaInstallBtn");
