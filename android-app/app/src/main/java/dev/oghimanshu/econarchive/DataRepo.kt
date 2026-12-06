@@ -138,23 +138,30 @@ class DataRepo(private val context: Context) {
         val diagrams = mutableListOf<DiagramItem>()
         val mcqs = mutableListOf<McqQuestion>()
 
-        val root = JSONObject(raw)
+        val trimmed = raw.trim()
+        val root = if (trimmed.startsWith("[")) {
+            JSONObject().put("programmes", JSONArray(trimmed))
+        } else {
+            JSONObject(trimmed)
+        }
 
         // Parse programmes -> modules -> units/chapters
         val programmes = root.optJSONArray("programmes") ?: root.optJSONArray("programs")
         if (programmes != null) {
             for (i in 0 until programmes.length()) {
                 val prog = programmes.optJSONObject(i) ?: continue
-                val progName = prog.optString("name", prog.optString("title", "Economics"))
+                val cls = prog.optString("className", "")
+                val sem = prog.optString("semester", "")
+                val progName = if (cls.isNotBlank() && sem.isNotBlank()) "$cls ($sem)" else prog.optString("name", prog.optString("title", "Economics"))
                 val modules = prog.optJSONArray("modules") ?: prog.optJSONArray("courses") ?: JSONArray()
                 for (j in 0 until modules.length()) {
                     val mod = modules.optJSONObject(j) ?: continue
-                    val modName = mod.optString("name", mod.optString("title", "Module ${j + 1}"))
+                    val modName = mod.optString("module", mod.optString("name", mod.optString("title", "Module ${j + 1}")))
                     val units = mod.optJSONArray("units") ?: mod.optJSONArray("chapters") ?: mod.optJSONArray("items") ?: JSONArray()
                     for (k in 0 until units.length()) {
                         val unit = units.optJSONObject(k) ?: continue
                         val title = unit.optString("title", unit.optString("name", "Unit ${k + 1}"))
-                        val rawUrl = unit.optString("docx", unit.optString("url", unit.optString("path", "")))
+                        val rawUrl = unit.optString("studyFile", unit.optString("file", unit.optString("docx", unit.optString("url", unit.optString("path", "")))))
                         if (rawUrl.isNotBlank()) {
                             val fullUrl = resolveUrl(rawUrl)
                             chapters.add(
