@@ -37,6 +37,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import dev.chrisbanes.haze.HazeState
+import dev.chrisbanes.haze.HazeStyle
 import dev.chrisbanes.haze.haze
 import dev.chrisbanes.haze.hazeChild
 import kotlinx.coroutines.launch
@@ -217,7 +218,10 @@ fun EconStudyPortalApp(
                             .fillMaxWidth()
                             .padding(horizontal = 16.dp, vertical = 8.dp)
                             .clip(pillShape)
-                            .hazeChild(state = hazeState)
+                            .hazeChild(
+                                state = hazeState,
+                                style = HazeStyle(backgroundColor = MaterialTheme.colorScheme.surfaceContainerHigh)
+                            )
                             .clickable { openChapter(resumeChapter) },
                         shape = pillShape,
                         color = MaterialTheme.colorScheme.surfaceContainerHigh.copy(alpha = 0.72f),
@@ -262,7 +266,10 @@ fun EconStudyPortalApp(
                 }
 
                 NavigationBar(
-                    modifier = Modifier.hazeChild(state = hazeState),
+                    modifier = Modifier.hazeChild(
+                        state = hazeState,
+                        style = HazeStyle(backgroundColor = MaterialTheme.colorScheme.surface)
+                    ),
                     containerColor = NavigationBarDefaults.containerColor.copy(alpha = 0.72f)
                 ) {
                     PortalTab.entries.forEach { tab ->
