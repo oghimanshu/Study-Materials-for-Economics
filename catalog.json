@@ -4255,7 +4255,58 @@
                   "note": ""
                 }
               ],
-              "quiz": []
+              "quiz": [
+                {
+                  "q": "Which of the following is a fixed monetary charge per physical unit of an imported good?",
+                  "options": [
+                    "Ad valorem tariff",
+                    "Specific tariff",
+                    "Export subsidy",
+                    "Import quota"
+                  ],
+                  "answer": 1
+                },
+                {
+                  "q": "In the partial equilibrium analysis of an import tariff for a small country, the net national welfare loss is represented by:",
+                  "options": [
+                    "Producer surplus gain",
+                    "Government tariff revenue",
+                    "The sum of production and consumption deadweight loss triangles (b+d)",
+                    "The entire loss in consumer surplus"
+                  ],
+                  "answer": 2
+                },
+                {
+                  "q": "When the nominal tariff on a final good is lower than the nominal tariff on its imported inputs, the industry faces:",
+                  "options": [
+                    "Tariff escalation",
+                    "An inverted duty structure",
+                    "A voluntary export restraint",
+                    "Quota rent"
+                  ],
+                  "answer": 1
+                },
+                {
+                  "q": "The key difference between an import tariff and an equivalent import quota (when licences are given away free) is that:",
+                  "options": [
+                    "Only tariffs raise domestic prices",
+                    "Only quotas reduce domestic production",
+                    "Rectangle c goes to government revenue under a tariff, but becomes quota rent for licence holders under a quota",
+                    "Quotas have zero deadweight loss"
+                  ],
+                  "answer": 2
+                },
+                {
+                  "q": "Which Indian agency investigates dumping and recommends anti-dumping duties?",
+                  "options": [
+                    "Reserve Bank of India (RBI)",
+                    "Directorate General of Trade Remedies (DGTR)",
+                    "Securities and Exchange Board of India (SEBI)",
+                    "NITI Aayog"
+                  ],
+                  "answer": 1
+                }
+              ]
             }
           },
           {
@@ -4303,7 +4354,58 @@
                 }
               ],
               "formulas": [],
-              "quiz": []
+              "quiz": [
+                {
+                  "q": "Which stage of economic integration eliminates internal tariffs AND establishes a Common External Tariff (CET) against non-members?",
+                  "options": [
+                    "Preferential Trade Area",
+                    "Free Trade Area",
+                    "Customs Union",
+                    "Bilateral Investment Treaty"
+                  ],
+                  "answer": 2
+                },
+                {
+                  "q": "Rules of Origin (RoO) are primarily required in a Free Trade Area to prevent:",
+                  "options": [
+                    "Economies of scale",
+                    "Trade deflection",
+                    "Monetary union",
+                    "Export subsidies"
+                  ],
+                  "answer": 1
+                },
+                {
+                  "q": "According to Jacob Viner, trade diversion occurs when:",
+                  "options": [
+                    "High-cost domestic production is replaced by low-cost partner imports",
+                    "Low-cost non-member imports are replaced by higher-cost member-country imports",
+                    "A country adopts a common currency",
+                    "All tariffs are eliminated globally"
+                  ],
+                  "answer": 1
+                },
+                {
+                  "q": "Which of the following is a dynamic gain from economic integration?",
+                  "options": [
+                    "Tariff revenue loss",
+                    "Economies of scale and increased competition",
+                    "Trade diversion",
+                    "Administrative customs delays"
+                  ],
+                  "answer": 1
+                },
+                {
+                  "q": "Why did India opt out of the RCEP agreement in 2019?",
+                  "options": [
+                    "India wanted a common currency with Japan",
+                    "Concerns over import surges from China and risks to domestic agriculture and dairy",
+                    "RCEP only covered European countries",
+                    "India had no trade with ASEAN"
+                  ],
+                  "answer": 1
+                }
+              ]
             }
           },
           {
@@ -4330,7 +4432,58 @@
               "intuition": "Twenty years ago, an Indian steel or aluminium exporter only needed to worry about two things when shipping to Europe: product quality and the European Union’s import tariff. Today, that same exporter faces a new set of rules that did not exist in traditional trade textbooks.",
               "concepts": [],
               "formulas": [],
-              "quiz": []
+              "quiz": [
+                {
+                  "q": "Under the WTO’s Most-Favoured-Nation (MFN) principle, a country must:",
+                  "options": [
+                    "Charge higher tariffs on developing countries",
+                    "Extend any tariff concession granted to one WTO member to all other WTO members",
+                    "Ban all regional trade agreements",
+                    "Subsidize all agricultural exports"
+                  ],
+                  "answer": 1
+                },
+                {
+                  "q": "Which WTO principle requires imported goods, once inside the domestic market, to be treated no less favourably than domestic “like products”?",
+                  "options": [
+                    "Infant Industry Principle",
+                    "National Treatment Principle",
+                    "Quota Rent Principle",
+                    "Carbon Leakage Principle"
+                  ],
+                  "answer": 1
+                },
+                {
+                  "q": "The European Union’s Carbon Border Adjustment Mechanism (CBAM) is primarily designed to prevent:",
+                  "options": [
+                    "Trade deflection",
+                    "Carbon leakage",
+                    "Data localization",
+                    "Currency appreciation"
+                  ],
+                  "answer": 1
+                },
+                {
+                  "q": "Since December 2019, which key part of the WTO’s Dispute Settlement Mechanism has been non-functional?",
+                  "options": [
+                    "The TRIPS Council",
+                    "The Appellate Body",
+                    "The Secretariat",
+                    "The Trade Policy Review Body"
+                  ],
+                  "answer": 1
+                },
+                {
+                  "q": "The China+1 corporate strategy refers to:",
+                  "options": [
+                    "Eliminating all trade with Asia",
+                    "Diversifying global supply chains away from single-country concentration toward additional manufacturing hubs such as India",
+                    "Replacing all tariffs with import quotas",
+                    "Adopting a single global currency"
+                  ],
+                  "answer": 1
+                }
+              ]
             }
           }
         ],
