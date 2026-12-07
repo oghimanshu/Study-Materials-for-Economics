@@ -1207,7 +1207,7 @@ fun PracticeScreen(
                     color = MaterialTheme.colorScheme.primary
                 )
                 Text(
-                    text = "Q${(currentIndex % mcqs.size) + 1}. ${currentQ.question}",
+                    text = "Q${(currentIndex % mcqs.size) + 1}. ${currentQ.question.replaceFirst(Regex("""^\d+\.\s*"""), "")}",
                     style = MaterialTheme.typography.titleMedium,
                     fontWeight = FontWeight.SemiBold,
                     color = MaterialTheme.colorScheme.onSurface

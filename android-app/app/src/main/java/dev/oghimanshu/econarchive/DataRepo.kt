@@ -224,7 +224,7 @@ class DataRepo(private val context: Context) {
                                                 question = qText,
                                                 options = opts,
                                                 correctIndex = ansIdx,
-                                                explanation = intuition
+                                                explanation = if (intuition.contains("|") || intuition.length < 20) "" else intuition
                                             )
                                         )
                                     }
@@ -628,6 +628,8 @@ class DataRepo(private val context: Context) {
             .replace("\\leq", "≤").replace("\\geq", "≥").replace("\\neq", "≠")
             .replace("\\approx", "≈").replace("\\rightarrow", "→").replace("\\infty", "∞")
             .replace(Regex("""\\frac\{([^}]+)\}\{([^}]+)\}"""), "($1) / ($2)")
+            .replace("_p", "ₚ").replace("_d", "d").replace("_s", "s")
+            .replace("_1", "₁").replace("_2", "₂").replace("_0", "₀")
     }
 
     private fun defaultPracticeMcqs(): List<McqQuestion> = listOf(

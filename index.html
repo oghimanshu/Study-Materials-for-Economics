@@ -3538,7 +3538,7 @@
         unitIntuition: rawItem.unitIntuition || "",
         qi: rawItem.qi,
         q: {
-          q: q.q || "",
+          q: (q.q || "").replace(/^\d+\.\s*/, ""),
           options: shuffledOptions,
           answer: remappedAnswer,
           explanation: q.explanation || q.exp || ""
@@ -4049,9 +4049,12 @@
       const item = mcqs[idx];
       const picked = chapAns[idx];
       const isAnswered = picked !== undefined;
-      const rawWhy = (item.q.explanation || item.unitIntuition || "").trim();
+      const rawIntuition = (item.unitIntuition || "").trim();
+      const isBadIntuition = !rawIntuition || rawIntuition.includes("|") || (/[A-Z]/.test(rawIntuition) && rawIntuition === rawIntuition.toUpperCase());
+      const rawWhy = (item.q.explanation || (isBadIntuition ? "" : rawIntuition)).trim();
       const correctOptText = (item.q.options && item.q.options[item.q.answer]) || "";
       const whyText = rawWhy || `Correct answer: ${correctOptText}. Review ${item.unitTitle || "this unit"} for full intuition.`;
+      const wrapBareMath = (s) => String(s || "").replace(/(^|[^$])(\|E_p\||E_p)(?![^$]*\$)/g, "$1$$$2$$");
       const progressPct = Math.round(((idx + (isAnswered ? 1 : 0)) / mcqs.length) * 100);
       const isLast = idx === mcqs.length - 1;
       const showCountdown = focusedQuizState.autoNext && isAnswered && focusedQuizState.countdownSec > 0;
@@ -4071,7 +4074,7 @@
         </div>
         <div class="fq-body" data-lenis-prevent>
           <div class="mcq-topic">${escapeHtml(item.unitTitle)}</div>
-          <div class="fq-question">${idx + 1}. ${escapeHtml(item.q.q)}</div>
+          <div class="fq-question">${idx + 1}. ${escapeHtml(wrapBareMath(item.q.q))}</div>
           <div class="mcq-opts">
             ${item.q.options.map((opt, oi) => {
               let cls = "mcq-opt fq-opt";
@@ -4093,6 +4096,12 @@
           </div>
         </div>
       `;
+      if (typeof renderMathInElement === "function") {
+        renderMathInElement(document.getElementById("focusedQuizModal"), {
+          delimiters: [{left:"$$",right:"$$",display:true},{left:"$",right:"$",display:false},{left:"\\(",right:"\\)",display:false}],
+          throwOnError: false
+        });
+      }
     }
 
     const lenis = typeof Lenis !== "undefined"
@@ -5478,6 +5487,12 @@
           </div>
         </div>
       `;
+      if (typeof renderMathInElement === "function") {
+        renderMathInElement(document.getElementById("focusedQuizModal"), {
+          delimiters: [{left:"$$",right:"$$",display:true},{left:"$",right:"$",display:false},{left:"\\(",right:"\\)",display:false}],
+          throwOnError: false
+        });
+      }
     }
 
     function renderLibrary() {
