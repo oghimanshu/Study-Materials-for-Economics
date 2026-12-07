@@ -221,10 +221,10 @@ class DataRepo(private val context: Context) {
                                             McqQuestion(
                                                 id = "${chapId}_q$m",
                                                 chapterTitle = title,
-                                                question = qText,
-                                                options = opts,
+                                                question = formatMathText(qText),
+                                                options = opts.map { formatMathText(it) },
                                                 correctIndex = ansIdx,
-                                                explanation = if (intuition.contains("|") || intuition.length < 20) "" else intuition
+                                                explanation = formatMathText(if (intuition.contains("|") || intuition.length < 20) "" else intuition)
                                             )
                                         )
                                     }

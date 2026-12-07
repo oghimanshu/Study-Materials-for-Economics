@@ -402,7 +402,8 @@ fun EconStudyPortalApp(
         }
         loadCatalog(forceRefresh = false)
         val release = repo.checkLatestRelease()
-        val remoteVer = Regex("""v(\d+\.\d+)""").find(release?.tagName ?: "")?.groupValues?.getOrNull(1)
+        val remoteVer = Regex("""v(1\.0-beta\.\d+|\d+\.\d+)""").find(release?.tagName ?: "")?.groupValues?.getOrNull(1)
+            ?: Regex("""v(1\.0-beta\.\d+|\d+\.\d+)""").find(release?.body ?: "")?.groupValues?.getOrNull(1)
         if (release != null && remoteVer != null && remoteVer != pkgVer) {
             availableRelease = release
         }
