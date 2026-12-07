@@ -1,6 +1,9 @@
 package dev.oghimanshu.econarchive
 
 import android.content.Context
+import android.webkit.WebView
+import androidx.compose.ui.graphics.toArgb
+import androidx.compose.ui.viewinterop.AndroidView
 import android.graphics.BitmapFactory
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.animateContentSize
@@ -762,17 +765,13 @@ fun ChapterReaderSheet(
                                             MaterialTheme.colorScheme.outlineVariant
                                         )
                                     ) {
-                                        Text(
-                                            text = block.text,
+                                        val hexColor = String.format("#%06X", 0xFFFFFF and MaterialTheme.colorScheme.primary.toArgb())
+                                        KatexEquationView(
+                                            latex = block.text,
+                                            textColorHex = hexColor,
                                             modifier = Modifier
                                                 .fillMaxWidth()
-                                                .padding(horizontal = 16.dp, vertical = 12.dp),
-                                            style = MaterialTheme.typography.bodyLarge.copy(
-                                                fontStyle = androidx.compose.ui.text.font.FontStyle.Italic,
-                                                fontWeight = FontWeight.SemiBold,
-                                                textAlign = androidx.compose.ui.text.style.TextAlign.Center
-                                            ),
-                                            color = MaterialTheme.colorScheme.primary
+                                                .padding(horizontal = 8.dp, vertical = 6.dp)
                                         )
                                     }
                                 }
@@ -849,6 +848,51 @@ private fun PracticeDropdown(
 }
 
 @Composable
+@Composable
+fun KatexEquationView(
+    latex: String,
+    textColorHex: String,
+    modifier: Modifier = Modifier
+) {
+    val escaped = latex.replace("\\", "\\\\").replace("`", "\\`").replace("$", "\\$")
+    val html = """
+        <!DOCTYPE html>
+        <html>
+        <head>
+          <meta name="viewport" content="width=device-width, initial-scale=1.0">
+          <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+          <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+          <style>
+            body { margin: 0; padding: 8px 4px; background: transparent; color: $textColorHex; display: flex; justify-content: center; align-items: center; overflow-x: auto; font-size: 16px; }
+          </style>
+        </head>
+        <body>
+          <div id="eq">$escaped</div>
+          <script>
+            try {
+              if (typeof katex !== 'undefined') {
+                katex.render(`$escaped`, document.getElementById('eq'), { displayMode: true, throwOnError: false });
+              }
+            } catch (e) {}
+          </script>
+        </body>
+        </html>
+    """.trimIndent()
+    AndroidView(
+        modifier = modifier,
+        factory = { ctx ->
+            WebView(ctx).apply {
+                setBackgroundColor(android.graphics.Color.TRANSPARENT)
+                settings.javaScriptEnabled = true
+                loadDataWithBaseURL("https://cdn.jsdelivr.net/", html, "text/html", "UTF-8", null)
+            }
+        },
+        update = { wv ->
+            wv.loadDataWithBaseURL("https://cdn.jsdelivr.net/", html, "text/html", "UTF-8", null)
+        }
+    )
+}
+
 fun PracticeScreen(
     mcqs: List<McqQuestion>,
     chapters: List<CatalogChapter> = emptyList(),

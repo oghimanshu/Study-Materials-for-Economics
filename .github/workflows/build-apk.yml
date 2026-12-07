@@ -68,14 +68,13 @@ jobs:
           name: econ-study-portal-apks
           path: release-apks/*.apk
 
-      - name: Clean Old Release Assets
+      - name: Refresh Release Timestamp
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           TAG="${{ github.event.inputs.release_tag || (startsWith(github.ref, 'refs/tags/v') && github.ref_name) || 'latest' }}"
-          for asset in $(gh release view "$TAG" --json assets -q '.assets[].name' 2>/dev/null || true); do
-            gh release delete-asset "$TAG" "$asset" --yes || true
-          done
+          gh release delete "$TAG" --yes || true
+          git push origin --delete "$TAG" || true
 
       - name: Generate Detailed Changelog
         run: |
