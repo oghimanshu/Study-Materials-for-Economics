@@ -3490,6 +3490,28 @@
         }
         const clean = typeof DOMPurify !== "undefined" ? DOMPurify.sanitize(html) : html;
         contentEl.innerHTML = clean;
+        if (typeof renderMathInElement === "function") {
+          const walker = document.createTreeWalker(contentEl, NodeFilter.SHOW_TEXT, null);
+          const textNodes = [];
+          let n;
+          while ((n = walker.nextNode())) {
+            if (n.nodeValue && /\|?E_p\|?/.test(n.nodeValue) && !/\$/.test(n.nodeValue)) {
+              textNodes.push(n);
+            }
+          }
+          textNodes.forEach(tn => {
+            tn.nodeValue = tn.nodeValue.replace(/(\|E_p\||E_p)/g, "$$$1$$");
+          });
+          renderMathInElement(contentEl, {
+            delimiters: [
+              { left: "$$", right: "$$", display: true },
+              { left: "$", right: "$", display: false },
+              { left: "\\(", right: "\\)", display: false },
+              { left: "\\[", right: "\\]", display: true }
+            ],
+            throwOnError: false
+          });
+        }
         applySavedHighlights(contentEl, unitId);
       } catch (err) {
         contentEl.innerHTML = `<p style="color:var(--color-coral-red);">Could not render chapter: ${escapeHtml(err.message || String(err))}</p>`;

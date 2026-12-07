@@ -456,7 +456,7 @@ class DataRepo(private val context: Context) {
                         "w:b" -> if (inParagraph) {
                             isBold = true
                         }
-                        "w:t" -> {
+                        "w:t", "m:t" -> {
                             val text = parser.nextText()
                             if (inTableCell) cellText.append(text)
                             else if (inParagraph) paraText.append(text)
@@ -489,7 +489,7 @@ class DataRepo(private val context: Context) {
                             inParagraph = false
                         }
                         "w:tc" -> if (inTableCell) {
-                            currentRow.add(cellText.toString().trim())
+                            currentRow.add(formatMathText(cellText.toString().trim()))
                             inTableCell = false
                         }
                         "w:tr" -> if (inTableRow) {
@@ -497,7 +497,23 @@ class DataRepo(private val context: Context) {
                             inTableRow = false
                         }
                         "w:tbl" -> if (inTable) {
-                            if (currentTable.isNotEmpty()) blocks.add(DocxBlock.Table(currentTable.toList()))
+                            if (currentTable.isNotEmpty()) {
+                                val maxCols = currentTable.maxOf { it.size }
+                                val padded = currentTable.map { row ->
+                                    if (row.size < maxCols) row + List(maxCols - row.size) { "" } else row
+                                }
+                                val nonEmptyColIndices = (0 until maxCols).filter { col ->
+                                    padded.any { row -> row[col].isNotBlank() }
+                                }
+                                val normalized = if (nonEmptyColIndices.isNotEmpty()) {
+                                    padded.map { row -> nonEmptyColIndices.map { col -> row[col] } }
+                                } else {
+                                    emptyList()
+                                }
+                                if (normalized.isNotEmpty()) {
+                                    blocks.add(DocxBlock.Table(normalized))
+                                }
+                            }
                             inTable = false
                         }
                     }
@@ -627,9 +643,14 @@ class DataRepo(private val context: Context) {
             .replace("\\times", "×").replace("\\cdot", "·").replace("\\div", "÷")
             .replace("\\leq", "≤").replace("\\geq", "≥").replace("\\neq", "≠")
             .replace("\\approx", "≈").replace("\\rightarrow", "→").replace("\\infty", "∞")
+            .replace("\\partial", "∂")
             .replace(Regex("""\\frac\{([^}]+)\}\{([^}]+)\}"""), "($1) / ($2)")
+            .replace(Regex("""\\sqrt\{([^}]+)\}"""), "√($1)")
+            .replace(Regex("""\\(?:overline|bar)\{([^}]+)\}"""), "$1\u0304")
+            .replace("^2", "²").replace("^3", "³").replace("^*", "*")
             .replace("_p", "ₚ").replace("_d", "d").replace("_s", "s")
             .replace("_1", "₁").replace("_2", "₂").replace("_0", "₀")
+            .replace("$", "")
     }
 
     private fun defaultPracticeMcqs(): List<McqQuestion> = listOf(
