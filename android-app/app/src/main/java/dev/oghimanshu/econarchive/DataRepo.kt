@@ -59,7 +59,8 @@ data class ReleaseInfo(
     val tagName: String,
     val htmlUrl: String,
     val body: String,
-    val assets: List<ReleaseAsset> = emptyList()
+    val assets: List<ReleaseAsset> = emptyList(),
+    val publishedAtMs: Long = 0L
 )
 
 sealed class DocxBlock {
@@ -551,11 +552,18 @@ class DataRepo(private val context: Context) {
                     }
                 }
             }
+            val pubStr = json.optString("published_at", json.optString("created_at", ""))
+            val pubMs = try {
+                java.text.SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ss'Z'", java.util.Locale.US).apply {
+                    timeZone = java.util.TimeZone.getTimeZone("UTC")
+                }.parse(pubStr)?.time ?: 0L
+            } catch (_: Exception) { 0L }
             ReleaseInfo(
-                tagName = json.optString("tag_name", ""),
+                tagName = json.optString("name", json.optString("tag_name", "")),
                 htmlUrl = json.optString("html_url", ""),
                 body = json.optString("body", ""),
-                assets = assets
+                assets = assets,
+                publishedAtMs = pubMs
             )
         }.getOrNull()
     }

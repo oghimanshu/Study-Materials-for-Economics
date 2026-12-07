@@ -402,9 +402,10 @@ fun EconStudyPortalApp(
         }
         loadCatalog(forceRefresh = false)
         val release = repo.checkLatestRelease()
-        val remoteVer = Regex("""v(1\.0-beta\.\d+|\d+\.\d+)""").find(release?.tagName ?: "")?.groupValues?.getOrNull(1)
-            ?: Regex("""v(1\.0-beta\.\d+|\d+\.\d+)""").find(release?.body ?: "")?.groupValues?.getOrNull(1)
-        if (release != null && remoteVer != null && remoteVer != pkgVer) {
+        val appLastUpdateMs = try {
+            context.packageManager.getPackageInfo(context.packageName, 0).lastUpdateTime
+        } catch (_: Exception) { 0L }
+        if (release != null && release.publishedAtMs > appLastUpdateMs + 60_000L) {
             availableRelease = release
         }
     }
