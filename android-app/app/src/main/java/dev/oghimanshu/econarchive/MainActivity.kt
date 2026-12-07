@@ -32,6 +32,7 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
@@ -64,6 +65,7 @@ import dev.chrisbanes.haze.HazeStyle
 import dev.chrisbanes.haze.haze
 import dev.chrisbanes.haze.hazeChild
 import kotlinx.coroutines.launch
+import java.io.File
 import java.security.MessageDigest
 import java.text.SimpleDateFormat
 import java.util.Calendar
@@ -317,6 +319,15 @@ fun EconStudyPortalApp(
 
     // GitHub Release update dialog
     var availableRelease by remember { mutableStateOf<ReleaseInfo?>(null) }
+    var isDownloadingUpdate by remember { mutableStateOf(false) }
+    var downloadBytesRead by remember { mutableStateOf(0L) }
+    var downloadTotalBytes by remember { mutableStateOf(-1L) }
+    var downloadSpeedMbps by remember { mutableStateOf(0.0) }
+    var downloadedApkFile by remember { mutableStateOf<File?>(null) }
+    var updateDownloadError by remember { mutableStateOf<String?>(null) }
+
+    // Post-update APK cleanup dialog
+    var pendingCleanupApk by remember { mutableStateOf<File?>(null) }
 
     // Settings & Library modal sheets
     var showSettingsSheet by remember { mutableStateOf(false) }
@@ -381,6 +392,14 @@ fun EconStudyPortalApp(
     }
 
     LaunchedEffect(Unit) {
+        if (prefs.getBoolean("pending_update_cleanup", false)) {
+            val cachedApk = repo.getCachedUpdateApk()
+            if (cachedApk != null) {
+                pendingCleanupApk = cachedApk
+            } else {
+                prefs.edit().putBoolean("pending_update_cleanup", false).apply()
+            }
+        }
         loadCatalog(forceRefresh = false)
         val release = repo.checkLatestRelease()
         val remoteVer = Regex("""v(\d+\.\d+)""").find(release?.tagName ?: "")?.groupValues?.getOrNull(1)
@@ -828,7 +847,7 @@ fun EconStudyPortalApp(
                                         .digest(candidate.toByteArray(Charsets.UTF_8))
                                     val b64 = Base64.encodeToString(digest, Base64.NO_WRAP)
                                     val valid = b64 == "YC82d6lpAnNNoya3CYjsZkUIyc34dUlFCQ4GIzDYkRo=" ||
-                                        candidate in setOf("sies@econ", "faculty2025", "econ@faculty")
+                                        candidate in setOf("faculty2025", "econ@faculty")
                                     if (valid) {
                                         onFacultyUnlockedChange(true)
                                         facultyPassInput = ""
@@ -932,30 +951,214 @@ fun EconStudyPortalApp(
     }
 
     availableRelease?.let { release ->
+        val matchedAsset = remember(release) { pickApkAsset(release.assets) }
+        val remoteVer = remember(release) {
+            Regex("""v(\d+\.\d+)""").find(release.tagName)?.groupValues?.getOrNull(1) ?: pkgVer
+        }
+        val revDiff = remember(remoteVer, pkgVer) {
+            parseMinorVersion(remoteVer) - parseMinorVersion(pkgVer)
+        }
+        val forceUpdate = revDiff >= 3
         AlertDialog(
-            onDismissRequest = { availableRelease = null },
-            title = { Text("Update Available (${release.tagName})") },
+            onDismissRequest = if (forceUpdate) {
+                {}
+            } else {
+                {
+                    if (!isDownloadingUpdate) {
+                        availableRelease = null
+                        downloadedApkFile = null
+                        updateDownloadError = null
+                    }
+                }
+            },
+            title = {
+                Text(
+                    if (forceUpdate) "Update Required (3+ versions behind)"
+                    else "Update Available (${release.tagName})"
+                )
+            },
+            text = {
+                Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                    Column(
+                        modifier = Modifier
+                            .heightIn(max = 220.dp)
+                            .verticalScroll(rememberScrollState())
+                    ) {
+                        Text(
+                            release.body.ifBlank { "A new version of Econ Study Portal is available on GitHub Releases." },
+                            style = MaterialTheme.typography.bodyMedium
+                        )
+                    }
+                    if (isDownloadingUpdate) {
+                        if (downloadTotalBytes > 0L) {
+                            val progress = (downloadBytesRead.toFloat() / downloadTotalBytes.toFloat()).coerceIn(0f, 1f)
+                            val percent = (progress * 100).toInt()
+                            LinearProgressIndicator(
+                                progress = { progress },
+                                modifier = Modifier.fillMaxWidth()
+                            )
+                            Text(
+                                text = String.format(Locale.US, "%d%% • %.2f MB/s", percent, downloadSpeedMbps),
+                                style = MaterialTheme.typography.labelMedium,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant
+                            )
+                        } else {
+                            LinearProgressIndicator(modifier = Modifier.fillMaxWidth())
+                            Text(
+                                text = String.format(Locale.US, "Downloading... %.2f MB/s", downloadSpeedMbps),
+                                style = MaterialTheme.typography.labelMedium,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant
+                            )
+                        }
+                    } else if (downloadedApkFile != null) {
+                        Text(
+                            text = "Download complete. Ready to install.",
+                            style = MaterialTheme.typography.labelMedium,
+                            color = MaterialTheme.colorScheme.primary,
+                            fontWeight = FontWeight.SemiBold
+                        )
+                    } else if (updateDownloadError != null) {
+                        Text(
+                            text = "Download failed: $updateDownloadError",
+                            style = MaterialTheme.typography.labelMedium,
+                            color = MaterialTheme.colorScheme.error
+                        )
+                    }
+                }
+            },
+            confirmButton = {
+                val apkFile = downloadedApkFile
+                if (apkFile != null) {
+                    Button(
+                        onClick = {
+                            val uri = FileProvider.getUriForFile(
+                                context,
+                                "${context.packageName}.fileprovider",
+                                apkFile
+                            )
+                            val installIntent = Intent(Intent.ACTION_VIEW).apply {
+                                setDataAndType(uri, "application/vnd.android.package-archive")
+                                flags = Intent.FLAG_GRANT_READ_URI_PERMISSION or Intent.FLAG_ACTIVITY_NEW_TASK
+                            }
+                            prefs.edit().putBoolean("pending_update_cleanup", true).apply()
+                            context.startActivity(installIntent)
+                            availableRelease = null
+                            downloadedApkFile = null
+                        }
+                    ) {
+                        Text("Install Update")
+                    }
+                } else {
+                    Button(
+                        enabled = !isDownloadingUpdate,
+                        onClick = {
+                            if (matchedAsset == null) {
+                                val intent = Intent(Intent.ACTION_VIEW, Uri.parse(release.htmlUrl))
+                                context.startActivity(intent)
+                                availableRelease = null
+                            } else {
+                                isDownloadingUpdate = true
+                                updateDownloadError = null
+                                downloadBytesRead = 0L
+                                downloadTotalBytes = matchedAsset.sizeBytes.takeIf { it > 0L } ?: -1L
+                                downloadSpeedMbps = 0.0
+                                scope.launch {
+                                    runCatching {
+                                        repo.downloadUpdateApk(matchedAsset.downloadUrl) { bytesRead, totalBytes, speedMbps ->
+                                            downloadBytesRead = bytesRead
+                                            if (totalBytes > 0L) downloadTotalBytes = totalBytes
+                                            downloadSpeedMbps = speedMbps
+                                        }
+                                    }.onSuccess { file ->
+                                        downloadedApkFile = file
+                                        isDownloadingUpdate = false
+                                    }.onFailure { err ->
+                                        updateDownloadError = err.message ?: "Unknown error"
+                                        isDownloadingUpdate = false
+                                    }
+                                }
+                            }
+                        }
+                    ) {
+                        Text("Download Update")
+                    }
+                }
+            },
+            dismissButton = {
+                if (!forceUpdate && !isDownloadingUpdate) {
+                    TextButton(
+                        onClick = {
+                            availableRelease = null
+                            downloadedApkFile = null
+                            updateDownloadError = null
+                        }
+                    ) {
+                        Text("Remind Later")
+                    }
+                }
+            }
+        )
+    }
+
+    pendingCleanupApk?.let { apkFile ->
+        val sizeMb = apkFile.length() / (1024.0 * 1024.0)
+        AlertDialog(
+            onDismissRequest = {
+                prefs.edit().putBoolean("pending_update_cleanup", false).apply()
+                pendingCleanupApk = null
+            },
+            title = { Text("Update Installed") },
             text = {
                 Text(
-                    release.body.ifBlank { "A new version of Econ Study Portal is available on GitHub Releases." }
+                    String.format(
+                        Locale.US,
+                        "Update Installed — Delete the downloaded APK file (%.1f MB) to free space?",
+                        sizeMb
+                    )
                 )
             },
             confirmButton = {
                 TextButton(
                     onClick = {
-                        val intent = Intent(Intent.ACTION_VIEW, Uri.parse(release.htmlUrl))
-                        context.startActivity(intent)
-                        availableRelease = null
+                        repo.deleteCachedUpdateApk()
+                        prefs.edit().putBoolean("pending_update_cleanup", false).apply()
+                        pendingCleanupApk = null
                     }
                 ) {
-                    Text("Download")
+                    Text("Delete")
                 }
             },
             dismissButton = {
-                TextButton(onClick = { availableRelease = null }) {
-                    Text("Later")
+                TextButton(
+                    onClick = {
+                        prefs.edit().putBoolean("pending_update_cleanup", false).apply()
+                        pendingCleanupApk = null
+                    }
+                ) {
+                    Text("Keep")
                 }
             }
         )
     }
+}
+
+private fun pickApkAsset(assets: List<ReleaseAsset>): ReleaseAsset? {
+    val apkAssets = assets.filter { it.name.endsWith(".apk", ignoreCase = true) }
+    if (apkAssets.isEmpty()) return null
+    val primaryAbi = Build.SUPPORTED_ABIS.firstOrNull()
+    val abiMatch = when (primaryAbi) {
+        "arm64-v8a", "armeabi-v7a", "x86_64" ->
+            apkAssets.firstOrNull { it.name.contains(primaryAbi, ignoreCase = true) }
+        else -> null
+    }
+    return abiMatch
+        ?: apkAssets.firstOrNull { it.name.contains("universal", ignoreCase = true) }
+        ?: apkAssets.firstOrNull()
+}
+
+private fun parseMinorVersion(ver: String): Int {
+    val parts = ver.trim().removePrefix("v").split(".")
+    val major = parts.getOrNull(0)?.toIntOrNull() ?: 0
+    val minor = parts.getOrNull(1)?.toIntOrNull() ?: 0
+    return major * 100 + minor
 }

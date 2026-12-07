@@ -49,10 +49,17 @@ data class CatalogData(
     val fromCache: Boolean = false
 )
 
+data class ReleaseAsset(
+    val name: String,
+    val downloadUrl: String,
+    val sizeBytes: Long = 0L
+)
+
 data class ReleaseInfo(
     val tagName: String,
     val htmlUrl: String,
-    val body: String
+    val body: String,
+    val assets: List<ReleaseAsset> = emptyList()
 )
 
 sealed class DocxBlock {
@@ -510,12 +517,104 @@ class DataRepo(private val context: Context) {
     suspend fun checkLatestRelease(): ReleaseInfo? = withContext(Dispatchers.IO) {
         runCatching {
             val json = JSONObject(downloadText(GITHUB_RELEASE_API))
+            val assetsArr = json.optJSONArray("assets")
+            val assets = mutableListOf<ReleaseAsset>()
+            if (assetsArr != null) {
+                for (i in 0 until assetsArr.length()) {
+                    val assetObj = assetsArr.optJSONObject(i) ?: continue
+                    val name = assetObj.optString("name", "")
+                    val downloadUrl = assetObj.optString("browser_download_url", "")
+                    if (name.isNotBlank() && downloadUrl.isNotBlank()) {
+                        assets.add(
+                            ReleaseAsset(
+                                name = name,
+                                downloadUrl = downloadUrl,
+                                sizeBytes = assetObj.optLong("size", 0L)
+                            )
+                        )
+                    }
+                }
+            }
             ReleaseInfo(
                 tagName = json.optString("tag_name", ""),
                 htmlUrl = json.optString("html_url", ""),
-                body = json.optString("body", "")
+                body = json.optString("body", ""),
+                assets = assets
             )
         }.getOrNull()
+    }
+
+    private val updateApkFile: File
+        get() = File(context.cacheDir, "update.apk")
+
+    fun getCachedUpdateApk(): File? {
+        val file = updateApkFile
+        return if (file.exists() && file.length() > 0L) file else null
+    }
+
+    fun deleteCachedUpdateApk(): Boolean {
+        val file = updateApkFile
+        return if (file.exists()) file.delete() else false
+    }
+
+    suspend fun downloadUpdateApk(
+        url: String,
+        onProgress: (bytesRead: Long, totalBytes: Long, speedMbps: Double) -> Unit
+    ): File = withContext(Dispatchers.IO) {
+        val tempFile = File(context.cacheDir, "update.apk.tmp")
+        if (tempFile.exists()) tempFile.delete()
+
+        val request = Request.Builder().url(url).build()
+        client.newCall(request).execute().use { response ->
+            if (!response.isSuccessful) throw Exception("HTTP ${response.code}")
+            val body = response.body ?: throw Exception("Empty response body")
+            val totalBytes = body.contentLength()
+
+            try {
+                body.byteStream().use { input ->
+                    tempFile.outputStream().use { output ->
+                        val buffer = ByteArray(16 * 1024)
+                        var bytesRead = 0L
+                        var lastReportTime = System.currentTimeMillis()
+                        var lastReportBytes = 0L
+                        var currentSpeedMbps = 0.0
+
+                        onProgress(0L, totalBytes, 0.0)
+
+                        while (true) {
+                            val read = input.read(buffer)
+                            if (read == -1) break
+                            output.write(buffer, 0, read)
+                            bytesRead += read
+
+                            val now = System.currentTimeMillis()
+                            val elapsedMs = now - lastReportTime
+                            if (elapsedMs >= 250L) {
+                                val deltaBytes = bytesRead - lastReportBytes
+                                currentSpeedMbps = (deltaBytes / (1024.0 * 1024.0)) / (elapsedMs / 1000.0)
+                                lastReportTime = now
+                                lastReportBytes = bytesRead
+                                onProgress(bytesRead, totalBytes, currentSpeedMbps)
+                            }
+                        }
+
+                        output.flush()
+                        onProgress(bytesRead, totalBytes, currentSpeedMbps)
+                    }
+                }
+
+                val targetFile = updateApkFile
+                if (targetFile.exists()) targetFile.delete()
+                if (!tempFile.renameTo(targetFile)) {
+                    tempFile.copyTo(targetFile, overwrite = true)
+                    tempFile.delete()
+                }
+                targetFile
+            } catch (e: Exception) {
+                if (tempFile.exists()) tempFile.delete()
+                throw e
+            }
+        }
     }
 
     private fun formatMathText(raw: String): String {

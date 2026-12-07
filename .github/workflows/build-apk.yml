@@ -53,15 +53,12 @@ jobs:
 
       - name: Sign & Verify All Architecture APKs
         run: |
-          if [ ! -f android-app/release.keystore ]; then
-            keytool -genkey -v -keystore android-app/release.keystore -alias econportal -keyalg RSA -keysize 2048 -validity 10000 -storepass econportal123 -keypass econportal123 -dname "CN=Econ Study Portal, OU=Economics, O=Dev, L=Navi Mumbai, S=MH, C=IN"
-          fi
           mkdir -p release-apks
           for apk in $(find android-app/app/build/outputs/apk/release -name "*.apk"); do
             arch=$(basename "$apk" .apk | sed 's/app-//;s/-release.*//;s/-unsigned//')
             out="release-apks/Econ-Study-Portal-${arch}.apk"
             "$ANDROID_HOME/build-tools/34.0.0/zipalign" -f 4 "$apk" aligned.apk
-            "$ANDROID_HOME/build-tools/34.0.0/apksigner" sign --ks android-app/release.keystore --ks-pass pass:econportal123 --key-pass pass:econportal123 --out "$out" aligned.apk
+            "$ANDROID_HOME/build-tools/34.0.0/apksigner" sign --key android-app/release.pk8 --cert android-app/release.pem --out "$out" aligned.apk
             "$ANDROID_HOME/build-tools/34.0.0/apksigner" verify --verbose "$out"
           done
 

@@ -805,6 +805,49 @@ fun ChapterReaderSheet(
     }
 }
 
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+private fun PracticeDropdown(
+    label: String,
+    selectedText: String,
+    options: List<String>,
+    onSelect: (Int) -> Unit
+) {
+    var expanded by remember { mutableStateOf(false) }
+    ExposedDropdownMenuBox(
+        expanded = expanded,
+        onExpandedChange = { expanded = !expanded }
+    ) {
+        OutlinedTextField(
+            value = selectedText,
+            onValueChange = {},
+            readOnly = true,
+            singleLine = true,
+            label = { Text(label) },
+            trailingIcon = { ExposedDropdownMenuDefaults.TrailingIcon(expanded = expanded) },
+            colors = ExposedDropdownMenuDefaults.outlinedTextFieldColors(),
+            modifier = Modifier
+                .menuAnchor()
+                .fillMaxWidth()
+        )
+        ExposedDropdownMenu(
+            expanded = expanded,
+            onDismissRequest = { expanded = false }
+        ) {
+            options.forEachIndexed { index, option ->
+                DropdownMenuItem(
+                    text = { Text(option, maxLines = 1, overflow = TextOverflow.Ellipsis) },
+                    onClick = {
+                        onSelect(index)
+                        expanded = false
+                    },
+                    contentPadding = ExposedDropdownMenuDefaults.ItemContentPadding
+                )
+            }
+        }
+    }
+}
+
 @Composable
 fun PracticeScreen(
     mcqs: List<McqQuestion>,
@@ -813,12 +856,15 @@ fun PracticeScreen(
 ) {
     val haptic = LocalHapticFeedback.current
     var currentIndex by remember { mutableIntStateOf(0) }
-    var selectedOption by remember { mutableStateOf<Int?>(null) }
+    val answersByIndex = remember { mutableStateMapOf<Int, Int>() }
+    val selectedOption = answersByIndex[currentIndex]
     var correctCount by remember { mutableIntStateOf(0) }
     var answeredCount by remember { mutableIntStateOf(0) }
     var streak by remember { mutableIntStateOf(0) }
     var timedExamMode by remember { mutableStateOf(false) }
     var secondsLeft by remember { mutableIntStateOf(300) }
+    var autoNextEnabled by remember { mutableStateOf(false) }
+    var autoNextSecondsLeft by remember { mutableIntStateOf(10) }
     var questionLimit by remember { mutableStateOf<Int?>(10) }
     var selectedProg by remember { mutableStateOf("All") }
     var selectedModule by remember { mutableStateOf("All") }
@@ -874,6 +920,23 @@ fun PracticeScreen(
         }
     }
 
+    LaunchedEffect(autoNextEnabled, currentIndex, selectedOption, showSummary, showSetupDialog) {
+        if (autoNextEnabled && selectedOption != null && !showSummary && !showSetupDialog) {
+            autoNextSecondsLeft = 10
+            while (autoNextSecondsLeft > 0) {
+                delay(1000L)
+                autoNextSecondsLeft -= 1
+            }
+            if (currentIndex >= activeMcqs.lastIndex) {
+                showSummary = true
+            } else {
+                currentIndex += 1
+            }
+        } else {
+            autoNextSecondsLeft = 10
+        }
+    }
+
     if (mcqs.isEmpty()) {
         Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
             Text("No practice questions available.")
@@ -882,63 +945,67 @@ fun PracticeScreen(
     }
 
     if (showSetupDialog) {
+        val limits: List<Pair<String, Int?>> = remember {
+            listOf("5" to 5, "10" to 10, "15" to 15, "25" to 25, "All" to null)
+        }
         AlertDialog(
             onDismissRequest = { showSetupDialog = false },
             title = { Text("Setup Practice") },
             text = {
-                Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                    Text("1. Class / Programme", style = MaterialTheme.typography.labelMedium)
-                    LazyRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                        items(programmes) { prog ->
-                            FilterChip(
-                                selected = selectedProg == prog,
-                                onClick = {
-                                    selectedProg = prog
-                                    selectedModule = "All"
-                                    selectedChapter = "All"
-                                    currentIndex = 0
-                                    selectedOption = null
-                                },
-                                label = { Text(if (prog == "All") "All Classes" else prog.take(22), maxLines = 1) }
-                            )
+                Column(
+                    modifier = Modifier.verticalScroll(rememberScrollState()),
+                    verticalArrangement = Arrangement.spacedBy(10.dp)
+                ) {
+                    PracticeDropdown(
+                        label = "Class / Programme",
+                        selectedText = if (selectedProg == "All") "All Classes" else selectedProg,
+                        options = programmes.map { if (it == "All") "All Classes" else it },
+                        onSelect = { idx ->
+                            selectedProg = programmes[idx]
+                            selectedModule = "All"
+                            selectedChapter = "All"
+                            currentIndex = 0
+                            answersByIndex.clear()
                         }
-                    }
-                    Text("2. Module / Subject", style = MaterialTheme.typography.labelMedium)
-                    LazyRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                        items(modules) { mod ->
-                            FilterChip(
-                                selected = selectedModule == mod,
-                                onClick = {
-                                    selectedModule = mod
-                                    selectedChapter = "All"
-                                    currentIndex = 0
-                                    selectedOption = null
-                                },
-                                label = { Text(if (mod == "All") "All Modules" else mod.take(24), maxLines = 1) }
-                            )
+                    )
+                    PracticeDropdown(
+                        label = "Module / Subject",
+                        selectedText = if (selectedModule == "All") "All Modules" else selectedModule,
+                        options = modules.map { if (it == "All") "All Modules" else it },
+                        onSelect = { idx ->
+                            selectedModule = modules[idx]
+                            selectedChapter = "All"
+                            currentIndex = 0
+                            answersByIndex.clear()
                         }
-                    }
-                    Text("3. Unit / Chapter", style = MaterialTheme.typography.labelMedium)
-                    LazyRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                        items(chapterTitles) { ch ->
-                            FilterChip(
-                                selected = selectedChapter == ch,
-                                onClick = { selectedChapter = ch; currentIndex = 0; selectedOption = null },
-                                label = { Text(if (ch == "All") "All Units" else ch.take(26), maxLines = 1) }
-                            )
+                    )
+                    PracticeDropdown(
+                        label = "Unit / Chapter",
+                        selectedText = if (selectedChapter == "All") "All Units" else selectedChapter,
+                        options = chapterTitles.map { if (it == "All") "All Units" else it },
+                        onSelect = { idx ->
+                            selectedChapter = chapterTitles[idx]
+                            currentIndex = 0
+                            answersByIndex.clear()
                         }
-                    }
-                    Text("4. Number of MCQs", style = MaterialTheme.typography.labelMedium)
-                    LazyRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                        val limits: List<Pair<String, Int?>> = listOf("5" to 5, "10" to 10, "15" to 15, "25" to 25, "All" to null)
-                        items(limits) { (label, lim) ->
-                            FilterChip(
-                                selected = questionLimit == lim,
-                                onClick = { questionLimit = lim; currentIndex = 0; selectedOption = null },
-                                label = { Text(label) }
-                            )
+                    )
+                    PracticeDropdown(
+                        label = "Number of MCQs",
+                        selectedText = limits.firstOrNull { it.second == questionLimit }?.first ?: "10",
+                        options = limits.map { it.first },
+                        onSelect = { idx ->
+                            questionLimit = limits[idx].second
+                            currentIndex = 0
+                            answersByIndex.clear()
                         }
-                    }
+                    )
+                    Text(
+                        text = "${filteredByChapter.size} questions available",
+                        style = MaterialTheme.typography.labelMedium,
+                        color = MaterialTheme.colorScheme.primary,
+                        fontWeight = FontWeight.SemiBold,
+                        modifier = Modifier.padding(top = 4.dp)
+                    )
                 }
             },
             confirmButton = {
@@ -953,6 +1020,7 @@ fun PracticeScreen(
     Column(
         modifier = Modifier
             .fillMaxSize()
+            .verticalScroll(rememberScrollState())
             .padding(16.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp)
     ) {
@@ -967,7 +1035,7 @@ fun PracticeScreen(
                     onClick = {
                         selectedChapter = ch
                         currentIndex = 0
-                        selectedOption = null
+                        answersByIndex.clear()
                         correctCount = 0
                         answeredCount = 0
                         streak = 0
@@ -989,7 +1057,7 @@ fun PracticeScreen(
                     onClick = {
                         questionLimit = lim
                         currentIndex = 0
-                        selectedOption = null
+                        answersByIndex.clear()
                         correctCount = 0
                         answeredCount = 0
                         streak = 0
@@ -1002,30 +1070,43 @@ fun PracticeScreen(
             }
         }
 
-        // Stats + Timed Exam toggle
-        Row(
+        // Stats + Timed Exam + Auto-Next toggles
+        LazyRow(
             modifier = Modifier.fillMaxWidth(),
-            horizontalArrangement = Arrangement.SpaceBetween,
+            horizontalArrangement = Arrangement.spacedBy(8.dp),
             verticalAlignment = Alignment.CenterVertically
         ) {
-            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                AssistChip(onClick = {}, label = { Text("Accuracy: $accuracy%") })
-                AssistChip(onClick = {}, label = { Text("Streak: $streak") })
+            item { AssistChip(onClick = {}, label = { Text("Accuracy: $accuracy%") }) }
+            item { AssistChip(onClick = {}, label = { Text("Streak: $streak") }) }
+            item {
+                FilterChip(
+                    selected = timedExamMode,
+                    onClick = {
+                        timedExamMode = !timedExamMode
+                        if (timedExamMode) secondsLeft = 300
+                    },
+                    label = {
+                        Text(
+                            if (timedExamMode) "${secondsLeft / 60}:${(secondsLeft % 60).toString().padStart(2, '0')}"
+                            else "Timed Exam"
+                        )
+                    },
+                    leadingIcon = { Icon(Icons.Default.Timer, contentDescription = null, modifier = Modifier.size(16.dp)) }
+                )
             }
-            FilterChip(
-                selected = timedExamMode,
-                onClick = {
-                    timedExamMode = !timedExamMode
-                    if (timedExamMode) secondsLeft = 300
-                },
-                label = {
-                    Text(
-                        if (timedExamMode) "${secondsLeft / 60}:${(secondsLeft % 60).toString().padStart(2, '0')}"
-                        else "Timed Exam"
-                    )
-                },
-                leadingIcon = { Icon(Icons.Default.Timer, contentDescription = null, modifier = Modifier.size(16.dp)) }
-            )
+            item {
+                FilterChip(
+                    selected = autoNextEnabled,
+                    onClick = { autoNextEnabled = !autoNextEnabled },
+                    label = {
+                        Text(
+                            if (autoNextEnabled && selectedOption != null && !showSummary) "Next in ${autoNextSecondsLeft}s"
+                            else "Auto-Next (10s)"
+                        )
+                    },
+                    leadingIcon = { Icon(Icons.Default.SkipNext, contentDescription = null, modifier = Modifier.size(16.dp)) }
+                )
+            }
         }
 
         if (showSummary) {
@@ -1081,7 +1162,7 @@ fun PracticeScreen(
                                 onClick = {
                                     retryMistakesOnly = true
                                     currentIndex = 0
-                                    selectedOption = null
+                                    answersByIndex.clear()
                                     correctCount = 0
                                     answeredCount = 0
                                     streak = 0
@@ -1096,7 +1177,7 @@ fun PracticeScreen(
                                 retryMistakesOnly = false
                                 mistakeIds.clear()
                                 currentIndex = 0
-                                selectedOption = null
+                                answersByIndex.clear()
                                 correctCount = 0
                                 answeredCount = 0
                                 streak = 0
@@ -1128,23 +1209,30 @@ fun PracticeScreen(
                 Text(
                     text = "Q${(currentIndex % mcqs.size) + 1}. ${currentQ.question}",
                     style = MaterialTheme.typography.titleMedium,
-                    fontWeight = FontWeight.SemiBold
+                    fontWeight = FontWeight.SemiBold,
+                    color = MaterialTheme.colorScheme.onSurface
                 )
 
                 currentQ.options.forEachIndexed { idx, option ->
                     val isSelected = selectedOption == idx
                     val isCorrect = idx == currentQ.correctIndex
                     val bgColor = when {
-                        selectedOption == null -> MaterialTheme.colorScheme.surfaceVariant
-                        isCorrect -> Color(0xFF2E7D32).copy(alpha = 0.2f)
-                        isSelected -> Color(0xFFC62828).copy(alpha = 0.2f)
-                        else -> MaterialTheme.colorScheme.surfaceVariant
+                        selectedOption == null -> MaterialTheme.colorScheme.surfaceContainerHigh
+                        isCorrect -> MaterialTheme.colorScheme.primaryContainer
+                        isSelected -> MaterialTheme.colorScheme.errorContainer
+                        else -> MaterialTheme.colorScheme.surfaceContainerHigh
+                    }
+                    val textColor = when {
+                        selectedOption == null -> MaterialTheme.colorScheme.onSurface
+                        isCorrect -> MaterialTheme.colorScheme.onPrimaryContainer
+                        isSelected -> MaterialTheme.colorScheme.onErrorContainer
+                        else -> MaterialTheme.colorScheme.onSurface
                     }
                     val borderColor = when {
-                        selectedOption == null -> Color.Transparent
-                        isCorrect -> Color(0xFF2E7D32)
-                        isSelected -> Color(0xFFC62828)
-                        else -> Color.Transparent
+                        selectedOption == null -> MaterialTheme.colorScheme.outlineVariant
+                        isCorrect -> MaterialTheme.colorScheme.primary
+                        isSelected -> MaterialTheme.colorScheme.error
+                        else -> MaterialTheme.colorScheme.outlineVariant
                     }
 
                     Surface(
@@ -1155,7 +1243,7 @@ fun PracticeScreen(
                             .border(1.5.dp, borderColor, RoundedCornerShape(12.dp))
                             .clickable(enabled = selectedOption == null) {
                                 haptic.performHapticFeedback(HapticFeedbackType.LongPress)
-                                selectedOption = idx
+                                answersByIndex[currentIndex] = idx
                                 answeredCount += 1
                                 if (idx == currentQ.correctIndex) {
                                     correctCount += 1
@@ -1175,16 +1263,22 @@ fun PracticeScreen(
                         Text(
                             text = option,
                             style = MaterialTheme.typography.bodyLarge,
+                            color = textColor,
                             modifier = Modifier.padding(14.dp)
                         )
                     }
                 }
 
-                if (selectedOption != null && currentQ.explanation.isNotBlank()) {
+                if (selectedOption != null) {
+                    val explanationText = currentQ.explanation.ifBlank {
+                        "Correct answer: ${currentQ.options.getOrNull(currentQ.correctIndex) ?: ""}. Review ${currentQ.chapterTitle} for full intuition."
+                    }
                     Surface(
-                        color = MaterialTheme.colorScheme.secondaryContainer,
+                        color = MaterialTheme.colorScheme.surfaceContainerHigh,
                         shape = RoundedCornerShape(12.dp),
-                        modifier = Modifier.fillMaxWidth()
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .border(1.dp, MaterialTheme.colorScheme.outlineVariant, RoundedCornerShape(12.dp))
                     ) {
                         Row(
                             modifier = Modifier.padding(12.dp),
@@ -1194,7 +1288,7 @@ fun PracticeScreen(
                             Icon(
                                 imageVector = Icons.Default.Lightbulb,
                                 contentDescription = null,
-                                tint = MaterialTheme.colorScheme.onSecondaryContainer,
+                                tint = MaterialTheme.colorScheme.primary,
                                 modifier = Modifier.size(20.dp)
                             )
                             Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
@@ -1202,12 +1296,12 @@ fun PracticeScreen(
                                     text = "Why this is right",
                                     style = MaterialTheme.typography.labelMedium,
                                     fontWeight = FontWeight.SemiBold,
-                                    color = MaterialTheme.colorScheme.onSecondaryContainer
+                                    color = MaterialTheme.colorScheme.primary
                                 )
                                 Text(
-                                    text = currentQ.explanation,
+                                    text = explanationText,
                                     style = MaterialTheme.typography.bodySmall,
-                                    color = MaterialTheme.colorScheme.onSecondaryContainer
+                                    color = MaterialTheme.colorScheme.onSurface
                                 )
                             }
                         }
@@ -1218,14 +1312,26 @@ fun PracticeScreen(
 
         Row(
             modifier = Modifier.fillMaxWidth(),
-            horizontalArrangement = Arrangement.End
+            horizontalArrangement = Arrangement.SpaceBetween,
+            verticalAlignment = Alignment.CenterVertically
         ) {
+            OutlinedButton(
+                onClick = {
+                    if (currentIndex > 0) {
+                        currentIndex -= 1
+                    }
+                },
+                enabled = currentIndex > 0
+            ) {
+                Icon(Icons.Default.ArrowBack, contentDescription = null)
+                Spacer(modifier = Modifier.width(6.dp))
+                Text("Previous")
+            }
             Button(
                 onClick = {
                     if (currentIndex >= activeMcqs.lastIndex) {
                         showSummary = true
                     } else {
-                        selectedOption = null
                         currentIndex += 1
                     }
                 }

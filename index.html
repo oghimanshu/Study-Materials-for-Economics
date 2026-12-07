@@ -2419,6 +2419,7 @@
     body.no-liquid-glass .preview-modal-card,
     body.no-liquid-glass .faculty-modal-card,
     body.no-liquid-glass .practice-setup-card,
+    body.no-liquid-glass .focused-quiz-card,
     body.no-liquid-glass .dl-toast {
       backdrop-filter: none !important;
       -webkit-backdrop-filter: none !important;
@@ -2433,7 +2434,8 @@
     body.no-liquid-glass .book-card,
     body.no-liquid-glass .preview-modal-card,
     body.no-liquid-glass .faculty-modal-card,
-    body.no-liquid-glass .practice-setup-card {
+    body.no-liquid-glass .practice-setup-card,
+    body.no-liquid-glass .focused-quiz-card {
       background: var(--bg-surface) !important;
     }
     body.liquid-glass-on .bento-card,
@@ -2443,7 +2445,8 @@
     body.liquid-glass-on .book-card,
     body.liquid-glass-on .preview-modal-card,
     body.liquid-glass-on .faculty-modal-card,
-    body.liquid-glass-on .practice-setup-card {
+    body.liquid-glass-on .practice-setup-card,
+    body.liquid-glass-on .focused-quiz-card {
       backdrop-filter: blur(18px) saturate(160%) !important;
       -webkit-backdrop-filter: blur(18px) saturate(160%) !important;
     }
@@ -2452,7 +2455,8 @@
     body.liquid-glass-on[data-mode="dark"] .detail-card,
     body.liquid-glass-on[data-mode="dark"] .diagram-card,
     body.liquid-glass-on[data-mode="dark"] .book-card,
-    body.liquid-glass-on[data-mode="dark"] .practice-setup-card {
+    body.liquid-glass-on[data-mode="dark"] .practice-setup-card,
+    body.liquid-glass-on[data-mode="dark"] .focused-quiz-card {
       background: rgba(15, 16, 17, 0.72) !important;
     }
     body.liquid-glass-on[data-mode="amoled"] .bento-card,
@@ -2460,7 +2464,8 @@
     body.liquid-glass-on[data-mode="amoled"] .detail-card,
     body.liquid-glass-on[data-mode="amoled"] .diagram-card,
     body.liquid-glass-on[data-mode="amoled"] .book-card,
-    body.liquid-glass-on[data-mode="amoled"] .practice-setup-card {
+    body.liquid-glass-on[data-mode="amoled"] .practice-setup-card,
+    body.liquid-glass-on[data-mode="amoled"] .focused-quiz-card {
       background: rgba(11, 15, 25, 0.76) !important;
     }
     body.liquid-glass-on[data-mode="light"] .bento-card,
@@ -2468,7 +2473,8 @@
     body.liquid-glass-on[data-mode="light"] .detail-card,
     body.liquid-glass-on[data-mode="light"] .diagram-card,
     body.liquid-glass-on[data-mode="light"] .book-card,
-    body.liquid-glass-on[data-mode="light"] .practice-setup-card {
+    body.liquid-glass-on[data-mode="light"] .practice-setup-card,
+    body.liquid-glass-on[data-mode="light"] .focused-quiz-card {
       background: rgba(255, 255, 255, 0.76) !important;
     }
     .glass-toggle.active {
@@ -2612,6 +2618,246 @@
       gap: 8px;
       flex-wrap: wrap;
     }
+
+    /* Focused Single-Question Quiz Modal */
+    #focusedQuizModal {
+      z-index: 9500;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      background: rgba(8, 9, 10, 0.82);
+    }
+    body[data-mode="light"] #focusedQuizModal {
+      background: rgba(15, 23, 42, 0.45);
+    }
+    body[data-mode="amoled"] #focusedQuizModal {
+      background: rgba(0, 0, 0, 0.88);
+    }
+    .focused-quiz-card {
+      width: 100%;
+      max-width: 640px;
+      max-height: min(90dvh, 760px);
+      display: flex;
+      flex-direction: column;
+      background: #141619;
+      color: #f3f4f6;
+      border: 1px solid #2b2f36;
+      border-radius: var(--radius-card);
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.7);
+      overflow: hidden;
+    }
+    body[data-mode="light"] .focused-quiz-card {
+      background: #ffffff;
+      color: #0f172a;
+      border-color: #d5d9e0;
+      box-shadow: 0 24px 64px rgba(15, 23, 42, 0.18);
+    }
+    body[data-mode="amoled"] .focused-quiz-card {
+      background: #070a12;
+      color: #ffffff;
+      border-color: #1e293b;
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.9);
+    }
+    .fq-progress-track {
+      width: 100%;
+      height: 4px;
+      background: var(--bg-elevated);
+      overflow: hidden;
+    }
+    .fq-progress-fill {
+      height: 100%;
+      background: var(--tag-color);
+      transition: width 0.25s ease;
+    }
+    .fq-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px 18px;
+      border-bottom: 1px solid var(--border-hairline);
+    }
+    .fq-meta-row {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .fq-head-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+    .fq-autonext-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-elevated);
+      color: var(--text-muted);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: border-color 0.15s ease, color 0.15s ease, background 0.15s ease;
+    }
+    .fq-autonext-btn:hover {
+      border-color: var(--tag-color);
+      color: var(--text-primary);
+    }
+    .fq-autonext-btn.active {
+      border-color: var(--tag-color);
+      background: var(--tag-bg);
+      color: var(--tag-color);
+    }
+    .fq-countdown-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--tag-color);
+      background: var(--tag-bg);
+      color: var(--tag-color);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+    }
+    .fq-close-btn {
+      width: 32px;
+      height: 32px;
+      border-radius: 999px;
+      border: 1px solid var(--border-hairline);
+      background: var(--bg-elevated);
+      color: var(--text-primary);
+      font-size: 18px;
+      line-height: 1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .fq-close-btn:hover { border-color: var(--border-strong); }
+    .fq-body {
+      padding: 20px 18px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .fq-question {
+      font-size: 16px;
+      font-weight: 500;
+      color: var(--text-primary);
+      line-height: 1.5;
+    }
+    .fq-opt {
+      background: #1b1e23;
+      border: 1px solid #2f343d;
+      color: #e5e7eb;
+    }
+    .fq-opt:hover:not(:disabled) {
+      background: #22262d;
+      border-color: #6b7280;
+    }
+    .fq-opt.correct {
+      background: rgba(39, 166, 68, 0.22) !important;
+      border-color: #27a644 !important;
+      color: #4ade80 !important;
+    }
+    .fq-opt.wrong {
+      background: rgba(235, 87, 87, 0.22) !important;
+      border-color: #eb5757 !important;
+      color: #f87171 !important;
+    }
+    body[data-mode="light"] .fq-opt {
+      background: #f8fafc;
+      border-color: #cbd5e1;
+      color: #0f172a;
+    }
+    body[data-mode="light"] .fq-opt:hover:not(:disabled) {
+      background: #f1f5f9;
+      border-color: #64748b;
+    }
+    body[data-mode="light"] .fq-opt.correct {
+      background: rgba(22, 163, 74, 0.14) !important;
+      border-color: #16a34a !important;
+      color: #15803d !important;
+    }
+    body[data-mode="light"] .fq-opt.wrong {
+      background: rgba(220, 38, 38, 0.12) !important;
+      border-color: #dc2626 !important;
+      color: #b91c1c !important;
+    }
+    body[data-mode="amoled"] .fq-opt {
+      background: #0d1320;
+      border-color: #1e293b;
+      color: #e2e8f0;
+    }
+    body[data-mode="amoled"] .fq-opt:hover:not(:disabled) {
+      background: #131b2e;
+      border-color: #475569;
+    }
+    body[data-mode="amoled"] .fq-opt.correct {
+      background: rgba(34, 197, 94, 0.2) !important;
+      border-color: #22c55e !important;
+      color: #86efac !important;
+    }
+    body[data-mode="amoled"] .fq-opt.wrong {
+      background: rgba(239, 68, 68, 0.2) !important;
+      border-color: #ef4444 !important;
+      color: #fca5a5 !important;
+    }
+    .fq-why {
+      background: #1a1d22;
+      border: 1px solid #2b2f36;
+      border-left: 3px solid var(--tag-color);
+      color: #e5e7eb;
+    }
+    body[data-mode="light"] .fq-why {
+      background: #f1f5f9;
+      border-color: #cbd5e1;
+      border-left: 3px solid var(--tag-color);
+      color: #1e293b;
+    }
+    body[data-mode="amoled"] .fq-why {
+      background: #0b111e;
+      border-color: #1e293b;
+      border-left: 3px solid var(--tag-color);
+      color: #e2e8f0;
+    }
+    .fq-foot {
+      padding: 14px 18px;
+      border-top: 1px solid var(--border-hairline);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .fq-foot-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-left: auto;
+    }
+    .fq-nav-btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+    .fq-kbd-hint {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+    @media (max-width: 640px) {
+      .fq-kbd-hint { display: none; }
+      .fq-body { padding: 16px 14px; }
+      .fq-head, .fq-foot { padding: 12px 14px; }
+    }
   </style>
 </head>
 <body data-theme="fy" data-mode="light">
@@ -2633,6 +2879,7 @@
           <a href="#explorer" onclick="event.preventDefault();scrollToSection('#explorer')">Explorer</a>
           <a href="#diagramCard" onclick="event.preventDefault();scrollToSection('#diagramCard')">Diagrams</a>
           <a href="#library" onclick="event.preventDefault();scrollToSection('#library')">Books</a>
+          <a href="#practice" onclick="event.preventDefault();enterPracticeMode()">Practice MCQs</a>
         </div>
         <button class="cmd-trigger" id="cmdTrigger" type="button" title="Search syllabus (Ctrl+K)">
           <span class="cmd-label">Search</span>
@@ -2677,6 +2924,7 @@
           <h1>All your Economics notes, in one place.</h1>
           <div class="hero-actions">
             <button class="btn-primary" id="heroCta" onclick="scrollToSection('#explorer')">Browse Notes &rarr;</button>
+            <button class="btn-ghost" type="button" onclick="enterPracticeMode()">Practice MCQs</button>
             <button class="btn-ghost" onclick="openCmd()">Search Syllabus <span class="kbd">Ctrl+K</span></button>
             <a class="btn-ghost" href="https://github.com/oghimanshu/Study-Materials-for-Economics/releases/latest/download/Econ-Study-Portal-universal.apk" style="text-decoration:none;display:inline-flex;align-items:center;gap:8px;"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.6 9.48l1.84-3.18c.16-.31.04-.69-.26-.85-.29-.15-.65-.06-.83.22l-1.88 3.24a11.43 11.43 0 00-8.94 0L5.65 5.67c-.19-.29-.55-.38-.84-.22-.3.16-.42.54-.26.85l1.84 3.18C4.08 10.74 2.57 13.09 2.2 15.8h19.6c-.37-2.71-1.88-5.06-4.2-6.32zM7 13.5a1 1 0 110-2 1 1 0 010 2zm10 0a1 1 0 110-2 1 1 0 010 2z"/></svg>Get Android App<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" style="opacity:0.7;" aria-hidden="true"><path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg></a>
           </div>
@@ -2895,6 +3143,11 @@
         </div>
       </div>
     </div>
+  </div>
+
+  <!-- Focused Single-Question Quiz Modal -->
+  <div class="cmd-overlay" id="focusedQuizModal" data-lenis-prevent onclick="closeFocusedQuiz()">
+    <div class="focused-quiz-card" id="focusedQuizCard" onclick="event.stopPropagation()"></div>
   </div>
 
   <!-- Diagram Lightbox -->
@@ -3564,7 +3817,282 @@
 
       closePracticeSetup();
       renderAll();
-      scrollToWorkspace("#detailCard");
+      openFocusedQuiz(deckKey);
+    }
+    const startPracticeFromSetup = startPracticeFromModal;
+
+    /* Focused Single-Question Quiz Modal */
+    let focusedQuizState = {
+      open: false,
+      deckKey: null,
+      idx: 0,
+      finished: false,
+      answers: {},
+      autoNext: false,
+      countdownSec: 0,
+      timerId: null
+    };
+    function clearFocusedAutoNextTimer() {
+      if (focusedQuizState.timerId) {
+        clearInterval(focusedQuizState.timerId);
+        focusedQuizState.timerId = null;
+      }
+      focusedQuizState.countdownSec = 0;
+    }
+    function updateFocusedCountdownUi() {
+      const pill = document.getElementById("fqCountdown");
+      if (!pill) return;
+      if (focusedQuizState.autoNext && focusedQuizState.countdownSec > 0) {
+        pill.textContent = `Next in ${focusedQuizState.countdownSec}s`;
+        pill.style.display = "inline-flex";
+      } else {
+        pill.textContent = "";
+        pill.style.display = "none";
+      }
+    }
+    function startFocusedAutoNext() {
+      clearFocusedAutoNextTimer();
+      if (!focusedQuizState.autoNext || !focusedQuizState.open || focusedQuizState.finished) {
+        updateFocusedCountdownUi();
+        return;
+      }
+      focusedQuizState.countdownSec = 10;
+      updateFocusedCountdownUi();
+      focusedQuizState.timerId = setInterval(() => {
+        if (!focusedQuizState.open || focusedQuizState.finished || !focusedQuizState.autoNext) {
+          clearFocusedAutoNextTimer();
+          updateFocusedCountdownUi();
+          return;
+        }
+        focusedQuizState.countdownSec -= 1;
+        updateFocusedCountdownUi();
+        if (focusedQuizState.countdownSec <= 0) {
+          clearFocusedAutoNextTimer();
+          nextFocusedQuiz();
+        }
+      }, 1000);
+    }
+    function toggleFocusedAutoNext() {
+      focusedQuizState.autoNext = !focusedQuizState.autoNext;
+      if (!focusedQuizState.autoNext) {
+        clearFocusedAutoNextTimer();
+      } else if (!focusedQuizState.finished && focusedQuizState.deckKey) {
+        const answered = (focusedQuizState.answers || {})[focusedQuizState.idx] !== undefined;
+        if (answered) {
+          startFocusedAutoNext();
+        }
+      }
+      renderFocusedQuiz();
+    }
+    function openFocusedQuiz(deckKey) {
+      const mod = currentModule();
+      const mcqs = collectChapterMcqs(mod, deckKey);
+      if (!mcqs.length) return;
+      clearFocusedAutoNextTimer();
+      if (!chapterMcqAnswers[deckKey]) chapterMcqAnswers[deckKey] = {};
+      focusedQuizState = {
+        open: true,
+        deckKey,
+        idx: 0,
+        finished: false,
+        answers: chapterMcqAnswers[deckKey],
+        autoNext: focusedQuizState.autoNext,
+        countdownSec: 0,
+        timerId: null
+      };
+      renderFocusedQuiz();
+      document.getElementById("focusedQuizModal")?.classList.add("open");
+      if (typeof lenis !== "undefined") lenis.stop();
+    }
+    function closeFocusedQuiz() {
+      clearFocusedAutoNextTimer();
+      focusedQuizState.open = false;
+      document.getElementById("focusedQuizModal")?.classList.remove("open");
+      if (typeof lenis !== "undefined") lenis.start();
+    }
+    function answerFocusedMcq(optIdx) {
+      const { deckKey, idx, finished } = focusedQuizState;
+      if (!deckKey || finished) return;
+      const mod = currentModule();
+      const mcqs = collectChapterMcqs(mod, deckKey);
+      const item = mcqs[idx];
+      if (!item) return;
+      if (!chapterMcqAnswers[deckKey]) chapterMcqAnswers[deckKey] = {};
+      focusedQuizState.answers = chapterMcqAnswers[deckKey];
+      if (focusedQuizState.answers[idx] !== undefined) return;
+
+      focusedQuizState.answers[idx] = optIdx;
+      const isRight = optIdx === item.q.answer;
+      chapterMcqStreak[deckKey] = isRight ? (chapterMcqStreak[deckKey] || 0) + 1 : 0;
+      const entry = currentEntry();
+      const chapKey = getChapterKey(entry, mod);
+      const answered = focusedQuizState.answers;
+      const correctCount = mcqs.reduce((acc, qItem, i) => acc + (answered[i] === qItem.q.answer ? 1 : 0), 0);
+      const pct = mcqs.length ? Math.round((correctCount / mcqs.length) * 100) : 0;
+      chapterMastery[chapKey] = Math.max(chapterMastery[chapKey] || 0, pct);
+      try { localStorage.setItem("econ_chapter_mastery", JSON.stringify(chapterMastery)); } catch (_) {}
+
+      renderWorkspace();
+      renderFocusedQuiz();
+      if (focusedQuizState.autoNext) {
+        startFocusedAutoNext();
+      }
+    }
+    function prevFocusedQuiz() {
+      const { deckKey, idx, finished } = focusedQuizState;
+      if (!deckKey || finished || idx <= 0) return;
+      clearFocusedAutoNextTimer();
+      focusedQuizState.idx -= 1;
+      renderFocusedQuiz();
+    }
+    function nextFocusedQuiz() {
+      const { deckKey, idx, finished } = focusedQuizState;
+      if (!deckKey || finished) return;
+      clearFocusedAutoNextTimer();
+      const mod = currentModule();
+      const mcqs = collectChapterMcqs(mod, deckKey);
+      if (idx < mcqs.length - 1) {
+        focusedQuizState.idx += 1;
+      } else {
+        focusedQuizState.finished = true;
+      }
+      renderFocusedQuiz();
+    }
+    function retryFocusedMistakes() {
+      const { deckKey } = focusedQuizState;
+      if (!deckKey) return;
+      clearFocusedAutoNextTimer();
+      retryMistakes(deckKey);
+      if (!chapterMcqAnswers[deckKey]) chapterMcqAnswers[deckKey] = {};
+      focusedQuizState = {
+        open: true,
+        deckKey,
+        idx: 0,
+        finished: false,
+        answers: chapterMcqAnswers[deckKey],
+        autoNext: focusedQuizState.autoNext,
+        countdownSec: 0,
+        timerId: null
+      };
+      renderFocusedQuiz();
+    }
+    function practiceFocusedAgain() {
+      const { deckKey } = focusedQuizState;
+      if (!deckKey) return;
+      clearFocusedAutoNextTimer();
+      practiceAgain(deckKey);
+      if (!chapterMcqAnswers[deckKey]) chapterMcqAnswers[deckKey] = {};
+      focusedQuizState = {
+        open: true,
+        deckKey,
+        idx: 0,
+        finished: false,
+        answers: chapterMcqAnswers[deckKey],
+        autoNext: focusedQuizState.autoNext,
+        countdownSec: 0,
+        timerId: null
+      };
+      renderFocusedQuiz();
+    }
+    function renderFocusedQuiz() {
+      const card = document.getElementById("focusedQuizCard");
+      if (!card) return;
+      const mod = currentModule();
+      const deckKey = focusedQuizState.deckKey;
+      const mcqs = collectChapterMcqs(mod, deckKey);
+      if (!mcqs.length) { closeFocusedQuiz(); return; }
+
+      if (!chapterMcqAnswers[deckKey]) chapterMcqAnswers[deckKey] = {};
+      focusedQuizState.answers = chapterMcqAnswers[deckKey];
+      const chapAns = focusedQuizState.answers;
+      const liveScore = mcqs.reduce((acc, item, i) => acc + (chapAns[i] === item.q.answer ? 1 : 0), 0);
+      const streak = chapterMcqStreak[deckKey] || 0;
+      const mistakeCount = mcqs.filter((item, i) => chapAns[i] !== undefined && chapAns[i] !== item.q.answer).length;
+
+      if (focusedQuizState.finished) {
+        clearFocusedAutoNextTimer();
+        const finalPct = Math.round((liveScore / mcqs.length) * 100);
+        card.innerHTML = `
+          <div class="fq-progress-track"><div class="fq-progress-fill" style="width:100%;"></div></div>
+          <div class="fq-head">
+            <div class="fq-meta-row">
+              <span class="detail-tag">Quiz Complete</span>
+              <span class="mcq-stat-pill">Score: ${liveScore} / ${mcqs.length}</span>
+              <span class="mcq-stat-pill">Accuracy: ${finalPct}%</span>
+            </div>
+            <button class="fq-close-btn" type="button" aria-label="Close quiz" onclick="closeFocusedQuiz()">&times;</button>
+          </div>
+          <div class="fq-body" data-lenis-prevent>
+            <div class="practice-scorecard" style="margin-bottom:0;">
+              <div class="scorecard-top">
+                <div>
+                  <div class="detail-tag" style="margin-bottom:6px;">End-of-Quiz Scorecard</div>
+                  <strong style="color:var(--text-primary);font-size:20px;">${liveScore} / ${mcqs.length} (${finalPct}% Accuracy)</strong>
+                  <div style="font-size:13px;color:var(--text-muted);margin-top:6px;">Correct: ${liveScore} &bull; Mistakes: ${mistakeCount} &bull; Best Streak: ${streak}</div>
+                </div>
+              </div>
+              <div class="scorecard-actions" style="margin-top:6px;">
+                ${mistakeCount ? `<button class="btn-primary" type="button" onclick="retryFocusedMistakes()">Retry Mistakes (${mistakeCount})</button>` : ""}
+                <button class="btn-module-offline" type="button" onclick="practiceFocusedAgain()">Practice Again</button>
+              </div>
+            </div>
+          </div>
+          <div class="fq-foot">
+            <span class="fq-kbd-hint">Esc to close</span>
+            <button class="mcq-reset-btn" type="button" onclick="closeFocusedQuiz()">Close</button>
+          </div>
+        `;
+        return;
+      }
+
+      const idx = Math.min(focusedQuizState.idx, mcqs.length - 1);
+      const item = mcqs[idx];
+      const picked = chapAns[idx];
+      const isAnswered = picked !== undefined;
+      const rawWhy = (item.q.explanation || item.unitIntuition || "").trim();
+      const correctOptText = (item.q.options && item.q.options[item.q.answer]) || "";
+      const whyText = rawWhy || `Correct answer: ${correctOptText}. Review ${item.unitTitle || "this unit"} for full intuition.`;
+      const progressPct = Math.round(((idx + (isAnswered ? 1 : 0)) / mcqs.length) * 100);
+      const isLast = idx === mcqs.length - 1;
+      const showCountdown = focusedQuizState.autoNext && isAnswered && focusedQuizState.countdownSec > 0;
+
+      card.innerHTML = `
+        <div class="fq-progress-track"><div class="fq-progress-fill" style="width:${progressPct}%;"></div></div>
+        <div class="fq-head">
+          <div class="fq-meta-row">
+            <span class="detail-tag">Question ${idx + 1} of ${mcqs.length}</span>
+            <span class="mcq-stat-pill">Score: ${liveScore}/${mcqs.length}</span>
+            <span class="mcq-stat-pill">Streak: ${streak}</span>
+          </div>
+          <div class="fq-head-controls">
+            <button id="fqAutoNextToggle" class="fq-autonext-btn ${focusedQuizState.autoNext ? "active" : ""}" type="button" aria-pressed="${focusedQuizState.autoNext ? "true" : "false"}" onclick="toggleFocusedAutoNext()">Auto-Next (10s): ${focusedQuizState.autoNext ? "ON" : "OFF"}</button>
+            <button class="fq-close-btn" type="button" aria-label="Close quiz" onclick="closeFocusedQuiz()">&times;</button>
+          </div>
+        </div>
+        <div class="fq-body" data-lenis-prevent>
+          <div class="mcq-topic">${escapeHtml(item.unitTitle)}</div>
+          <div class="fq-question">${idx + 1}. ${escapeHtml(item.q.q)}</div>
+          <div class="mcq-opts">
+            ${item.q.options.map((opt, oi) => {
+              let cls = "mcq-opt fq-opt";
+              if (isAnswered) {
+                if (oi === item.q.answer) cls += " correct";
+                else if (oi === picked) cls += " wrong";
+              }
+              return `<button class="${cls}" type="button" ${isAnswered ? "disabled" : ""} onclick="answerFocusedMcq(${oi})"><strong style="font-family:var(--font-mono);margin-right:6px;">${oi + 1}.</strong>${escapeHtml(opt)}</button>`;
+            }).join("")}
+          </div>
+          ${isAnswered ? `<div id="fqWhyBox" class="mcq-why-box fq-why"><div class="mcq-why-title">Why this is right:</div><div>${escapeHtml(whyText)}</div></div>` : ""}
+        </div>
+        <div class="fq-foot">
+          <span class="fq-kbd-hint">${isAnswered ? "Enter / Space for next &middot; &larr;/&rarr; to navigate &middot; Esc to close" : "Keys 1-4 to answer &middot; &larr;/&rarr; to navigate &middot; Esc to close"}</span>
+          <div class="fq-foot-actions">
+            <span id="fqCountdown" class="fq-countdown-pill" style="display:${showCountdown ? "inline-flex" : "none"};">${showCountdown ? `Next in ${focusedQuizState.countdownSec}s` : ""}</span>
+            <button id="fqPrevBtn" class="btn-module-offline fq-nav-btn" type="button" ${idx === 0 ? "disabled" : ""} onclick="prevFocusedQuiz()">&larr; Previous</button>
+            <button id="fqNextBtn" class="btn-primary fq-nav-btn" type="button" onclick="nextFocusedQuiz()">${isLast ? "Finish Quiz" : "Next &rarr;"}</button>
+          </div>
+        </div>
+      `;
     }
 
     const lenis = typeof Lenis !== "undefined"
@@ -4220,6 +4748,39 @@
     document.getElementById("cmdInput").addEventListener("input", e => renderCmd(e.target.value));
 
     document.addEventListener("keydown", e => {
+      if (document.getElementById("focusedQuizModal")?.classList.contains("open")) {
+        if (e.key === "Escape") { e.preventDefault(); closeFocusedQuiz(); return; }
+        if (!focusedQuizState.finished) {
+          const mod = currentModule();
+          const mcqs = collectChapterMcqs(mod, focusedQuizState.deckKey);
+          const item = mcqs[focusedQuizState.idx];
+          const answered = (chapterMcqAnswers[focusedQuizState.deckKey] || {})[focusedQuizState.idx] !== undefined;
+          if (!answered && item && ["1", "2", "3", "4"].includes(e.key)) {
+            const oi = parseInt(e.key, 10) - 1;
+            if (oi < item.q.options.length) {
+              e.preventDefault();
+              answerFocusedMcq(oi);
+            }
+            return;
+          }
+          if (e.key === "ArrowLeft") {
+            e.preventDefault();
+            prevFocusedQuiz();
+            return;
+          }
+          if (e.key === "ArrowRight") {
+            e.preventDefault();
+            nextFocusedQuiz();
+            return;
+          }
+          if (answered && (e.key === "Enter" || e.key === " ")) {
+            e.preventDefault();
+            nextFocusedQuiz();
+            return;
+          }
+        }
+        return;
+      }
       if (document.getElementById("practiceSetupModal")?.classList.contains("open")) {
         if (e.key === "Escape") { e.preventDefault(); closePracticeSetup(); }
         return;
@@ -4875,7 +5436,7 @@
     function bookActionLabel(access) {
       if (access === "Open Access") return "Open Free Book &rarr;";
       if (access === "Institutional Source") return "Open Official Portal &rarr;";
-      return "Find in SIES Library &rarr;";
+      return "Find in Open Library &rarr;";
     }
 
     function jumpToModule(className, semester, modulePrefix) {
