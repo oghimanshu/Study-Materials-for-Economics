@@ -36,11 +36,11 @@ jobs:
       - name: Install Android Build-Tools 34
         run: sdkmanager "platforms;android-34" "build-tools;34.0.0"
 
-      - name: Compute Auto Version (0.1, 0.2 ... 0.x)
+      - name: Compute Auto Version (1.0-beta.x)
         run: |
           N=${{ github.run_number }}
-          echo "APP_VERSION=0.${N}" >> $GITHUB_ENV
-          echo "VERSION_CODE=${N}" >> $GITHUB_ENV
+          echo "APP_VERSION=1.0-beta.${N}" >> $GITHUB_ENV
+          echo "VERSION_CODE=$((100 + N))" >> $GITHUB_ENV
 
       - name: Setup Gradle
         uses: gradle/actions/setup-gradle@v4
@@ -79,16 +79,22 @@ jobs:
       - name: Generate Detailed Changelog
         run: |
           {
-            echo "## What's Changed in v${{ env.APP_VERSION }}"
+            echo "## Economics Study Portal v${{ env.APP_VERSION }} (Beta)"
             echo ""
-            git log -n 10 --pretty=format:"- %s (\`%h\`)"
+            echo "### What's Changed"
+            git log -n 15 --no-merges --pretty=format:"- **%s** (\`%h\`)"
+            echo ""
+            echo "### Downloads"
+            echo "- \`arm64-v8a\`: Recommended for modern Android phones"
+            echo "- \`armeabi-v7a\`: Older 32-bit Android phones"
+            echo "- \`universal\`: Works on any Android device"
           } > release_notes.md
 
       - name: Publish to GitHub Releases
         uses: softprops/action-gh-release@v2
         with:
           tag_name: ${{ github.event.inputs.release_tag || (startsWith(github.ref, 'refs/tags/v') && github.ref_name) || 'latest' }}
-          name: Economics Study Portal v${{ env.APP_VERSION }} (${{ github.event.inputs.release_tag || (startsWith(github.ref, 'refs/tags/v') && github.ref_name) || 'Latest' }})
+          name: Economics Study Portal v${{ env.APP_VERSION }} (Beta)
           files: release-apks/*.apk
           prerelease: false
           make_latest: true
