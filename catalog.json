@@ -69,16 +69,6 @@
               ],
               "quiz": [
                 {
-                  "q": "",
-                  "options": [
-                    "Zero, because no cash rent is paid.",
-                    "The market rent the building could have earned if leased out.",
-                    "The original purchase price of the building 10 years ago.",
-                    "The municipal property tax paid on the building."
-                  ],
-                  "answer": 2
-                },
-                {
                   "q": "A profit-maximizing firm should continue to increase output as long as:",
                   "options": [
                     "TR>TC",
@@ -170,16 +160,6 @@
                 }
               ],
               "quiz": [
-                {
-                  "q": "",
-                  "options": [
-                    "A fall in the price of umbrellas",
-                    "The arrival of a heavy monsoon",
-                    "A rise in the price of umbrellas",
-                    "A fall in the cost of umbrella fabric"
-                  ],
-                  "answer": 1
-                },
                 {
                   "q": "If Q_d=500−2P and Q_s=100+2P, the equilibrium price is:",
                   "options": [
@@ -282,16 +262,6 @@
                 }
               ],
               "quiz": [
-                {
-                  "q": "",
-                  "options": [
-                    "The fixed intercept",
-                    "The average change in sales per time period",
-                    "The random error term",
-                    "The total sales over n years"
-                  ],
-                  "answer": 2
-                },
                 {
                   "q": "A major limitation of the Moving Average method when sales have a strong upward trend is that it:",
                   "options": [
