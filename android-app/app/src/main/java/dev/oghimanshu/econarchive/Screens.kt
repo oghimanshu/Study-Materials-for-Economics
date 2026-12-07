@@ -848,7 +848,6 @@ private fun PracticeDropdown(
 }
 
 @Composable
-@Composable
 fun KatexEquationView(
     latex: String,
     textColorHex: String,
@@ -893,6 +892,7 @@ fun KatexEquationView(
     )
 }
 
+@Composable
 fun PracticeScreen(
     mcqs: List<McqQuestion>,
     chapters: List<CatalogChapter> = emptyList(),
