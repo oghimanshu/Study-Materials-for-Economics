@@ -1,6 +1,11 @@
 package dev.oghimanshu.econarchive
 
+import android.content.Context
 import android.graphics.BitmapFactory
+import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.animateContentSize
+import androidx.compose.animation.expandVertically
+import androidx.compose.animation.fadeIn
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -13,7 +18,10 @@ import androidx.compose.foundation.lazy.grid.GridCells
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.foundation.lazy.grid.items
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.itemsIndexed
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.*
 import androidx.compose.material3.*
@@ -28,6 +36,7 @@ import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
@@ -37,6 +46,78 @@ import androidx.compose.ui.window.DialogProperties
 import coil.compose.AsyncImage
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
+import java.util.Calendar
+
+fun fuzzyScore(query: String, target: String): Int {
+    val q = query.trim().lowercase()
+    val t = target.trim().lowercase()
+    if (q.isEmpty() || t.isEmpty()) return 0
+
+    var score = 0
+    if (t == q) {
+        score += 100
+    } else if (t.startsWith(q)) {
+        score += 80
+    } else if (t.contains(q)) {
+        score += 60
+    }
+
+    val queryTokens = q.split(Regex("\\s+")).filter { it.isNotBlank() }
+    val targetTokens = t.split(Regex("[\\s\\p{Punct}]+")).filter { it.isNotBlank() }
+    if (queryTokens.isEmpty()) return score
+
+    var matchedTokens = 0
+    for (qt in queryTokens) {
+        when {
+            targetTokens.any { it == qt } -> {
+                score += 30
+                matchedTokens++
+            }
+            t.contains(qt) -> {
+                score += 20
+                matchedTokens++
+            }
+            qt.length >= 3 -> {
+                val bestDist = targetTokens
+                    .filter { kotlin.math.abs(it.length - qt.length) <= 2 }
+                    .minOfOrNull { levenshteinDistance(qt, it) }
+                if (bestDist != null && bestDist <= 2) {
+                    score += if (bestDist == 1) 15 else 8
+                    matchedTokens++
+                }
+            }
+        }
+    }
+
+    if (matchedTokens == queryTokens.size && queryTokens.size > 1) {
+        score += 20
+    }
+
+    return score
+}
+
+private fun levenshteinDistance(a: String, b: String): Int {
+    if (a == b) return 0
+    if (a.isEmpty()) return b.length
+    if (b.isEmpty()) return a.length
+    var prev = IntArray(b.length + 1) { it }
+    var curr = IntArray(b.length + 1)
+    for (i in a.indices) {
+        curr[0] = i + 1
+        for (j in b.indices) {
+            val cost = if (a[i] == b[j]) 0 else 1
+            curr[j + 1] = minOf(
+                curr[j] + 1,
+                prev[j + 1] + 1,
+                prev[j] + cost
+            )
+        }
+        val tmp = prev
+        prev = curr
+        curr = tmp
+    }
+    return prev[b.length]
+}
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -50,7 +131,14 @@ fun LearnScreen(
     isLoading: Boolean,
     fromCache: Boolean,
     onRefresh: () -> Unit,
-    onOpenSettings: () -> Unit = {}
+    onOpenSettings: () -> Unit = {},
+    userName: String = "",
+    studyStreak: Int = 1,
+    masteryMap: Map<String, Int> = emptyMap(),
+    facultyUnlocked: Boolean = false,
+    onOpenLibrary: () -> Unit = {},
+    onSaveModule: (String, List<CatalogChapter>) -> Unit = { _, _ -> },
+    onOpenLectureNotes: (CatalogChapter) -> Unit = {}
 ) {
     var searchQuery by remember { mutableStateOf("") }
 
@@ -59,15 +147,23 @@ fun LearnScreen(
     }
 
     val filteredChapters = remember(chapters, searchQuery, selectedProgramme) {
-        chapters.filter { ch ->
-            val matchesProg = selectedProgramme == "All" || ch.programme == selectedProgramme
-            val q = searchQuery.trim().lowercase()
-            val matchesQuery = q.isEmpty() ||
-                ch.title.lowercase().contains(q) ||
-                ch.module.lowercase().contains(q) ||
-                ch.programme.lowercase().contains(q) ||
-                ch.unit.lowercase().contains(q)
-            matchesProg && matchesQuery
+        val progFiltered = chapters.filter { ch ->
+            selectedProgramme == "All" || ch.programme == selectedProgramme
+        }
+        val q = searchQuery.trim()
+        if (q.isEmpty()) {
+            progFiltered
+        } else {
+            progFiltered.mapNotNull { ch ->
+                val total = fuzzyScore(q, ch.title) * 3 +
+                    fuzzyScore(q, ch.module) * 2 +
+                    fuzzyScore(q, ch.unit) * 2 +
+                    fuzzyScore(q, ch.programme) +
+                    fuzzyScore(q, ch.summary)
+                if (total > 0) ch to total else null
+            }
+                .sortedByDescending { it.second }
+                .map { it.first }
         }
     }
 
@@ -92,6 +188,9 @@ fun LearnScreen(
                             Icon(Icons.Default.Refresh, contentDescription = "Refresh")
                         }
                     }
+                    IconButton(onClick = onOpenLibrary) {
+                        Icon(Icons.Default.LibraryBooks, contentDescription = "Reference Library")
+                    }
                     IconButton(onClick = onOpenSettings) {
                         Icon(Icons.Default.Settings, contentDescription = "Settings")
                     }
@@ -111,17 +210,151 @@ fun LearnScreen(
             )
         }
 
-        // Programme filter chips
-        LazyRow(
-            contentPadding = PaddingValues(horizontal = 16.dp, vertical = 8.dp),
-            horizontalArrangement = Arrangement.spacedBy(8.dp)
+        // Animated Greeting & Reinforcement Banner
+        var bannerVisible by remember { mutableStateOf(false) }
+        LaunchedEffect(Unit) { bannerVisible = true }
+
+        val displayName = userName.trim().ifBlank { "Scholar" }
+        val greeting = remember(displayName) {
+            val hour = Calendar.getInstance().get(Calendar.HOUR_OF_DAY)
+            when {
+                hour < 12 -> "Good morning, $displayName!"
+                hour < 17 -> "Good afternoon, $displayName!"
+                else -> "Good evening, $displayName!"
+            }
+        }
+        val reinforcementMessages = remember {
+            listOf(
+                "Consistency beats cramming. Pick up where you left off!",
+                "Every concept mastered today builds tomorrow's edge.",
+                "Small daily sessions lead to effortless exam recall.",
+                "Graphs and intuition first — formulas follow naturally."
+            )
+        }
+        var msgIndex by remember { mutableIntStateOf(0) }
+        LaunchedEffect(Unit) {
+            while (true) {
+                delay(6000L)
+                msgIndex = (msgIndex + 1) % reinforcementMessages.size
+            }
+        }
+
+        AnimatedVisibility(
+            visible = bannerVisible,
+            enter = fadeIn() + expandVertically()
         ) {
-            items(programmes) { prog ->
-                FilterChip(
-                    selected = selectedProgramme == prog,
-                    onClick = { onProgrammeSelected(prog) },
-                    label = { Text(prog) }
+            ElevatedCard(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(horizontal = 16.dp, vertical = 4.dp)
+                    .animateContentSize(),
+                shape = RoundedCornerShape(16.dp),
+                colors = CardDefaults.elevatedCardColors(
+                    containerColor = MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.55f)
                 )
+            ) {
+                Row(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(horizontal = 16.dp, vertical = 12.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.SpaceBetween
+                ) {
+                    Column(modifier = Modifier.weight(1f)) {
+                        Text(
+                            text = greeting,
+                            style = MaterialTheme.typography.titleSmall,
+                            fontWeight = FontWeight.Bold,
+                            color = MaterialTheme.colorScheme.onPrimaryContainer
+                        )
+                        Spacer(modifier = Modifier.height(2.dp))
+                        Text(
+                            text = reinforcementMessages[msgIndex],
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.onPrimaryContainer.copy(alpha = 0.85f)
+                        )
+                    }
+                    Spacer(modifier = Modifier.width(8.dp))
+                    Surface(
+                        shape = RoundedCornerShape(12.dp),
+                        color = MaterialTheme.colorScheme.surface.copy(alpha = 0.85f)
+                    ) {
+                        Row(
+                            modifier = Modifier.padding(horizontal = 10.dp, vertical = 6.dp),
+                            verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.spacedBy(4.dp)
+                        ) {
+                            Icon(
+                                imageVector = Icons.Default.LocalFireDepartment,
+                                contentDescription = "Study Streak",
+                                tint = Color(0xFFEA580C),
+                                modifier = Modifier.size(16.dp)
+                            )
+                            Text(
+                                text = "${studyStreak}d",
+                                style = MaterialTheme.typography.labelMedium,
+                                fontWeight = FontWeight.Bold,
+                                color = MaterialTheme.colorScheme.onSurface
+                            )
+                        }
+                    }
+                }
+            }
+        }
+
+        // Top Class Dropdown
+        var classMenuExpanded by remember { mutableStateOf(false) }
+        Box(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(horizontal = 16.dp, vertical = 8.dp)
+        ) {
+            OutlinedButton(
+                onClick = { classMenuExpanded = true },
+                modifier = Modifier.fillMaxWidth(),
+                shape = RoundedCornerShape(12.dp)
+            ) {
+                Icon(
+                    imageVector = Icons.Default.School,
+                    contentDescription = null,
+                    modifier = Modifier.size(18.dp)
+                )
+                Spacer(modifier = Modifier.width(8.dp))
+                Text(
+                    text = if (selectedProgramme == "All") "Class: All Programmes" else "Class: $selectedProgramme",
+                    modifier = Modifier.weight(1f),
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis
+                )
+                Icon(
+                    imageVector = if (classMenuExpanded) Icons.Default.ArrowDropUp else Icons.Default.ArrowDropDown,
+                    contentDescription = "Select Class"
+                )
+            }
+            DropdownMenu(
+                expanded = classMenuExpanded,
+                onDismissRequest = { classMenuExpanded = false },
+                modifier = Modifier.fillMaxWidth(0.85f)
+            ) {
+                programmes.forEach { prog ->
+                    DropdownMenuItem(
+                        text = {
+                            Text(
+                                text = if (prog == "All") "All Programmes" else prog,
+                                fontWeight = if (prog == selectedProgramme) FontWeight.Bold else FontWeight.Normal
+                            )
+                        },
+                        leadingIcon = {
+                            if (prog == selectedProgramme) {
+                                Icon(Icons.Default.Check, contentDescription = null)
+                            }
+                        },
+                        onClick = {
+                            onProgrammeSelected(prog)
+                            classMenuExpanded = false
+                        }
+                    )
+                }
             }
         }
 
@@ -134,18 +367,76 @@ fun LearnScreen(
                 Text("No matching study materials found.", style = MaterialTheme.typography.bodyLarge)
             }
         } else {
+            val groupedByModule = remember(filteredChapters) {
+                filteredChapters.groupBy { "${it.programme} • ${it.module}" }
+            }
             LazyColumn(
                 contentPadding = PaddingValues(16.dp),
                 verticalArrangement = Arrangement.spacedBy(12.dp)
             ) {
-                items(filteredChapters, key = { it.id }) { chapter ->
-                    val isSaved = offlineIds.contains(chapter.id)
-                    ChapterCard(
-                        chapter = chapter,
-                        isSavedOffline = isSaved,
-                        onToggleOffline = { onToggleOffline(chapter) },
-                        onClick = { onOpenChapter(chapter) }
-                    )
+                groupedByModule.forEach { (groupKey, modChapters) ->
+                    val allSaved = modChapters.all { offlineIds.contains(it.id) }
+                    val savedCount = modChapters.count { offlineIds.contains(it.id) }
+                    val modTitle = modChapters.firstOrNull()?.module ?: groupKey
+                    item(key = "hdr_$groupKey") {
+                        Surface(
+                            shape = RoundedCornerShape(12.dp),
+                            color = MaterialTheme.colorScheme.surfaceContainerHigh,
+                            modifier = Modifier.fillMaxWidth()
+                        ) {
+                            Row(
+                                modifier = Modifier
+                                    .fillMaxWidth()
+                                    .padding(horizontal = 14.dp, vertical = 10.dp),
+                                verticalAlignment = Alignment.CenterVertically,
+                                horizontalArrangement = Arrangement.SpaceBetween
+                            ) {
+                                Column(modifier = Modifier.weight(1f)) {
+                                    Text(
+                                        text = modTitle,
+                                        style = MaterialTheme.typography.titleSmall,
+                                        fontWeight = FontWeight.Bold,
+                                        maxLines = 2,
+                                        overflow = TextOverflow.Ellipsis
+                                    )
+                                    Text(
+                                        text = "${modChapters.firstOrNull()?.programme ?: ""} · $savedCount/${modChapters.size} offline",
+                                        style = MaterialTheme.typography.labelSmall,
+                                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                                    )
+                                }
+                                Spacer(modifier = Modifier.width(8.dp))
+                                OutlinedButton(
+                                    onClick = { onSaveModule(modTitle, modChapters) },
+                                    enabled = !allSaved,
+                                    contentPadding = PaddingValues(horizontal = 12.dp, vertical = 6.dp)
+                                ) {
+                                    Icon(
+                                        imageVector = if (allSaved) Icons.Default.DownloadDone else Icons.Default.CloudDownload,
+                                        contentDescription = null,
+                                        modifier = Modifier.size(16.dp)
+                                    )
+                                    Spacer(modifier = Modifier.width(6.dp))
+                                    Text(
+                                        text = if (allSaved) "Saved" else "Save Module",
+                                        style = MaterialTheme.typography.labelMedium
+                                    )
+                                }
+                            }
+                        }
+                    }
+                    items(modChapters, key = { it.id }) { chapter ->
+                        val isSaved = offlineIds.contains(chapter.id)
+                        ChapterCard(
+                            chapter = chapter,
+                            isSavedOffline = isSaved,
+                            onToggleOffline = { onToggleOffline(chapter) },
+                            onClick = { onOpenChapter(chapter) },
+                            masteryPercent = masteryMap[chapter.id] ?: 0,
+                            facultyUnlocked = facultyUnlocked,
+                            onOpenLectureNotes = { onOpenLectureNotes(chapter) }
+                        )
+                    }
                 }
             }
         }
@@ -157,11 +448,15 @@ fun ChapterCard(
     chapter: CatalogChapter,
     isSavedOffline: Boolean,
     onToggleOffline: () -> Unit,
-    onClick: () -> Unit
+    onClick: () -> Unit,
+    masteryPercent: Int = 0,
+    facultyUnlocked: Boolean = false,
+    onOpenLectureNotes: () -> Unit = {}
 ) {
     ElevatedCard(
         modifier = Modifier
             .fillMaxWidth()
+            .animateContentSize()
             .clickable(onClick = onClick),
         shape = RoundedCornerShape(16.dp)
     ) {
@@ -203,18 +498,34 @@ fun ChapterCard(
                 )
             }
             Spacer(modifier = Modifier.height(8.dp))
-            Row(verticalAlignment = Alignment.CenterVertically) {
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(8.dp)
+            ) {
                 SuggestionChip(
                     onClick = onClick,
                     label = { Text(chapter.unit) }
                 )
-                Spacer(modifier = Modifier.width(8.dp))
-                Text(
-                    text = if (isSavedOffline) "Available offline" else "Tap to read",
-                    style = MaterialTheme.typography.labelSmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                SuggestionChip(
+                    onClick = onClick,
+                    label = { Text("$masteryPercent% mastery") }
                 )
+                if (facultyUnlocked && chapter.lectureUrl.isNotBlank()) {
+                    OutlinedButton(
+                        onClick = onOpenLectureNotes,
+                        contentPadding = PaddingValues(horizontal = 10.dp, vertical = 4.dp),
+                        modifier = Modifier.height(32.dp)
+                    ) {
+                        Text("Lecture Notes", style = MaterialTheme.typography.labelSmall)
+                    }
+                }
             }
+            Text(
+                text = if (isSavedOffline) "Available offline" else "Tap to read",
+                style = MaterialTheme.typography.labelSmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant
+            )
         }
     }
 }
@@ -226,8 +537,24 @@ fun ChapterReaderSheet(
     blocks: List<DocxBlock>?,
     isLoading: Boolean,
     error: String?,
-    onDismiss: () -> Unit
+    onDismiss: () -> Unit,
+    isLectureMode: Boolean = false,
+    facultyUnlocked: Boolean = false,
+    onToggleLectureMode: (Boolean) -> Unit = {},
+    onShareDocx: () -> Unit = {}
 ) {
+    val context = LocalContext.current
+    val prefs = remember { context.getSharedPreferences("econ_prefs", Context.MODE_PRIVATE) }
+    var highlightedIndices by remember(chapter.id, isLectureMode) {
+        val key = "highlights_${chapter.id}" + if (isLectureMode) "_lec" else ""
+        val saved = prefs.getStringSet(key, emptySet())?.toSet() ?: emptySet()
+        mutableStateOf(saved)
+    }
+    var notesExpanded by remember(chapter.id) { mutableStateOf(false) }
+    var marginNote by remember(chapter.id) {
+        mutableStateOf(prefs.getString("margin_note_${chapter.id}", "") ?: "")
+    }
+
     ModalBottomSheet(
         onDismissRequest = onDismiss,
         sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true),
@@ -243,7 +570,7 @@ fun ChapterReaderSheet(
             ) {
                 Column(modifier = Modifier.weight(1f)) {
                     Text(
-                        text = chapter.title,
+                        text = if (isLectureMode) "${chapter.title} (Lecture Notes)" else chapter.title,
                         style = MaterialTheme.typography.titleLarge,
                         fontWeight = FontWeight.Bold
                     )
@@ -253,8 +580,75 @@ fun ChapterReaderSheet(
                         color = MaterialTheme.colorScheme.primary
                     )
                 }
+                if (facultyUnlocked && chapter.lectureUrl.isNotBlank()) {
+                    FilterChip(
+                        selected = isLectureMode,
+                        onClick = { onToggleLectureMode(!isLectureMode) },
+                        label = { Text(if (isLectureMode) "Lecture" else "Study") },
+                        modifier = Modifier.padding(end = 4.dp)
+                    )
+                }
+                IconButton(onClick = onShareDocx) {
+                    Icon(Icons.Default.Share, contentDescription = "Share DOCX")
+                }
                 IconButton(onClick = onDismiss) {
                     Icon(Icons.Default.Close, contentDescription = "Close Reader")
+                }
+            }
+            HorizontalDivider()
+
+            // Collapsible Personal Margin Notes
+            Surface(
+                color = MaterialTheme.colorScheme.surfaceContainerLow,
+                modifier = Modifier.fillMaxWidth()
+            ) {
+                Column(modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 6.dp)) {
+                    Row(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .clickable { notesExpanded = !notesExpanded }
+                            .padding(vertical = 4.dp),
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.SpaceBetween
+                    ) {
+                        Row(
+                            verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.spacedBy(6.dp)
+                        ) {
+                            Icon(
+                                imageVector = Icons.Default.EditNote,
+                                contentDescription = null,
+                                tint = MaterialTheme.colorScheme.primary,
+                                modifier = Modifier.size(18.dp)
+                            )
+                            Text(
+                                text = if (marginNote.isBlank()) "Margin Notes (tap to add)" else "Margin Notes",
+                                style = MaterialTheme.typography.labelLarge,
+                                fontWeight = FontWeight.SemiBold
+                            )
+                        }
+                        Icon(
+                            imageVector = if (notesExpanded) Icons.Default.ExpandLess else Icons.Default.ExpandMore,
+                            contentDescription = "Toggle Margin Notes"
+                        )
+                    }
+                    AnimatedVisibility(visible = notesExpanded) {
+                        OutlinedTextField(
+                            value = marginNote,
+                            onValueChange = { updated ->
+                                marginNote = updated
+                                prefs.edit().putString("margin_note_${chapter.id}", updated).apply()
+                            },
+                            label = { Text("Personal Margin Notes") },
+                            placeholder = { Text("Jot down key takeaways, page refs, or exam cues...") },
+                            minLines = 2,
+                            maxLines = 5,
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .padding(top = 6.dp, bottom = 6.dp),
+                            shape = RoundedCornerShape(12.dp)
+                        )
+                    }
                 }
             }
             HorizontalDivider()
@@ -279,7 +673,7 @@ fun ChapterReaderSheet(
                         contentPadding = PaddingValues(16.dp),
                         verticalArrangement = Arrangement.spacedBy(12.dp)
                     ) {
-                        items(blocks) { block ->
+                        itemsIndexed(blocks) { index, block ->
                             when (block) {
                                 is DocxBlock.Heading -> {
                                     val style = when (block.level) {
@@ -295,10 +689,33 @@ fun ChapterReaderSheet(
                                     )
                                 }
                                 is DocxBlock.Paragraph -> {
+                                    val idxKey = index.toString()
+                                    val isHighlighted = highlightedIndices.contains(idxKey)
                                     Text(
                                         text = block.text,
                                         style = MaterialTheme.typography.bodyLarge,
-                                        fontWeight = if (block.isBold) FontWeight.SemiBold else FontWeight.Normal
+                                        fontWeight = if (block.isBold) FontWeight.SemiBold else FontWeight.Normal,
+                                        modifier = Modifier
+                                            .fillMaxWidth()
+                                            .clip(RoundedCornerShape(8.dp))
+                                            .background(
+                                                if (isHighlighted) Color(0xFFFFE082).copy(alpha = 0.42f)
+                                                else Color.Transparent
+                                            )
+                                            .clickable {
+                                                val next = if (isHighlighted) {
+                                                    highlightedIndices - idxKey
+                                                } else {
+                                                    highlightedIndices + idxKey
+                                                }
+                                                highlightedIndices = next
+                                                val key = "highlights_${chapter.id}" + if (isLectureMode) "_lec" else ""
+                                                prefs.edit().putStringSet(key, next).apply()
+                                            }
+                                            .padding(
+                                                horizontal = if (isHighlighted) 8.dp else 0.dp,
+                                                vertical = if (isHighlighted) 6.dp else 2.dp
+                                            )
                                     )
                                 }
                                 is DocxBlock.Table -> {
@@ -333,6 +750,32 @@ fun ChapterReaderSheet(
                                         }
                                     }
                                 }
+                                is DocxBlock.Equation -> {
+                                    Surface(
+                                        modifier = Modifier
+                                            .fillMaxWidth()
+                                            .padding(vertical = 8.dp),
+                                        shape = RoundedCornerShape(12.dp),
+                                        color = MaterialTheme.colorScheme.surfaceContainerHigh,
+                                        border = androidx.compose.foundation.BorderStroke(
+                                            1.dp,
+                                            MaterialTheme.colorScheme.outlineVariant
+                                        )
+                                    ) {
+                                        Text(
+                                            text = block.text,
+                                            modifier = Modifier
+                                                .fillMaxWidth()
+                                                .padding(horizontal = 16.dp, vertical = 12.dp),
+                                            style = MaterialTheme.typography.bodyLarge.copy(
+                                                fontStyle = androidx.compose.ui.text.font.FontStyle.Italic,
+                                                fontWeight = FontWeight.SemiBold,
+                                                textAlign = androidx.compose.ui.text.style.TextAlign.Center
+                                            ),
+                                            color = MaterialTheme.colorScheme.primary
+                                        )
+                                    }
+                                }
                                 is DocxBlock.ImageBlock -> {
                                     val bmp = remember(block.bytes) {
                                         BitmapFactory.decodeByteArray(block.bytes, 0, block.bytes.size)
@@ -363,7 +806,11 @@ fun ChapterReaderSheet(
 }
 
 @Composable
-fun PracticeScreen(mcqs: List<McqQuestion>) {
+fun PracticeScreen(
+    mcqs: List<McqQuestion>,
+    chapters: List<CatalogChapter> = emptyList(),
+    onChapterMasteryUpdate: (String, Int) -> Unit = { _, _ -> }
+) {
     val haptic = LocalHapticFeedback.current
     var currentIndex by remember { mutableIntStateOf(0) }
     var selectedOption by remember { mutableStateOf<Int?>(null) }
@@ -373,17 +820,38 @@ fun PracticeScreen(mcqs: List<McqQuestion>) {
     var timedExamMode by remember { mutableStateOf(false) }
     var secondsLeft by remember { mutableIntStateOf(300) }
     var questionLimit by remember { mutableStateOf<Int?>(10) }
+    var selectedProg by remember { mutableStateOf("All") }
+    var selectedModule by remember { mutableStateOf("All") }
     var selectedChapter by remember { mutableStateOf("All") }
     var showSetupDialog by remember { mutableStateOf(true) }
     val mistakeIds = remember { mutableStateListOf<String>() }
     var retryMistakesOnly by remember { mutableStateOf(false) }
     var showSummary by remember { mutableStateOf(false) }
 
-    val chapterTitles = remember(mcqs) {
-        listOf("All") + mcqs.map { it.chapterTitle }.distinct()
+    val programmes = remember(chapters) {
+        listOf("All") + chapters.map { it.programme }.distinct()
     }
-    val filteredByChapter = remember(mcqs, selectedChapter) {
-        if (selectedChapter == "All") mcqs else mcqs.filter { it.chapterTitle == selectedChapter }
+    val modules = remember(chapters, selectedProg) {
+        val pool = if (selectedProg == "All") chapters else chapters.filter { it.programme == selectedProg }
+        listOf("All") + pool.map { it.module }.distinct()
+    }
+    val chapterTitles = remember(chapters, mcqs, selectedProg, selectedModule) {
+        if (chapters.isEmpty()) {
+            listOf("All") + mcqs.map { it.chapterTitle }.distinct()
+        } else {
+            val pool = chapters.filter {
+                (selectedProg == "All" || it.programme == selectedProg) &&
+                    (selectedModule == "All" || it.module == selectedModule)
+            }
+            listOf("All") + pool.map { it.title }.distinct()
+        }
+    }
+    val filteredByChapter = remember(mcqs, selectedChapter, chapterTitles) {
+        when {
+            selectedChapter != "All" -> mcqs.filter { it.chapterTitle == selectedChapter }
+            selectedProg != "All" || selectedModule != "All" -> mcqs.filter { it.chapterTitle in chapterTitles }
+            else -> mcqs
+        }
     }
     val activeMcqs = remember(filteredByChapter, questionLimit, retryMistakesOnly, mistakeIds.size, showSetupDialog) {
         val pool = if (retryMistakesOnly) {
@@ -418,18 +886,49 @@ fun PracticeScreen(mcqs: List<McqQuestion>) {
             onDismissRequest = { showSetupDialog = false },
             title = { Text("Setup Practice") },
             text = {
-                Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
-                    Text("Select Chapter / Unit", style = MaterialTheme.typography.labelMedium)
+                Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                    Text("1. Class / Programme", style = MaterialTheme.typography.labelMedium)
+                    LazyRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                        items(programmes) { prog ->
+                            FilterChip(
+                                selected = selectedProg == prog,
+                                onClick = {
+                                    selectedProg = prog
+                                    selectedModule = "All"
+                                    selectedChapter = "All"
+                                    currentIndex = 0
+                                    selectedOption = null
+                                },
+                                label = { Text(if (prog == "All") "All Classes" else prog.take(22), maxLines = 1) }
+                            )
+                        }
+                    }
+                    Text("2. Module / Subject", style = MaterialTheme.typography.labelMedium)
+                    LazyRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                        items(modules) { mod ->
+                            FilterChip(
+                                selected = selectedModule == mod,
+                                onClick = {
+                                    selectedModule = mod
+                                    selectedChapter = "All"
+                                    currentIndex = 0
+                                    selectedOption = null
+                                },
+                                label = { Text(if (mod == "All") "All Modules" else mod.take(24), maxLines = 1) }
+                            )
+                        }
+                    }
+                    Text("3. Unit / Chapter", style = MaterialTheme.typography.labelMedium)
                     LazyRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                         items(chapterTitles) { ch ->
                             FilterChip(
                                 selected = selectedChapter == ch,
                                 onClick = { selectedChapter = ch; currentIndex = 0; selectedOption = null },
-                                label = { Text(if (ch == "All") "All Chapters" else ch.take(28), maxLines = 1) }
+                                label = { Text(if (ch == "All") "All Units" else ch.take(26), maxLines = 1) }
                             )
                         }
                     }
-                    Text("Number of MCQs", style = MaterialTheme.typography.labelMedium)
+                    Text("4. Number of MCQs", style = MaterialTheme.typography.labelMedium)
                     LazyRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                         val limits: List<Pair<String, Int?>> = listOf("5" to 5, "10" to 10, "15" to 15, "25" to 25, "All" to null)
                         items(limits) { (label, lim) ->
@@ -661,6 +1160,10 @@ fun PracticeScreen(mcqs: List<McqQuestion>) {
                                 if (idx == currentQ.correctIndex) {
                                     correctCount += 1
                                     streak += 1
+                                    chapters.find { it.title == currentQ.chapterTitle }?.let { ch ->
+                                        val pct = ((correctCount * 100) / answeredCount.coerceAtLeast(1)).coerceIn(50, 100)
+                                        onChapterMasteryUpdate(ch.id, pct)
+                                    }
                                 } else {
                                     streak = 0
                                     if (currentQ.id !in mistakeIds) {
@@ -846,14 +1349,32 @@ fun DiagramsScreen(diagrams: List<DiagramItem>) {
                         Icon(Icons.Default.Close, contentDescription = "Close", tint = Color.White)
                     }
 
-                    Text(
-                        text = diagram.title,
-                        color = Color.White,
-                        style = MaterialTheme.typography.titleMedium,
+                    Surface(
+                        color = Color.Black.copy(alpha = 0.72f),
+                        shape = RoundedCornerShape(topStart = 16.dp, topEnd = 16.dp),
                         modifier = Modifier
                             .align(Alignment.BottomCenter)
-                            .padding(20.dp)
-                    )
+                            .fillMaxWidth()
+                    ) {
+                        Column(
+                            modifier = Modifier.padding(16.dp),
+                            verticalArrangement = Arrangement.spacedBy(4.dp)
+                        ) {
+                            Text(
+                                text = diagram.title,
+                                color = Color.White,
+                                style = MaterialTheme.typography.titleMedium,
+                                fontWeight = FontWeight.SemiBold
+                            )
+                            if (diagram.explanation.isNotBlank()) {
+                                Text(
+                                    text = diagram.explanation,
+                                    color = Color.White.copy(alpha = 0.85f),
+                                    style = MaterialTheme.typography.bodySmall
+                                )
+                            }
+                        }
+                    }
                 }
             }
         }
@@ -900,6 +1421,140 @@ fun OfflineScreen(
                     onToggleOffline = { onRemoveOffline(chapter) },
                     onClick = { onOpenChapter(chapter) }
                 )
+            }
+        }
+    }
+}
+
+data class ReferenceBook(
+    val id: String,
+    val title: String,
+    val author: String,
+    val editionYear: String,
+    val access: String,
+    val programmes: List<String>
+)
+
+val REFERENCE_BOOKS: List<ReferenceBook> = listOf(
+    ReferenceBook("openstax-econ-3e", "Principles of Economics 3e", "Steven A. Greenlaw, David Shapiro, & Daniel MacDonald (OpenStax)", "3rd ed. · 2022", "Open Access", listOf("FYBCom (Semester II)", "SYBCom (Semester III)", "TYBCom (Semester VI)")),
+    ReferenceBook("core-economy-2", "The Economy 2.0 (Microeconomics & Macroeconomics)", "The CORE Team", "2nd ed. · 2023", "Open Access", listOf("FYBCom (Semester II)", "SYBCom (Semester III)", "SYBCom (Semester IV)")),
+    ReferenceBook("openstax-macro-3e", "Principles of Macroeconomics 3e", "Steven A. Greenlaw, David Shapiro, & Daniel MacDonald (OpenStax)", "3rd ed. · 2022", "Open Access", listOf("SYBCom (Semester III)", "SYBCom (Semester IV)")),
+    ReferenceBook("mit-ocw-trade", "MIT OpenCourseWare: Economics & International Trade", "MIT Department of Economics", "OpenCourseWare · 2024", "Open Access", listOf("MA Business Economics (Semester IV)")),
+    ReferenceBook("rbi-handbook", "Annual Report & Handbook of Statistics on the Indian Economy", "Reserve Bank of India", "Official Publication · 2024", "Institutional Source", listOf("MA Business Economics (Semester IV)", "SYBCom (Semester IV)")),
+    ReferenceBook("economic-survey", "Economic Survey & Union Budget Documents", "Ministry of Finance, Government of India", "Official Publication · 2024", "Institutional Source", listOf("MA Business Economics (Semester IV)", "SYBCom (Semester III)", "SYBCom (Semester IV)", "TYBCom (Semester VI)")),
+    ReferenceBook("mospi-nas", "National Accounts Statistics & EnviStats India", "Ministry of Statistics and Programme Implementation (MoSPI)", "Official Publication · 2024", "Institutional Source", listOf("SYBCom (Semester III)", "SYBCom (Semester IV)")),
+    ReferenceBook("wto-report", "World Trade Report & Digital Trade for Development", "World Trade Organization", "Official Publication · 2023", "Institutional Source", listOf("MA Business Economics (Semester IV)", "TYBCom (Semester VI)")),
+    ReferenceBook("imf-weo", "World Economic Outlook & Global Financial Stability Report", "International Monetary Fund", "Official Publication · 2024", "Institutional Source", listOf("MA Business Economics (Semester IV)", "TYBCom (Semester VI)")),
+    ReferenceBook("wb-wdr-2020", "World Development Report 2020: Trading for Development in the Age of Global Value Chains", "World Bank", "Official Publication · 2020", "Institutional Source", listOf("MA Business Economics (Semester IV)", "TYBCom (Semester VI)")),
+    ReferenceBook("oecd-tp-2022", "OECD Transfer Pricing Guidelines & BEPS Framework", "OECD", "2022 ed. · 2022", "Institutional Source", listOf("MA Business Economics (Semester IV)")),
+    ReferenceBook("ahuja-be-2019", "Business Economics", "H. L. Ahuja", "13th ed. · 2019", "Textbook Reference", listOf("FYBCom (Semester II)", "SYBCom (Semester III)")),
+    ReferenceBook("mankiw-micro-2018", "Principles of Microeconomics", "N. Gregory Mankiw", "8th ed. · 2018", "Textbook Reference", listOf("FYBCom (Semester II)", "SYBCom (Semester III)")),
+    ReferenceBook("thomas-maurice-2020", "Managerial Economics: Foundations of Business Analysis and Strategy", "Christopher R. Thomas & S. Charles Maurice", "13th ed. · 2020", "Textbook Reference", listOf("FYBCom (Semester II)", "SYBCom (Semester III)")),
+    ReferenceBook("koutsoyiannis-1979", "Modern Microeconomics", "A. Koutsoyiannis", "2nd ed. · 1979", "Textbook Reference", listOf("SYBCom (Semester III)")),
+    ReferenceBook("ahuja-macro-2020", "Macroeconomics: Theory and Policy", "H. L. Ahuja", "20th ed. · 2020", "Textbook Reference", listOf("SYBCom (Semester III)", "SYBCom (Semester IV)")),
+    ReferenceBook("mankiw-macro-2025", "Macroeconomics", "N. Gregory Mankiw", "12th ed. · 2025", "Textbook Reference", listOf("SYBCom (Semester III)", "SYBCom (Semester IV)")),
+    ReferenceBook("stiglitz-2015", "Economics of the Public Sector", "Joseph E. Stiglitz & Jay K. Rosengard", "4th ed. · 2015", "Textbook Reference", listOf("SYBCom (Semester IV)")),
+    ReferenceBook("krugman-2023", "International Economics: Theory and Policy", "Paul R. Krugman, Maurice Obstfeld, & Marc J. Melitz", "12th Global ed. · 2023", "Textbook Reference", listOf("MA Business Economics (Semester IV)", "TYBCom (Semester VI)")),
+    ReferenceBook("salvatore-2013", "International Economics", "Dominick Salvatore", "11th ed. · 2013", "Textbook Reference", listOf("MA Business Economics (Semester IV)", "TYBCom (Semester VI)")),
+    ReferenceBook("carbaugh-2019", "International Economics", "Robert J. Carbaugh", "17th ed. · 2019", "Textbook Reference", listOf("MA Business Economics (Semester IV)"))
+)
+
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+fun ReferenceLibrarySheet(
+    selectedProgramme: String,
+    onSelectProgramme: (String) -> Unit,
+    onDismiss: () -> Unit
+) {
+    ModalBottomSheet(
+        onDismissRequest = onDismiss,
+        sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true),
+        modifier = Modifier.fillMaxHeight(0.88f)
+    ) {
+        Column(modifier = Modifier.fillMaxSize()) {
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(horizontal = 20.dp, vertical = 8.dp),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.SpaceBetween
+            ) {
+                Column(modifier = Modifier.weight(1f)) {
+                    Text(
+                        text = "Reference Library",
+                        style = MaterialTheme.typography.titleLarge,
+                        fontWeight = FontWeight.Bold
+                    )
+                    Text(
+                        text = "21 syllabus-mapped textbooks & institutional sources — tap to filter",
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                    )
+                }
+                IconButton(onClick = onDismiss) {
+                    Icon(Icons.Default.Close, contentDescription = "Close Library")
+                }
+            }
+            HorizontalDivider()
+            LazyColumn(
+                contentPadding = PaddingValues(16.dp),
+                verticalArrangement = Arrangement.spacedBy(10.dp)
+            ) {
+                items(REFERENCE_BOOKS, key = { it.id }) { book ->
+                    ElevatedCard(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .clickable {
+                                val target = book.programmes.firstOrNull() ?: "All"
+                                onSelectProgramme(target)
+                                onDismiss()
+                            },
+                        shape = RoundedCornerShape(14.dp)
+                    ) {
+                        Column(
+                            modifier = Modifier.padding(14.dp),
+                            verticalArrangement = Arrangement.spacedBy(6.dp)
+                        ) {
+                            Row(
+                                modifier = Modifier.fillMaxWidth(),
+                                horizontalArrangement = Arrangement.SpaceBetween,
+                                verticalAlignment = Alignment.CenterVertically
+                            ) {
+                                AssistChip(
+                                    onClick = {},
+                                    label = { Text(book.access, style = MaterialTheme.typography.labelSmall) }
+                                )
+                                Text(
+                                    text = book.editionYear,
+                                    style = MaterialTheme.typography.labelSmall,
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                                )
+                            }
+                            Text(
+                                text = book.title,
+                                style = MaterialTheme.typography.titleSmall,
+                                fontWeight = FontWeight.SemiBold
+                            )
+                            Text(
+                                text = book.author,
+                                style = MaterialTheme.typography.bodySmall,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant
+                            )
+                            LazyRow(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                                items(book.programmes) { prog ->
+                                    FilterChip(
+                                        selected = selectedProgramme == prog,
+                                        onClick = {
+                                            onSelectProgramme(prog)
+                                            onDismiss()
+                                        },
+                                        label = { Text(prog, style = MaterialTheme.typography.labelSmall) }
+                                    )
+                                }
+                            }
+                        }
+                    }
+                }
             }
         }
     }

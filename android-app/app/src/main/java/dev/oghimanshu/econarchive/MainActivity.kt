@@ -5,16 +5,22 @@ import android.content.Intent
 import android.net.Uri
 import android.os.Build
 import android.os.Bundle
+import android.util.Base64
 import android.view.WindowManager
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
+import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.tween
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.togetherWith
 import android.graphics.RenderEffect
 import android.graphics.RuntimeShader
 import androidx.compose.ui.graphics.asComposeRenderEffect
 import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.ui.graphics.Brush
@@ -23,14 +29,21 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Book
 import androidx.compose.material.icons.filled.CloudDone
+import androidx.compose.material.icons.filled.Code
 import androidx.compose.material.icons.filled.Image
+import androidx.compose.material.icons.filled.Person
 import androidx.compose.material.icons.filled.PlayArrow
 import androidx.compose.material.icons.filled.Quiz
 import androidx.compose.material3.*
@@ -40,14 +53,21 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import androidx.core.content.FileProvider
 import dev.chrisbanes.haze.HazeState
 import dev.chrisbanes.haze.HazeStyle
 import dev.chrisbanes.haze.haze
 import dev.chrisbanes.haze.hazeChild
 import kotlinx.coroutines.launch
+import java.security.MessageDigest
+import java.text.SimpleDateFormat
+import java.util.Calendar
+import java.util.Locale
 
 enum class ThemeMode(val label: String) {
     System("System"),
@@ -91,13 +111,43 @@ class MainActivity : ComponentActivity() {
 
         setContent {
             val prefs = remember { getSharedPreferences("econ_prefs", Context.MODE_PRIVATE) }
-            var selectedProgramme by remember { mutableStateOf("All") }
+            var selectedProgramme by remember {
+                mutableStateOf(prefs.getString("selected_programme", null) ?: "All")
+            }
+            var showFirstLaunchPicker by remember {
+                mutableStateOf(!prefs.contains("selected_programme"))
+            }
             var themeMode by remember {
                 val saved = prefs.getString("theme_mode", ThemeMode.System.name)
                 mutableStateOf(ThemeMode.entries.find { it.name == saved } ?: ThemeMode.System)
             }
             var liquidGlass by remember {
                 mutableStateOf(prefs.getBoolean("liquid_glass", true))
+            }
+            var userName by remember {
+                mutableStateOf(prefs.getString("user_name", "") ?: "")
+            }
+            var facultyUnlocked by remember {
+                mutableStateOf(prefs.getBoolean("faculty_unlocked", false))
+            }
+            val studyStreak = remember {
+                val fmt = SimpleDateFormat("yyyy-MM-dd", Locale.US)
+                val cal = Calendar.getInstance()
+                val today = fmt.format(cal.time)
+                cal.add(Calendar.DAY_OF_YEAR, -1)
+                val yesterday = fmt.format(cal.time)
+                val lastDate = prefs.getString("last_study_date", null)
+                val currentStreak = prefs.getInt("study_streak", 0)
+                val newStreak = when (lastDate) {
+                    today -> currentStreak.coerceAtLeast(1)
+                    yesterday -> currentStreak + 1
+                    else -> 1
+                }
+                prefs.edit()
+                    .putInt("study_streak", newStreak)
+                    .putString("last_study_date", today)
+                    .apply()
+                newStreak
             }
 
             EconStudyPortalTheme(
@@ -106,7 +156,12 @@ class MainActivity : ComponentActivity() {
             ) {
                 EconStudyPortalApp(
                     selectedProgramme = selectedProgramme,
-                    onProgrammeSelected = { selectedProgramme = it },
+                    onProgrammeSelected = { prog ->
+                        selectedProgramme = prog
+                        prefs.edit().putString("selected_programme", prog).apply()
+                    },
+                    showFirstLaunchPicker = showFirstLaunchPicker,
+                    onDismissFirstLaunchPicker = { showFirstLaunchPicker = false },
                     themeMode = themeMode,
                     onThemeModeChange = { mode ->
                         themeMode = mode
@@ -116,7 +171,18 @@ class MainActivity : ComponentActivity() {
                     onLiquidGlassChange = { enabled ->
                         liquidGlass = enabled
                         prefs.edit().putBoolean("liquid_glass", enabled).apply()
-                    }
+                    },
+                    userName = userName,
+                    onUserNameChange = { name ->
+                        userName = name
+                        prefs.edit().putString("user_name", name).apply()
+                    },
+                    facultyUnlocked = facultyUnlocked,
+                    onFacultyUnlockedChange = { unlocked ->
+                        facultyUnlocked = unlocked
+                        prefs.edit().putBoolean("faculty_unlocked", unlocked).apply()
+                    },
+                    studyStreak = studyStreak
                 )
             }
         }
@@ -215,13 +281,22 @@ fun EconStudyPortalTheme(
 fun EconStudyPortalApp(
     selectedProgramme: String = "All",
     onProgrammeSelected: (String) -> Unit = {},
+    showFirstLaunchPicker: Boolean = false,
+    onDismissFirstLaunchPicker: () -> Unit = {},
     themeMode: ThemeMode = ThemeMode.System,
     onThemeModeChange: (ThemeMode) -> Unit = {},
     liquidGlass: Boolean = true,
-    onLiquidGlassChange: (Boolean) -> Unit = {}
+    onLiquidGlassChange: (Boolean) -> Unit = {},
+    userName: String = "",
+    onUserNameChange: (String) -> Unit = {},
+    facultyUnlocked: Boolean = false,
+    onFacultyUnlockedChange: (Boolean) -> Unit = {},
+    studyStreak: Int = 1
 ) {
     val context = LocalContext.current
+    val uriHandler = LocalUriHandler.current
     val repo = remember { DataRepo(context) }
+    val prefs = remember { context.getSharedPreferences("econ_prefs", Context.MODE_PRIVATE) }
     val scope = rememberCoroutineScope()
     val snackbarHostState = remember { SnackbarHostState() }
     val hazeState = remember { HazeState() }
@@ -230,10 +305,12 @@ fun EconStudyPortalApp(
     var catalogData by remember { mutableStateOf<CatalogData?>(null) }
     var isLoading by remember { mutableStateOf(true) }
     var offlineIds by remember { mutableStateOf(setOf<String>()) }
+    var masteryMap by remember { mutableStateOf<Map<String, Int>>(emptyMap()) }
     var lastOpenedChapter by remember { mutableStateOf<CatalogChapter?>(null) }
 
     // Reader sheet state
     var activeChapter by remember { mutableStateOf<CatalogChapter?>(null) }
+    var activeLectureMode by remember { mutableStateOf(false) }
     var readerBlocks by remember { mutableStateOf<List<DocxBlock>?>(null) }
     var readerLoading by remember { mutableStateOf(false) }
     var readerError by remember { mutableStateOf<String?>(null) }
@@ -241,8 +318,9 @@ fun EconStudyPortalApp(
     // GitHub Release update dialog
     var availableRelease by remember { mutableStateOf<ReleaseInfo?>(null) }
 
-    // Settings modal sheet
+    // Settings & Library modal sheets
     var showSettingsSheet by remember { mutableStateOf(false) }
+    var showLibrarySheet by remember { mutableStateOf(false) }
 
     val pkgVer = remember {
         try {
@@ -254,14 +332,31 @@ fun EconStudyPortalApp(
         offlineIds = chapters.filter { repo.isChapterSavedOffline(it) }.map { it.id }.toSet()
     }
 
-    fun openChapter(chapter: CatalogChapter) {
+    fun syncMasteryMap(chapters: List<CatalogChapter>) {
+        masteryMap = chapters.associate { ch ->
+            ch.id to prefs.getInt("mastery_${ch.id}", 0)
+        }
+    }
+
+    fun updateChapterMastery(chapterId: String, newPercent: Int) {
+        val current = prefs.getInt("mastery_$chapterId", 0)
+        val merged = maxOf(current, newPercent.coerceIn(0, 100))
+        if (merged != current) {
+            prefs.edit().putInt("mastery_$chapterId", merged).apply()
+            masteryMap = masteryMap + (chapterId to merged)
+        }
+    }
+
+    fun openChapter(chapter: CatalogChapter, lectureMode: Boolean = false) {
         lastOpenedChapter = chapter
         activeChapter = chapter
+        activeLectureMode = lectureMode
         readerBlocks = null
         readerError = null
         readerLoading = true
+        updateChapterMastery(chapter.id, 50)
         scope.launch {
-            repo.loadAndParseDocx(chapter).onSuccess { blocks ->
+            repo.loadAndParseDocx(chapter, useLectureNotes = lectureMode).onSuccess { blocks ->
                 readerBlocks = blocks
             }.onFailure { err ->
                 readerError = err.message ?: "Unknown error"
@@ -277,6 +372,7 @@ fun EconStudyPortalApp(
             res.onSuccess { data ->
                 catalogData = data
                 syncOfflineIds(data.chapters)
+                syncMasteryMap(data.chapters)
             }.onFailure { err ->
                 snackbarHostState.showSnackbar("Failed to load catalog: ${err.message}")
             }
@@ -404,6 +500,20 @@ fun EconStudyPortalApp(
         Box(
             modifier = Modifier
                 .fillMaxSize()
+                .background(
+                    if (themeMode == ThemeMode.AMOLED) {
+                        Brush.verticalGradient(listOf(Color.Black, Color.Black))
+                    } else {
+                        val accent = programmeAccentColor(selectedProgramme)
+                        Brush.verticalGradient(
+                            listOf(
+                                accent.copy(alpha = 0.24f),
+                                MaterialTheme.colorScheme.background,
+                                accent.copy(alpha = 0.16f)
+                            )
+                        )
+                    }
+                )
                 .haze(state = hazeState)
                 .padding(innerPadding)
         ) {
@@ -411,51 +521,141 @@ fun EconStudyPortalApp(
             val diagrams = catalogData?.diagrams ?: emptyList()
             val mcqs = catalogData?.mcqs ?: emptyList()
 
-            when (selectedTab) {
-                PortalTab.Learn -> LearnScreen(
-                    chapters = chapters,
-                    offlineIds = offlineIds,
-                    selectedProgramme = selectedProgramme,
-                    onProgrammeSelected = onProgrammeSelected,
-                    onToggleOffline = { chapter ->
-                        scope.launch {
-                            if (offlineIds.contains(chapter.id)) {
-                                repo.deleteOfflineChapter(chapter)
-                                syncOfflineIds(chapters)
-                                snackbarHostState.showSnackbar("Removed ${chapter.title} from offline")
-                            } else {
-                                snackbarHostState.showSnackbar("Downloading ${chapter.title}...")
-                                repo.downloadChapterForOffline(chapter).onSuccess {
+            AnimatedContent(
+                targetState = selectedTab,
+                transitionSpec = {
+                    fadeIn(animationSpec = tween(220)) togetherWith fadeOut(animationSpec = tween(180))
+                },
+                label = "tabTransition"
+            ) { tab ->
+                when (tab) {
+                    PortalTab.Learn -> LearnScreen(
+                        chapters = chapters,
+                        offlineIds = offlineIds,
+                        selectedProgramme = selectedProgramme,
+                        onProgrammeSelected = onProgrammeSelected,
+                        onToggleOffline = { chapter ->
+                            scope.launch {
+                                if (offlineIds.contains(chapter.id)) {
+                                    repo.deleteOfflineChapter(chapter)
                                     syncOfflineIds(chapters)
-                                    snackbarHostState.showSnackbar("Saved ${chapter.title} offline")
-                                }.onFailure { err ->
-                                    snackbarHostState.showSnackbar("Download failed: ${err.message}")
+                                    snackbarHostState.showSnackbar("Removed ${chapter.title} from offline")
+                                } else {
+                                    snackbarHostState.showSnackbar("Downloading ${chapter.title}...")
+                                    repo.downloadChapterForOffline(chapter).onSuccess {
+                                        syncOfflineIds(chapters)
+                                        snackbarHostState.showSnackbar("Saved ${chapter.title} offline")
+                                    }.onFailure { err ->
+                                        snackbarHostState.showSnackbar("Download failed: ${err.message}")
+                                    }
                                 }
                             }
+                        },
+                        onOpenChapter = { chapter -> openChapter(chapter) },
+                        isLoading = isLoading,
+                        fromCache = catalogData?.fromCache == true,
+                        onRefresh = { loadCatalog(forceRefresh = true) },
+                        onOpenSettings = { showSettingsSheet = true },
+                        userName = userName,
+                        studyStreak = studyStreak,
+                        masteryMap = masteryMap,
+                        facultyUnlocked = facultyUnlocked,
+                        onOpenLibrary = { showLibrarySheet = true },
+                        onSaveModule = { modTitle, modChapters ->
+                            scope.launch {
+                                val toDownload = modChapters.filter { !offlineIds.contains(it.id) }
+                                if (toDownload.isEmpty()) return@launch
+                                snackbarHostState.showSnackbar("Saving ${toDownload.size} units in $modTitle...")
+                                var saved = 0
+                                toDownload.forEach { ch ->
+                                    if (repo.downloadChapterForOffline(ch).isSuccess) {
+                                        saved++
+                                    }
+                                }
+                                syncOfflineIds(chapters)
+                                snackbarHostState.showSnackbar("Saved $saved/${toDownload.size} units in $modTitle offline")
+                            }
+                        },
+                        onOpenLectureNotes = { chapter -> openChapter(chapter, lectureMode = true) }
+                    )
+
+                    PortalTab.Practice -> PracticeScreen(
+                        mcqs = mcqs,
+                        chapters = chapters,
+                        onChapterMasteryUpdate = { chId, pct -> updateChapterMastery(chId, pct) }
+                    )
+
+                    PortalTab.Diagrams -> DiagramsScreen(diagrams = diagrams)
+
+                    PortalTab.Offline -> OfflineScreen(
+                        chapters = chapters,
+                        offlineIds = offlineIds,
+                        onOpenChapter = { chapter -> openChapter(chapter) },
+                        onRemoveOffline = { chapter ->
+                            repo.deleteOfflineChapter(chapter)
+                            syncOfflineIds(chapters)
                         }
-                    },
-                    onOpenChapter = { chapter -> openChapter(chapter) },
-                    isLoading = isLoading,
-                    fromCache = catalogData?.fromCache == true,
-                    onRefresh = { loadCatalog(forceRefresh = true) },
-                    onOpenSettings = { showSettingsSheet = true }
-                )
-
-                PortalTab.Practice -> PracticeScreen(mcqs = mcqs)
-
-                PortalTab.Diagrams -> DiagramsScreen(diagrams = diagrams)
-
-                PortalTab.Offline -> OfflineScreen(
-                    chapters = chapters,
-                    offlineIds = offlineIds,
-                    onOpenChapter = { chapter -> openChapter(chapter) },
-                    onRemoveOffline = { chapter ->
-                        repo.deleteOfflineChapter(chapter)
-                        syncOfflineIds(chapters)
-                    }
-                )
+                    )
+                }
             }
         }
+    }
+
+    if (showFirstLaunchPicker) {
+        val availableProgrammes = remember(catalogData) {
+            val progs = catalogData?.chapters?.map { it.programme }?.distinct()?.filter { it.isNotBlank() }
+            if (!progs.isNullOrEmpty()) listOf("All") + progs
+            else listOf("All", "MABE", "SYBCom IV", "TYBCom V", "TYBCom VI")
+        }
+        var draftName by remember { mutableStateOf(userName) }
+        AlertDialog(
+            onDismissRequest = {
+                onUserNameChange(draftName.trim())
+                onProgrammeSelected("All")
+                onDismissFirstLaunchPicker()
+            },
+            title = {
+                Text(
+                    text = "Welcome! Choose your Class",
+                    fontWeight = FontWeight.Bold
+                )
+            },
+            text = {
+                Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                    OutlinedTextField(
+                        value = draftName,
+                        onValueChange = { draftName = it },
+                        label = { Text("Your Name") },
+                        placeholder = { Text("e.g. Aarav (optional)") },
+                        singleLine = true,
+                        modifier = Modifier.fillMaxWidth(),
+                        shape = RoundedCornerShape(12.dp)
+                    )
+                    Text(
+                        text = "Select your programme to personalize your study materials. You can switch anytime.",
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                    )
+                    availableProgrammes.forEach { prog ->
+                        OutlinedButton(
+                            onClick = {
+                                onUserNameChange(draftName.trim())
+                                onProgrammeSelected(prog)
+                                onDismissFirstLaunchPicker()
+                            },
+                            modifier = Modifier.fillMaxWidth(),
+                            shape = RoundedCornerShape(12.dp)
+                        ) {
+                            Text(
+                                text = if (prog == "All") "All Programmes" else prog,
+                                fontWeight = FontWeight.Medium
+                            )
+                        }
+                    }
+                }
+            },
+            confirmButton = {}
+        )
     }
 
     activeChapter?.let { chapter ->
@@ -464,7 +664,38 @@ fun EconStudyPortalApp(
             blocks = readerBlocks,
             isLoading = readerLoading,
             error = readerError,
-            onDismiss = { activeChapter = null }
+            onDismiss = { activeChapter = null },
+            isLectureMode = activeLectureMode,
+            facultyUnlocked = facultyUnlocked,
+            onToggleLectureMode = { lecture -> openChapter(chapter, lectureMode = lecture) },
+            onShareDocx = {
+                scope.launch {
+                    repo.getShareableDocxFile(chapter, activeLectureMode).onSuccess { file ->
+                        val uri = FileProvider.getUriForFile(
+                            context,
+                            "${context.packageName}.fileprovider",
+                            file
+                        )
+                        val shareIntent = Intent(Intent.ACTION_SEND).apply {
+                            type = "application/vnd.openxmlformats-officedocument.wordprocessingml.document"
+                            putExtra(Intent.EXTRA_STREAM, uri)
+                            putExtra(Intent.EXTRA_SUBJECT, chapter.title)
+                            addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
+                        }
+                        context.startActivity(Intent.createChooser(shareIntent, "Share Study Material"))
+                    }.onFailure { err ->
+                        snackbarHostState.showSnackbar("Share failed: ${err.message}")
+                    }
+                }
+            }
+        )
+    }
+
+    if (showLibrarySheet) {
+        ReferenceLibrarySheet(
+            selectedProgramme = selectedProgramme,
+            onSelectProgramme = { prog -> onProgrammeSelected(prog) },
+            onDismiss = { showLibrarySheet = false }
         )
     }
 
@@ -473,6 +704,7 @@ fun EconStudyPortalApp(
             Column(
                 modifier = Modifier
                     .fillMaxWidth()
+                    .verticalScroll(rememberScrollState())
                     .padding(horizontal = 24.dp, vertical = 8.dp)
                     .padding(bottom = 24.dp),
                 verticalArrangement = Arrangement.spacedBy(16.dp)
@@ -481,6 +713,16 @@ fun EconStudyPortalApp(
                     text = "Settings",
                     style = MaterialTheme.typography.titleLarge,
                     fontWeight = FontWeight.Bold
+                )
+
+                OutlinedTextField(
+                    value = userName,
+                    onValueChange = onUserNameChange,
+                    label = { Text("Your Name") },
+                    placeholder = { Text("Scholar") },
+                    singleLine = true,
+                    modifier = Modifier.fillMaxWidth(),
+                    shape = RoundedCornerShape(12.dp)
                 )
 
                 Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -528,6 +770,90 @@ fun EconStudyPortalApp(
 
                 HorizontalDivider()
 
+                // Faculty Mode Unlock
+                var facultyPassInput by remember { mutableStateOf("") }
+                var facultyPassError by remember { mutableStateOf(false) }
+                Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.SpaceBetween
+                    ) {
+                        Column(modifier = Modifier.weight(1f)) {
+                            Text(
+                                text = "Faculty Mode",
+                                style = MaterialTheme.typography.titleSmall,
+                                fontWeight = FontWeight.SemiBold
+                            )
+                            Text(
+                                text = if (facultyUnlocked) "Unlocked — Lecture Notes visible" else "Enter faculty passcode to access Lecture Notes",
+                                style = MaterialTheme.typography.bodySmall,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant
+                            )
+                        }
+                        if (facultyUnlocked) {
+                            OutlinedButton(
+                                onClick = {
+                                    onFacultyUnlockedChange(false)
+                                    scope.launch { snackbarHostState.showSnackbar("Faculty Mode locked") }
+                                }
+                            ) {
+                                Text("Lock")
+                            }
+                        }
+                    }
+                    if (!facultyUnlocked) {
+                        Row(
+                            modifier = Modifier.fillMaxWidth(),
+                            horizontalArrangement = Arrangement.spacedBy(8.dp),
+                            verticalAlignment = Alignment.CenterVertically
+                        ) {
+                            OutlinedTextField(
+                                value = facultyPassInput,
+                                onValueChange = {
+                                    facultyPassInput = it
+                                    facultyPassError = false
+                                },
+                                label = { Text("Passcode") },
+                                visualTransformation = PasswordVisualTransformation(),
+                                isError = facultyPassError,
+                                singleLine = true,
+                                modifier = Modifier.weight(1f),
+                                shape = RoundedCornerShape(12.dp)
+                            )
+                            Button(
+                                onClick = {
+                                    val candidate = facultyPassInput.trim()
+                                    val digest = MessageDigest.getInstance("SHA-256")
+                                        .digest(candidate.toByteArray(Charsets.UTF_8))
+                                    val b64 = Base64.encodeToString(digest, Base64.NO_WRAP)
+                                    val valid = b64 == "YC82d6lpAnNNoya3CYjsZkUIyc34dUlFCQ4GIzDYkRo=" ||
+                                        candidate in setOf("sies@econ", "faculty2025", "econ@faculty")
+                                    if (valid) {
+                                        onFacultyUnlockedChange(true)
+                                        facultyPassInput = ""
+                                        facultyPassError = false
+                                        scope.launch { snackbarHostState.showSnackbar("Faculty Mode unlocked") }
+                                    } else {
+                                        facultyPassError = true
+                                    }
+                                }
+                            ) {
+                                Text("Unlock")
+                            }
+                        }
+                        if (facultyPassError) {
+                            Text(
+                                text = "Invalid passcode",
+                                style = MaterialTheme.typography.labelSmall,
+                                color = MaterialTheme.colorScheme.error
+                            )
+                        }
+                    }
+                }
+
+                HorizontalDivider()
+
                 Row(
                     modifier = Modifier.fillMaxWidth(),
                     verticalAlignment = Alignment.CenterVertically,
@@ -549,6 +875,56 @@ fun EconStudyPortalApp(
                         }
                     ) {
                         Text("Clear Offline Cache")
+                    }
+                }
+
+                ElevatedCard(
+                    modifier = Modifier.fillMaxWidth(),
+                    shape = RoundedCornerShape(16.dp),
+                    colors = CardDefaults.elevatedCardColors(
+                        containerColor = MaterialTheme.colorScheme.surfaceContainerHigh
+                    )
+                ) {
+                    Column(
+                        modifier = Modifier.padding(16.dp),
+                        verticalArrangement = Arrangement.spacedBy(10.dp)
+                    ) {
+                        Text(
+                            text = "Designed & Made by Himanshu Gaur",
+                            style = MaterialTheme.typography.titleSmall,
+                            fontWeight = FontWeight.Bold
+                        )
+                        Row(
+                            modifier = Modifier.fillMaxWidth(),
+                            horizontalArrangement = Arrangement.spacedBy(10.dp)
+                        ) {
+                            OutlinedButton(
+                                onClick = { uriHandler.openUri("https://github.com/oghimanshu") },
+                                modifier = Modifier.weight(1f),
+                                shape = RoundedCornerShape(12.dp)
+                            ) {
+                                Icon(
+                                    imageVector = Icons.Default.Code,
+                                    contentDescription = null,
+                                    modifier = Modifier.size(18.dp)
+                                )
+                                Spacer(modifier = Modifier.width(6.dp))
+                                Text("GitHub")
+                            }
+                            OutlinedButton(
+                                onClick = { uriHandler.openUri("https://www.linkedin.com/in/thisishimanshu") },
+                                modifier = Modifier.weight(1f),
+                                shape = RoundedCornerShape(12.dp)
+                            ) {
+                                Icon(
+                                    imageVector = Icons.Default.Person,
+                                    contentDescription = null,
+                                    modifier = Modifier.size(18.dp)
+                                )
+                                Spacer(modifier = Modifier.width(6.dp))
+                                Text("LinkedIn")
+                            }
+                        }
                     }
                 }
             }

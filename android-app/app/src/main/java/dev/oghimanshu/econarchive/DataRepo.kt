@@ -21,14 +21,16 @@ data class CatalogChapter(
     val module: String,
     val unit: String,
     val docxUrl: String,
-    val summary: String = ""
+    val summary: String = "",
+    val lectureUrl: String = ""
 )
 
 data class DiagramItem(
     val id: String,
     val title: String,
     val category: String,
-    val imageUrl: String
+    val imageUrl: String,
+    val explanation: String = ""
 )
 
 data class McqQuestion(
@@ -57,6 +59,7 @@ sealed class DocxBlock {
     data class Heading(val level: Int, val text: String) : DocxBlock()
     data class Paragraph(val text: String, val isBold: Boolean = false) : DocxBlock()
     data class Table(val rows: List<List<String>>) : DocxBlock()
+    data class Equation(val text: String) : DocxBlock()
     data class ImageBlock(val bytes: ByteArray, val name: String) : DocxBlock() {
         override fun equals(other: Any?): Boolean {
             if (this === other) return true
@@ -164,6 +167,8 @@ class DataRepo(private val context: Context) {
                         val rawUrl = unit.optString("url", unit.optString("studyFile", unit.optString("docx", unit.optString("file", unit.optString("path", "")))))
                         if (rawUrl.isNotBlank()) {
                             val fullUrl = resolveUrl(rawUrl)
+                            val rawLectureUrl = unit.optString("lecture_url", unit.optString("lectureUrl", ""))
+                            val fullLectureUrl = if (rawLectureUrl.isNotBlank()) resolveUrl(rawLectureUrl) else ""
                             chapters.add(
                                 CatalogChapter(
                                     id = unit.optString("id", "${progName}_${modName}_$k".hashCode().toString()),
@@ -172,7 +177,8 @@ class DataRepo(private val context: Context) {
                                     module = modName,
                                     unit = unit.optString("unit", "Unit ${k + 1}"),
                                     docxUrl = fullUrl,
-                                    summary = unit.optString("summary", unit.optString("description", ""))
+                                    summary = unit.optString("summary", unit.optString("description", "")),
+                                    lectureUrl = fullLectureUrl
                                 )
                             )
                             val figsArr = unit.optJSONArray("figures")
@@ -186,7 +192,8 @@ class DataRepo(private val context: Context) {
                                                 id = "${progName}_${k}_fig$f".hashCode().toString(),
                                                 title = fig.optString("title", fig.optString("caption", "Diagram")),
                                                 imageUrl = resolveUrl(figUrl),
-                                                category = progName
+                                                category = progName,
+                                                explanation = fig.optString("explain", fig.optString("explanation", fig.optString("caption", "")))
                                             )
                                         )
                                     }
@@ -229,6 +236,7 @@ class DataRepo(private val context: Context) {
                 val item = flat.optJSONObject(i) ?: continue
                 val rawUrl = item.optString("docx", item.optString("url", item.optString("path", "")))
                 if (rawUrl.isNotBlank()) {
+                    val rawLectureUrl = item.optString("lecture_url", item.optString("lectureUrl", ""))
                     chapters.add(
                         CatalogChapter(
                             id = item.optString("id", "ch_$i"),
@@ -237,7 +245,8 @@ class DataRepo(private val context: Context) {
                             module = item.optString("module", "Core"),
                             unit = item.optString("unit", "Unit ${i + 1}"),
                             docxUrl = resolveUrl(rawUrl),
-                            summary = item.optString("summary", "")
+                            summary = item.optString("summary", ""),
+                            lectureUrl = if (rawLectureUrl.isNotBlank()) resolveUrl(rawLectureUrl) else ""
                         )
                     )
                 }
@@ -255,7 +264,8 @@ class DataRepo(private val context: Context) {
                         id = d.optString("id", "diag_$i"),
                         title = d.optString("title", d.optString("name", "Diagram ${i + 1}")),
                         category = d.optString("category", d.optString("topic", "Economics")),
-                        imageUrl = resolveUrl(img)
+                        imageUrl = resolveUrl(img),
+                        explanation = d.optString("explanation", d.optString("explain", d.optString("caption", "")))
                     )
                 )
             }
@@ -326,13 +336,40 @@ class DataRepo(private val context: Context) {
         }
     }
 
-    suspend fun loadAndParseDocx(chapter: CatalogChapter): Result<List<DocxBlock>> = withContext(Dispatchers.IO) {
+    suspend fun getShareableDocxFile(chapter: CatalogChapter, useLectureNotes: Boolean = false): Result<File> = withContext(Dispatchers.IO) {
         try {
-            val file = getOfflineFile(chapter)
-            val bytes = if (file.exists() && file.length() > 0) {
+            val isLecture = useLectureNotes && chapter.lectureUrl.isNotBlank()
+            if (!isLecture) {
+                val offline = getOfflineFile(chapter)
+                if (offline.exists() && offline.length() > 0) {
+                    return@withContext Result.success(offline)
+                }
+            }
+            val url = if (isLecture) chapter.lectureUrl else chapter.docxUrl
+            val safeName = chapter.title.replace(Regex("[^a-zA-Z0-9._-]"), "_").take(48) +
+                (if (isLecture) "_LectureNotes.docx" else ".docx")
+            val cacheFile = File(context.cacheDir, safeName)
+            val request = Request.Builder().url(url).build()
+            client.newCall(request).execute().use { response ->
+                if (!response.isSuccessful) throw Exception("HTTP ${response.code}")
+                val bytes = response.body?.bytes() ?: throw Exception("Empty DOCX")
+                cacheFile.writeBytes(bytes)
+            }
+            Result.success(cacheFile)
+        } catch (e: Exception) {
+            Result.failure(e)
+        }
+    }
+
+    suspend fun loadAndParseDocx(chapter: CatalogChapter, useLectureNotes: Boolean = false): Result<List<DocxBlock>> = withContext(Dispatchers.IO) {
+        try {
+            val isLecture = useLectureNotes && chapter.lectureUrl.isNotBlank()
+            val file = if (!isLecture) getOfflineFile(chapter) else null
+            val bytes = if (file != null && file.exists() && file.length() > 0) {
                 file.readBytes()
             } else {
-                val request = Request.Builder().url(chapter.docxUrl).build()
+                val targetUrl = if (isLecture) chapter.lectureUrl else chapter.docxUrl
+                val request = Request.Builder().url(targetUrl).build()
                 client.newCall(request).execute().use { response ->
                     if (!response.isSuccessful) throw Exception("HTTP ${response.code}")
                     response.body?.bytes() ?: throw Exception("Empty DOCX")
@@ -426,7 +463,7 @@ class DataRepo(private val context: Context) {
                 XmlPullParser.END_TAG -> {
                     when (tag) {
                         "w:p" -> if (inParagraph && !inTable) {
-                            val text = paraText.toString().trim()
+                            val text = formatMathText(paraText.toString().trim())
                             if (text.isNotEmpty()) {
                                 val headingLevel = when {
                                     currentStyle.contains("Heading1", ignoreCase = true) || currentStyle == "Title" -> 1
@@ -436,6 +473,8 @@ class DataRepo(private val context: Context) {
                                 }
                                 if (headingLevel > 0) {
                                     blocks.add(DocxBlock.Heading(headingLevel, text))
+                                } else if (text.startsWith("$$") && text.endsWith("$$") && text.length > 4) {
+                                    blocks.add(DocxBlock.Equation(text.removeSurrounding("$$").trim()))
                                 } else {
                                     blocks.add(DocxBlock.Paragraph(text, isBold))
                                 }
@@ -477,6 +516,19 @@ class DataRepo(private val context: Context) {
                 body = json.optString("body", "")
             )
         }.getOrNull()
+    }
+
+    private fun formatMathText(raw: String): String {
+        return raw
+            .replace("\\alpha", "α").replace("\\beta", "β").replace("\\gamma", "γ")
+            .replace("\\delta", "δ").replace("\\Delta", "Δ").replace("\\eta", "η")
+            .replace("\\theta", "θ").replace("\\lambda", "λ").replace("\\mu", "μ")
+            .replace("\\pi", "π").replace("\\sigma", "σ").replace("\\varepsilon", "ε")
+            .replace("\\omega", "ω").replace("\\Omega", "Ω").replace("\\sum", "∑")
+            .replace("\\times", "×").replace("\\cdot", "·").replace("\\div", "÷")
+            .replace("\\leq", "≤").replace("\\geq", "≥").replace("\\neq", "≠")
+            .replace("\\approx", "≈").replace("\\rightarrow", "→").replace("\\infty", "∞")
+            .replace(Regex("""\\frac\{([^}]+)\}\{([^}]+)\}"""), "($1) / ($2)")
     }
 
     private fun defaultPracticeMcqs(): List<McqQuestion> = listOf(
