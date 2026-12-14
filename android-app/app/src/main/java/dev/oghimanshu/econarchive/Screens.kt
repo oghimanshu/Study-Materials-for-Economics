@@ -44,12 +44,108 @@ import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
 import coil.compose.AsyncImage
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import java.util.Calendar
+
+@Composable
+fun KaTeXText(
+    text: String,
+    color: Color,
+    fontSizeSp: Float = 15f,
+    modifier: Modifier = Modifier
+) {
+    if (!text.contains("$")) {
+        Text(
+            text = formatMathUnicode(text),
+            color = color,
+            fontSize = fontSizeSp.sp,
+            modifier = modifier
+        )
+        return
+    }
+
+    val argb = color.toArgb()
+    val hexColor = String.format("#%06X", 0xFFFFFF and argb)
+    val escapedText = text
+        .replace("&", "&amp;")
+        .replace("<", "&lt;")
+        .replace(">", "&gt;")
+
+    val html = """
+        <!DOCTYPE html>
+        <html>
+        <head>
+            <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+            <link rel="stylesheet" href="katex.min.css">
+            <script src="katex.min.js"></script>
+            <script src="auto-render.min.js"></script>
+            <style>
+                html, body {
+                    margin: 0;
+                    padding: 0;
+                    background-color: transparent;
+                    color: $hexColor;
+                    font-size: ${fontSizeSp}px;
+                    font-family: sans-serif;
+                    line-height: 1.45;
+                    overflow-x: hidden;
+                }
+                #content {
+                    word-wrap: break-word;
+                }
+                .katex-display {
+                    margin: 0.4em 0;
+                    overflow-x: auto;
+                    overflow-y: hidden;
+                }
+            </style>
+        </head>
+        <body>
+            <div id="content">$escapedText</div>
+            <script>
+                document.addEventListener("DOMContentLoaded", function() {
+                    if (typeof renderMathInElement === "function") {
+                        renderMathInElement(document.getElementById("content"), {
+                            delimiters: [
+                                {left: "$$", right: "$$", display: true},
+                                {left: "$", right: "$", display: false}
+                            ],
+                            throwOnError: false
+                        });
+                    }
+                });
+            </script>
+        </body>
+        </html>
+    """.trimIndent()
+
+    AndroidView(
+        modifier = modifier,
+        factory = { context ->
+            WebView(context).apply {
+                setBackgroundColor(android.graphics.Color.TRANSPARENT)
+                settings.javaScriptEnabled = true
+                settings.allowFileAccess = true
+                isVerticalScrollBarEnabled = false
+                isHorizontalScrollBarEnabled = false
+            }
+        },
+        update = { webView ->
+            webView.loadDataWithBaseURL(
+                "file:///android_asset/katex/",
+                html,
+                "text/html",
+                "UTF-8",
+                null
+            )
+        }
+    )
+}
 
 fun fuzzyScore(query: String, target: String): Int {
     val q = query.trim().lowercase()
@@ -898,493 +994,770 @@ fun PracticeScreen(
     chapters: List<CatalogChapter> = emptyList(),
     onChapterMasteryUpdate: (String, Int) -> Unit = { _, _ -> }
 ) {
+    val context = LocalContext.current
     val haptic = LocalHapticFeedback.current
+    val prefs = remember { context.getSharedPreferences("smart_tutor_prefs", Context.MODE_PRIVATE) }
+
+    // Step 1: Setup state
+    var selectedProg by remember { mutableStateOf("All") }
+    var selectedSem by remember { mutableStateOf("All") }
+    var selectedModule by remember { mutableStateOf("All") }
+    var selectedUnit by remember { mutableStateOf("All") }
+    var questionCount by remember { mutableIntStateOf(10) }
+    var isExamMode by remember { mutableStateOf(false) }
+    var focusWeakTopics by remember { mutableStateOf(false) }
+
+    // Step 2: Quiz Modal state
+    var showQuizModal by remember { mutableStateOf(false) }
+    var activeQuestions by remember { mutableStateOf<List<McqQuestion>>(emptyList()) }
     var currentIndex by remember { mutableIntStateOf(0) }
     val answersByIndex = remember { mutableStateMapOf<Int, Int>() }
-    val selectedOption = answersByIndex[currentIndex]
-    var correctCount by remember { mutableIntStateOf(0) }
-    var answeredCount by remember { mutableIntStateOf(0) }
-    var streak by remember { mutableIntStateOf(0) }
-    var timedExamMode by remember { mutableStateOf(false) }
-    var secondsLeft by remember { mutableIntStateOf(300) }
-    var autoNextEnabled by remember { mutableStateOf(false) }
-    var autoNextSecondsLeft by remember { mutableIntStateOf(10) }
-    var questionLimit by remember { mutableStateOf<Int?>(10) }
-    var selectedProg by remember { mutableStateOf("All") }
-    var selectedModule by remember { mutableStateOf("All") }
-    var selectedChapter by remember { mutableStateOf("All") }
-    var showSetupDialog by remember { mutableStateOf(true) }
-    val mistakeIds = remember { mutableStateListOf<String>() }
-    var retryMistakesOnly by remember { mutableStateOf(false) }
+    var showHint by remember { mutableStateOf(false) }
     var showSummary by remember { mutableStateOf(false) }
+    var examSecondsLeft by remember { mutableIntStateOf(0) }
 
-    val programmes = remember(chapters) {
-        listOf("All") + chapters.map { it.programme }.distinct()
+    // Build hierarchy from chapters (fallback to mcqs if chapters empty)
+    val programmes = remember(chapters, mcqs) {
+        val list = if (chapters.isNotEmpty()) chapters.map { it.programme }.filter { it.isNotBlank() }.distinct()
+        else mcqs.map { it.programme }.filter { it.isNotBlank() }.distinct()
+        listOf("All") + list
     }
-    val modules = remember(chapters, selectedProg) {
-        val pool = if (selectedProg == "All") chapters else chapters.filter { it.programme == selectedProg }
-        listOf("All") + pool.map { it.module }.distinct()
-    }
-    val chapterTitles = remember(chapters, mcqs, selectedProg, selectedModule) {
-        if (chapters.isEmpty()) {
-            listOf("All") + mcqs.map { it.chapterTitle }.distinct()
+    val semesters = remember(chapters, mcqs, selectedProg) {
+        val list = if (chapters.isNotEmpty()) {
+            chapters.filter { selectedProg == "All" || it.programme == selectedProg }
+                .map { it.semester }.filter { it.isNotBlank() }.distinct()
         } else {
-            val pool = chapters.filter {
+            mcqs.filter { selectedProg == "All" || it.programme == selectedProg }
+                .map { it.semester }.filter { it.isNotBlank() }.distinct()
+        }
+        listOf("All") + list
+    }
+    val modules = remember(chapters, mcqs, selectedProg, selectedSem) {
+        val list = if (chapters.isNotEmpty()) {
+            chapters.filter {
                 (selectedProg == "All" || it.programme == selectedProg) &&
+                    (selectedSem == "All" || it.semester == selectedSem)
+            }.map { it.module }.filter { it.isNotBlank() }.distinct()
+        } else {
+            mcqs.filter {
+                (selectedProg == "All" || it.programme == selectedProg) &&
+                    (selectedSem == "All" || it.semester == selectedSem)
+            }.map { it.module }.filter { it.isNotBlank() }.distinct()
+        }
+        listOf("All") + list
+    }
+    val units = remember(chapters, mcqs, selectedProg, selectedSem, selectedModule) {
+        val list = if (chapters.isNotEmpty()) {
+            chapters.filter {
+                (selectedProg == "All" || it.programme == selectedProg) &&
+                    (selectedSem == "All" || it.semester == selectedSem) &&
                     (selectedModule == "All" || it.module == selectedModule)
-            }
-            listOf("All") + pool.map { it.title }.distinct()
-        }
-    }
-    val filteredByChapter = remember(mcqs, selectedChapter, chapterTitles) {
-        when {
-            selectedChapter != "All" -> mcqs.filter { it.chapterTitle == selectedChapter }
-            selectedProg != "All" || selectedModule != "All" -> mcqs.filter { it.chapterTitle in chapterTitles }
-            else -> mcqs
-        }
-    }
-    val activeMcqs = remember(filteredByChapter, questionLimit, retryMistakesOnly, mistakeIds.size, showSetupDialog) {
-        val pool = if (retryMistakesOnly) {
-            mcqs.filter { it.id in mistakeIds }
+            }.map { it.title }.filter { it.isNotBlank() }.distinct()
         } else {
-            val shuffled = filteredByChapter.shuffled()
-            if (questionLimit == null) shuffled else shuffled.take(questionLimit!!)
+            mcqs.filter {
+                (selectedProg == "All" || it.programme == selectedProg) &&
+                    (selectedSem == "All" || it.semester == selectedSem) &&
+                    (selectedModule == "All" || it.module == selectedModule)
+            }.map { it.chapterTitle }.filter { it.isNotBlank() }.distinct()
         }
-        pool.map { q ->
-            val indexed = q.options.mapIndexed { idx, opt -> idx to opt }.shuffled()
-            val newCorrect = indexed.indexOfFirst { it.first == q.correctIndex }.coerceAtLeast(0)
-            q.copy(options = indexed.map { it.second }, correctIndex = newCorrect)
+        listOf("All") + list
+    }
+
+    // Helper to read per-unit accuracy from SharedPreferences
+    fun getUnitAccuracy(unitName: String): Float {
+        val key = unitName.replace(Regex("[^a-zA-Z0-9_]"), "_")
+        val total = prefs.getInt("total_$key", 0)
+        if (total == 0) return -1f
+        val correct = prefs.getInt("correct_$key", 0)
+        return (correct.toFloat() / total.toFloat()) * 100f
+    }
+
+    fun recordUnitResult(unitName: String, isCorrect: Boolean) {
+        val key = unitName.replace(Regex("[^a-zA-Z0-9_]"), "_")
+        val total = prefs.getInt("total_$key", 0) + 1
+        val correct = prefs.getInt("correct_$key", 0) + if (isCorrect) 1 else 0
+        prefs.edit()
+            .putInt("total_$key", total)
+            .putInt("correct_$key", correct)
+            .apply()
+    }
+
+    val filteredPool = remember(mcqs, selectedProg, selectedSem, selectedModule, selectedUnit) {
+        mcqs.filter { q ->
+            (selectedProg == "All" || q.programme == selectedProg || q.programme.isBlank()) &&
+                (selectedSem == "All" || q.semester == selectedSem || q.semester.isBlank()) &&
+                (selectedModule == "All" || q.module == selectedModule || q.module.isBlank()) &&
+                (selectedUnit == "All" || q.chapterTitle == selectedUnit)
         }
     }
 
-    LaunchedEffect(timedExamMode, secondsLeft) {
-        if (timedExamMode && secondsLeft > 0) {
-            delay(1000L)
-            secondsLeft -= 1
+    fun startQuiz(weakOnly: Boolean = focusWeakTopics) {
+        val pool = if (weakOnly) {
+            val weak = filteredPool.filter { q ->
+                val acc = getUnitAccuracy(q.chapterTitle)
+                acc < 0f || acc < 70f
+            }
+            if (weak.isNotEmpty()) weak else filteredPool
+        } else {
+            filteredPool
+        }
+        val chosen = pool.shuffled().take(questionCount.coerceAtMost(pool.size.coerceAtLeast(1)))
+        if (chosen.isNotEmpty()) {
+            activeQuestions = chosen
+            currentIndex = 0
+            answersByIndex.clear()
+            showHint = false
+            showSummary = false
+            examSecondsLeft = chosen.size * 60
+            showQuizModal = true
         }
     }
 
-    LaunchedEffect(autoNextEnabled, currentIndex, selectedOption, showSummary, showSetupDialog) {
-        if (autoNextEnabled && selectedOption != null && !showSummary && !showSetupDialog) {
-            autoNextSecondsLeft = 10
-            while (autoNextSecondsLeft > 0) {
+    // Exam countdown timer
+    LaunchedEffect(showQuizModal, isExamMode, showSummary) {
+        if (showQuizModal && isExamMode && !showSummary) {
+            while (examSecondsLeft > 0) {
                 delay(1000L)
-                autoNextSecondsLeft -= 1
+                examSecondsLeft--
             }
-            if (currentIndex >= activeMcqs.lastIndex) {
+            if (examSecondsLeft == 0) {
                 showSummary = true
-            } else {
-                currentIndex += 1
             }
-        } else {
-            autoNextSecondsLeft = 10
         }
     }
 
-    if (mcqs.isEmpty()) {
-        Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
-            Text("No practice questions available.")
-        }
-        return
-    }
-
-    if (showSetupDialog) {
-        val limits: List<Pair<String, Int?>> = remember {
-            listOf("5" to 5, "10" to 10, "15" to 15, "25" to 25, "All" to null)
-        }
-        AlertDialog(
-            onDismissRequest = { showSetupDialog = false },
-            title = { Text("Setup Practice") },
-            text = {
-                Column(
-                    modifier = Modifier.verticalScroll(rememberScrollState()),
-                    verticalArrangement = Arrangement.spacedBy(10.dp)
-                ) {
-                    PracticeDropdown(
-                        label = "Class / Programme",
-                        selectedText = if (selectedProg == "All") "All Classes" else selectedProg,
-                        options = programmes.map { if (it == "All") "All Classes" else it },
-                        onSelect = { idx ->
-                            selectedProg = programmes[idx]
-                            selectedModule = "All"
-                            selectedChapter = "All"
-                            currentIndex = 0
-                            answersByIndex.clear()
-                        }
-                    )
-                    PracticeDropdown(
-                        label = "Module / Subject",
-                        selectedText = if (selectedModule == "All") "All Modules" else selectedModule,
-                        options = modules.map { if (it == "All") "All Modules" else it },
-                        onSelect = { idx ->
-                            selectedModule = modules[idx]
-                            selectedChapter = "All"
-                            currentIndex = 0
-                            answersByIndex.clear()
-                        }
-                    )
-                    PracticeDropdown(
-                        label = "Unit / Chapter",
-                        selectedText = if (selectedChapter == "All") "All Units" else selectedChapter,
-                        options = chapterTitles.map { if (it == "All") "All Units" else it },
-                        onSelect = { idx ->
-                            selectedChapter = chapterTitles[idx]
-                            currentIndex = 0
-                            answersByIndex.clear()
-                        }
-                    )
-                    PracticeDropdown(
-                        label = "Number of MCQs",
-                        selectedText = limits.firstOrNull { it.second == questionLimit }?.first ?: "10",
-                        options = limits.map { it.first },
-                        onSelect = { idx ->
-                            questionLimit = limits[idx].second
-                            currentIndex = 0
-                            answersByIndex.clear()
-                        }
-                    )
-                    Text(
-                        text = "${filteredByChapter.size} questions available",
-                        style = MaterialTheme.typography.labelMedium,
-                        color = MaterialTheme.colorScheme.primary,
-                        fontWeight = FontWeight.SemiBold,
-                        modifier = Modifier.padding(top = 4.dp)
-                    )
-                }
-            },
-            confirmButton = {
-                Button(onClick = { showSetupDialog = false }) { Text("Start Practice") }
-            }
-        )
-    }
-
-    val currentQ = activeMcqs[currentIndex % activeMcqs.size]
-    val accuracy = if (answeredCount == 0) 0 else (correctCount * 100) / answeredCount
-
+    // Step 1: Setup Card UI
     Column(
         modifier = Modifier
             .fillMaxSize()
             .verticalScroll(rememberScrollState())
             .padding(16.dp),
-        verticalArrangement = Arrangement.spacedBy(12.dp)
+        verticalArrangement = Arrangement.spacedBy(16.dp)
     ) {
-        OutlinedButton(onClick = { showSetupDialog = true }) {
-            Text(if (selectedChapter == "All") "Topic: All Chapters · Change" else "Topic: ${selectedChapter.take(24)} · Change")
-        }
-        // Chapter Filter
-        LazyRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            items(chapterTitles) { ch ->
-                FilterChip(
-                    selected = selectedChapter == ch,
-                    onClick = {
-                        selectedChapter = ch
-                        currentIndex = 0
-                        answersByIndex.clear()
-                        correctCount = 0
-                        answeredCount = 0
-                        streak = 0
-                        retryMistakesOnly = false
-                        showSummary = false
-                        mistakeIds.clear()
-                    },
-                    label = { Text(if (ch == "All") "All Chapters" else ch.take(28), maxLines = 1) }
-                )
-            }
-        }
+        Text(
+            text = "Practice & Smart Tutor",
+            style = MaterialTheme.typography.headlineSmall,
+            fontWeight = FontWeight.Bold
+        )
+        Text(
+            text = "Configure your session below. Offline Smart Tutor tracks your per-unit accuracy locally.",
+            style = MaterialTheme.typography.bodyMedium,
+            color = MaterialTheme.colorScheme.onSurfaceVariant
+        )
 
-        // MCQ Count Selector (5, 10, 15, 25, All)
-        LazyRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            val limits: List<Pair<String, Int?>> = listOf("5 MCQs" to 5, "10 MCQs" to 10, "15 MCQs" to 15, "25 MCQs" to 25, "All (${mcqs.size})" to null)
-            items(limits) { (label, lim) ->
-                FilterChip(
-                    selected = questionLimit == lim,
-                    onClick = {
-                        questionLimit = lim
-                        currentIndex = 0
-                        answersByIndex.clear()
-                        correctCount = 0
-                        answeredCount = 0
-                        streak = 0
-                        retryMistakesOnly = false
-                        showSummary = false
-                        mistakeIds.clear()
-                    },
-                    label = { Text(label) }
-                )
-            }
-        }
-
-        // Stats + Timed Exam + Auto-Next toggles
-        LazyRow(
-            modifier = Modifier.fillMaxWidth(),
-            horizontalArrangement = Arrangement.spacedBy(8.dp),
-            verticalAlignment = Alignment.CenterVertically
-        ) {
-            item { AssistChip(onClick = {}, label = { Text("Accuracy: $accuracy%") }) }
-            item { AssistChip(onClick = {}, label = { Text("Streak: $streak") }) }
-            item {
-                FilterChip(
-                    selected = timedExamMode,
-                    onClick = {
-                        timedExamMode = !timedExamMode
-                        if (timedExamMode) secondsLeft = 300
-                    },
-                    label = {
-                        Text(
-                            if (timedExamMode) "${secondsLeft / 60}:${(secondsLeft % 60).toString().padStart(2, '0')}"
-                            else "Timed Exam"
-                        )
-                    },
-                    leadingIcon = { Icon(Icons.Default.Timer, contentDescription = null, modifier = Modifier.size(16.dp)) }
-                )
-            }
-            item {
-                FilterChip(
-                    selected = autoNextEnabled,
-                    onClick = { autoNextEnabled = !autoNextEnabled },
-                    label = {
-                        Text(
-                            if (autoNextEnabled && selectedOption != null && !showSummary) "Next in ${autoNextSecondsLeft}s"
-                            else "Auto-Next (10s)"
-                        )
-                    },
-                    leadingIcon = { Icon(Icons.Default.SkipNext, contentDescription = null, modifier = Modifier.size(16.dp)) }
-                )
-            }
-        }
-
-        if (showSummary) {
-            ElevatedCard(
-                modifier = Modifier.fillMaxWidth(),
-                shape = RoundedCornerShape(16.dp)
-            ) {
-                Column(
-                    modifier = Modifier.padding(24.dp),
-                    verticalArrangement = Arrangement.spacedBy(16.dp),
-                    horizontalAlignment = Alignment.CenterHorizontally
-                ) {
-                    Icon(
-                        imageVector = Icons.Default.CheckCircle,
-                        contentDescription = null,
-                        tint = MaterialTheme.colorScheme.primary,
-                        modifier = Modifier.size(48.dp)
-                    )
-                    Text(
-                        text = "Quiz Complete!",
-                        style = MaterialTheme.typography.headlineSmall,
-                        fontWeight = FontWeight.Bold
-                    )
-                    Row(
-                        modifier = Modifier.fillMaxWidth(),
-                        horizontalArrangement = Arrangement.SpaceEvenly
-                    ) {
-                        Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                            Text(
-                                text = "$correctCount / ${activeMcqs.size}",
-                                style = MaterialTheme.typography.titleLarge,
-                                fontWeight = FontWeight.Bold,
-                                color = MaterialTheme.colorScheme.primary
-                            )
-                            Text("Score", style = MaterialTheme.typography.labelMedium)
-                        }
-                        Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                            Text(
-                                text = "$accuracy%",
-                                style = MaterialTheme.typography.titleLarge,
-                                fontWeight = FontWeight.Bold,
-                                color = MaterialTheme.colorScheme.primary
-                            )
-                            Text("Accuracy", style = MaterialTheme.typography.labelMedium)
-                        }
-                    }
-                    Row(
-                        modifier = Modifier.fillMaxWidth(),
-                        horizontalArrangement = Arrangement.spacedBy(12.dp, Alignment.CenterHorizontally)
-                    ) {
-                        if (mistakeIds.isNotEmpty()) {
-                            OutlinedButton(
-                                onClick = {
-                                    retryMistakesOnly = true
-                                    currentIndex = 0
-                                    answersByIndex.clear()
-                                    correctCount = 0
-                                    answeredCount = 0
-                                    streak = 0
-                                    showSummary = false
-                                }
-                            ) {
-                                Text("Retry Mistakes (${mistakeIds.size})")
-                            }
-                        }
-                        Button(
-                            onClick = {
-                                retryMistakesOnly = false
-                                mistakeIds.clear()
-                                currentIndex = 0
-                                answersByIndex.clear()
-                                correctCount = 0
-                                answeredCount = 0
-                                streak = 0
-                                showSummary = false
-                            }
-                        ) {
-                            Text("Practice Again")
-                        }
-                    }
-                }
-            }
-        } else {
         ElevatedCard(
             modifier = Modifier.fillMaxWidth(),
             shape = RoundedCornerShape(16.dp)
         ) {
-            Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
-                LinearProgressIndicator(
-                    progress = { (currentIndex + 1f) / activeMcqs.size.coerceAtLeast(1) },
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .clip(RoundedCornerShape(4.dp))
-                )
+            Column(
+                modifier = Modifier.padding(16.dp),
+                verticalArrangement = Arrangement.spacedBy(12.dp)
+            ) {
                 Text(
-                    text = currentQ.chapterTitle,
-                    style = MaterialTheme.typography.labelMedium,
-                    color = MaterialTheme.colorScheme.primary
-                )
-                Text(
-                    text = "Q${(currentIndex % mcqs.size) + 1}. ${currentQ.question.replaceFirst(Regex("""^\d+\.\s*"""), "")}",
+                    text = "1. Topic Selection",
                     style = MaterialTheme.typography.titleMedium,
-                    fontWeight = FontWeight.SemiBold,
-                    color = MaterialTheme.colorScheme.onSurface
+                    fontWeight = FontWeight.SemiBold
                 )
 
-                currentQ.options.forEachIndexed { idx, option ->
-                    val isSelected = selectedOption == idx
-                    val isCorrect = idx == currentQ.correctIndex
-                    val bgColor = when {
-                        selectedOption == null -> MaterialTheme.colorScheme.surfaceContainerHigh
-                        isCorrect -> MaterialTheme.colorScheme.primaryContainer
-                        isSelected -> MaterialTheme.colorScheme.errorContainer
-                        else -> MaterialTheme.colorScheme.surfaceContainerHigh
+                PracticeDropdown(
+                    label = "Programme",
+                    selected = selectedProg,
+                    options = programmes,
+                    onSelect = {
+                        selectedProg = it
+                        selectedSem = "All"
+                        selectedModule = "All"
+                        selectedUnit = "All"
                     }
-                    val textColor = when {
-                        selectedOption == null -> MaterialTheme.colorScheme.onSurface
-                        isCorrect -> MaterialTheme.colorScheme.onPrimaryContainer
-                        isSelected -> MaterialTheme.colorScheme.onErrorContainer
-                        else -> MaterialTheme.colorScheme.onSurface
+                )
+                PracticeDropdown(
+                    label = "Semester",
+                    selected = selectedSem,
+                    options = semesters,
+                    onSelect = {
+                        selectedSem = it
+                        selectedModule = "All"
+                        selectedUnit = "All"
                     }
-                    val borderColor = when {
-                        selectedOption == null -> MaterialTheme.colorScheme.outlineVariant
-                        isCorrect -> MaterialTheme.colorScheme.primary
-                        isSelected -> MaterialTheme.colorScheme.error
-                        else -> MaterialTheme.colorScheme.outlineVariant
+                )
+                PracticeDropdown(
+                    label = "Module",
+                    selected = selectedModule,
+                    options = modules,
+                    onSelect = {
+                        selectedModule = it
+                        selectedUnit = "All"
                     }
+                )
+                PracticeDropdown(
+                    label = "Unit",
+                    selected = selectedUnit,
+                    options = units,
+                    onSelect = { selectedUnit = it }
+                )
 
-                    Surface(
-                        color = bgColor,
-                        shape = RoundedCornerShape(12.dp),
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .border(1.5.dp, borderColor, RoundedCornerShape(12.dp))
-                            .clickable(enabled = selectedOption == null) {
-                                haptic.performHapticFeedback(HapticFeedbackType.LongPress)
-                                answersByIndex[currentIndex] = idx
-                                answeredCount += 1
-                                if (idx == currentQ.correctIndex) {
-                                    correctCount += 1
-                                    streak += 1
-                                    chapters.find { it.title == currentQ.chapterTitle }?.let { ch ->
-                                        val pct = ((correctCount * 100) / answeredCount.coerceAtLeast(1)).coerceIn(50, 100)
-                                        onChapterMasteryUpdate(ch.id, pct)
-                                    }
-                                } else {
-                                    streak = 0
-                                    if (currentQ.id !in mistakeIds) {
-                                        mistakeIds.add(currentQ.id)
-                                    }
-                                }
-                            }
-                    ) {
-                        Text(
-                            text = option,
-                            style = MaterialTheme.typography.bodyLarge,
-                            color = textColor,
-                            modifier = Modifier.padding(14.dp)
+                HorizontalDivider(modifier = Modifier.padding(vertical = 4.dp))
+
+                Text(
+                    text = "2. Question Count",
+                    style = MaterialTheme.typography.titleMedium,
+                    fontWeight = FontWeight.SemiBold
+                )
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.spacedBy(8.dp)
+                ) {
+                    listOf(5, 10, 15, 20).forEach { count ->
+                        FilterChip(
+                            selected = questionCount == count,
+                            onClick = { questionCount = count },
+                            label = { Text("$count Qs") },
+                            modifier = Modifier.weight(1f)
                         )
                     }
                 }
 
-                if (selectedOption != null) {
-                    val explanationText = currentQ.explanation.ifBlank {
-                        "Correct answer: ${currentQ.options.getOrNull(currentQ.correctIndex) ?: ""}. Review ${currentQ.chapterTitle} for full intuition."
+                HorizontalDivider(modifier = Modifier.padding(vertical = 4.dp))
+
+                Text(
+                    text = "3. Mode",
+                    style = MaterialTheme.typography.titleMedium,
+                    fontWeight = FontWeight.SemiBold
+                )
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.spacedBy(8.dp)
+                ) {
+                    FilterChip(
+                        selected = !isExamMode,
+                        onClick = { isExamMode = false },
+                        label = { Text("Practice (Instant Feedback)") },
+                        modifier = Modifier.weight(1f)
+                    )
+                    FilterChip(
+                        selected = isExamMode,
+                        onClick = { isExamMode = true },
+                        label = { Text("Exam (Timed)") },
+                        modifier = Modifier.weight(1f)
+                    )
+                }
+
+                HorizontalDivider(modifier = Modifier.padding(vertical = 4.dp))
+
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.SpaceBetween
+                ) {
+                    Column(modifier = Modifier.weight(1f).padding(end = 12.dp)) {
+                        Text(
+                            text = "Offline Smart Tutor: Focus Weak Topics",
+                            style = MaterialTheme.typography.titleSmall,
+                            fontWeight = FontWeight.SemiBold
+                        )
+                        Text(
+                            text = "Prioritizes units with <70% accuracy or unattempted topics",
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant
+                        )
                     }
-                    Surface(
-                        color = MaterialTheme.colorScheme.surfaceContainerHigh,
-                        shape = RoundedCornerShape(12.dp),
+                    Switch(
+                        checked = focusWeakTopics,
+                        onCheckedChange = { focusWeakTopics = it }
+                    )
+                }
+            }
+        }
+
+        Button(
+            onClick = { startQuiz(focusWeakTopics) },
+            enabled = filteredPool.isNotEmpty(),
+            modifier = Modifier
+                .fillMaxWidth()
+                .height(52.dp),
+            shape = RoundedCornerShape(14.dp)
+        ) {
+            Icon(Icons.Default.PlayArrow, contentDescription = null)
+            Spacer(Modifier.width(8.dp))
+            Text(
+                text = if (filteredPool.isEmpty()) "No Questions Available"
+                else if (isExamMode) "Start Exam (${questionCount.coerceAtMost(filteredPool.size)} Qs)"
+                else "Start Practice (${questionCount.coerceAtMost(filteredPool.size)} Qs)",
+                fontWeight = FontWeight.Bold
+            )
+        }
+    }
+
+    // Step 2: Full-Screen Distraction-Free Quiz Modal
+    if (showQuizModal && activeQuestions.isNotEmpty()) {
+        Dialog(
+            onDismissRequest = { showQuizModal = false },
+            properties = DialogProperties(usePlatformDefaultWidth = false)
+        ) {
+            Surface(
+                modifier = Modifier.fillMaxSize(),
+                color = MaterialTheme.colorScheme.background
+            ) {
+                if (showSummary) {
+                    // Post-Quiz Smart Tutor Summary
+                    val correctCount = activeQuestions.indices.count { idx ->
+                        answersByIndex[idx] == activeQuestions[idx].correctIndex
+                    }
+                    val totalCount = activeQuestions.size
+                    val pct = if (totalCount > 0) (correctCount * 100) / totalCount else 0
+
+                    // Record per-unit accuracy & notify parent mastery
+                    LaunchedEffect(showSummary) {
+                        val byUnit = activeQuestions.indices.groupBy { activeQuestions[it].chapterTitle }
+                        byUnit.forEach { (unitName, indices) ->
+                            var unitCorrect = 0
+                            indices.forEach { idx ->
+                                val isRight = answersByIndex[idx] == activeQuestions[idx].correctIndex
+                                if (isRight) unitCorrect++
+                                recordUnitResult(unitName, isRight)
+                            }
+                            val unitPct = (unitCorrect * 100) / indices.size.coerceAtLeast(1)
+                            val unitId = activeQuestions[indices.first()].unitId
+                            if (unitId.isNotBlank()) {
+                                onChapterMasteryUpdate(unitId, unitPct)
+                            }
+                        }
+                    }
+
+                    val weakUnits = activeQuestions.indices
+                        .groupBy { activeQuestions[it].chapterTitle }
+                        .filter { (_, indices) ->
+                            val c = indices.count { answersByIndex[it] == activeQuestions[it].correctIndex }
+                            (c * 100) / indices.size.coerceAtLeast(1) < 70
+                        }
+                        .keys
+                        .toList()
+
+                    Column(
                         modifier = Modifier
-                            .fillMaxWidth()
-                            .border(1.dp, MaterialTheme.colorScheme.outlineVariant, RoundedCornerShape(12.dp))
+                            .fillMaxSize()
+                            .verticalScroll(rememberScrollState())
+                            .padding(20.dp),
+                        verticalArrangement = Arrangement.spacedBy(16.dp)
                     ) {
                         Row(
-                            modifier = Modifier.padding(12.dp),
-                            horizontalArrangement = Arrangement.spacedBy(10.dp),
-                            verticalAlignment = Alignment.Top
+                            modifier = Modifier.fillMaxWidth(),
+                            horizontalArrangement = Arrangement.SpaceBetween,
+                            verticalAlignment = Alignment.CenterVertically
                         ) {
-                            Icon(
-                                imageVector = Icons.Default.Lightbulb,
-                                contentDescription = null,
-                                tint = MaterialTheme.colorScheme.primary,
-                                modifier = Modifier.size(20.dp)
+                            Text(
+                                text = "Smart Tutor Summary",
+                                style = MaterialTheme.typography.headlineSmall,
+                                fontWeight = FontWeight.Bold
                             )
-                            Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                            IconButton(onClick = { showQuizModal = false }) {
+                                Icon(Icons.Default.Close, contentDescription = "Close")
+                            }
+                        }
+
+                        ElevatedCard(
+                            modifier = Modifier.fillMaxWidth(),
+                            shape = RoundedCornerShape(16.dp)
+                        ) {
+                            Column(
+                                modifier = Modifier.padding(20.dp),
+                                horizontalAlignment = Alignment.CenterHorizontally,
+                                verticalArrangement = Arrangement.spacedBy(8.dp)
+                            ) {
                                 Text(
-                                    text = "Why this is right",
-                                    style = MaterialTheme.typography.labelMedium,
-                                    fontWeight = FontWeight.SemiBold,
-                                    color = MaterialTheme.colorScheme.primary
+                                    text = "$pct%",
+                                    style = MaterialTheme.typography.displayMedium,
+                                    fontWeight = FontWeight.Bold,
+                                    color = if (pct >= 70) Color(0xFF2E7D32) else MaterialTheme.colorScheme.error
                                 )
                                 Text(
-                                    text = explanationText,
-                                    style = MaterialTheme.typography.bodySmall,
-                                    color = MaterialTheme.colorScheme.onSurface
+                                    text = "$correctCount of $totalCount Correct",
+                                    style = MaterialTheme.typography.titleMedium
                                 )
+                                LinearProgressIndicator(
+                                    progress = { pct / 100f },
+                                    modifier = Modifier
+                                        .fillMaxWidth()
+                                        .height(8.dp)
+                                        .clip(RoundedCornerShape(4.dp))
+                                )
+                            }
+                        }
+
+                        Text(
+                            text = "Per-Unit Breakdown",
+                            style = MaterialTheme.typography.titleMedium,
+                            fontWeight = FontWeight.SemiBold
+                        )
+
+                        val unitGroups = activeQuestions.indices.groupBy { activeQuestions[it].chapterTitle }
+                        unitGroups.forEach { (unitName, indices) ->
+                            val uCorrect = indices.count { answersByIndex[it] == activeQuestions[it].correctIndex }
+                            val uPct = (uCorrect * 100) / indices.size.coerceAtLeast(1)
+                            val isWeak = uPct < 70
+                            OutlinedCard(
+                                modifier = Modifier.fillMaxWidth(),
+                                shape = RoundedCornerShape(12.dp)
+                            ) {
+                                Row(
+                                    modifier = Modifier
+                                        .fillMaxWidth()
+                                        .padding(14.dp),
+                                    horizontalArrangement = Arrangement.SpaceBetween,
+                                    verticalAlignment = Alignment.CenterVertically
+                                ) {
+                                    Column(modifier = Modifier.weight(1f)) {
+                                        Text(
+                                            text = unitName,
+                                            style = MaterialTheme.typography.bodyLarge,
+                                            fontWeight = FontWeight.Medium,
+                                            maxLines = 1,
+                                            overflow = TextOverflow.Ellipsis
+                                        )
+                                        Text(
+                                            text = "$uCorrect / ${indices.size} correct",
+                                            style = MaterialTheme.typography.bodySmall,
+                                            color = MaterialTheme.colorScheme.onSurfaceVariant
+                                        )
+                                    }
+                                    AssistChip(
+                                        onClick = {},
+                                        label = {
+                                            Text(
+                                                text = if (isWeak) "$uPct% (Weak)" else "$uPct%",
+                                                color = if (isWeak) MaterialTheme.colorScheme.error else Color(0xFF2E7D32)
+                                            )
+                                        }
+                                    )
+                                }
+                            }
+                        }
+
+                        Spacer(Modifier.height(8.dp))
+
+                        if (weakUnits.isNotEmpty()) {
+                            Button(
+                                onClick = { startQuiz(weakOnly = true) },
+                                modifier = Modifier
+                                    .fillMaxWidth()
+                                    .height(50.dp),
+                                shape = RoundedCornerShape(12.dp)
+                            ) {
+                                Icon(Icons.Default.Refresh, contentDescription = null)
+                                Spacer(Modifier.width(8.dp))
+                                Text("Practice Weak Topics", fontWeight = FontWeight.Bold)
+                            }
+                        }
+
+                        OutlinedButton(
+                            onClick = { showQuizModal = false },
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .height(48.dp),
+                            shape = RoundedCornerShape(12.dp)
+                        ) {
+                            Text("Back to Setup")
+                        }
+                    }
+                } else {
+                    // Active Quiz View
+                    val q = activeQuestions[currentIndex]
+                    val selectedOption = answersByIndex[currentIndex]
+                    val showFeedback = !isExamMode && selectedOption != null
+
+                    Column(
+                        modifier = Modifier
+                            .fillMaxSize()
+                            .padding(16.dp)
+                    ) {
+                        // Top Bar
+                        Row(
+                            modifier = Modifier.fillMaxWidth(),
+                            horizontalArrangement = Arrangement.SpaceBetween,
+                            verticalAlignment = Alignment.CenterVertically
+                        ) {
+                            IconButton(onClick = { showQuizModal = false }) {
+                                Icon(Icons.Default.Close, contentDescription = "Exit Quiz")
+                            }
+                            Text(
+                                text = "Question ${currentIndex + 1} / ${activeQuestions.size}",
+                                style = MaterialTheme.typography.titleMedium,
+                                fontWeight = FontWeight.SemiBold
+                            )
+                            if (isExamMode) {
+                                val mins = examSecondsLeft / 60
+                                val secs = examSecondsLeft % 60
+                                Text(
+                                    text = "%02d:%02d".format(mins, secs),
+                                    style = MaterialTheme.typography.titleSmall,
+                                    fontWeight = FontWeight.Bold,
+                                    color = if (examSecondsLeft < 60) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.primary
+                                )
+                            } else {
+                                TextButton(
+                                    onClick = { showHint = !showHint },
+                                    enabled = q.formulaHint.isNotBlank()
+                                ) {
+                                    Icon(Icons.Default.Lightbulb, contentDescription = null, modifier = Modifier.size(18.dp))
+                                    Spacer(Modifier.width(4.dp))
+                                    Text("Hint")
+                                }
+                            }
+                        }
+
+                        LinearProgressIndicator(
+                            progress = { (currentIndex + 1f) / activeQuestions.size.toFloat() },
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .height(6.dp)
+                                .clip(RoundedCornerShape(3.dp))
+                        )
+
+                        Spacer(Modifier.height(12.dp))
+
+                        // Scrollable Question & Options
+                        Column(
+                            modifier = Modifier
+                                .weight(1f)
+                                .verticalScroll(rememberScrollState()),
+                            verticalArrangement = Arrangement.spacedBy(12.dp)
+                        ) {
+                            Text(
+                                text = q.chapterTitle,
+                                style = MaterialTheme.typography.labelMedium,
+                                color = MaterialTheme.colorScheme.primary
+                            )
+
+                            KaTeXText(
+                                text = q.question,
+                                color = MaterialTheme.colorScheme.onSurface,
+                                fontSizeSp = 20f,
+                                modifier = Modifier.fillMaxWidth()
+                            )
+
+                            AnimatedVisibility(visible = showHint && q.formulaHint.isNotBlank()) {
+                                Surface(
+                                    color = MaterialTheme.colorScheme.secondaryContainer,
+                                    shape = RoundedCornerShape(12.dp),
+                                    modifier = Modifier.fillMaxWidth()
+                                ) {
+                                    Row(
+                                        modifier = Modifier.padding(12.dp),
+                                        verticalAlignment = Alignment.CenterVertically
+                                    ) {
+                                        Icon(
+                                            Icons.Default.Lightbulb,
+                                            contentDescription = null,
+                                            tint = MaterialTheme.colorScheme.onSecondaryContainer
+                                        )
+                                        Spacer(Modifier.width(8.dp))
+                                        KaTeXText(
+                                            text = q.formulaHint,
+                                            color = MaterialTheme.colorScheme.onSecondaryContainer,
+                                            fontSizeSp = 14f,
+                                            modifier = Modifier.weight(1f)
+                                        )
+                                    }
+                                }
+                            }
+
+                            q.options.forEachIndexed { idx, opt ->
+                                val isSelected = selectedOption == idx
+                                val isCorrect = idx == q.correctIndex
+                                val borderColor = when {
+                                    showFeedback && isCorrect -> Color(0xFF2E7D32)
+                                    showFeedback && isSelected && !isCorrect -> MaterialTheme.colorScheme.error
+                                    isSelected -> MaterialTheme.colorScheme.primary
+                                    else -> MaterialTheme.colorScheme.outlineVariant
+                                }
+                                val bgColor = when {
+                                    showFeedback && isCorrect -> Color(0xFF2E7D32).copy(alpha = 0.1f)
+                                    showFeedback && isSelected && !isCorrect -> MaterialTheme.colorScheme.error.copy(alpha = 0.1f)
+                                    isSelected -> MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.4f)
+                                    else -> MaterialTheme.colorScheme.surface
+                                }
+
+                                Surface(
+                                    modifier = Modifier
+                                        .fillMaxWidth()
+                                        .clip(RoundedCornerShape(12.dp))
+                                        .border(1.5.dp, borderColor, RoundedCornerShape(12.dp))
+                                        .clickable(enabled = !showFeedback) {
+                                            haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+                                            answersByIndex[currentIndex] = idx
+                                        },
+                                    color = bgColor
+                                ) {
+                                    Row(
+                                        modifier = Modifier.padding(14.dp),
+                                        verticalAlignment = Alignment.CenterVertically
+                                    ) {
+                                        Text(
+                                            text = "${'A' + idx}.",
+                                            style = MaterialTheme.typography.titleMedium,
+                                            fontWeight = FontWeight.Bold,
+                                            color = borderColor
+                                        )
+                                        Spacer(Modifier.width(12.dp))
+                                        KaTeXText(
+                                            text = opt,
+                                            color = MaterialTheme.colorScheme.onSurface,
+                                            fontSizeSp = 16f,
+                                            modifier = Modifier.weight(1f)
+                                        )
+                                    }
+                                }
+                            }
+
+                            // Instant Feedback Card
+                            AnimatedVisibility(visible = showFeedback) {
+                                val isUserRight = selectedOption == q.correctIndex
+                                val wrongExp = if (!isUserRight && selectedOption != null) {
+                                    q.wrongExplanations.getOrNull(selectedOption).orEmpty()
+                                } else ""
+                                val rightExp = q.explanation.ifBlank {
+                                    "Correct option: ${'A' + q.correctIndex}. ${formatMathUnicode(q.options.getOrElse(q.correctIndex) { "" })}"
+                                }
+
+                                ElevatedCard(
+                                    modifier = Modifier.fillMaxWidth(),
+                                    shape = RoundedCornerShape(12.dp)
+                                ) {
+                                    Column(
+                                        modifier = Modifier.padding(14.dp),
+                                        verticalArrangement = Arrangement.spacedBy(8.dp)
+                                    ) {
+                                        if (!isUserRight) {
+                                            Text(
+                                                text = "Why Your Choice Is Wrong",
+                                                style = MaterialTheme.typography.labelLarge,
+                                                fontWeight = FontWeight.Bold,
+                                                color = MaterialTheme.colorScheme.error
+                                            )
+                                            KaTeXText(
+                                                text = wrongExp.ifBlank {
+                                                    "That option does not match the economic relationship tested here."
+                                                },
+                                                color = MaterialTheme.colorScheme.onSurface,
+                                                fontSizeSp = 14f,
+                                                modifier = Modifier.fillMaxWidth()
+                                            )
+                                            HorizontalDivider()
+                                        }
+                                        Text(
+                                            text = "Why This Is Right",
+                                            style = MaterialTheme.typography.labelLarge,
+                                            fontWeight = FontWeight.Bold,
+                                            color = Color(0xFF2E7D32)
+                                        )
+                                        KaTeXText(
+                                            text = rightExp,
+                                            color = MaterialTheme.colorScheme.onSurface,
+                                            fontSizeSp = 14f,
+                                            modifier = Modifier.fillMaxWidth()
+                                        )
+                                    }
+                                }
+                            }
+                        }
+
+                        Spacer(Modifier.height(12.dp))
+
+                        // Bottom Navigation
+                        Row(
+                            modifier = Modifier.fillMaxWidth(),
+                            horizontalArrangement = Arrangement.spacedBy(12.dp)
+                        ) {
+                            OutlinedButton(
+                                onClick = {
+                                    if (currentIndex > 0) {
+                                        currentIndex--
+                                        showHint = false
+                                    }
+                                },
+                                enabled = currentIndex > 0,
+                                modifier = Modifier.weight(1f)
+                            ) {
+                                Icon(Icons.Default.ArrowBack, contentDescription = null)
+                                Spacer(Modifier.width(6.dp))
+                                Text("Previous")
+                            }
+
+                            Button(
+                                onClick = {
+                                    if (currentIndex < activeQuestions.lastIndex) {
+                                        currentIndex++
+                                        showHint = false
+                                    } else {
+                                        showSummary = true
+                                    }
+                                },
+                                modifier = Modifier.weight(1f)
+                            ) {
+                                Text(if (currentIndex < activeQuestions.lastIndex) "Next" else "Finish")
+                                Spacer(Modifier.width(6.dp))
+                                Icon(Icons.Default.ArrowForward, contentDescription = null)
                             }
                         }
                     }
                 }
             }
         }
+    }
+}
 
-        Row(
-            modifier = Modifier.fillMaxWidth(),
-            horizontalArrangement = Arrangement.SpaceBetween,
-            verticalAlignment = Alignment.CenterVertically
+@Composable
+private fun PracticeDropdown(
+    label: String,
+    selected: String,
+    options: List<String>,
+    onSelect: (String) -> Unit
+) {
+    var expanded by remember { mutableStateOf(false) }
+    Box(modifier = Modifier.fillMaxWidth()) {
+        OutlinedCard(
+            modifier = Modifier
+                .fillMaxWidth()
+                .clickable { expanded = true },
+            shape = RoundedCornerShape(10.dp)
         ) {
-            OutlinedButton(
-                onClick = {
-                    if (currentIndex > 0) {
-                        currentIndex -= 1
-                    }
-                },
-                enabled = currentIndex > 0
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(horizontal = 14.dp, vertical = 12.dp),
+                horizontalArrangement = Arrangement.SpaceBetween,
+                verticalAlignment = Alignment.CenterVertically
             ) {
-                Icon(Icons.Default.ArrowBack, contentDescription = null)
-                Spacer(modifier = Modifier.width(6.dp))
-                Text("Previous")
-            }
-            Button(
-                onClick = {
-                    if (currentIndex >= activeMcqs.lastIndex) {
-                        showSummary = true
-                    } else {
-                        currentIndex += 1
-                    }
+                Column(modifier = Modifier.weight(1f)) {
+                    Text(
+                        text = label,
+                        style = MaterialTheme.typography.labelSmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                    )
+                    Text(
+                        text = selected,
+                        style = MaterialTheme.typography.bodyMedium,
+                        fontWeight = FontWeight.Medium,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis
+                    )
                 }
-            ) {
-                Text(if (currentIndex >= activeMcqs.lastIndex) "Finish Quiz" else "Next Question")
-                Spacer(modifier = Modifier.width(6.dp))
-                Icon(Icons.Default.ArrowForward, contentDescription = null)
+                Icon(Icons.Default.ArrowDropDown, contentDescription = null)
             }
         }
+        DropdownMenu(
+            expanded = expanded,
+            onDismissRequest = { expanded = false }
+        ) {
+            options.forEach { option ->
+                DropdownMenuItem(
+                    text = { Text(option) },
+                    onClick = {
+                        onSelect(option)
+                        expanded = false
+                    }
+                )
+            }
         }
     }
 }

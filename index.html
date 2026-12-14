@@ -1408,6 +1408,150 @@
       box-shadow: 0 24px 64px rgba(0, 0, 0, 0.65);
       overflow: hidden;
     }
+    .ps-grid-4 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+    @media (max-width: 600px) {
+      .ps-grid-4 { grid-template-columns: 1fr; }
+    }
+    .ps-field {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+    .ps-label {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+    }
+    .ps-select {
+      width: 100%;
+      padding: 9px 11px;
+      border-radius: 10px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-elevated, rgba(255, 255, 255, 0.04));
+      color: var(--text-primary);
+      font-size: 13.5px;
+      font-family: inherit;
+      outline: none;
+      cursor: pointer;
+    }
+    .ps-select:focus { border-color: var(--accent, #6366f1); }
+    body[data-mode="light"] .ps-select { background: rgba(255, 255, 255, 0.9); }
+    .ps-tutor-row {
+      margin-top: 12px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border-subtle, var(--border-strong));
+      background: rgba(99, 102, 241, 0.06);
+    }
+    .ps-tutor-toggle {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      cursor: pointer;
+    }
+    .ps-tutor-toggle input[type="checkbox"] {
+      margin-top: 3px;
+      width: 16px;
+      height: 16px;
+      accent-color: var(--accent, #6366f1);
+      cursor: pointer;
+    }
+    .ps-tutor-text {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      font-size: 13px;
+      color: var(--text-primary);
+    }
+    .ps-tutor-text small { font-size: 12px; color: var(--text-muted); }
+    .fq-progress-wrap {
+      width: 100%;
+      height: 5px;
+      background: rgba(148, 163, 184, 0.2);
+      border-radius: 999px;
+      overflow: hidden;
+      margin: 10px 0 14px;
+    }
+    .fq-progress-bar {
+      height: 100%;
+      background: linear-gradient(90deg, #6366f1, #22c55e);
+      border-radius: 999px;
+      transition: width 0.25s ease;
+    }
+    .fq-hint-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 11px;
+      border-radius: 8px;
+      border: 1px solid var(--border-strong);
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 12.5px;
+      cursor: pointer;
+      margin-bottom: 10px;
+    }
+    .fq-hint-btn:hover { color: var(--text-primary); border-color: var(--text-muted); }
+    .fq-hint-box {
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px dashed rgba(245, 158, 11, 0.5);
+      background: rgba(245, 158, 11, 0.08);
+      font-size: 13px;
+      color: var(--text-primary);
+      margin-bottom: 12px;
+    }
+    .fq-feedback-dual {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: 12px;
+    }
+    .fq-fb-right {
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid rgba(34, 197, 94, 0.4);
+      background: rgba(34, 197, 94, 0.08);
+      font-size: 13px;
+      color: var(--text-primary);
+    }
+    .fq-fb-wrong {
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid rgba(239, 68, 68, 0.4);
+      background: rgba(239, 68, 68, 0.08);
+      font-size: 13px;
+      color: var(--text-primary);
+    }
+    .fq-tutor-summary {
+      padding: 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border-strong);
+      background: rgba(99, 102, 241, 0.06);
+      margin: 14px 0;
+    }
+    .fq-weak-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin: 10px 0;
+    }
+    .fq-weak-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 13px;
+      padding: 6px 10px;
+      border-radius: 8px;
+      background: rgba(148, 163, 184, 0.08);
+    }
     .preview-head {
       display: flex;
       justify-content: space-between;
@@ -2532,6 +2676,150 @@
       box-shadow: 0 24px 64px rgba(0, 0, 0, 0.65);
       overflow: hidden;
     }
+    .ps-grid-4 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+    @media (max-width: 600px) {
+      .ps-grid-4 { grid-template-columns: 1fr; }
+    }
+    .ps-field {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+    .ps-label {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+    }
+    .ps-select {
+      width: 100%;
+      padding: 9px 11px;
+      border-radius: 10px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-elevated, rgba(255, 255, 255, 0.04));
+      color: var(--text-primary);
+      font-size: 13.5px;
+      font-family: inherit;
+      outline: none;
+      cursor: pointer;
+    }
+    .ps-select:focus { border-color: var(--accent, #6366f1); }
+    body[data-mode="light"] .ps-select { background: rgba(255, 255, 255, 0.9); }
+    .ps-tutor-row {
+      margin-top: 12px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border-subtle, var(--border-strong));
+      background: rgba(99, 102, 241, 0.06);
+    }
+    .ps-tutor-toggle {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      cursor: pointer;
+    }
+    .ps-tutor-toggle input[type="checkbox"] {
+      margin-top: 3px;
+      width: 16px;
+      height: 16px;
+      accent-color: var(--accent, #6366f1);
+      cursor: pointer;
+    }
+    .ps-tutor-text {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      font-size: 13px;
+      color: var(--text-primary);
+    }
+    .ps-tutor-text small { font-size: 12px; color: var(--text-muted); }
+    .fq-progress-wrap {
+      width: 100%;
+      height: 5px;
+      background: rgba(148, 163, 184, 0.2);
+      border-radius: 999px;
+      overflow: hidden;
+      margin: 10px 0 14px;
+    }
+    .fq-progress-bar {
+      height: 100%;
+      background: linear-gradient(90deg, #6366f1, #22c55e);
+      border-radius: 999px;
+      transition: width 0.25s ease;
+    }
+    .fq-hint-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 11px;
+      border-radius: 8px;
+      border: 1px solid var(--border-strong);
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 12.5px;
+      cursor: pointer;
+      margin-bottom: 10px;
+    }
+    .fq-hint-btn:hover { color: var(--text-primary); border-color: var(--text-muted); }
+    .fq-hint-box {
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px dashed rgba(245, 158, 11, 0.5);
+      background: rgba(245, 158, 11, 0.08);
+      font-size: 13px;
+      color: var(--text-primary);
+      margin-bottom: 12px;
+    }
+    .fq-feedback-dual {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: 12px;
+    }
+    .fq-fb-right {
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid rgba(34, 197, 94, 0.4);
+      background: rgba(34, 197, 94, 0.08);
+      font-size: 13px;
+      color: var(--text-primary);
+    }
+    .fq-fb-wrong {
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid rgba(239, 68, 68, 0.4);
+      background: rgba(239, 68, 68, 0.08);
+      font-size: 13px;
+      color: var(--text-primary);
+    }
+    .fq-tutor-summary {
+      padding: 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border-strong);
+      background: rgba(99, 102, 241, 0.06);
+      margin: 14px 0;
+    }
+    .fq-weak-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin: 10px 0;
+    }
+    .fq-weak-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 13px;
+      padding: 6px 10px;
+      border-radius: 8px;
+      background: rgba(148, 163, 184, 0.08);
+    }
     .ps-step {
       display: flex;
       flex-direction: column;
@@ -3103,43 +3391,58 @@
     </div>
   </div>
 
-  <!-- 4-Step Practice Setup Modal -->
+  <!-- Step 1: Practice Setup Modal -->
   <div class="cmd-overlay" id="practiceSetupModal" data-lenis-prevent onclick="closePracticeSetup()">
     <div class="practice-setup-card" onclick="event.stopPropagation()">
       <div class="preview-head">
         <div>
-          <div class="detail-tag" style="margin-bottom:4px;">MCQ Practice Setup</div>
-          <h3 style="font-size:17px;font-weight:500;color:var(--text-primary);margin:0;">Choose Topic &amp; Question Count</h3>
+          <div class="detail-tag" style="margin-bottom:4px;">Smart Practice Setup</div>
+          <h3 style="font-size:17px;font-weight:500;color:var(--text-primary);margin:0;">Configure Your Quiz</h3>
         </div>
         <button class="lightbox-close" type="button" onclick="closePracticeSetup()"><span class="kbd-only">ESC</span><span class="touch-only">Close</span></button>
       </div>
       <div class="preview-body" data-lenis-prevent>
-        <div class="ps-step">
-          <div class="ps-step-title"><span class="ps-step-num">1</span> Class</div>
-          <div class="ps-pills" id="psClassPills"></div>
+        <div class="ps-grid-4">
+          <div class="ps-field">
+            <label class="ps-label" for="psProgrammeSelect">1. Programme</label>
+            <select class="ps-select" id="psProgrammeSelect"></select>
+          </div>
+          <div class="ps-field">
+            <label class="ps-label" for="psSemesterSelect">2. Semester</label>
+            <select class="ps-select" id="psSemesterSelect"></select>
+          </div>
+          <div class="ps-field">
+            <label class="ps-label" for="psModuleSelect">3. Module</label>
+            <select class="ps-select" id="psModuleSelect"></select>
+          </div>
+          <div class="ps-field">
+            <label class="ps-label" for="psUnitSelect">4. Unit</label>
+            <select class="ps-select" id="psUnitSelect"></select>
+          </div>
         </div>
         <div class="ps-step">
-          <div class="ps-step-title"><span class="ps-step-num">2</span> Semester</div>
-          <div class="ps-pills" id="psSemPills"></div>
-        </div>
-        <div class="ps-step">
-          <div class="ps-step-title"><span class="ps-step-num">3</span> Module</div>
-          <div class="ps-pills" id="psModPills"></div>
-        </div>
-        <div class="ps-step">
-          <div class="ps-step-title"><span class="ps-step-num">4</span> Unit</div>
-          <div class="ps-pills" id="psUnitPills"></div>
-        </div>
-        <div class="ps-step">
-          <div class="ps-step-title"><span class="ps-step-num">5</span> Number of MCQs</div>
+          <div class="ps-step-title"><span class="ps-step-num">5</span> Question Count</div>
           <div class="ps-pills" id="psCountPills"></div>
+        </div>
+        <div class="ps-step">
+          <div class="ps-step-title"><span class="ps-step-num">6</span> Mode</div>
+          <div class="ps-pills" id="psModePills"></div>
+        </div>
+        <div class="ps-tutor-row">
+          <label class="ps-tutor-toggle" for="psWeakToggle">
+            <input type="checkbox" id="psWeakToggle" />
+            <span class="ps-tutor-text">
+              <strong>Offline Smart Tutor: Focus Weak Topics</strong>
+              <small id="psWeakSub">Prioritizes units with lower accuracy saved in your browser</small>
+            </span>
+          </label>
         </div>
       </div>
       <div class="preview-foot">
         <span style="font-size:12.5px;color:var(--text-muted);" id="psSummary"></span>
         <div style="display:flex;gap:8px;align-items:center;">
           <button class="mcq-reset-btn" type="button" onclick="closePracticeSetup()">Cancel</button>
-          <button class="btn-primary" id="psStartBtn" type="button" onclick="startPracticeFromModal()">Start Practice &rarr;</button>
+          <button class="btn-primary" id="psStartBtn" type="button" onclick="startPracticeFromModal()">Start Quiz &rarr;</button>
         </div>
       </div>
     </div>
@@ -3529,7 +3832,24 @@
     let chapterMcqStreak = {};
     let practiceDecks = {};
     let practiceConfig = { count: "all", configured: false };
-    let practiceSetupDraft = { classIdx: 0, modIdx: 0, subIdx: -1, count: "all" };
+    let practiceSetupDraft = { classIdx: 0, modIdx: 0, subIdx: -1, count: "10", mode: "practice", focusWeak: false };
+    const UNIT_ACC_STORAGE_KEY = "econ_unit_accuracy_v1";
+    function getUnitAccuracyMap() {
+      try {
+        return JSON.parse(localStorage.getItem(UNIT_ACC_STORAGE_KEY) || "{}") || {};
+      } catch (_) {
+        return {};
+      }
+    }
+    function recordUnitAccuracy(unitTitle, isCorrect) {
+      if (!unitTitle) return;
+      const map = getUnitAccuracyMap();
+      const cur = map[unitTitle] || { correct: 0, total: 0 };
+      cur.total += 1;
+      if (isCorrect) cur.correct += 1;
+      map[unitTitle] = cur;
+      try { localStorage.setItem(UNIT_ACC_STORAGE_KEY, JSON.stringify(map)); } catch (_) {}
+    }
     let mcqSubMode = "practice"; // "practice" | "mistakes" | "exam"
     let examState = { active: false, submitted: false, remainingSec: 0, totalSec: 0, timerId: null, chapKey: null };
     let chapterMastery = {};
@@ -3555,6 +3875,12 @@
       const order = shuffleArray(opts.map((_, idx) => idx));
       const shuffledOptions = order.map(idx => opts[idx]);
       const remappedAnswer = Math.max(0, order.indexOf(origAns));
+      const rawWrong = q.wrongExplanations;
+      const remappedWrong = Array.isArray(rawWrong)
+        ? order.map(idx => rawWrong[idx] || "")
+        : (rawWrong && typeof rawWrong === "object"
+          ? order.map(idx => rawWrong[idx] || rawWrong[String(idx)] || "")
+          : []);
       return {
         unitTitle: rawItem.unitTitle,
         unitIntuition: rawItem.unitIntuition || "",
@@ -3563,7 +3889,9 @@
           q: (q.q || "").replace(/^\d+\.\s*/, ""),
           options: shuffledOptions,
           answer: remappedAnswer,
-          explanation: q.explanation || q.exp || ""
+          explanation: q.explanation || q.exp || "",
+          formulaHint: q.formulaHint || q.hint || "",
+          wrongExplanations: remappedWrong
         }
       };
     }
@@ -3721,98 +4049,126 @@
       const mod = entry.modules[practiceSetupDraft.modIdx] || entry.modules[0];
       if (!entry.modules[practiceSetupDraft.modIdx]) practiceSetupDraft.modIdx = 0;
 
-      const cEl = document.getElementById("psClassPills");
-      cEl.innerHTML = "";
+      const progSel = document.getElementById("psProgrammeSelect");
+      const semSel = document.getElementById("psSemesterSelect");
+      const modSel = document.getElementById("psModuleSelect");
+      const unitSel = document.getElementById("psUnitSelect");
+      if (!progSel || !semSel || !modSel || !unitSel) return;
+
+      // 1. Programme dropdown
+      progSel.innerHTML = "";
       const seenClasses = new Set();
       DATA.forEach((d, idx) => {
         if (seenClasses.has(d.className)) return;
         seenClasses.add(d.className);
-        const b = document.createElement("button");
-        b.type = "button";
-        b.className = "pill" + (d.className === entry.className ? " active" : "");
-        b.textContent = d.className;
-        b.onclick = () => {
-          practiceSetupDraft.classIdx = idx;
-          practiceSetupDraft.modIdx = 0;
-          practiceSetupDraft.subIdx = -1;
-          renderPracticeSetupModal();
-        };
-        cEl.appendChild(b);
+        const opt = document.createElement("option");
+        opt.value = String(idx);
+        opt.textContent = d.className;
+        if (d.className === entry.className) opt.selected = true;
+        progSel.appendChild(opt);
       });
+      progSel.onchange = () => {
+        practiceSetupDraft.classIdx = parseInt(progSel.value, 10) || 0;
+        practiceSetupDraft.modIdx = 0;
+        practiceSetupDraft.subIdx = -1;
+        renderPracticeSetupModal();
+      };
 
-      const sEl = document.getElementById("psSemPills");
-      sEl.innerHTML = "";
+      // 2. Semester dropdown
+      semSel.innerHTML = "";
       DATA.forEach((d, idx) => {
         if (d.className !== entry.className) return;
-        const b = document.createElement("button");
-        b.type = "button";
-        b.className = "pill" + (idx === practiceSetupDraft.classIdx ? " active" : "");
-        b.textContent = d.semester;
-        b.onclick = () => {
-          practiceSetupDraft.classIdx = idx;
-          practiceSetupDraft.modIdx = 0;
-          practiceSetupDraft.subIdx = -1;
-          renderPracticeSetupModal();
-        };
-        sEl.appendChild(b);
+        const opt = document.createElement("option");
+        opt.value = String(idx);
+        opt.textContent = d.semester;
+        if (idx === practiceSetupDraft.classIdx) opt.selected = true;
+        semSel.appendChild(opt);
       });
+      semSel.onchange = () => {
+        practiceSetupDraft.classIdx = parseInt(semSel.value, 10) || 0;
+        practiceSetupDraft.modIdx = 0;
+        practiceSetupDraft.subIdx = -1;
+        renderPracticeSetupModal();
+      };
 
-      const mEl = document.getElementById("psModPills");
-      mEl.innerHTML = "";
+      // 3. Module dropdown
+      modSel.innerHTML = "";
       entry.modules.forEach((m, idx) => {
-        const b = document.createElement("button");
-        b.type = "button";
-        b.className = "pill" + (idx === practiceSetupDraft.modIdx ? " active" : "");
-        b.textContent = m.module;
-        b.onclick = () => {
-          practiceSetupDraft.modIdx = idx;
-          practiceSetupDraft.subIdx = -1;
-          renderPracticeSetupModal();
-        };
-        mEl.appendChild(b);
+        const opt = document.createElement("option");
+        opt.value = String(idx);
+        opt.textContent = m.module;
+        if (idx === practiceSetupDraft.modIdx) opt.selected = true;
+        modSel.appendChild(opt);
       });
+      modSel.onchange = () => {
+        practiceSetupDraft.modIdx = parseInt(modSel.value, 10) || 0;
+        practiceSetupDraft.subIdx = -1;
+        renderPracticeSetupModal();
+      };
 
-      const uEl = document.getElementById("psUnitPills");
-      uEl.innerHTML = "";
+      // 4. Unit dropdown
+      unitSel.innerHTML = "";
       const allRaw = collectRawMcqs(mod, -1);
-      const allB = document.createElement("button");
-      allB.type = "button";
-      allB.className = "pill" + (practiceSetupDraft.subIdx === -1 ? " active" : "");
-      allB.textContent = `All Units (${allRaw.length} MCQs)`;
-      allB.onclick = () => { practiceSetupDraft.subIdx = -1; renderPracticeSetupModal(); };
-      uEl.appendChild(allB);
+      const allOpt = document.createElement("option");
+      allOpt.value = "-1";
+      allOpt.textContent = `All Units (${allRaw.length} MCQs)`;
+      if (practiceSetupDraft.subIdx === -1) allOpt.selected = true;
+      unitSel.appendChild(allOpt);
 
+      const accMap = getUnitAccuracyMap();
       mod.units.forEach((u, idx) => {
         const cnt = (u.preview?.quiz || []).length;
-        const b = document.createElement("button");
-        b.type = "button";
-        b.className = "pill" + (idx === practiceSetupDraft.subIdx ? " active" : "");
-        b.textContent = `${u.title.split(" - ")[0]} (${cnt})`;
-        b.title = u.title;
-        b.onclick = () => { practiceSetupDraft.subIdx = idx; renderPracticeSetupModal(); };
-        uEl.appendChild(b);
+        const st = accMap[u.title];
+        const accStr = st && st.total > 0 ? ` · ${Math.round((st.correct / st.total) * 100)}%` : "";
+        const opt = document.createElement("option");
+        opt.value = String(idx);
+        opt.textContent = `${u.title.split(" - ")[0]} (${cnt}${accStr})`;
+        if (idx === practiceSetupDraft.subIdx) opt.selected = true;
+        unitSel.appendChild(opt);
       });
+      unitSel.onchange = () => {
+        practiceSetupDraft.subIdx = parseInt(unitSel.value, 10);
+        renderPracticeSetupModal();
+      };
 
+      // 5. Question Count (5 / 10 / 15 / 20)
       const cntEl = document.getElementById("psCountPills");
       cntEl.innerHTML = "";
-      const countChoices = [
-        { val: "5", label: "5" },
-        { val: "10", label: "10" },
-        { val: "15", label: "15" },
-        { val: "25", label: "25" },
-        { val: "all", label: "All" }
-      ];
-      countChoices.forEach(ch => {
+      ["5", "10", "15", "20"].forEach(val => {
         const b = document.createElement("button");
         b.type = "button";
-        b.className = "pill" + (String(practiceSetupDraft.count) === ch.val ? " active" : "");
-        b.textContent = ch.label;
-        b.onclick = () => { practiceSetupDraft.count = ch.val; renderPracticeSetupModal(); };
+        b.className = "pill" + (String(practiceSetupDraft.count) === val ? " active" : "");
+        b.textContent = val;
+        b.onclick = () => { practiceSetupDraft.count = val; renderPracticeSetupModal(); };
         cntEl.appendChild(b);
       });
 
+      // 6. Mode (Practice vs Exam)
+      const modeEl = document.getElementById("psModePills");
+      if (modeEl) {
+        modeEl.innerHTML = "";
+        [
+          { val: "practice", label: "Practice (Instant Feedback)" },
+          { val: "exam", label: "Exam (End-of-Quiz Review)" }
+        ].forEach(m => {
+          const b = document.createElement("button");
+          b.type = "button";
+          b.className = "pill" + (practiceSetupDraft.mode === m.val ? " active" : "");
+          b.textContent = m.label;
+          b.onclick = () => { practiceSetupDraft.mode = m.val; renderPracticeSetupModal(); };
+          modeEl.appendChild(b);
+        });
+      }
+
+      // 7. Offline Smart Tutor toggle
+      const weakCb = document.getElementById("psWeakToggle");
+      if (weakCb) {
+        weakCb.checked = !!practiceSetupDraft.focusWeak;
+        weakCb.onchange = () => { practiceSetupDraft.focusWeak = weakCb.checked; };
+      }
+
       const avail = collectRawMcqs(mod, practiceSetupDraft.subIdx).length;
-      const target = practiceSetupDraft.count === "all" ? avail : Math.min(avail, parseInt(practiceSetupDraft.count, 10));
+      const target = Math.min(avail, parseInt(practiceSetupDraft.count, 10) || 10);
       const sumEl = document.getElementById("psSummary");
       const startBtn = document.getElementById("psStartBtn");
       if (sumEl) {
@@ -3820,6 +4176,7 @@
       }
       if (startBtn) startBtn.disabled = avail === 0;
     }
+
     function startPracticeFromModal() {
       state.classIdx = practiceSetupDraft.classIdx;
       state.modIdx = practiceSetupDraft.modIdx;
@@ -3833,9 +4190,26 @@
       delete practiceDecks[deckKey];
       chapterMcqAnswers[deckKey] = {};
       chapterMcqStreak[deckKey] = 0;
-      mcqSubMode = "practice";
+      mcqSubMode = practiceSetupDraft.mode || "practice";
       stopExamTimer();
       examState = { active: false, submitted: false, remainingSec: 0, totalSec: 0, timerId: null, chapKey: null };
+
+      // Build deck with optional Offline Smart Tutor weak-topic prioritization
+      const raw = collectRawMcqs(mod, state.subIdx);
+      let ordered = shuffleArray(raw);
+      if (practiceSetupDraft.focusWeak) {
+        const accMap = getUnitAccuracyMap();
+        ordered.sort((a, b) => {
+          const sa = accMap[a.unitTitle];
+          const sb = accMap[b.unitTitle];
+          const ra = sa && sa.total > 0 ? sa.correct / sa.total : 0.5;
+          const rb = sb && sb.total > 0 ? sb.correct / sb.total : 0.5;
+          return ra - rb;
+        });
+      }
+      const limit = parseInt(practiceConfig.count, 10);
+      if (!Number.isNaN(limit) && limit > 0) ordered = ordered.slice(0, limit);
+      practiceDecks[deckKey] = ordered.map(prepareShuffledItem);
 
       closePracticeSetup();
       renderAll();
@@ -3932,6 +4306,31 @@
       document.getElementById("focusedQuizModal")?.classList.remove("open");
       if (typeof lenis !== "undefined") lenis.start();
     }
+    function toggleFocusedHint() {
+      focusedQuizState.showHint = !focusedQuizState.showHint;
+      renderFocusedQuiz();
+    }
+    function practiceWeakTopics() {
+      const mod = currentModule();
+      const entry = currentEntry();
+      const deckKey = getDeckKey(entry, mod);
+      const accMap = getUnitAccuracyMap();
+      const raw = collectRawMcqs(mod, -1);
+      if (!raw.length) return;
+      const ordered = shuffleArray(raw).sort((a, b) => {
+        const sa = accMap[a.unitTitle];
+        const sb = accMap[b.unitTitle];
+        const ra = sa && sa.total > 0 ? sa.correct / sa.total : 0.5;
+        const rb = sb && sb.total > 0 ? sb.correct / sb.total : 0.5;
+        return ra - rb;
+      });
+      const limit = parseInt(practiceConfig.count, 10) || 10;
+      practiceDecks[deckKey] = ordered.slice(0, limit).map(prepareShuffledItem);
+      chapterMcqAnswers[deckKey] = {};
+      chapterMcqStreak[deckKey] = 0;
+      mcqSubMode = "practice";
+      openFocusedQuiz(deckKey);
+    }
     function answerFocusedMcq(optIdx) {
       const { deckKey, idx, finished } = focusedQuizState;
       if (!deckKey || finished) return;
@@ -3941,22 +4340,26 @@
       if (!item) return;
       if (!chapterMcqAnswers[deckKey]) chapterMcqAnswers[deckKey] = {};
       focusedQuizState.answers = chapterMcqAnswers[deckKey];
-      if (focusedQuizState.answers[idx] !== undefined) return;
+      const isExam = mcqSubMode === "exam";
+      if (!isExam && focusedQuizState.answers[idx] !== undefined) return;
 
       focusedQuizState.answers[idx] = optIdx;
       const isRight = optIdx === item.q.answer;
-      chapterMcqStreak[deckKey] = isRight ? (chapterMcqStreak[deckKey] || 0) + 1 : 0;
-      const entry = currentEntry();
-      const chapKey = getChapterKey(entry, mod);
-      const answered = focusedQuizState.answers;
-      const correctCount = mcqs.reduce((acc, qItem, i) => acc + (answered[i] === qItem.q.answer ? 1 : 0), 0);
-      const pct = mcqs.length ? Math.round((correctCount / mcqs.length) * 100) : 0;
-      chapterMastery[chapKey] = Math.max(chapterMastery[chapKey] || 0, pct);
-      try { localStorage.setItem("econ_chapter_mastery", JSON.stringify(chapterMastery)); } catch (_) {}
+      if (!isExam) {
+        recordUnitAccuracy(item.unitTitle, isRight);
+        chapterMcqStreak[deckKey] = isRight ? (chapterMcqStreak[deckKey] || 0) + 1 : 0;
+        const entry = currentEntry();
+        const chapKey = getChapterKey(entry, mod);
+        const answered = focusedQuizState.answers;
+        const correctCount = mcqs.reduce((acc, qItem, i) => acc + (answered[i] === qItem.q.answer ? 1 : 0), 0);
+        const pct = mcqs.length ? Math.round((correctCount / mcqs.length) * 100) : 0;
+        chapterMastery[chapKey] = Math.max(chapterMastery[chapKey] || 0, pct);
+        try { localStorage.setItem("econ_chapter_mastery", JSON.stringify(chapterMastery)); } catch (_) {}
+      }
 
       renderWorkspace();
       renderFocusedQuiz();
-      if (focusedQuizState.autoNext) {
+      if (!isExam && focusedQuizState.autoNext) {
         startFocusedAutoNext();
       }
     }
@@ -4033,7 +4436,27 @@
 
       if (focusedQuizState.finished) {
         clearFocusedAutoNextTimer();
+        if (mcqSubMode === "exam" && !focusedQuizState.examRecorded) {
+          focusedQuizState.examRecorded = true;
+          mcqs.forEach((qItem, i) => {
+            if (chapAns[i] !== undefined) {
+              recordUnitAccuracy(qItem.unitTitle, chapAns[i] === qItem.q.answer);
+            }
+          });
+        }
         const finalPct = Math.round((liveScore / mcqs.length) * 100);
+        const unitStats = {};
+        mcqs.forEach((qItem, i) => {
+          const u = qItem.unitTitle || "General";
+          if (!unitStats[u]) unitStats[u] = { correct: 0, total: 0 };
+          unitStats[u].total += 1;
+          if (chapAns[i] === qItem.q.answer) unitStats[u].correct += 1;
+        });
+        const weakUnits = Object.entries(unitStats)
+          .map(([u, st]) => ({ unit: u, pct: Math.round((st.correct / st.total) * 100), ...st }))
+          .filter(x => x.pct < 70)
+          .sort((a, b) => a.pct - b.pct);
+
         card.innerHTML = `
           <div class="fq-progress-track"><div class="fq-progress-fill" style="width:100%;"></div></div>
           <div class="fq-head">
@@ -4053,8 +4476,16 @@
                   <div style="font-size:13px;color:var(--text-muted);margin-top:6px;">Correct: ${liveScore} &bull; Mistakes: ${mistakeCount} &bull; Best Streak: ${streak}</div>
                 </div>
               </div>
+              <div class="fq-tutor-summary">
+                <div class="detail-tag" style="margin-bottom:6px;">Offline Smart Tutor Summary</div>
+                ${weakUnits.length
+                  ? `<div style="font-size:13px;color:var(--text-muted);margin-bottom:6px;">Focus on these weak units next:</div>
+                     <div class="fq-weak-list">${weakUnits.map(w => `<div class="fq-weak-item"><span>${escapeHtml(w.unit)}</span><strong>${w.correct}/${w.total} (${w.pct}%)</strong></div>`).join("")}</div>`
+                  : `<div style="font-size:13px;color:var(--text-primary);">Great job! All practiced units are at 70%+ accuracy.</div>`}
+              </div>
               <div class="scorecard-actions" style="margin-top:6px;">
-                ${mistakeCount ? `<button class="btn-primary" type="button" onclick="retryFocusedMistakes()">Retry Mistakes (${mistakeCount})</button>` : ""}
+                <button class="btn-primary" type="button" onclick="practiceWeakTopics()">Practice Weak Topics</button>
+                ${mistakeCount ? `<button class="btn-module-offline" type="button" onclick="retryFocusedMistakes()">Retry Mistakes (${mistakeCount})</button>` : ""}
                 <button class="btn-module-offline" type="button" onclick="practiceFocusedAgain()">Practice Again</button>
               </div>
             </div>
@@ -4081,36 +4512,51 @@
       const isLast = idx === mcqs.length - 1;
       const showCountdown = focusedQuizState.autoNext && isAnswered && focusedQuizState.countdownSec > 0;
 
+      const isExam = mcqSubMode === "exam";
+      const showFeedback = isAnswered && !isExam;
+      const hintText = (item.q.formulaHint || (!isBadIntuition ? rawIntuition : "") || "").trim();
+      const wrongWhy = (showFeedback && picked !== item.q.answer)
+        ? ((item.q.wrongExplanations && item.q.wrongExplanations[picked]) || `Option ${picked + 1} does not satisfy the condition in ${item.unitTitle || "this unit"}.`)
+        : "";
+
       card.innerHTML = `
         <div class="fq-progress-track"><div class="fq-progress-fill" style="width:${progressPct}%;"></div></div>
         <div class="fq-head">
           <div class="fq-meta-row">
-            <span class="detail-tag">Question ${idx + 1} of ${mcqs.length}</span>
-            <span class="mcq-stat-pill">Score: ${liveScore}/${mcqs.length}</span>
-            <span class="mcq-stat-pill">Streak: ${streak}</span>
+            <span class="detail-tag">${isExam ? "Exam" : "Practice"} &middot; Q${idx + 1}/${mcqs.length}</span>
+            ${isExam ? "" : `<span class="mcq-stat-pill">Score: ${liveScore}/${mcqs.length}</span><span class="mcq-stat-pill">Streak: ${streak}</span>`}
           </div>
           <div class="fq-head-controls">
-            <button id="fqAutoNextToggle" class="fq-autonext-btn ${focusedQuizState.autoNext ? "active" : ""}" type="button" aria-pressed="${focusedQuizState.autoNext ? "true" : "false"}" onclick="toggleFocusedAutoNext()">Auto-Next (10s): ${focusedQuizState.autoNext ? "ON" : "OFF"}</button>
+            ${isExam ? "" : `<button id="fqAutoNextToggle" class="fq-autonext-btn ${focusedQuizState.autoNext ? "active" : ""}" type="button" aria-pressed="${focusedQuizState.autoNext ? "true" : "false"}" onclick="toggleFocusedAutoNext()">Auto-Next (10s): ${focusedQuizState.autoNext ? "ON" : "OFF"}</button>`}
             <button class="fq-close-btn" type="button" aria-label="Close quiz" onclick="closeFocusedQuiz()">&times;</button>
           </div>
         </div>
         <div class="fq-body" data-lenis-prevent>
           <div class="mcq-topic">${escapeHtml(item.unitTitle)}</div>
           <div class="fq-question">${idx + 1}. ${escapeHtml(wrapBareMath(item.q.q))}</div>
+          ${hintText ? `<button id="fqHintBtn" class="fq-hint-btn" type="button" onclick="toggleFocusedHint()">${focusedQuizState.showHint ? "Hide Hint" : "Show Hint (H)"}</button>` : ""}
+          ${hintText && focusedQuizState.showHint ? `<div id="fqHintBox" class="fq-hint-box"><strong>Hint:</strong> ${escapeHtml(wrapBareMath(hintText))}</div>` : ""}
           <div class="mcq-opts">
             ${item.q.options.map((opt, oi) => {
               let cls = "mcq-opt fq-opt";
-              if (isAnswered) {
+              if (showFeedback) {
                 if (oi === item.q.answer) cls += " correct";
                 else if (oi === picked) cls += " wrong";
+              } else if (isExam && oi === picked) {
+                cls += " active";
               }
-              return `<button class="${cls}" type="button" ${isAnswered ? "disabled" : ""} onclick="answerFocusedMcq(${oi})"><strong style="font-family:var(--font-mono);margin-right:6px;">${oi + 1}.</strong>${escapeHtml(opt)}</button>`;
+              return `<button class="${cls}" type="button" ${showFeedback ? "disabled" : ""} onclick="answerFocusedMcq(${oi})"><strong style="font-family:var(--font-mono);margin-right:6px;">${oi + 1}.</strong>${escapeHtml(opt)}</button>`;
             }).join("")}
           </div>
-          ${isAnswered ? `<div id="fqWhyBox" class="mcq-why-box fq-why"><div class="mcq-why-title">Why this is right:</div><div>${escapeHtml(whyText)}</div></div>` : ""}
+          ${showFeedback ? `
+            <div class="fq-feedback-dual">
+              <div id="fqWhyBox" class="fq-fb-right"><strong>Why This Is Right:</strong> ${escapeHtml(wrapBareMath(whyText))}</div>
+              ${wrongWhy ? `<div id="fqWrongBox" class="fq-fb-wrong"><strong>Why Your Choice Is Wrong:</strong> ${escapeHtml(wrapBareMath(wrongWhy))}</div>` : ""}
+            </div>
+          ` : ""}
         </div>
         <div class="fq-foot">
-          <span class="fq-kbd-hint">${isAnswered ? "Enter / Space for next &middot; &larr;/&rarr; to navigate &middot; Esc to close" : "Keys 1-4 to answer &middot; &larr;/&rarr; to navigate &middot; Esc to close"}</span>
+          <span class="fq-kbd-hint">${showFeedback ? "Enter / Space for next &middot; H for hint &middot; &larr;/&rarr; to navigate &middot; Esc to close" : "Keys 1-4 to answer &middot; H for hint &middot; &larr;/&rarr; to navigate &middot; Esc to close"}</span>
           <div class="fq-foot-actions">
             <span id="fqCountdown" class="fq-countdown-pill" style="display:${showCountdown ? "inline-flex" : "none"};">${showCountdown ? `Next in ${focusedQuizState.countdownSec}s` : ""}</span>
             <button id="fqPrevBtn" class="btn-module-offline fq-nav-btn" type="button" ${idx === 0 ? "disabled" : ""} onclick="prevFocusedQuiz()">&larr; Previous</button>
@@ -4792,6 +5238,11 @@
               e.preventDefault();
               answerFocusedMcq(oi);
             }
+            return;
+          }
+          if (e.key === "h" || e.key === "H") {
+            e.preventDefault();
+            toggleFocusedHint();
             return;
           }
           if (e.key === "ArrowLeft") {

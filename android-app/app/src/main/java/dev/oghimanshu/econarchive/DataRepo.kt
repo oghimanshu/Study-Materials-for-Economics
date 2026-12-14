@@ -22,7 +22,8 @@ data class CatalogChapter(
     val unit: String,
     val docxUrl: String,
     val summary: String = "",
-    val lectureUrl: String = ""
+    val lectureUrl: String = "",
+    val semester: String = ""
 )
 
 data class DiagramItem(
@@ -39,7 +40,13 @@ data class McqQuestion(
     val question: String,
     val options: List<String>,
     val correctIndex: Int,
-    val explanation: String = ""
+    val explanation: String = "",
+    val programme: String = "",
+    val semester: String = "",
+    val module: String = "",
+    val unitId: String = "",
+    val formulaHint: String = "",
+    val wrongExplanations: List<String> = emptyList()
 )
 
 data class CatalogData(
@@ -186,7 +193,8 @@ class DataRepo(private val context: Context) {
                                     unit = unit.optString("unit", "Unit ${k + 1}"),
                                     docxUrl = fullUrl,
                                     summary = unit.optString("summary", unit.optString("description", "")),
-                                    lectureUrl = fullLectureUrl
+                                    lectureUrl = fullLectureUrl,
+                                    semester = sem
                                 )
                             )
                             val figsArr = unit.optJSONArray("figures")
@@ -217,6 +225,19 @@ class DataRepo(private val context: Context) {
                                     val optsArr = qObj.optJSONArray("options") ?: continue
                                     val opts = (0 until optsArr.length()).map { optsArr.optString(it) }
                                     val ansIdx = qObj.optInt("answer", 0)
+                                    val wrongArr = qObj.optJSONArray("wrongExplanations")
+                                    val wrongExps = if (wrongArr != null) {
+                                        (0 until wrongArr.length()).map { formatMathText(wrongArr.optString(it)) }
+                                    } else {
+                                        emptyList()
+                                    }
+                                    val hintText = formatMathText(qObj.optString("formulaHint", qObj.optString("hint", "")))
+                                    val expText = formatMathText(
+                                        qObj.optString(
+                                            "explanation",
+                                            qObj.optString("whyRight", if (intuition.contains("|") || intuition.length < 20) "" else intuition)
+                                        )
+                                    )
                                     if (qText.isNotBlank() && opts.size >= 2) {
                                         mcqs.add(
                                             McqQuestion(
@@ -225,7 +246,13 @@ class DataRepo(private val context: Context) {
                                                 question = formatMathText(qText),
                                                 options = opts.map { formatMathText(it) },
                                                 correctIndex = ansIdx,
-                                                explanation = formatMathText(if (intuition.contains("|") || intuition.length < 20) "" else intuition)
+                                                explanation = expText,
+                                                programme = progName,
+                                                semester = sem,
+                                                module = modName,
+                                                unitId = chapId,
+                                                formulaHint = hintText,
+                                                wrongExplanations = wrongExps
                                             )
                                         )
                                     }
@@ -293,10 +320,18 @@ class DataRepo(private val context: Context) {
                     McqQuestion(
                         id = q.optString("id", "mcq_$i"),
                         chapterTitle = q.optString("chapter", "General Economics"),
-                        question = q.optString("question", ""),
-                        options = opts,
+                        question = formatMathText(q.optString("question", "")),
+                        options = opts.map { formatMathText(it) },
                         correctIndex = q.optInt("answer", q.optInt("correctIndex", 0)),
-                        explanation = q.optString("explanation", "")
+                        explanation = formatMathText(q.optString("explanation", "")),
+                        programme = q.optString("programme", ""),
+                        semester = q.optString("semester", ""),
+                        module = q.optString("module", ""),
+                        unitId = q.optString("unitId", ""),
+                        formulaHint = formatMathText(q.optString("formulaHint", q.optString("hint", ""))),
+                        wrongExplanations = q.optJSONArray("wrongExplanations")?.let { arr ->
+                            (0 until arr.length()).map { formatMathText(arr.optString(it)) }
+                        } ?: emptyList()
                     )
                 )
             }
@@ -642,23 +677,7 @@ class DataRepo(private val context: Context) {
     }
 
     private fun formatMathText(raw: String): String {
-        return raw
-            .replace("\\alpha", "α").replace("\\beta", "β").replace("\\gamma", "γ")
-            .replace("\\delta", "δ").replace("\\Delta", "Δ").replace("\\eta", "η")
-            .replace("\\theta", "θ").replace("\\lambda", "λ").replace("\\mu", "μ")
-            .replace("\\pi", "π").replace("\\sigma", "σ").replace("\\varepsilon", "ε")
-            .replace("\\omega", "ω").replace("\\Omega", "Ω").replace("\\sum", "∑")
-            .replace("\\times", "×").replace("\\cdot", "·").replace("\\div", "÷")
-            .replace("\\leq", "≤").replace("\\geq", "≥").replace("\\neq", "≠")
-            .replace("\\approx", "≈").replace("\\rightarrow", "→").replace("\\infty", "∞")
-            .replace("\\partial", "∂")
-            .replace(Regex("""\\frac\{([^}]+)\}\{([^}]+)\}"""), "($1) / ($2)")
-            .replace(Regex("""\\sqrt\{([^}]+)\}"""), "√($1)")
-            .replace(Regex("""\\(?:overline|bar)\{([^}]+)\}"""), "$1\u0304")
-            .replace("^2", "²").replace("^3", "³").replace("^*", "*")
-            .replace("_p", "ₚ").replace("_d", "d").replace("_s", "s")
-            .replace("_1", "₁").replace("_2", "₂").replace("_0", "₀")
-            .replace("$", "")
+        return formatMathUnicode(raw)
     }
 
     private fun defaultPracticeMcqs(): List<McqQuestion> = listOf(
@@ -702,4 +721,90 @@ class DataRepo(private val context: Context) {
             explanation = "Higher CRR requires banks to hold more reserves, reducing funds available for credit creation."
         )
     )
+}
+
+fun formatMathUnicode(raw: String): String {
+    if (raw.isBlank()) return raw
+    var s = raw
+        .replace("$$", "")
+        .replace("$", "")
+        .replace("\\(", "")
+        .replace("\\)", "")
+        .replace("\\[", "")
+        .replace("\\]", "")
+        .replace("\\alpha", "α")
+        .replace("\\beta", "β")
+        .replace("\\gamma", "γ")
+        .replace("\\delta", "δ")
+        .replace("\\Delta", "Δ")
+        .replace("\\epsilon", "ε")
+        .replace("\\varepsilon", "ε")
+        .replace("\\eta", "η")
+        .replace("\\theta", "θ")
+        .replace("\\lambda", "λ")
+        .replace("\\mu", "μ")
+        .replace("\\pi", "π")
+        .replace("\\rho", "ρ")
+        .replace("\\sigma", "σ")
+        .replace("\\Sigma", "Σ")
+        .replace("\\tau", "τ")
+        .replace("\\phi", "φ")
+        .replace("\\omega", "ω")
+        .replace("\\Omega", "Ω")
+        .replace("\\sum", "∑")
+        .replace("\\prod", "∏")
+        .replace("\\int", "∫")
+        .replace("\\times", "×")
+        .replace("\\cdot", "·")
+        .replace("\\div", "÷")
+        .replace("\\pm", "±")
+        .replace("\\leq", "≤")
+        .replace("\\le", "≤")
+        .replace("\\geq", "≥")
+        .replace("\\ge", "≥")
+        .replace("\\neq", "≠")
+        .replace("\\ne", "≠")
+        .replace("\\approx", "≈")
+        .replace("\\equiv", "≡")
+        .replace("\\propto", "∝")
+        .replace("\\rightarrow", "→")
+        .replace("\\to", "→")
+        .replace("\\leftarrow", "←")
+        .replace("\\Rightarrow", "⇒")
+        .replace("\\infty", "∞")
+        .replace("\\partial", "∂")
+        .replace("\\in", "∈")
+        .replace("\\forall", "∀")
+        .replace("\\exists", "∃")
+        .replace(Regex("""\\(?:text|mathrm|mathbf|mathit)\{([^}]+)\}"""), "$1")
+        .replace(Regex("""\\frac\{([^}]+)\}\{([^}]+)\}"""), "($1) / ($2)")
+        .replace(Regex("""\\sqrt\{([^}]+)\}"""), "√($1)")
+        .replace(Regex("""\\(?:overline|bar)\{([^}]+)\}"""), "$1\u0304")
+        .replace(Regex("""\^\{([^}]+)\}""")) { match ->
+            match.groupValues[1].map { ch ->
+                when (ch) {
+                    '0' -> '⁰'; '1' -> '¹'; '2' -> '²'; '3' -> '³'; '4' -> '⁴'
+                    '5' -> '⁵'; '6' -> '⁶'; '7' -> '⁷'; '8' -> '⁸'; '9' -> '⁹'
+                    '+' -> '⁺'; '-' -> '⁻'; 'n' -> 'ⁿ'; 'i' -> 'ⁱ'
+                    else -> ch
+                }
+            }.joinToString("")
+        }
+        .replace(Regex("""_\{([^}]+)\}""")) { match ->
+            match.groupValues[1].map { ch ->
+                when (ch) {
+                    '0' -> '₀'; '1' -> '₁'; '2' -> '₂'; '3' -> '₃'; '4' -> '₄'
+                    '5' -> '₅'; '6' -> '₆'; '7' -> '₇'; '8' -> '₈'; '9' -> '₉'
+                    '+' -> '₊'; '-' -> '₋'; 'p' -> 'ₚ'; 'i' -> 'ᵢ'; 'j' -> 'ⱼ'
+                    else -> ch
+                }
+            }.joinToString("")
+        }
+        .replace("^0", "⁰").replace("^1", "¹").replace("^2", "²").replace("^3", "³")
+        .replace("^4", "⁴").replace("^5", "⁵").replace("^6", "⁶").replace("^7", "⁷")
+        .replace("^8", "⁸").replace("^9", "⁹").replace("^*", "*")
+        .replace("_0", "₀").replace("_1", "₁").replace("_2", "₂").replace("_3", "₃")
+        .replace("_4", "₄").replace("_5", "₅").replace("_6", "₆").replace("_7", "₇")
+        .replace("_8", "₈").replace("_9", "₉").replace("_p", "ₚ")
+    return s
 }
