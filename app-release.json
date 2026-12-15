@@ -1,7 +1,7 @@
 {
-  "version": "0.39",
-  "versionCode": 39,
+  "version": "1.0-beta.55",
+  "versionCode": 155,
   "downloadUrl": "https://github.com/oghimanshu/Study-Materials-for-Economics/releases/download/latest/Econ-Study-Portal-universal.apk",
-  "changelog": "Native PdfRenderer chapter reader, hybrid Unicode + offline KaTeX math, redesigned Practice section with Smart Tutor, and Morphe-style instant updater.",
-  "publishedAt": "2026-12-15T00:00:00Z"
+  "changelog": "\u2022 Update Screens.kt",
+  "publishedAt": "2026-12-15T13:55:51Z"
 }
