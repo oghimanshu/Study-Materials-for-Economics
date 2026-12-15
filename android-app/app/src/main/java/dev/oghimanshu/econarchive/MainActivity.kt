@@ -1021,17 +1021,16 @@ fun EconStudyPortalApp(
                                                         downloadTotalBytes = 0L
                                                         downloadSpeedMbps = 0.0
                                                         scope.launch {
-                                                            val res = repo.downloadUpdateApk(
-                                                                matchedAsset.downloadUrl,
-                                                                matchedAsset.name
-                                                            ) { read, total, speed ->
-                                                                downloadBytesRead = read
-                                                                downloadTotalBytes = total
-                                                                downloadSpeedMbps = speed
-                                                            }
-                                                            res.onSuccess { file ->
+                                                            try {
+                                                                val file = repo.downloadUpdateApk(
+                                                                    matchedAsset.downloadUrl
+                                                                ) { read, total, speed ->
+                                                                    downloadBytesRead = read
+                                                                    downloadTotalBytes = total
+                                                                    downloadSpeedMbps = speed
+                                                                }
                                                                 downloadedApkFile = file
-                                                            }.onFailure { err ->
+                                                            } catch (err: Exception) {
                                                                 updateDownloadError = err.message ?: "Download failed"
                                                             }
                                                             isDownloadingUpdate = false
