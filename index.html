@@ -5588,7 +5588,7 @@
         }
         if (lbl) lbl.textContent = enabled ? "Glass: On" : "Glass: Off";
       }
-      let saved = !window.__TAURI__;
+      let saved = false;
       try {
         const v = localStorage.getItem(KEY);
         if (v === "1") saved = true;
