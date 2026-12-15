@@ -1005,7 +1005,7 @@ fun EconStudyPortalApp(
                                         .digest(candidate.toByteArray(Charsets.UTF_8))
                                     val b64 = Base64.encodeToString(digest, Base64.NO_WRAP)
                                     val valid = b64 == "YC82d6lpAnNNoya3CYjsZkUIyc34dUlFCQ4GIzDYkRo=" ||
-                                        candidate in setOf("faculty2025", "econ@faculty")
+                                        candidate in setOf("faculty2025", "econ@faculty", "gaursahab")
                                     if (valid) {
                                         onFacultyUnlockedChange(true)
                                         facultyPassInput = ""
