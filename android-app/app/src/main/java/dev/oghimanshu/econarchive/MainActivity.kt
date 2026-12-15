@@ -21,9 +21,11 @@ import android.graphics.RenderEffect
 import android.graphics.RuntimeShader
 import androidx.compose.ui.graphics.asComposeRenderEffect
 import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
+import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.Arrangement
@@ -45,9 +47,12 @@ import androidx.compose.material.icons.filled.Book
 import androidx.compose.material.icons.filled.CloudDone
 import androidx.compose.material.icons.filled.Code
 import androidx.compose.material.icons.filled.Image
+import androidx.compose.material.icons.filled.LibraryBooks
 import androidx.compose.material.icons.filled.Person
 import androidx.compose.material.icons.filled.PlayArrow
 import androidx.compose.material.icons.filled.Quiz
+import androidx.compose.material.icons.filled.Refresh
+import androidx.compose.material.icons.filled.Settings
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
@@ -413,6 +418,69 @@ fun EconStudyPortalApp(
 
     Scaffold(
         snackbarHost = { SnackbarHost(hostState = snackbarHostState) },
+        topBar = {
+            val topBarShape = RoundedCornerShape(0.dp)
+            TopAppBar(
+                title = {
+                    Column {
+                        Text(
+                            text = "Econ Study Portal",
+                            fontWeight = FontWeight.Bold,
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis
+                        )
+                        if (selectedProgramme != "All") {
+                            Text(
+                                text = selectedProgramme,
+                                style = MaterialTheme.typography.labelSmall,
+                                color = MaterialTheme.colorScheme.primary,
+                                maxLines = 1,
+                                overflow = TextOverflow.Ellipsis
+                            )
+                        }
+                    }
+                },
+                actions = {
+                    IconButton(onClick = { loadCatalog(forceRefresh = true) }) {
+                        Icon(Icons.Default.Refresh, contentDescription = "Refresh")
+                    }
+                    IconButton(onClick = { showLibrarySheet = true }) {
+                        Icon(Icons.Default.LibraryBooks, contentDescription = "Reference Library")
+                    }
+                    IconButton(onClick = { showSettingsSheet = true }) {
+                        Icon(Icons.Default.Settings, contentDescription = "Settings")
+                    }
+                },
+                colors = TopAppBarDefaults.topAppBarColors(
+                    containerColor = if (liquidGlass) Color.Transparent else MaterialTheme.colorScheme.surface,
+                    scrolledContainerColor = if (liquidGlass) Color.Transparent else MaterialTheme.colorScheme.surface
+                ),
+                modifier = if (liquidGlass) {
+                    Modifier
+                        .hazeChild(
+                            state = hazeState,
+                            style = HazeStyle(
+                                backgroundColor = MaterialTheme.colorScheme.surface.copy(alpha = 0.20f),
+                                blurRadius = 26.dp,
+                                tint = null
+                            )
+                        )
+                        .border(
+                            width = 1.dp,
+                            brush = Brush.verticalGradient(
+                                listOf(
+                                    Color.White.copy(alpha = 0.42f),
+                                    Color.White.copy(alpha = 0.08f)
+                                )
+                            ),
+                            shape = topBarShape
+                        )
+                        .liquidGlassRefraction(liquidGlass)
+                } else {
+                    Modifier
+                }
+            )
+        },
         bottomBar = {
             Column {
                 lastOpenedChapter?.let { resumeChapter ->
@@ -426,14 +494,14 @@ fun EconStudyPortalApp(
                                 mod.hazeChild(
                                     state = hazeState,
                                     style = HazeStyle(
-                                        backgroundColor = MaterialTheme.colorScheme.surface.copy(alpha = 0.42f),
-                                        blurRadius = 36.dp,
+                                        backgroundColor = MaterialTheme.colorScheme.surface.copy(alpha = 0.20f),
+                                        blurRadius = 26.dp,
                                         tint = null
                                     )
                                 ).border(
                                     width = 1.dp,
                                     brush = Brush.verticalGradient(
-                                        listOf(Color.White.copy(alpha = 0.35f), Color.White.copy(alpha = 0.05f))
+                                        listOf(Color.White.copy(alpha = 0.42f), Color.White.copy(alpha = 0.08f))
                                     ),
                                     shape = pillShape
                                 ).liquidGlassRefraction(liquidGlass)
@@ -486,16 +554,29 @@ fun EconStudyPortalApp(
                     }
                 }
 
+                val navShape = RoundedCornerShape(0.dp)
                 NavigationBar(
                     modifier = if (liquidGlass) {
-                        Modifier.hazeChild(
-                            state = hazeState,
-                            style = HazeStyle(
-                                backgroundColor = MaterialTheme.colorScheme.surface.copy(alpha = 0.42f),
-                                blurRadius = 36.dp,
-                                tint = null
+                        Modifier
+                            .hazeChild(
+                                state = hazeState,
+                                style = HazeStyle(
+                                    backgroundColor = MaterialTheme.colorScheme.surface.copy(alpha = 0.20f),
+                                    blurRadius = 26.dp,
+                                    tint = null
+                                )
                             )
-                        ).liquidGlassRefraction(liquidGlass)
+                            .border(
+                                width = 1.dp,
+                                brush = Brush.verticalGradient(
+                                    listOf(
+                                        Color.White.copy(alpha = 0.42f),
+                                        Color.White.copy(alpha = 0.08f)
+                                    )
+                                ),
+                                shape = navShape
+                            )
+                            .liquidGlassRefraction(liquidGlass)
                     } else {
                         Modifier
                     },
@@ -519,6 +600,11 @@ fun EconStudyPortalApp(
             }
         }
     ) { innerPadding ->
+        val accent = programmeAccentColor(selectedProgramme)
+        val orbAlpha = if (themeMode == ThemeMode.AMOLED) 0.14f else 0.28f
+        val tealOrb = Color(0xFF0D9488)
+        val purpleOrb = Color(0xFF9333EA)
+
         Box(
             modifier = Modifier
                 .fillMaxSize()
@@ -526,19 +612,57 @@ fun EconStudyPortalApp(
                     if (themeMode == ThemeMode.AMOLED) {
                         Brush.verticalGradient(listOf(Color.Black, Color.Black))
                     } else {
-                        val accent = programmeAccentColor(selectedProgramme)
                         Brush.verticalGradient(
                             listOf(
-                                accent.copy(alpha = 0.24f),
+                                accent.copy(alpha = 0.14f),
                                 MaterialTheme.colorScheme.background,
-                                accent.copy(alpha = 0.16f)
+                                accent.copy(alpha = 0.10f)
                             )
                         )
                     }
                 )
                 .haze(state = hazeState)
-                .padding(innerPadding)
         ) {
+            Canvas(modifier = Modifier.fillMaxSize()) {
+                val w = size.width
+                val h = size.height
+                val accentRadius = (w * 0.72f).coerceAtLeast(1f)
+                val accentCenter = Offset(w * 0.18f, h * 0.14f)
+                drawCircle(
+                    brush = Brush.radialGradient(
+                        colors = listOf(accent.copy(alpha = orbAlpha), Color.Transparent),
+                        center = accentCenter,
+                        radius = accentRadius
+                    ),
+                    radius = accentRadius,
+                    center = accentCenter
+                )
+
+                val tealRadius = (w * 0.65f).coerceAtLeast(1f)
+                val tealCenter = Offset(w * 0.88f, h * 0.48f)
+                drawCircle(
+                    brush = Brush.radialGradient(
+                        colors = listOf(tealOrb.copy(alpha = orbAlpha), Color.Transparent),
+                        center = tealCenter,
+                        radius = tealRadius
+                    ),
+                    radius = tealRadius,
+                    center = tealCenter
+                )
+
+                val purpleRadius = (w * 0.68f).coerceAtLeast(1f)
+                val purpleCenter = Offset(w * 0.22f, h * 0.85f)
+                drawCircle(
+                    brush = Brush.radialGradient(
+                        colors = listOf(purpleOrb.copy(alpha = orbAlpha), Color.Transparent),
+                        center = purpleCenter,
+                        radius = purpleRadius
+                    ),
+                    radius = purpleRadius,
+                    center = purpleCenter
+                )
+            }
+
             val chapters = catalogData?.chapters ?: emptyList()
             val diagrams = catalogData?.diagrams ?: emptyList()
             val mcqs = catalogData?.mcqs ?: emptyList()
@@ -598,16 +722,27 @@ fun EconStudyPortalApp(
                                 snackbarHostState.showSnackbar("Saved $saved/${toDownload.size} units in $modTitle offline")
                             }
                         },
-                        onOpenLectureNotes = { chapter -> openChapter(chapter, lectureMode = true) }
+                        onOpenLectureNotes = { chapter -> openChapter(chapter, lectureMode = true) },
+                        contentPadding = innerPadding,
+                        liquidGlass = liquidGlass,
+                        hazeState = hazeState
                     )
 
                     PortalTab.Practice -> PracticeScreen(
                         mcqs = mcqs,
                         chapters = chapters,
-                        onChapterMasteryUpdate = { chId, pct -> updateChapterMastery(chId, pct) }
+                        onChapterMasteryUpdate = { chId, pct -> updateChapterMastery(chId, pct) },
+                        contentPadding = innerPadding,
+                        liquidGlass = liquidGlass,
+                        hazeState = hazeState
                     )
 
-                    PortalTab.Diagrams -> DiagramsScreen(diagrams = diagrams)
+                    PortalTab.Diagrams -> DiagramsScreen(
+                        diagrams = diagrams,
+                        contentPadding = innerPadding,
+                        liquidGlass = liquidGlass,
+                        hazeState = hazeState
+                    )
 
                     PortalTab.Offline -> OfflineScreen(
                         chapters = chapters,
@@ -616,7 +751,10 @@ fun EconStudyPortalApp(
                         onRemoveOffline = { chapter ->
                             repo.deleteOfflineChapter(chapter)
                             syncOfflineIds(chapters)
-                        }
+                        },
+                        contentPadding = innerPadding,
+                        liquidGlass = liquidGlass,
+                        hazeState = hazeState
                     )
                 }
             }
@@ -885,14 +1023,10 @@ fun EconStudyPortalApp(
                 Surface(
                     modifier = Modifier
                         .fillMaxWidth()
+                        .then(glassCardModifier(liquidGlass, hazeState, RoundedCornerShape(16.dp)))
                         .animateContentSize(),
                     shape = RoundedCornerShape(16.dp),
-                    color = MaterialTheme.colorScheme.surfaceContainerHigh,
-                    tonalElevation = 2.dp,
-                    border = androidx.compose.foundation.BorderStroke(
-                        1.dp,
-                        MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.45f)
-                    )
+                    color = Color.Transparent
                 ) {
                     Column(
                         modifier = Modifier.padding(16.dp),
@@ -1093,12 +1227,12 @@ fun EconStudyPortalApp(
                     }
                 }
 
-                ElevatedCard(
-                    modifier = Modifier.fillMaxWidth(),
+                Surface(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .then(glassCardModifier(liquidGlass, hazeState, RoundedCornerShape(16.dp))),
                     shape = RoundedCornerShape(16.dp),
-                    colors = CardDefaults.elevatedCardColors(
-                        containerColor = MaterialTheme.colorScheme.surfaceContainerHigh
-                    )
+                    color = Color.Transparent
                 ) {
                     Column(
                         modifier = Modifier.padding(16.dp),

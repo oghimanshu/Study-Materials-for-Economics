@@ -42,15 +42,19 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.ImageBitmap
+import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalHapticFeedback
+import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
@@ -58,6 +62,7 @@ import androidx.compose.ui.unit.sp
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
 import coil.compose.AsyncImage
+import dev.chrisbanes.haze.HazeState
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
@@ -231,6 +236,55 @@ private fun levenshteinDistance(a: String, b: String): Int {
     return prev[b.length]
 }
 
+@Composable
+fun glassCardColor(liquidGlass: Boolean): Color {
+    val isDark = MaterialTheme.colorScheme.surface.luminance() < 0.5f
+    return if (liquidGlass) {
+        MaterialTheme.colorScheme.surface.copy(alpha = if (isDark) 0.22f else 0.36f)
+    } else {
+        MaterialTheme.colorScheme.surfaceContainerLow
+    }
+}
+
+@Composable
+fun glassCardColors(liquidGlass: Boolean): CardColors {
+    return CardDefaults.cardColors(
+        containerColor = glassCardColor(liquidGlass)
+    )
+}
+
+@Composable
+fun glassCardModifier(
+    liquidGlass: Boolean,
+    @Suppress("UNUSED_PARAMETER") hazeState: HazeState,
+    shape: Shape = RoundedCornerShape(16.dp)
+): Modifier {
+    val fillColor = glassCardColor(liquidGlass)
+    return Modifier
+        .clip(shape)
+        .background(fillColor, shape)
+        .let { mod ->
+            if (liquidGlass) {
+                mod.border(
+                    width = 1.dp,
+                    brush = Brush.verticalGradient(
+                        listOf(
+                            Color.White.copy(alpha = 0.42f),
+                            Color.White.copy(alpha = 0.08f)
+                        )
+                    ),
+                    shape = shape
+                )
+            } else {
+                mod.border(
+                    width = 1.dp,
+                    color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.45f),
+                    shape = shape
+                )
+            }
+        }
+}
+
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun LearnScreen(
@@ -250,7 +304,10 @@ fun LearnScreen(
     facultyUnlocked: Boolean = false,
     onOpenLibrary: () -> Unit = {},
     onSaveModule: (String, List<CatalogChapter>) -> Unit = { _, _ -> },
-    onOpenLectureNotes: (CatalogChapter) -> Unit = {}
+    onOpenLectureNotes: (CatalogChapter) -> Unit = {},
+    contentPadding: PaddingValues = PaddingValues(0.dp),
+    liquidGlass: Boolean = true,
+    hazeState: HazeState = remember { HazeState() }
 ) {
     var searchQuery by remember { mutableStateOf("") }
 
@@ -279,219 +336,264 @@ fun LearnScreen(
         }
     }
 
-    Column(modifier = Modifier.fillMaxSize()) {
-        // Always-visible Material 3 SearchBar
-        SearchBar(
-            query = searchQuery,
-            onQueryChange = { searchQuery = it },
-            onSearch = {},
-            active = false,
-            onActiveChange = {},
-            placeholder = { Text("Search chapters, modules, units...") },
-            leadingIcon = { Icon(Icons.Default.Search, contentDescription = "Search") },
-            trailingIcon = {
-                Row(verticalAlignment = Alignment.CenterVertically) {
-                    if (searchQuery.isNotEmpty()) {
-                        IconButton(onClick = { searchQuery = "" }) {
-                            Icon(Icons.Default.Close, contentDescription = "Clear")
+    var bannerVisible by remember { mutableStateOf(false) }
+    LaunchedEffect(Unit) { bannerVisible = true }
+
+    val displayName = userName.trim().ifBlank { "Scholar" }
+    val greeting = remember(displayName) {
+        val hour = Calendar.getInstance().get(Calendar.HOUR_OF_DAY)
+        when {
+            hour < 12 -> "Good morning, $displayName!"
+            hour < 17 -> "Good afternoon, $displayName!"
+            else -> "Good evening, $displayName!"
+        }
+    }
+    val reinforcementMessages = remember {
+        listOf(
+            "Consistency beats cramming. Pick up where you left off!",
+            "Every concept mastered today builds tomorrow's edge.",
+            "Small daily sessions lead to effortless exam recall.",
+            "Graphs and intuition first — formulas follow naturally."
+        )
+    }
+    var msgIndex by remember { mutableIntStateOf(0) }
+    LaunchedEffect(Unit) {
+        while (true) {
+            delay(6000L)
+            msgIndex = (msgIndex + 1) % reinforcementMessages.size
+        }
+    }
+
+    var classMenuExpanded by remember { mutableStateOf(false) }
+    val groupedByModule = remember(filteredChapters) {
+        filteredChapters.groupBy { "${it.programme} • ${it.module}" }
+    }
+    val layoutDirection = LocalLayoutDirection.current
+
+    LazyColumn(
+        modifier = Modifier.fillMaxSize(),
+        contentPadding = PaddingValues(
+            start = contentPadding.calculateStartPadding(layoutDirection) + 16.dp,
+            top = contentPadding.calculateTopPadding() + 8.dp,
+            end = contentPadding.calculateEndPadding(layoutDirection) + 16.dp,
+            bottom = contentPadding.calculateBottomPadding() + 16.dp
+        ),
+        verticalArrangement = Arrangement.spacedBy(12.dp)
+    ) {
+        item(key = "search_bar") {
+            val searchShape = RoundedCornerShape(28.dp)
+            SearchBar(
+                query = searchQuery,
+                onQueryChange = { searchQuery = it },
+                onSearch = {},
+                active = false,
+                onActiveChange = {},
+                placeholder = { Text("Search chapters, modules, units...") },
+                leadingIcon = { Icon(Icons.Default.Search, contentDescription = "Search") },
+                trailingIcon = {
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        if (searchQuery.isNotEmpty()) {
+                            IconButton(onClick = { searchQuery = "" }) {
+                                Icon(Icons.Default.Close, contentDescription = "Clear")
+                            }
+                        } else {
+                            IconButton(onClick = onRefresh) {
+                                Icon(Icons.Default.Refresh, contentDescription = "Refresh")
+                            }
                         }
-                    } else {
-                        IconButton(onClick = onRefresh) {
-                            Icon(Icons.Default.Refresh, contentDescription = "Refresh")
+                        IconButton(onClick = onOpenLibrary) {
+                            Icon(Icons.Default.LibraryBooks, contentDescription = "Reference Library")
+                        }
+                        IconButton(onClick = onOpenSettings) {
+                            Icon(Icons.Default.Settings, contentDescription = "Settings")
                         }
                     }
-                    IconButton(onClick = onOpenLibrary) {
-                        Icon(Icons.Default.LibraryBooks, contentDescription = "Reference Library")
-                    }
-                    IconButton(onClick = onOpenSettings) {
-                        Icon(Icons.Default.Settings, contentDescription = "Settings")
-                    }
-                }
-            },
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(horizontal = 16.dp, vertical = 8.dp)
-        ) {}
-
-        if (fromCache) {
-            AssistChip(
-                onClick = onRefresh,
-                label = { Text("Offline cache mode — tap to sync") },
-                leadingIcon = { Icon(Icons.Default.CloudOff, contentDescription = null, modifier = Modifier.size(16.dp)) },
-                modifier = Modifier.padding(horizontal = 16.dp)
-            )
-        }
-
-        // Animated Greeting & Reinforcement Banner
-        var bannerVisible by remember { mutableStateOf(false) }
-        LaunchedEffect(Unit) { bannerVisible = true }
-
-        val displayName = userName.trim().ifBlank { "Scholar" }
-        val greeting = remember(displayName) {
-            val hour = Calendar.getInstance().get(Calendar.HOUR_OF_DAY)
-            when {
-                hour < 12 -> "Good morning, $displayName!"
-                hour < 17 -> "Good afternoon, $displayName!"
-                else -> "Good evening, $displayName!"
-            }
-        }
-        val reinforcementMessages = remember {
-            listOf(
-                "Consistency beats cramming. Pick up where you left off!",
-                "Every concept mastered today builds tomorrow's edge.",
-                "Small daily sessions lead to effortless exam recall.",
-                "Graphs and intuition first — formulas follow naturally."
-            )
-        }
-        var msgIndex by remember { mutableIntStateOf(0) }
-        LaunchedEffect(Unit) {
-            while (true) {
-                delay(6000L)
-                msgIndex = (msgIndex + 1) % reinforcementMessages.size
-            }
-        }
-
-        AnimatedVisibility(
-            visible = bannerVisible,
-            enter = fadeIn() + expandVertically()
-        ) {
-            Surface(
+                },
+                windowInsets = WindowInsets(0, 0, 0, 0),
+                shape = searchShape,
+                tonalElevation = if (liquidGlass) 0.dp else SearchBarDefaults.TonalElevation,
+                colors = SearchBarDefaults.colors(
+                    containerColor = glassCardColor(liquidGlass),
+                    dividerColor = Color.Transparent
+                ),
                 modifier = Modifier
                     .fillMaxWidth()
-                    .padding(horizontal = 16.dp, vertical = 6.dp)
-                    .animateContentSize(),
-                shape = RoundedCornerShape(16.dp),
-                color = MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.5f),
-                tonalElevation = 2.dp,
-                border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.45f))
-            ) {
-                Row(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .padding(horizontal = 16.dp, vertical = 12.dp),
-                    verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.SpaceBetween
-                ) {
-                    Column(modifier = Modifier.weight(1f)) {
-                        Text(
-                            text = greeting,
-                            style = MaterialTheme.typography.titleSmall,
-                            fontWeight = FontWeight.Bold,
-                            color = MaterialTheme.colorScheme.onPrimaryContainer
-                        )
-                        Spacer(modifier = Modifier.height(2.dp))
-                        AnimatedContent(
-                            targetState = msgIndex,
-                            transitionSpec = { fadeIn() togetherWith fadeOut() },
-                            label = "reinforcementMsg"
-                        ) { idx ->
-                            Text(
-                                text = reinforcementMessages[idx],
-                                style = MaterialTheme.typography.bodySmall,
-                                color = MaterialTheme.colorScheme.onPrimaryContainer.copy(alpha = 0.85f)
+                    .let { mod ->
+                        if (liquidGlass) {
+                            mod.border(
+                                width = 1.dp,
+                                brush = Brush.verticalGradient(
+                                    listOf(
+                                        Color.White.copy(alpha = 0.42f),
+                                        Color.White.copy(alpha = 0.08f)
+                                    )
+                                ),
+                                shape = searchShape
                             )
+                        } else {
+                            mod
                         }
                     }
-                    Spacer(modifier = Modifier.width(8.dp))
-                    Surface(
-                        shape = RoundedCornerShape(12.dp),
-                        color = MaterialTheme.colorScheme.surface.copy(alpha = 0.85f)
+            ) {}
+        }
+
+        if (fromCache) {
+            item(key = "offline_chip") {
+                AssistChip(
+                    onClick = onRefresh,
+                    label = { Text("Offline cache mode — tap to sync") },
+                    leadingIcon = { Icon(Icons.Default.CloudOff, contentDescription = null, modifier = Modifier.size(16.dp)) }
+                )
+            }
+        }
+
+        item(key = "greeting_banner") {
+            AnimatedVisibility(
+                visible = bannerVisible,
+                enter = fadeIn() + expandVertically()
+            ) {
+                Surface(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .then(glassCardModifier(liquidGlass, hazeState, RoundedCornerShape(16.dp)))
+                        .animateContentSize(),
+                    shape = RoundedCornerShape(16.dp),
+                    color = Color.Transparent
+                ) {
+                    Row(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .padding(horizontal = 16.dp, vertical = 12.dp),
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.SpaceBetween
                     ) {
-                        Row(
-                            modifier = Modifier.padding(horizontal = 10.dp, vertical = 6.dp),
-                            verticalAlignment = Alignment.CenterVertically,
-                            horizontalArrangement = Arrangement.spacedBy(4.dp)
-                        ) {
-                            Icon(
-                                imageVector = Icons.Default.LocalFireDepartment,
-                                contentDescription = "Study Streak",
-                                tint = Color(0xFFEA580C),
-                                modifier = Modifier.size(16.dp)
-                            )
+                        Column(modifier = Modifier.weight(1f)) {
                             Text(
-                                text = "${studyStreak}d",
-                                style = MaterialTheme.typography.labelMedium,
+                                text = greeting,
+                                style = MaterialTheme.typography.titleSmall,
                                 fontWeight = FontWeight.Bold,
                                 color = MaterialTheme.colorScheme.onSurface
                             )
+                            Spacer(modifier = Modifier.height(2.dp))
+                            AnimatedContent(
+                                targetState = msgIndex,
+                                transitionSpec = { fadeIn() togetherWith fadeOut() },
+                                label = "reinforcementMsg"
+                            ) { idx ->
+                                Text(
+                                    text = reinforcementMessages[idx],
+                                    style = MaterialTheme.typography.bodySmall,
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                                )
+                            }
+                        }
+                        Spacer(modifier = Modifier.width(8.dp))
+                        Surface(
+                            shape = RoundedCornerShape(12.dp),
+                            color = MaterialTheme.colorScheme.surface.copy(alpha = if (liquidGlass) 0.35f else 0.85f)
+                        ) {
+                            Row(
+                                modifier = Modifier.padding(horizontal = 10.dp, vertical = 6.dp),
+                                verticalAlignment = Alignment.CenterVertically,
+                                horizontalArrangement = Arrangement.spacedBy(4.dp)
+                            ) {
+                                Icon(
+                                    imageVector = Icons.Default.LocalFireDepartment,
+                                    contentDescription = "Study Streak",
+                                    tint = Color(0xFFEA580C),
+                                    modifier = Modifier.size(16.dp)
+                                )
+                                Text(
+                                    text = "${studyStreak}d",
+                                    style = MaterialTheme.typography.labelMedium,
+                                    fontWeight = FontWeight.Bold,
+                                    color = MaterialTheme.colorScheme.onSurface
+                                )
+                            }
                         }
                     }
                 }
             }
         }
 
-        // Top Class Dropdown
-        var classMenuExpanded by remember { mutableStateOf(false) }
-        Box(
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(horizontal = 16.dp, vertical = 8.dp)
-        ) {
-            OutlinedButton(
-                onClick = { classMenuExpanded = true },
-                modifier = Modifier.fillMaxWidth(),
-                shape = RoundedCornerShape(12.dp)
-            ) {
-                Icon(
-                    imageVector = Icons.Default.School,
-                    contentDescription = null,
-                    modifier = Modifier.size(18.dp)
-                )
-                Spacer(modifier = Modifier.width(8.dp))
-                Text(
-                    text = if (selectedProgramme == "All") "Class: All Programmes" else "Class: $selectedProgramme",
-                    modifier = Modifier.weight(1f),
-                    maxLines = 1,
-                    overflow = TextOverflow.Ellipsis
-                )
-                Icon(
-                    imageVector = if (classMenuExpanded) Icons.Default.ArrowDropUp else Icons.Default.ArrowDropDown,
-                    contentDescription = "Select Class"
-                )
-            }
-            DropdownMenu(
-                expanded = classMenuExpanded,
-                onDismissRequest = { classMenuExpanded = false },
-                modifier = Modifier.fillMaxWidth(0.85f)
-            ) {
-                programmes.forEach { prog ->
-                    DropdownMenuItem(
-                        text = {
-                            Text(
-                                text = if (prog == "All") "All Programmes" else prog,
-                                fontWeight = if (prog == selectedProgramme) FontWeight.Bold else FontWeight.Normal
-                            )
-                        },
-                        leadingIcon = {
-                            if (prog == selectedProgramme) {
-                                Icon(Icons.Default.Check, contentDescription = null)
-                            }
-                        },
-                        onClick = {
-                            onProgrammeSelected(prog)
-                            classMenuExpanded = false
-                        }
+        item(key = "class_dropdown") {
+            Box(modifier = Modifier.fillMaxWidth()) {
+                OutlinedButton(
+                    onClick = { classMenuExpanded = true },
+                    modifier = Modifier.fillMaxWidth(),
+                    shape = RoundedCornerShape(12.dp)
+                ) {
+                    Icon(
+                        imageVector = Icons.Default.School,
+                        contentDescription = null,
+                        modifier = Modifier.size(18.dp)
                     )
+                    Spacer(modifier = Modifier.width(8.dp))
+                    Text(
+                        text = if (selectedProgramme == "All") "Class: All Programmes" else "Class: $selectedProgramme",
+                        modifier = Modifier.weight(1f),
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis
+                    )
+                    Icon(
+                        imageVector = if (classMenuExpanded) Icons.Default.ArrowDropUp else Icons.Default.ArrowDropDown,
+                        contentDescription = "Select Class"
+                    )
+                }
+                DropdownMenu(
+                    expanded = classMenuExpanded,
+                    onDismissRequest = { classMenuExpanded = false },
+                    modifier = Modifier.fillMaxWidth(0.85f)
+                ) {
+                    programmes.forEach { prog ->
+                        DropdownMenuItem(
+                            text = {
+                                Text(
+                                    text = if (prog == "All") "All Programmes" else prog,
+                                    fontWeight = if (prog == selectedProgramme) FontWeight.Bold else FontWeight.Normal
+                                )
+                            },
+                            leadingIcon = {
+                                if (prog == selectedProgramme) {
+                                    Icon(Icons.Default.Check, contentDescription = null)
+                                }
+                            },
+                            onClick = {
+                                onProgrammeSelected(prog)
+                                classMenuExpanded = false
+                            }
+                        )
+                    }
                 }
             }
         }
 
-        if (isLoading && chapters.isEmpty()) {
-            Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
-                CircularProgressIndicator()
+        when {
+            isLoading && chapters.isEmpty() -> {
+                item(key = "loading_state") {
+                    Box(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .height(260.dp),
+                        contentAlignment = Alignment.Center
+                    ) {
+                        CircularProgressIndicator()
+                    }
+                }
             }
-        } else if (filteredChapters.isEmpty()) {
-            Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
-                Text("No matching study materials found.", style = MaterialTheme.typography.bodyLarge)
+            filteredChapters.isEmpty() -> {
+                item(key = "empty_state") {
+                    Box(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .height(260.dp),
+                        contentAlignment = Alignment.Center
+                    ) {
+                        Text("No matching study materials found.", style = MaterialTheme.typography.bodyLarge)
+                    }
+                }
             }
-        } else {
-            val groupedByModule = remember(filteredChapters) {
-                filteredChapters.groupBy { "${it.programme} • ${it.module}" }
-            }
-            LazyColumn(
-                contentPadding = PaddingValues(16.dp),
-                verticalArrangement = Arrangement.spacedBy(12.dp)
-            ) {
+            else -> {
                 groupedByModule.forEach { (groupKey, modChapters) ->
                     val allSaved = modChapters.all { offlineIds.contains(it.id) }
                     val savedCount = modChapters.count { offlineIds.contains(it.id) }
@@ -499,8 +601,10 @@ fun LearnScreen(
                     item(key = "hdr_$groupKey") {
                         Surface(
                             shape = RoundedCornerShape(12.dp),
-                            color = MaterialTheme.colorScheme.surfaceContainerHigh,
-                            modifier = Modifier.fillMaxWidth()
+                            color = Color.Transparent,
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .then(glassCardModifier(liquidGlass, hazeState, RoundedCornerShape(12.dp)))
                         ) {
                             Row(
                                 modifier = Modifier
@@ -552,7 +656,9 @@ fun LearnScreen(
                             onClick = { onOpenChapter(chapter) },
                             masteryPercent = masteryMap[chapter.id] ?: 0,
                             facultyUnlocked = facultyUnlocked,
-                            onOpenLectureNotes = { onOpenLectureNotes(chapter) }
+                            onOpenLectureNotes = { onOpenLectureNotes(chapter) },
+                            liquidGlass = liquidGlass,
+                            hazeState = hazeState
                         )
                     }
                 }
@@ -569,14 +675,18 @@ fun ChapterCard(
     onClick: () -> Unit,
     masteryPercent: Int = 0,
     facultyUnlocked: Boolean = false,
-    onOpenLectureNotes: () -> Unit = {}
+    onOpenLectureNotes: () -> Unit = {},
+    liquidGlass: Boolean = true,
+    hazeState: HazeState = remember { HazeState() }
 ) {
-    ElevatedCard(
+    Surface(
         modifier = Modifier
             .fillMaxWidth()
+            .then(glassCardModifier(liquidGlass, hazeState, RoundedCornerShape(16.dp)))
             .animateContentSize()
             .clickable(onClick = onClick),
-        shape = RoundedCornerShape(16.dp)
+        shape = RoundedCornerShape(16.dp),
+        color = Color.Transparent
     ) {
         Column(modifier = Modifier.padding(16.dp)) {
             Row(
@@ -1149,7 +1259,10 @@ fun KatexEquationView(
 fun PracticeScreen(
     mcqs: List<McqQuestion>,
     chapters: List<CatalogChapter> = emptyList(),
-    onChapterMasteryUpdate: (String, Int) -> Unit = { _, _ -> }
+    onChapterMasteryUpdate: (String, Int) -> Unit = { _, _ -> },
+    contentPadding: PaddingValues = PaddingValues(0.dp),
+    liquidGlass: Boolean = true,
+    hazeState: HazeState = remember { HazeState() }
 ) {
     val context = LocalContext.current
     val haptic = LocalHapticFeedback.current
@@ -1284,11 +1397,17 @@ fun PracticeScreen(
     }
 
     // Step 1: Setup Card UI
+    val layoutDirection = LocalLayoutDirection.current
     Column(
         modifier = Modifier
             .fillMaxSize()
             .verticalScroll(rememberScrollState())
-            .padding(16.dp),
+            .padding(
+                start = contentPadding.calculateStartPadding(layoutDirection) + 16.dp,
+                top = contentPadding.calculateTopPadding() + 16.dp,
+                end = contentPadding.calculateEndPadding(layoutDirection) + 16.dp,
+                bottom = contentPadding.calculateBottomPadding() + 16.dp
+            ),
         verticalArrangement = Arrangement.spacedBy(16.dp)
     ) {
         Text(
@@ -1305,11 +1424,10 @@ fun PracticeScreen(
         Surface(
             modifier = Modifier
                 .fillMaxWidth()
+                .then(glassCardModifier(liquidGlass, hazeState, RoundedCornerShape(16.dp)))
                 .animateContentSize(),
             shape = RoundedCornerShape(16.dp),
-            color = MaterialTheme.colorScheme.surfaceContainerLow,
-            tonalElevation = 2.dp,
-            border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.45f))
+            color = Color.Transparent
         ) {
             Column(
                 modifier = Modifier.padding(16.dp),
@@ -1926,28 +2044,47 @@ private fun PracticeDropdown(
 }
 
 @Composable
-fun DiagramsScreen(diagrams: List<DiagramItem>) {
+fun DiagramsScreen(
+    diagrams: List<DiagramItem>,
+    contentPadding: PaddingValues = PaddingValues(0.dp),
+    liquidGlass: Boolean = true,
+    hazeState: HazeState = remember { HazeState() }
+) {
     var zoomedDiagram by remember { mutableStateOf<DiagramItem?>(null) }
 
     if (diagrams.isEmpty()) {
-        Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
+        Box(
+            modifier = Modifier
+                .fillMaxSize()
+                .padding(contentPadding),
+            contentAlignment = Alignment.Center
+        ) {
             Text("No diagrams loaded yet.")
         }
         return
     }
 
+    val layoutDirection = LocalLayoutDirection.current
     LazyVerticalGrid(
         columns = GridCells.Adaptive(minSize = 160.dp),
-        contentPadding = PaddingValues(16.dp),
+        modifier = Modifier.fillMaxSize(),
+        contentPadding = PaddingValues(
+            start = contentPadding.calculateStartPadding(layoutDirection) + 16.dp,
+            top = contentPadding.calculateTopPadding() + 16.dp,
+            end = contentPadding.calculateEndPadding(layoutDirection) + 16.dp,
+            bottom = contentPadding.calculateBottomPadding() + 16.dp
+        ),
         horizontalArrangement = Arrangement.spacedBy(12.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp)
     ) {
         items(diagrams, key = { it.id }) { item ->
-            ElevatedCard(
+            Surface(
                 modifier = Modifier
                     .fillMaxWidth()
+                    .then(glassCardModifier(liquidGlass, hazeState, RoundedCornerShape(16.dp)))
                     .clickable { zoomedDiagram = item },
-                shape = RoundedCornerShape(16.dp)
+                shape = RoundedCornerShape(16.dp),
+                color = Color.Transparent
             ) {
                 Column {
                     // Solid-white matted card for economic diagrams
@@ -2072,14 +2209,23 @@ fun OfflineScreen(
     chapters: List<CatalogChapter>,
     offlineIds: Set<String>,
     onOpenChapter: (CatalogChapter) -> Unit,
-    onRemoveOffline: (CatalogChapter) -> Unit
+    onRemoveOffline: (CatalogChapter) -> Unit,
+    contentPadding: PaddingValues = PaddingValues(0.dp),
+    liquidGlass: Boolean = true,
+    hazeState: HazeState = remember { HazeState() }
 ) {
     val savedChapters = remember(chapters, offlineIds) {
         chapters.filter { offlineIds.contains(it.id) }
     }
 
     if (savedChapters.isEmpty()) {
-        Box(modifier = Modifier.fillMaxSize().padding(24.dp), contentAlignment = Alignment.Center) {
+        Box(
+            modifier = Modifier
+                .fillMaxSize()
+                .padding(contentPadding)
+                .padding(24.dp),
+            contentAlignment = Alignment.Center
+        ) {
             Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 Icon(
                     Icons.Default.CloudDone,
@@ -2096,8 +2242,15 @@ fun OfflineScreen(
             }
         }
     } else {
+        val layoutDirection = LocalLayoutDirection.current
         LazyColumn(
-            contentPadding = PaddingValues(16.dp),
+            modifier = Modifier.fillMaxSize(),
+            contentPadding = PaddingValues(
+                start = contentPadding.calculateStartPadding(layoutDirection) + 16.dp,
+                top = contentPadding.calculateTopPadding() + 16.dp,
+                end = contentPadding.calculateEndPadding(layoutDirection) + 16.dp,
+                bottom = contentPadding.calculateBottomPadding() + 16.dp
+            ),
             verticalArrangement = Arrangement.spacedBy(12.dp)
         ) {
             items(savedChapters, key = { it.id }) { chapter ->
@@ -2105,7 +2258,9 @@ fun OfflineScreen(
                     chapter = chapter,
                     isSavedOffline = true,
                     onToggleOffline = { onRemoveOffline(chapter) },
-                    onClick = { onOpenChapter(chapter) }
+                    onClick = { onOpenChapter(chapter) },
+                    liquidGlass = liquidGlass,
+                    hazeState = hazeState
                 )
             }
         }
