@@ -36,6 +36,7 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
@@ -441,7 +442,7 @@ fun EconStudyPortalApp(
                             Text(
                                 text = selectedProgramme,
                                 style = MaterialTheme.typography.labelSmall,
-                                color = MaterialTheme.colorScheme.primary,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant,
                                 maxLines = 1,
                                 overflow = TextOverflow.Ellipsis
                             )
@@ -468,8 +469,8 @@ fun EconStudyPortalApp(
                         .hazeChild(
                             state = hazeState,
                             style = HazeStyle(
-                                backgroundColor = MaterialTheme.colorScheme.surface.copy(alpha = 0.20f),
-                                blurRadius = 26.dp,
+                                backgroundColor = MaterialTheme.colorScheme.surface.copy(alpha = 0.62f),
+                                blurRadius = 32.dp,
                                 tint = null
                             )
                         )
@@ -562,32 +563,40 @@ fun EconStudyPortalApp(
                     }
                 }
 
-                val navShape = RoundedCornerShape(0.dp)
+                val navShape = RoundedCornerShape(28.dp)
                 NavigationBar(
-                    modifier = if (liquidGlass) {
-                        Modifier
-                            .hazeChild(
-                                state = hazeState,
-                                style = HazeStyle(
-                                    backgroundColor = MaterialTheme.colorScheme.surface.copy(alpha = 0.20f),
-                                    blurRadius = 26.dp,
-                                    tint = null
-                                )
-                            )
-                            .border(
-                                width = 1.dp,
-                                brush = Brush.verticalGradient(
-                                    listOf(
-                                        Color.White.copy(alpha = 0.42f),
-                                        Color.White.copy(alpha = 0.08f)
+                    modifier = Modifier
+                        .padding(horizontal = 16.dp, vertical = 10.dp)
+                        .navigationBarsPadding()
+                        .clip(navShape)
+                        .let { mod ->
+                            if (liquidGlass) {
+                                mod
+                                    .hazeChild(
+                                        state = hazeState,
+                                        style = HazeStyle(
+                                            backgroundColor = MaterialTheme.colorScheme.surface.copy(alpha = 0.62f),
+                                            blurRadius = 32.dp,
+                                            tint = null
+                                        )
                                     )
-                                ),
-                                shape = navShape
-                            )
-                            .liquidGlassRefraction(liquidGlass)
-                    } else {
-                        Modifier
-                    },
+                                    .border(
+                                        width = 1.dp,
+                                        brush = Brush.linearGradient(
+                                            colors = listOf(
+                                                Color.White.copy(alpha = 0.42f),
+                                                Color.White.copy(alpha = 0.08f)
+                                            ),
+                                            start = Offset.Zero,
+                                            end = Offset(1000f, 1000f)
+                                        ),
+                                        shape = navShape
+                                    )
+                                    .liquidGlassRefraction(liquidGlass)
+                            } else {
+                                mod
+                            }
+                        },
                     containerColor = if (liquidGlass) Color.Transparent else MaterialTheme.colorScheme.surface
                 ) {
                     PortalTab.entries.forEach { tab ->
