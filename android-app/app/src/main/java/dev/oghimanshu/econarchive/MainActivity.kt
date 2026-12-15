@@ -12,6 +12,7 @@ import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.animateColorAsState
+import androidx.compose.animation.animateContentSize
 import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
@@ -878,7 +879,7 @@ fun EconStudyPortalApp(
                 // App Updates Card
                 var isCheckingUpdate by remember { mutableStateOf(false) }
                 var updateCheckDone by remember { mutableStateOf(false) }
-                var settingsRelease by remember { mutableStateOf<AppReleaseInfo?>(availableRelease) }
+                var settingsRelease by remember { mutableStateOf<ReleaseInfo?>(availableRelease) }
                 var updateCheckError by remember { mutableStateOf<String?>(null) }
 
                 Surface(
@@ -1020,7 +1021,7 @@ fun EconStudyPortalApp(
                                                         downloadTotalBytes = 0L
                                                         downloadSpeedMbps = 0.0
                                                         scope.launch {
-                                                            val res = repo.downloadApkWithProgress(
+                                                            val res = repo.downloadUpdateApk(
                                                                 matchedAsset.downloadUrl,
                                                                 matchedAsset.name
                                                             ) { read, total, speed ->

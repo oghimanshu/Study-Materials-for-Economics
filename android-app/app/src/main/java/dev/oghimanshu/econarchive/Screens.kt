@@ -675,7 +675,7 @@ fun ChapterReaderSheet(
 
     val repo = remember(context) { DataRepo(context) }
     val pdfUrl = remember(chapter.id, isLectureMode) {
-        val base = if (isLectureMode && chapter.lectureUrl.isNotBlank()) chapter.lectureUrl else chapter.filePath
+        val base = if (isLectureMode && chapter.lectureUrl.isNotBlank()) chapter.lectureUrl else chapter.docxUrl
         base.replace(".docx", ".pdf")
     }
     var pdfFile by remember(pdfUrl) { mutableStateOf<File?>(null) }
@@ -775,7 +775,7 @@ fun ChapterReaderSheet(
                     )
                 }
                 IconButton(onClick = {
-                    val pdfUrl = chapter.filePath.replace(".docx", ".pdf")
+                    val pdfUrl = chapter.docxUrl.replace(".docx", ".pdf")
                     if (pdfUrl.isNotBlank()) {
                         context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(pdfUrl)))
                     }
