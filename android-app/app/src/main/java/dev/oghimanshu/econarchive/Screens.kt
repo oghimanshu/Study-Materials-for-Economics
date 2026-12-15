@@ -1,14 +1,23 @@
 package dev.oghimanshu.econarchive
 
 import android.content.Context
+import android.content.Intent
+import android.net.Uri
 import android.webkit.WebView
 import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.viewinterop.AndroidView
+import android.graphics.Bitmap
 import android.graphics.BitmapFactory
+import android.graphics.pdf.PdfRenderer
+import android.os.ParcelFileDescriptor
+import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.animateContentSize
 import androidx.compose.animation.expandVertically
 import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.togetherWith
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -34,6 +43,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
@@ -48,8 +58,11 @@ import androidx.compose.ui.unit.sp
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
 import coil.compose.AsyncImage
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
+import java.io.File
 import java.util.Calendar
 
 @Composable
@@ -342,15 +355,15 @@ fun LearnScreen(
             visible = bannerVisible,
             enter = fadeIn() + expandVertically()
         ) {
-            ElevatedCard(
+            Surface(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .padding(horizontal = 16.dp, vertical = 4.dp)
+                    .padding(horizontal = 16.dp, vertical = 6.dp)
                     .animateContentSize(),
                 shape = RoundedCornerShape(16.dp),
-                colors = CardDefaults.elevatedCardColors(
-                    containerColor = MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.55f)
-                )
+                color = MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.5f),
+                tonalElevation = 2.dp,
+                border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.45f))
             ) {
                 Row(
                     modifier = Modifier
@@ -367,11 +380,17 @@ fun LearnScreen(
                             color = MaterialTheme.colorScheme.onPrimaryContainer
                         )
                         Spacer(modifier = Modifier.height(2.dp))
-                        Text(
-                            text = reinforcementMessages[msgIndex],
-                            style = MaterialTheme.typography.bodySmall,
-                            color = MaterialTheme.colorScheme.onPrimaryContainer.copy(alpha = 0.85f)
-                        )
+                        AnimatedContent(
+                            targetState = msgIndex,
+                            transitionSpec = { fadeIn() togetherWith fadeOut() },
+                            label = "reinforcementMsg"
+                        ) { idx ->
+                            Text(
+                                text = reinforcementMessages[idx],
+                                style = MaterialTheme.typography.bodySmall,
+                                color = MaterialTheme.colorScheme.onPrimaryContainer.copy(alpha = 0.85f)
+                            )
+                        }
                     }
                     Spacer(modifier = Modifier.width(8.dp))
                     Surface(
@@ -654,6 +673,74 @@ fun ChapterReaderSheet(
         mutableStateOf(prefs.getString("margin_note_${chapter.id}", "") ?: "")
     }
 
+    val repo = remember(context) { DataRepo(context) }
+    val pdfUrl = remember(chapter.id, isLectureMode) {
+        val base = if (isLectureMode && chapter.lectureUrl.isNotBlank()) chapter.lectureUrl else chapter.filePath
+        base.replace(".docx", ".pdf")
+    }
+    var pdfFile by remember(pdfUrl) { mutableStateOf<File?>(null) }
+    var pdfLoading by remember(pdfUrl) { mutableStateOf(true) }
+    var pdfError by remember(pdfUrl) { mutableStateOf<String?>(null) }
+    var pdfPages by remember(pdfUrl) { mutableStateOf<List<ImageBitmap>>(emptyList()) }
+    var pfd by remember(pdfFile) { mutableStateOf<ParcelFileDescriptor?>(null) }
+    var renderer by remember(pdfFile) { mutableStateOf<PdfRenderer?>(null) }
+
+    LaunchedEffect(pdfUrl) {
+        pdfLoading = true
+        pdfError = null
+        pdfPages = emptyList()
+        val downloaded = repo.fetchChapterPdf(context, pdfUrl)
+        if (downloaded == null) {
+            pdfError = "Could not download chapter PDF."
+            pdfLoading = false
+        } else {
+            pdfFile = downloaded
+        }
+    }
+
+    DisposableEffect(pdfFile) {
+        val file = pdfFile
+        if (file != null && file.exists()) {
+            try {
+                val descriptor = ParcelFileDescriptor.open(file, ParcelFileDescriptor.MODE_READ_ONLY)
+                val pdfRenderer = PdfRenderer(descriptor)
+                pfd = descriptor
+                renderer = pdfRenderer
+            } catch (e: Exception) {
+                pdfError = e.message ?: "Failed to open PDF"
+                pdfLoading = false
+            }
+        }
+        onDispose {
+            try { renderer?.close() } catch (_: Exception) {}
+            try { pfd?.close() } catch (_: Exception) {}
+            renderer = null
+            pfd = null
+        }
+    }
+
+    LaunchedEffect(renderer) {
+        val r = renderer ?: return@LaunchedEffect
+        pdfLoading = true
+        val rendered = withContext(Dispatchers.IO) {
+            val list = mutableListOf<ImageBitmap>()
+            val renderScale = 2
+            for (i in 0 until r.pageCount) {
+                r.openPage(i).use { page ->
+                    val width = (page.width * renderScale).coerceAtLeast(1)
+                    val height = (page.height * renderScale).coerceAtLeast(1)
+                    val bmp = Bitmap.createBitmap(width, height, Bitmap.Config.ARGB_8888)
+                    bmp.eraseColor(android.graphics.Color.WHITE)
+                    page.render(bmp, null, null, PdfRenderer.Page.RENDER_MODE_FOR_DISPLAY)
+                    list.add(bmp.asImageBitmap())
+                }
+            }
+            list
+        }
+        pdfPages = rendered
+        pdfLoading = false
+    }
+
     ModalBottomSheet(
         onDismissRequest = onDismiss,
         sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true),
@@ -686,6 +773,14 @@ fun ChapterReaderSheet(
                         label = { Text(if (isLectureMode) "Lecture" else "Study") },
                         modifier = Modifier.padding(end = 4.dp)
                     )
+                }
+                IconButton(onClick = {
+                    val pdfUrl = chapter.filePath.replace(".docx", ".pdf")
+                    if (pdfUrl.isNotBlank()) {
+                        context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(pdfUrl)))
+                    }
+                }) {
+                    Icon(Icons.Default.PictureAsPdf, contentDescription = "Open PDF")
                 }
                 IconButton(onClick = onShareDocx) {
                     Icon(Icons.Default.Share, contentDescription = "Share DOCX")
@@ -753,18 +848,79 @@ fun ChapterReaderSheet(
             HorizontalDivider()
 
             when {
-                isLoading -> {
+                pdfLoading -> {
                     Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
-                        CircularProgressIndicator()
+                        Column(
+                            horizontalAlignment = Alignment.CenterHorizontally,
+                            verticalArrangement = Arrangement.spacedBy(12.dp)
+                        ) {
+                            CircularProgressIndicator()
+                            Text(
+                                text = "Loading PDF...",
+                                style = MaterialTheme.typography.bodyMedium,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant
+                            )
+                        }
                     }
                 }
-                error != null -> {
+                pdfError != null -> {
                     Box(modifier = Modifier.fillMaxSize().padding(24.dp), contentAlignment = Alignment.Center) {
                         Text(
-                            text = "Could not load chapter: $error",
+                            text = "Could not load chapter PDF: $pdfError",
                             color = MaterialTheme.colorScheme.error,
                             style = MaterialTheme.typography.bodyLarge
                         )
+                    }
+                }
+                pdfPages.isNotEmpty() -> {
+                    var zoomScale by remember { mutableStateOf(1f) }
+                    Box(
+                        modifier = Modifier
+                            .fillMaxSize()
+                            .pointerInput(Unit) {
+                                detectTransformGestures { _, _, zoom, _ ->
+                                    zoomScale = (zoomScale * zoom).coerceIn(1f, 4f)
+                                }
+                            }
+                    ) {
+                        LazyColumn(
+                            contentPadding = PaddingValues(16.dp),
+                            verticalArrangement = Arrangement.spacedBy(16.dp),
+                            modifier = Modifier
+                                .fillMaxSize()
+                                .graphicsLayer(
+                                    scaleX = zoomScale,
+                                    scaleY = zoomScale
+                                )
+                        ) {
+                            itemsIndexed(pdfPages) { index, pageBitmap ->
+                                Column(
+                                    modifier = Modifier.fillMaxWidth(),
+                                    horizontalAlignment = Alignment.CenterHorizontally,
+                                    verticalArrangement = Arrangement.spacedBy(6.dp)
+                                ) {
+                                    Surface(
+                                        color = Color.White,
+                                        shape = RoundedCornerShape(8.dp),
+                                        tonalElevation = 2.dp,
+                                        shadowElevation = 2.dp,
+                                        modifier = Modifier.fillMaxWidth()
+                                    ) {
+                                        Image(
+                                            bitmap = pageBitmap,
+                                            contentDescription = "Page ${index + 1} of ${pdfPages.size}",
+                                            contentScale = ContentScale.FillWidth,
+                                            modifier = Modifier.fillMaxWidth()
+                                        )
+                                    }
+                                    Text(
+                                        text = "Page ${index + 1} of ${pdfPages.size}",
+                                        style = MaterialTheme.typography.labelSmall,
+                                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                                    )
+                                }
+                            }
+                        }
                     }
                 }
                 blocks != null -> {
@@ -1145,9 +1301,14 @@ fun PracticeScreen(
             color = MaterialTheme.colorScheme.onSurfaceVariant
         )
 
-        ElevatedCard(
-            modifier = Modifier.fillMaxWidth(),
-            shape = RoundedCornerShape(16.dp)
+        Surface(
+            modifier = Modifier
+                .fillMaxWidth()
+                .animateContentSize(),
+            shape = RoundedCornerShape(16.dp),
+            color = MaterialTheme.colorScheme.surfaceContainerLow,
+            tonalElevation = 2.dp,
+            border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.45f))
         ) {
             Column(
                 modifier = Modifier.padding(16.dp),

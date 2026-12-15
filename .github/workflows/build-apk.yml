@@ -99,3 +99,27 @@ jobs:
           prerelease: false
           make_latest: true
           body_path: release_notes.md
+
+      - name: Update app-release.json
+        run: |
+          TAG="${{ github.event.inputs.release_tag || (startsWith(github.ref, 'refs/tags/v') && github.ref_name) || 'latest' }}"
+          PUBLISHED_AT=$(date -u +"%Y-%m-%dT%H:%M:%SZ")
+          CHANGELOG=$(git log -n 5 --no-merges --pretty=format:"• %s" | tr '\n' ' ' | sed 's/ *$//')
+          python3 -c '
+          import json, os, sys
+          data = {
+              "version": os.environ["APP_VERSION"],
+              "versionCode": int(os.environ["VERSION_CODE"]),
+              "downloadUrl": f"https://github.com/oghimanshu/Study-Materials-for-Economics/releases/download/{sys.argv[1]}/Econ-Study-Portal-universal.apk",
+              "changelog": sys.argv[2],
+              "publishedAt": sys.argv[3],
+          }
+          with open("app-release.json", "w") as f:
+              json.dump(data, f, indent=2)
+              f.write("\n")
+          ' "$TAG" "$CHANGELOG" "$PUBLISHED_AT"
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add app-release.json
+          git diff --staged --quiet || git commit -m "chore: update app-release.json to v${{ env.APP_VERSION }} [skip ci]"
+          git push origin HEAD:main

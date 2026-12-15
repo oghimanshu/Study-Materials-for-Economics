@@ -4732,6 +4732,7 @@
                 <button class="btn-offline ${isSaved ? "saved" : ""}" type="button" onclick="toggleSaveOffline('${unitId}', '${u.url.replace(/'/g, "\\'")}', '${u.title.replace(/'/g, "\\'")}', this)">${isSaved ? "&#10003; Saved" : "Save Offline"}</button>
                 ${state.facultyUnlocked && u.lecture_url ? `<a class="btn-lecture" href="${encodeURI(u.lecture_url)}" data-title="${u.title.replace(/"/g, '&quot;')} (Lecture Notes)" download>Lecture Notes</a>` : ""}
                 <a class="btn-download" href="${encodeURI(u.url)}" data-title="${u.title.replace(/"/g, '&quot;')}" download>Download .docx</a>
+                <a class="btn-download" href="${encodeURI(u.url.replace(/\.docx$/i, '.pdf'))}" data-title="${u.title.replace(/"/g, '&quot;')} (PDF)" download>Download PDF</a>
               </div>
             </div>
           `;
@@ -4895,6 +4896,7 @@
         <button class="btn-offline ${isSaved ? "saved" : ""}" type="button" onclick="toggleSaveOffline('${unitId}', '${u.url.replace(/'/g, "\\'")}', '${u.title.replace(/'/g, "\\'")}', this)">${isSaved ? "&#10003; Saved" : "Save Offline"}</button>
         ${state.facultyUnlocked && u.lecture_url ? `<a class="btn-lecture" href="${encodeURI(u.lecture_url)}" download>Lecture Notes</a>` : ""}
         <a class="btn-download" href="${encodeURI(u.url)}" download>Download .docx</a>
+        <a class="btn-download" href="${encodeURI(u.url.replace(/\.docx$/i, '.pdf'))}" download>Download PDF</a>
       `;
 
       let html = "";

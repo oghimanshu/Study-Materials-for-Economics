@@ -875,13 +875,207 @@ fun EconStudyPortalApp(
 
                 HorizontalDivider()
 
+                // App Updates Card
+                var isCheckingUpdate by remember { mutableStateOf(false) }
+                var updateCheckDone by remember { mutableStateOf(false) }
+                var settingsRelease by remember { mutableStateOf<AppReleaseInfo?>(availableRelease) }
+                var updateCheckError by remember { mutableStateOf<String?>(null) }
+
+                Surface(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .animateContentSize(),
+                    shape = RoundedCornerShape(16.dp),
+                    color = MaterialTheme.colorScheme.surfaceContainerHigh,
+                    tonalElevation = 2.dp,
+                    border = androidx.compose.foundation.BorderStroke(
+                        1.dp,
+                        MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.45f)
+                    )
+                ) {
+                    Column(
+                        modifier = Modifier.padding(16.dp),
+                        verticalArrangement = Arrangement.spacedBy(12.dp)
+                    ) {
+                        Row(
+                            modifier = Modifier.fillMaxWidth(),
+                            verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.SpaceBetween
+                        ) {
+                            Column(modifier = Modifier.weight(1f)) {
+                                Text(
+                                    text = "App Updates",
+                                    style = MaterialTheme.typography.titleSmall,
+                                    fontWeight = FontWeight.Bold
+                                )
+                                Text(
+                                    text = "Current version: v$pkgVer",
+                                    style = MaterialTheme.typography.bodySmall,
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                                )
+                            }
+                            FilledTonalButton(
+                                enabled = !isCheckingUpdate && !isDownloadingUpdate,
+                                onClick = {
+                                    isCheckingUpdate = true
+                                    updateCheckError = null
+                                    scope.launch {
+                                        val release = repo.checkLatestRelease()
+                                        val appLastUpdateMs = try {
+                                            context.packageManager.getPackageInfo(context.packageName, 0).lastUpdateTime
+                                        } catch (_: Exception) { 0L }
+                                        if (release != null) {
+                                            val remoteVer = Regex("""v(\d+\.\d+(?:\.\d+)?)""")
+                                                .find(release.tagName)?.groupValues?.getOrNull(1)
+                                            val isNewer = (remoteVer != null && remoteVer != pkgVer) ||
+                                                release.publishedAtMs > appLastUpdateMs + 60_000L
+                                            settingsRelease = if (isNewer) release else null
+                                        } else {
+                                            updateCheckError = "Could not reach GitHub Releases."
+                                        }
+                                        updateCheckDone = true
+                                        isCheckingUpdate = false
+                                    }
+                                }
+                            ) {
+                                if (isCheckingUpdate) {
+                                    CircularProgressIndicator(
+                                        modifier = Modifier.size(16.dp),
+                                        strokeWidth = 2.dp
+                                    )
+                                    Spacer(modifier = Modifier.width(8.dp))
+                                }
+                                Text(if (isCheckingUpdate) "Checking..." else "Check for Updates")
+                            }
+                        }
+
+                        androidx.compose.animation.AnimatedContent(
+                            targetState = Triple(settingsRelease, updateCheckDone, isDownloadingUpdate),
+                            label = "settingsUpdateState"
+                        ) { (rel, checked, downloading) ->
+                            when {
+                                rel != null -> {
+                                    val matchedAsset = rel.assets.firstOrNull {
+                                        it.name.endsWith(".apk", ignoreCase = true)
+                                    }
+                                    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                                        Text(
+                                            text = "Update available: ${rel.tagName}",
+                                            style = MaterialTheme.typography.labelLarge,
+                                            color = MaterialTheme.colorScheme.primary,
+                                            fontWeight = FontWeight.SemiBold
+                                        )
+                                        if (downloading) {
+                                            if (downloadTotalBytes > 0L) {
+                                                val progress = (downloadBytesRead.toFloat() / downloadTotalBytes.toFloat()).coerceIn(0f, 1f)
+                                                val percent = (progress * 100).toInt()
+                                                LinearProgressIndicator(
+                                                    progress = { progress },
+                                                    modifier = Modifier.fillMaxWidth()
+                                                )
+                                                Text(
+                                                    text = String.format(Locale.US, "%d%% • %.2f MB/s", percent, downloadSpeedMbps),
+                                                    style = MaterialTheme.typography.labelMedium,
+                                                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                                                )
+                                            } else {
+                                                LinearProgressIndicator(modifier = Modifier.fillMaxWidth())
+                                                Text(
+                                                    text = String.format(Locale.US, "Downloading... %.2f MB/s", downloadSpeedMbps),
+                                                    style = MaterialTheme.typography.labelMedium,
+                                                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                                                )
+                                            }
+                                        } else if (downloadedApkFile != null) {
+                                            val apkFile = downloadedApkFile!!
+                                            Button(
+                                                modifier = Modifier.fillMaxWidth(),
+                                                onClick = {
+                                                    val uri = FileProvider.getUriForFile(
+                                                        context,
+                                                        "${context.packageName}.fileprovider",
+                                                        apkFile
+                                                    )
+                                                    val installIntent = Intent(Intent.ACTION_VIEW).apply {
+                                                        setDataAndType(uri, "application/vnd.android.package-archive")
+                                                        flags = Intent.FLAG_GRANT_READ_URI_PERMISSION or Intent.FLAG_ACTIVITY_NEW_TASK
+                                                    }
+                                                    prefs.edit().putBoolean("pending_update_cleanup", true).apply()
+                                                    context.startActivity(installIntent)
+                                                    showSettingsSheet = false
+                                                }
+                                            ) {
+                                                Text("Install Update")
+                                            }
+                                        } else {
+                                            Button(
+                                                modifier = Modifier.fillMaxWidth(),
+                                                onClick = {
+                                                    if (matchedAsset == null) {
+                                                        context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(rel.htmlUrl)))
+                                                    } else {
+                                                        isDownloadingUpdate = true
+                                                        updateDownloadError = null
+                                                        downloadBytesRead = 0L
+                                                        downloadTotalBytes = 0L
+                                                        downloadSpeedMbps = 0.0
+                                                        scope.launch {
+                                                            val res = repo.downloadApkWithProgress(
+                                                                matchedAsset.downloadUrl,
+                                                                matchedAsset.name
+                                                            ) { read, total, speed ->
+                                                                downloadBytesRead = read
+                                                                downloadTotalBytes = total
+                                                                downloadSpeedMbps = speed
+                                                            }
+                                                            res.onSuccess { file ->
+                                                                downloadedApkFile = file
+                                                            }.onFailure { err ->
+                                                                updateDownloadError = err.message ?: "Download failed"
+                                                            }
+                                                            isDownloadingUpdate = false
+                                                        }
+                                                    }
+                                                }
+                                            ) {
+                                                Text("Download Now")
+                                            }
+                                        }
+                                        if (updateDownloadError != null) {
+                                            Text(
+                                                text = "Download failed: $updateDownloadError",
+                                                style = MaterialTheme.typography.labelSmall,
+                                                color = MaterialTheme.colorScheme.error
+                                            )
+                                        }
+                                    }
+                                }
+                                checked && updateCheckError == null -> {
+                                    Text(
+                                        text = "You're up to date (v$pkgVer)",
+                                        style = MaterialTheme.typography.bodySmall,
+                                        color = MaterialTheme.colorScheme.primary
+                                    )
+                                }
+                                updateCheckError != null -> {
+                                    Text(
+                                        text = updateCheckError ?: "",
+                                        style = MaterialTheme.typography.bodySmall,
+                                        color = MaterialTheme.colorScheme.error
+                                    )
+                                }
+                            }
+                        }
+                    }
+                }
+
                 Row(
                     modifier = Modifier.fillMaxWidth(),
                     verticalAlignment = Alignment.CenterVertically,
                     horizontalArrangement = Arrangement.SpaceBetween
                 ) {
                     Text(
-                        text = "App Version: v$pkgVer",
+                        text = "Offline Storage",
                         style = MaterialTheme.typography.bodyMedium,
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )

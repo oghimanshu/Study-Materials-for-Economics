@@ -90,6 +90,7 @@ class DataRepo(private val context: Context) {
     companion object {
         const val BASE_URL = "https://oghimanshu.github.io/Study-Materials-for-Economics/"
         const val CATALOG_URL = "${BASE_URL}catalog.json"
+        const val APP_RELEASE_JSON_URL = "https://raw.githubusercontent.com/oghimanshu/Study-Materials-for-Economics/main/app-release.json"
         const val GITHUB_RELEASE_API = "https://api.github.com/repos/oghimanshu/Study-Materials-for-Economics/releases/latest"
     }
 
@@ -404,6 +405,22 @@ class DataRepo(private val context: Context) {
         }
     }
 
+    suspend fun fetchChapterPdf(context: Context, pdfUrl: String): File? = withContext(Dispatchers.IO) {
+        try {
+            val resolvedUrl = resolveUrl(pdfUrl)
+            val cacheFile = File(context.cacheDir, "current_chapter.pdf")
+            val request = Request.Builder().url(resolvedUrl).build()
+            client.newCall(request).execute().use { response ->
+                if (!response.isSuccessful) return@withContext null
+                val bytes = response.body?.bytes() ?: return@withContext null
+                cacheFile.writeBytes(bytes)
+            }
+            cacheFile
+        } catch (e: Exception) {
+            null
+        }
+    }
+
     suspend fun loadAndParseDocx(chapter: CatalogChapter, useLectureNotes: Boolean = false): Result<List<DocxBlock>> = withContext(Dispatchers.IO) {
         try {
             val isLecture = useLectureNotes && chapter.lectureUrl.isNotBlank()
@@ -567,6 +584,44 @@ class DataRepo(private val context: Context) {
     }
 
     suspend fun checkLatestRelease(): ReleaseInfo? = withContext(Dispatchers.IO) {
+        val fromAppReleaseJson = runCatching {
+            val json = JSONObject(downloadText(APP_RELEASE_JSON_URL))
+            val version = json.optString("version", "")
+            val versionCode = json.optInt("versionCode", 0)
+            val downloadUrl = json.optString("downloadUrl", "")
+            val changelog = json.optString("changelog", "")
+            val publishedAt = json.optString("publishedAt", "")
+
+            val isNewer = if (versionCode > 0) {
+                versionCode > BuildConfig.VERSION_CODE
+            } else {
+                version.isNotBlank() && version != BuildConfig.VERSION_NAME
+            }
+            if (!isNewer) return@withContext null
+
+            val pubMs = try {
+                java.text.SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ss'Z'", java.util.Locale.US).apply {
+                    timeZone = java.util.TimeZone.getTimeZone("UTC")
+                }.parse(publishedAt)?.time ?: 0L
+            } catch (_: Exception) { 0L }
+
+            val assets = if (downloadUrl.isNotBlank()) {
+                listOf(ReleaseAsset(name = "app-release.apk", downloadUrl = downloadUrl))
+            } else {
+                emptyList()
+            }
+
+            ReleaseInfo(
+                tagName = version,
+                htmlUrl = downloadUrl,
+                body = changelog,
+                assets = assets,
+                publishedAtMs = pubMs
+            )
+        }.getOrNull()
+
+        if (fromAppReleaseJson != null) return@withContext fromAppReleaseJson
+
         runCatching {
             val json = JSONObject(downloadText(GITHUB_RELEASE_API))
             val assetsArr = json.optJSONArray("assets")
