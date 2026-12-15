@@ -1057,6 +1057,7 @@ fun ChapterReaderSheet(
 }
 
 @OptIn(ExperimentalMaterial3Api::class)
+@JvmName("PracticeDropdownInt")
 @Composable
 private fun PracticeDropdown(
     label: String,
@@ -1867,6 +1868,7 @@ fun PracticeScreen(
     }
 }
 
+@JvmName("PracticeDropdownString")
 @Composable
 private fun PracticeDropdown(
     label: String,
