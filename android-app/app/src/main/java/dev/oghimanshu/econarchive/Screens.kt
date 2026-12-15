@@ -265,16 +265,18 @@ fun glassCardModifier(
         .background(fillColor, shape)
         .let { mod ->
             if (liquidGlass) {
-                mod.border(
-                    width = 1.dp,
-                    brush = Brush.verticalGradient(
-                        listOf(
-                            Color.White.copy(alpha = 0.42f),
-                            Color.White.copy(alpha = 0.08f)
-                        )
-                    ),
-                    shape = shape
-                )
+                mod
+                    .liquidGlassRefraction(true)
+                    .border(
+                        width = 1.dp,
+                        brush = Brush.linearGradient(
+                            listOf(
+                                Color.White.copy(alpha = 0.50f),
+                                Color.White.copy(alpha = 0.06f)
+                            )
+                        ),
+                        shape = shape
+                    )
             } else {
                 mod.border(
                     width = 1.dp,

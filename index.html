@@ -3089,21 +3089,26 @@
         radial-gradient(620px circle at 22% 78%, rgba(139, 92, 246, 0.16), transparent 56%);
     }
 
-    body.liquid-glass-on .navbar,
     body.liquid-glass-on .mobile-search-bar,
-    body.liquid-glass-on .mobile-bottom-nav,
-    body.liquid-glass-on .bento-card,
     body.liquid-glass-on .explorer-frame,
     body.liquid-glass-on .detail-card,
     body.liquid-glass-on .diagram-card,
     body.liquid-glass-on .book-card,
     body.liquid-glass-on .dl-row,
-    body.liquid-glass-on .practice-setup-card,
-    body.liquid-glass-on .focused-quiz-card,
-    body.liquid-glass-on .preview-modal-card,
     body.liquid-glass-on .faculty-modal-card {
       backdrop-filter: blur(24px) saturate(180%) !important;
       -webkit-backdrop-filter: blur(24px) saturate(180%) !important;
+    }
+
+    body.liquid-glass-on .navbar,
+    body.liquid-glass-on .mobile-bottom-nav,
+    body.liquid-glass-on .bento-card,
+    body.liquid-glass-on .practice-setup-card,
+    body.liquid-glass-on .focused-quiz-card,
+    body.liquid-glass-on .preview-modal-card {
+      backdrop-filter: url(#liquid-glass-refraction) blur(20px) saturate(180%) !important;
+      -webkit-backdrop-filter: blur(20px) saturate(180%) !important;
+      box-shadow: inset 1px 1px 0 rgba(255, 255, 255, 0.34), inset -1px -1px 0 rgba(255, 255, 255, 0.08), 0 8px 30px rgba(0, 0, 0, 0.18) !important;
     }
 
     /* Dark Mode (and default) Liquid Glass */
@@ -3352,6 +3357,14 @@
   </style>
 </head>
 <body data-theme="fy" data-mode="light">
+  <svg aria-hidden="true" style="position:absolute;width:0;height:0;overflow:hidden;">
+    <defs>
+      <filter id="liquid-glass-refraction" x="0%" y="0%" width="100%" height="100%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.012 0.012" numOctaves="2" seed="7" result="noise" />
+        <feDisplacementMap in="SourceGraphic" in2="noise" scale="12" xChannelSelector="R" yChannelSelector="G" />
+      </filter>
+    </defs>
+  </svg>
   <canvas id="liquid-bg" aria-hidden="true"></canvas>
   <div class="bg-static-grid" aria-hidden="true"></div>
   <canvas id="scrollCycleCanvas" class="scroll-cycle-canvas" aria-hidden="true"></canvas>

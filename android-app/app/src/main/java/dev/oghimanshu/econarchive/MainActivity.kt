@@ -206,9 +206,17 @@ fun Modifier.liquidGlassRefraction(enabled: Boolean): Modifier {
             float2 uv = coord / max(size, float2(1.0));
             float2 center = uv - 0.5;
             float dist = length(center);
-            float edge = smoothstep(0.32, 0.5, dist);
-            float2 refracted = coord + center * edge * 6.0;
-            return content.eval(clamp(refracted, float2(0.0), size));
+            float edge = smoothstep(0.24, 0.50, dist);
+            float2 dir = dist > 0.0001 ? center / dist : float2(0.0);
+            float2 baseCoord = coord + center * edge * 20.0;
+            float2 chromaOffset = dir * edge * 2.5;
+            half r = content.eval(clamp(baseCoord + chromaOffset, float2(0.0), size)).r;
+            half g = content.eval(clamp(baseCoord, float2(0.0), size)).g;
+            half b = content.eval(clamp(baseCoord - chromaOffset, float2(0.0), size)).b;
+            half a = content.eval(clamp(baseCoord, float2(0.0), size)).a;
+            float diag = clamp(1.0 - (uv.x + uv.y) * 0.5, 0.0, 1.0);
+            half sheen = half(diag * diag * diag * 0.08) * a;
+            return half4(clamp(r + sheen, 0.0, 1.0), clamp(g + sheen, 0.0, 1.0), clamp(b + sheen, 0.0, 1.0), a);
         }
     """.trimIndent()
     return this.graphicsLayer {
