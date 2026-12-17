@@ -89,6 +89,7 @@ enum class PortalTab(val label: String) {
     Learn("Learn"),
     Practice("Practice"),
     Diagrams("Diagrams"),
+    References("References"),
     Offline("Offline")
 }
 
@@ -604,6 +605,7 @@ fun EconStudyPortalApp(
                             PortalTab.Learn -> Icons.Default.Book
                             PortalTab.Practice -> Icons.Default.Quiz
                             PortalTab.Diagrams -> Icons.Default.Image
+                            PortalTab.References -> Icons.Default.MenuBook
                             PortalTab.Offline -> Icons.Default.CloudDone
                         }
                         NavigationBarItem(
@@ -756,6 +758,12 @@ fun EconStudyPortalApp(
 
                     PortalTab.Diagrams -> DiagramsScreen(
                         diagrams = diagrams,
+                        contentPadding = innerPadding,
+                        liquidGlass = liquidGlass,
+                        hazeState = hazeState
+                    )
+
+                    PortalTab.References -> ReferencesScreen(
                         contentPadding = innerPadding,
                         liquidGlass = liquidGlass,
                         hazeState = hazeState

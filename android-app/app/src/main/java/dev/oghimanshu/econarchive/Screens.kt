@@ -2404,3 +2404,148 @@ fun ReferenceLibrarySheet(
         }
     }
 }
+
+private data class ReferenceLinkItem(
+    val title: String,
+    val subtitle: String,
+    val url: String
+)
+
+private data class ReferenceSection(
+    val title: String,
+    val items: List<ReferenceLinkItem>
+)
+
+@Composable
+fun ReferencesScreen(
+    contentPadding: PaddingValues = PaddingValues(0.dp),
+    liquidGlass: Boolean = true,
+    hazeState: HazeState = remember { HazeState() }
+) {
+    val context = LocalContext.current
+    val sections = remember {
+        listOf(
+            ReferenceSection(
+                title = "Open-Access Textbooks",
+                items = listOf(
+                    ReferenceLinkItem(
+                        title = "International Macroeconomics",
+                        subtitle = "Schmitt-Grohé, Uribe & Woodford",
+                        url = "https://www.columbia.edu/~mu2166/UIM/"
+                    ),
+                    ReferenceLinkItem(
+                        title = "CORE Econ: The Economy",
+                        subtitle = "Open-access introductory economics",
+                        url = "https://www.core-econ.org/"
+                    ),
+                    ReferenceLinkItem(
+                        title = "OpenStax Principles of Economics 3e",
+                        subtitle = "Peer-reviewed open textbook",
+                        url = "https://openstax.org/details/books/principles-economics-3e"
+                    )
+                )
+            ),
+            ReferenceSection(
+                title = "Official Policy & Data Portals",
+                items = listOf(
+                    ReferenceLinkItem(
+                        title = "RBI DBIE",
+                        subtitle = "Reserve Bank of India Database on Indian Economy",
+                        url = "https://dbie.rbi.org.in/"
+                    ),
+                    ReferenceLinkItem(
+                        title = "WTO Trade & Disputes",
+                        subtitle = "World Trade Organization",
+                        url = "https://www.wto.org/"
+                    ),
+                    ReferenceLinkItem(
+                        title = "IMF Data",
+                        subtitle = "International Monetary Fund",
+                        url = "https://www.imf.org/en/Data"
+                    ),
+                    ReferenceLinkItem(
+                        title = "World Bank Open Data",
+                        subtitle = "Global development indicators",
+                        url = "https://data.worldbank.org/"
+                    )
+                )
+            ),
+            ReferenceSection(
+                title = "College Library",
+                items = listOf(
+                    ReferenceLinkItem(
+                        title = "SIES Library OPAC",
+                        subtitle = "Online Public Access Catalogue",
+                        url = "https://siesnlibrary.ourlib.in/"
+                    )
+                )
+            )
+        )
+    }
+
+    LazyColumn(
+        modifier = Modifier.fillMaxSize(),
+        contentPadding = PaddingValues(
+            start = 16.dp,
+            end = 16.dp,
+            top = contentPadding.calculateTopPadding() + 12.dp,
+            bottom = contentPadding.calculateBottomPadding() + 24.dp
+        ),
+        verticalArrangement = Arrangement.spacedBy(12.dp)
+    ) {
+        sections.forEach { section ->
+            item(key = "header_${section.title}") {
+                Text(
+                    text = section.title,
+                    style = MaterialTheme.typography.titleMedium,
+                    fontWeight = FontWeight.Bold,
+                    modifier = Modifier.padding(top = 4.dp)
+                )
+            }
+            items(section.items, key = { it.url }) { item ->
+                Surface(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .then(glassCardModifier(liquidGlass, hazeState, RoundedCornerShape(16.dp)))
+                        .clickable {
+                            context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(item.url)))
+                        },
+                    shape = RoundedCornerShape(16.dp),
+                    color = Color.Transparent
+                ) {
+                    Row(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .padding(horizontal = 16.dp, vertical = 14.dp),
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.SpaceBetween
+                    ) {
+                        Column(modifier = Modifier.weight(1f)) {
+                            Text(
+                                text = item.title,
+                                style = MaterialTheme.typography.titleSmall,
+                                fontWeight = FontWeight.SemiBold,
+                                maxLines = 2,
+                                overflow = TextOverflow.Ellipsis
+                            )
+                            Spacer(modifier = Modifier.height(2.dp))
+                            Text(
+                                text = item.subtitle,
+                                style = MaterialTheme.typography.bodySmall,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                maxLines = 2,
+                                overflow = TextOverflow.Ellipsis
+                            )
+                        }
+                        Spacer(modifier = Modifier.width(12.dp))
+                        Icon(
+                            imageVector = Icons.Default.OpenInNew,
+                            contentDescription = "Open ${item.title}",
+                            tint = MaterialTheme.colorScheme.primary
+                        )
+                    }
+                }
+            }
+        }
+    }
+}
