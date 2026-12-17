@@ -67,7 +67,14 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
+import androidx.compose.foundation.text.KeyboardActions
+import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.ui.text.input.ImeAction
+import okhttp3.OkHttpClient
+import okhttp3.Request
+import org.json.JSONObject
 import java.io.File
+import java.net.URLEncoder
 import java.util.Calendar
 
 @Composable
@@ -776,6 +783,93 @@ fun ChapterReaderSheet(
     onShareDocx: () -> Unit = {}
 ) {
     val context = LocalContext.current
+    val coroutineScope = rememberCoroutineScope()
+    val httpClient = remember { OkHttpClient() }
+    var searchQuery by remember { mutableStateOf("") }
+    var isSearching by remember { mutableStateOf(false) }
+    var searchResults by remember { mutableStateOf<List<ReferenceLinkItem>>(emptyList()) }
+    var searchError by remember { mutableStateOf<String?>(null) }
+
+    fun performSearch() {
+        val trimmed = searchQuery.trim()
+        if (trimmed.isEmpty()) {
+            searchResults = emptyList()
+            searchError = null
+            return
+        }
+        isSearching = true
+        searchError = null
+        coroutineScope.launch {
+            try {
+                val results = withContext(Dispatchers.IO) {
+                    val encoded = URLEncoder.encode(trimmed, "UTF-8")
+                    val items = mutableListOf<ReferenceLinkItem>()
+
+                    runCatching {
+                        val req = Request.Builder()
+                            .url("https://api.openalex.org/works?search=$encoded&per-page=4")
+                            .build()
+                        httpClient.newCall(req).execute().use { resp ->
+                            if (resp.isSuccessful) {
+                                val body = resp.body?.string().orEmpty()
+                                val arr = JSONObject(body).optJSONArray("results")
+                                if (arr != null) {
+                                    for (i in 0 until arr.length()) {
+                                        val obj = arr.optJSONObject(i) ?: continue
+                                        val title = obj.optString("title").takeIf { it.isNotBlank() } ?: continue
+                                        val year = obj.optInt("publication_year", 0)
+                                        val url = obj.optString("doi").takeIf { it.isNotBlank() }
+                                            ?: obj.optString("id").takeIf { it.isNotBlank() }
+                                            ?: continue
+                                        val subtitle = if (year > 0) "OpenAlex • $year" else "OpenAlex"
+                                        items.add(ReferenceLinkItem(title = title, subtitle = subtitle, url = url))
+                                    }
+                                }
+                            }
+                        }
+                    }
+
+                    runCatching {
+                        val req = Request.Builder()
+                            .url("https://openlibrary.org/search.json?q=$encoded&limit=4")
+                            .build()
+                        httpClient.newCall(req).execute().use { resp ->
+                            if (resp.isSuccessful) {
+                                val body = resp.body?.string().orEmpty()
+                                val arr = JSONObject(body).optJSONArray("docs")
+                                if (arr != null) {
+                                    for (i in 0 until arr.length()) {
+                                        val obj = arr.optJSONObject(i) ?: continue
+                                        val title = obj.optString("title").takeIf { it.isNotBlank() } ?: continue
+                                        val author = obj.optJSONArray("author_name")?.optString(0).orEmpty()
+                                        val year = obj.optInt("first_publish_year", 0)
+                                        val key = obj.optString("key").takeIf { it.isNotBlank() } ?: continue
+                                        val url = "https://openlibrary.org$key"
+                                        val parts = listOfNotNull(
+                                            "Open Library",
+                                            author.takeIf { it.isNotBlank() },
+                                            year.takeIf { it > 0 }?.toString()
+                                        )
+                                        items.add(ReferenceLinkItem(title = title, subtitle = parts.joinToString(" • "), url = url))
+                                    }
+                                }
+                            }
+                        }
+                    }
+
+                    items
+                }
+                searchResults = results
+                if (results.isEmpty()) {
+                    searchError = "No papers or books found."
+                }
+            } catch (e: Exception) {
+                searchError = e.localizedMessage ?: "Search failed"
+            } finally {
+                isSearching = false
+            }
+        }
+    }
     val prefs = remember { context.getSharedPreferences("econ_prefs", Context.MODE_PRIVATE) }
     var highlightedIndices by remember(chapter.id, isLectureMode) {
         val key = "highlights_${chapter.id}" + if (isLectureMode) "_lec" else ""
@@ -1269,6 +1363,93 @@ fun PracticeScreen(
     hazeState: HazeState = remember { HazeState() }
 ) {
     val context = LocalContext.current
+    val coroutineScope = rememberCoroutineScope()
+    val httpClient = remember { OkHttpClient() }
+    var searchQuery by remember { mutableStateOf("") }
+    var isSearching by remember { mutableStateOf(false) }
+    var searchResults by remember { mutableStateOf<List<ReferenceLinkItem>>(emptyList()) }
+    var searchError by remember { mutableStateOf<String?>(null) }
+
+    fun performSearch() {
+        val trimmed = searchQuery.trim()
+        if (trimmed.isEmpty()) {
+            searchResults = emptyList()
+            searchError = null
+            return
+        }
+        isSearching = true
+        searchError = null
+        coroutineScope.launch {
+            try {
+                val results = withContext(Dispatchers.IO) {
+                    val encoded = URLEncoder.encode(trimmed, "UTF-8")
+                    val items = mutableListOf<ReferenceLinkItem>()
+
+                    runCatching {
+                        val req = Request.Builder()
+                            .url("https://api.openalex.org/works?search=$encoded&per-page=4")
+                            .build()
+                        httpClient.newCall(req).execute().use { resp ->
+                            if (resp.isSuccessful) {
+                                val body = resp.body?.string().orEmpty()
+                                val arr = JSONObject(body).optJSONArray("results")
+                                if (arr != null) {
+                                    for (i in 0 until arr.length()) {
+                                        val obj = arr.optJSONObject(i) ?: continue
+                                        val title = obj.optString("title").takeIf { it.isNotBlank() } ?: continue
+                                        val year = obj.optInt("publication_year", 0)
+                                        val url = obj.optString("doi").takeIf { it.isNotBlank() }
+                                            ?: obj.optString("id").takeIf { it.isNotBlank() }
+                                            ?: continue
+                                        val subtitle = if (year > 0) "OpenAlex • $year" else "OpenAlex"
+                                        items.add(ReferenceLinkItem(title = title, subtitle = subtitle, url = url))
+                                    }
+                                }
+                            }
+                        }
+                    }
+
+                    runCatching {
+                        val req = Request.Builder()
+                            .url("https://openlibrary.org/search.json?q=$encoded&limit=4")
+                            .build()
+                        httpClient.newCall(req).execute().use { resp ->
+                            if (resp.isSuccessful) {
+                                val body = resp.body?.string().orEmpty()
+                                val arr = JSONObject(body).optJSONArray("docs")
+                                if (arr != null) {
+                                    for (i in 0 until arr.length()) {
+                                        val obj = arr.optJSONObject(i) ?: continue
+                                        val title = obj.optString("title").takeIf { it.isNotBlank() } ?: continue
+                                        val author = obj.optJSONArray("author_name")?.optString(0).orEmpty()
+                                        val year = obj.optInt("first_publish_year", 0)
+                                        val key = obj.optString("key").takeIf { it.isNotBlank() } ?: continue
+                                        val url = "https://openlibrary.org$key"
+                                        val parts = listOfNotNull(
+                                            "Open Library",
+                                            author.takeIf { it.isNotBlank() },
+                                            year.takeIf { it > 0 }?.toString()
+                                        )
+                                        items.add(ReferenceLinkItem(title = title, subtitle = parts.joinToString(" • "), url = url))
+                                    }
+                                }
+                            }
+                        }
+                    }
+
+                    items
+                }
+                searchResults = results
+                if (results.isEmpty()) {
+                    searchError = "No papers or books found."
+                }
+            } catch (e: Exception) {
+                searchError = e.localizedMessage ?: "Search failed"
+            } finally {
+                isSearching = false
+            }
+        }
+    }
     val haptic = LocalHapticFeedback.current
     val prefs = remember { context.getSharedPreferences("smart_tutor_prefs", Context.MODE_PRIVATE) }
 
@@ -2423,6 +2604,93 @@ fun ReferencesScreen(
     hazeState: HazeState = remember { HazeState() }
 ) {
     val context = LocalContext.current
+    val coroutineScope = rememberCoroutineScope()
+    val httpClient = remember { OkHttpClient() }
+    var searchQuery by remember { mutableStateOf("") }
+    var isSearching by remember { mutableStateOf(false) }
+    var searchResults by remember { mutableStateOf<List<ReferenceLinkItem>>(emptyList()) }
+    var searchError by remember { mutableStateOf<String?>(null) }
+
+    fun performSearch() {
+        val trimmed = searchQuery.trim()
+        if (trimmed.isEmpty()) {
+            searchResults = emptyList()
+            searchError = null
+            return
+        }
+        isSearching = true
+        searchError = null
+        coroutineScope.launch {
+            try {
+                val results = withContext(Dispatchers.IO) {
+                    val encoded = URLEncoder.encode(trimmed, "UTF-8")
+                    val items = mutableListOf<ReferenceLinkItem>()
+
+                    runCatching {
+                        val req = Request.Builder()
+                            .url("https://api.openalex.org/works?search=$encoded&per-page=4")
+                            .build()
+                        httpClient.newCall(req).execute().use { resp ->
+                            if (resp.isSuccessful) {
+                                val body = resp.body?.string().orEmpty()
+                                val arr = JSONObject(body).optJSONArray("results")
+                                if (arr != null) {
+                                    for (i in 0 until arr.length()) {
+                                        val obj = arr.optJSONObject(i) ?: continue
+                                        val title = obj.optString("title").takeIf { it.isNotBlank() } ?: continue
+                                        val year = obj.optInt("publication_year", 0)
+                                        val url = obj.optString("doi").takeIf { it.isNotBlank() }
+                                            ?: obj.optString("id").takeIf { it.isNotBlank() }
+                                            ?: continue
+                                        val subtitle = if (year > 0) "OpenAlex • $year" else "OpenAlex"
+                                        items.add(ReferenceLinkItem(title = title, subtitle = subtitle, url = url))
+                                    }
+                                }
+                            }
+                        }
+                    }
+
+                    runCatching {
+                        val req = Request.Builder()
+                            .url("https://openlibrary.org/search.json?q=$encoded&limit=4")
+                            .build()
+                        httpClient.newCall(req).execute().use { resp ->
+                            if (resp.isSuccessful) {
+                                val body = resp.body?.string().orEmpty()
+                                val arr = JSONObject(body).optJSONArray("docs")
+                                if (arr != null) {
+                                    for (i in 0 until arr.length()) {
+                                        val obj = arr.optJSONObject(i) ?: continue
+                                        val title = obj.optString("title").takeIf { it.isNotBlank() } ?: continue
+                                        val author = obj.optJSONArray("author_name")?.optString(0).orEmpty()
+                                        val year = obj.optInt("first_publish_year", 0)
+                                        val key = obj.optString("key").takeIf { it.isNotBlank() } ?: continue
+                                        val url = "https://openlibrary.org$key"
+                                        val parts = listOfNotNull(
+                                            "Open Library",
+                                            author.takeIf { it.isNotBlank() },
+                                            year.takeIf { it > 0 }?.toString()
+                                        )
+                                        items.add(ReferenceLinkItem(title = title, subtitle = parts.joinToString(" • "), url = url))
+                                    }
+                                }
+                            }
+                        }
+                    }
+
+                    items
+                }
+                searchResults = results
+                if (results.isEmpty()) {
+                    searchError = "No papers or books found."
+                }
+            } catch (e: Exception) {
+                searchError = e.localizedMessage ?: "Search failed"
+            } finally {
+                isSearching = false
+            }
+        }
+    }
     val sections = remember {
         listOf(
             ReferenceSection(
@@ -2493,6 +2761,100 @@ fun ReferencesScreen(
         ),
         verticalArrangement = Arrangement.spacedBy(12.dp)
     ) {
+        item(key = "search_bar") {
+            OutlinedTextField(
+                value = searchQuery,
+                onValueChange = { searchQuery = it },
+                modifier = Modifier.fillMaxWidth(),
+                placeholder = {
+                    Text(
+                        text = "Search papers & books (OpenAlex + Open Library)",
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis
+                    )
+                },
+                singleLine = true,
+                shape = RoundedCornerShape(16.dp),
+                keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search),
+                keyboardActions = KeyboardActions(onSearch = { performSearch() }),
+                trailingIcon = {
+                    IconButton(onClick = { performSearch() }) {
+                        Icon(
+                            imageVector = Icons.Default.Search,
+                            contentDescription = "Search papers and books"
+                        )
+                    }
+                }
+            )
+        }
+        if (isSearching) {
+            item(key = "search_loading") {
+                LinearProgressIndicator(modifier = Modifier.fillMaxWidth())
+            }
+        }
+        searchError?.let { err ->
+            item(key = "search_error") {
+                Text(
+                    text = err,
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                )
+            }
+        }
+        if (searchResults.isNotEmpty()) {
+            item(key = "header_search_results") {
+                Text(
+                    text = "Search Results",
+                    style = MaterialTheme.typography.titleMedium,
+                    fontWeight = FontWeight.Bold,
+                    modifier = Modifier.padding(top = 4.dp)
+                )
+            }
+            items(searchResults, key = { "search_${it.url}" }) { item ->
+                Surface(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .then(glassCardModifier(liquidGlass, hazeState, RoundedCornerShape(16.dp)))
+                        .clickable {
+                            context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(item.url)))
+                        },
+                    shape = RoundedCornerShape(16.dp),
+                    color = Color.Transparent
+                ) {
+                    Row(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .padding(horizontal = 16.dp, vertical = 14.dp),
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.SpaceBetween
+                    ) {
+                        Column(modifier = Modifier.weight(1f)) {
+                            Text(
+                                text = item.title,
+                                style = MaterialTheme.typography.titleSmall,
+                                fontWeight = FontWeight.SemiBold,
+                                maxLines = 2,
+                                overflow = TextOverflow.Ellipsis
+                            )
+                            Spacer(modifier = Modifier.height(2.dp))
+                            Text(
+                                text = item.subtitle,
+                                style = MaterialTheme.typography.bodySmall,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                maxLines = 2,
+                                overflow = TextOverflow.Ellipsis
+                            )
+                        }
+                        Spacer(modifier = Modifier.width(12.dp))
+                        Icon(
+                            imageVector = Icons.Default.OpenInNew,
+                            contentDescription = "Open ${item.title}",
+                            tint = MaterialTheme.colorScheme.primary
+                        )
+                    }
+                }
+            }
+        }
         sections.forEach { section ->
             item(key = "header_${section.title}") {
                 Text(

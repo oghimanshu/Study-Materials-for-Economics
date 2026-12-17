@@ -22,6 +22,7 @@ Whether you are revising before an exam, working through a derivation, or practi
 - **Study Materials & Lecture Notes (`.pdf` and `.docx`):** 52 units across 5 courses, formatted with standard textbook notation (Krugman-Obstfeld-Melitz, Salvatore, Mankiw, Mishkin, Pindyck-Rubinfeld), worked numerical problems, and Indian and global policy case studies. Every unit is available in both **PDF** (for clean reading on phones and tablets) and **DOCX** (for editing in Word).
 - **79 Economic Diagrams:** High-resolution charts and curves linked directly to their respective modules and units.
 - **253 Practice MCQs:** Unit-by-unit practice and exam modes with formula hints, explanations for why the right answer works, and breakdowns of why each distractor is wrong.
+- **References & Live Academic Search:** Dedicated References tab and library with open-access textbooks (Schmitt-Grohé-Uribe-Woodford, CORE Econ, OpenStax), official policy portals (RBI DBIE, WTO, IMF, World Bank), and live search powered by OpenAlex and Open Library.
 - **Android App:** Native Jetpack Compose app with an in-app PDF reader, offline study vault, KaTeX math rendering, Dark/Light/AMOLED themes, and instant in-app updates.
 
 ## Author
