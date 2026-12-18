@@ -605,7 +605,7 @@ fun EconStudyPortalApp(
                             PortalTab.Learn -> Icons.Default.Book
                             PortalTab.Practice -> Icons.Default.Quiz
                             PortalTab.Diagrams -> Icons.Default.Image
-                            PortalTab.References -> Icons.Default.MenuBook
+                            PortalTab.References -> Icons.Default.LibraryBooks
                             PortalTab.Offline -> Icons.Default.CloudDone
                         }
                         NavigationBarItem(
