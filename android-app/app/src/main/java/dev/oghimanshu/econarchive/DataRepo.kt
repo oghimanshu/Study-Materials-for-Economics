@@ -70,6 +70,16 @@ data class ReleaseInfo(
     val publishedAtMs: Long = 0L
 )
 
+data class ReferenceItem(
+    val programme: String,
+    val subject: String,
+    val category: String,
+    val title: String,
+    val source: String,
+    val description: String,
+    val url: String
+)
+
 sealed class DocxBlock {
     data class Heading(val level: Int, val text: String) : DocxBlock()
     data class Paragraph(val text: String, val isBold: Boolean = false) : DocxBlock()
@@ -104,6 +114,37 @@ class DataRepo(private val context: Context) {
 
     private val offlineDocxDir: File
         get() = File(context.filesDir, "offline_docx").apply { mkdirs() }
+
+    suspend fun fetchReferences(): List<ReferenceItem> = withContext(Dispatchers.IO) {
+        runCatching {
+            val req = Request.Builder()
+                .url("${BASE_URL}references.json")
+                .build()
+            client.newCall(req).execute().use { resp ->
+                if (!resp.isSuccessful) return@runCatching emptyList()
+                val body = resp.body?.string().orEmpty()
+                val arr = JSONArray(body)
+                val items = mutableListOf<ReferenceItem>()
+                for (i in 0 until arr.length()) {
+                    val obj = arr.optJSONObject(i) ?: continue
+                    val title = obj.optString("title").takeIf { it.isNotBlank() } ?: continue
+                    val url = obj.optString("url").takeIf { it.isNotBlank() } ?: continue
+                    items.add(
+                        ReferenceItem(
+                            programme = obj.optString("programme"),
+                            subject = obj.optString("subject"),
+                            category = obj.optString("category"),
+                            title = title,
+                            source = obj.optString("source"),
+                            description = obj.optString("description"),
+                            url = url
+                        )
+                    )
+                }
+                items
+            }
+        }.getOrDefault(emptyList())
+    }
 
     suspend fun fetchCatalog(forceRefresh: Boolean = false): Result<CatalogData> = withContext(Dispatchers.IO) {
         try {

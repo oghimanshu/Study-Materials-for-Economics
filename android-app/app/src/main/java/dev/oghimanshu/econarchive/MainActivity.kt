@@ -321,6 +321,8 @@ fun EconStudyPortalApp(
 
     var selectedTab by remember { mutableStateOf(PortalTab.Learn) }
     var catalogData by remember { mutableStateOf<CatalogData?>(null) }
+    var references by remember { mutableStateOf<List<ReferenceItem>>(emptyList()) }
+    LaunchedEffect(Unit) { references = repo.fetchReferences() }
     var isLoading by remember { mutableStateOf(true) }
     var offlineIds by remember { mutableStateOf(setOf<String>()) }
     var masteryMap by remember { mutableStateOf<Map<String, Int>>(emptyMap()) }
@@ -742,6 +744,9 @@ fun EconStudyPortalApp(
                             }
                         },
                         onOpenLectureNotes = { chapter -> openChapter(chapter, lectureMode = true) },
+                        diagrams = diagrams,
+                        references = references,
+                        onOpenDiagram = { selectedTab = PortalTab.Diagrams },
                         contentPadding = innerPadding,
                         liquidGlass = liquidGlass,
                         hazeState = hazeState

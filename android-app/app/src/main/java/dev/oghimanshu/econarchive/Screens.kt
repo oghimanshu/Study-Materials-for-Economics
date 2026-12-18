@@ -213,6 +213,30 @@ fun fuzzyScore(query: String, target: String): Int {
         }
     }
 
+    val matchedDiagrams = remember(diagrams, searchQuery) {
+        val q = searchQuery.trim()
+        if (q.isEmpty()) emptyList()
+        else diagrams.mapNotNull { d ->
+            val score = fuzzyScore(q, d.title) * 3 +
+                fuzzyScore(q, d.category) * 2 +
+                fuzzyScore(q, d.explanation)
+            if (score > 0) d to score else null
+        }.sortedByDescending { it.second }.map { it.first }
+    }
+
+    val matchedReferences = remember(references, searchQuery) {
+        val q = searchQuery.trim()
+        if (q.isEmpty()) emptyList()
+        else references.mapNotNull { r ->
+            val score = fuzzyScore(q, r.title) * 3 +
+                fuzzyScore(q, r.subject) * 2 +
+                fuzzyScore(q, r.category) +
+                fuzzyScore(q, r.source) +
+                fuzzyScore(q, r.description)
+            if (score > 0) r to score else null
+        }.sortedByDescending { it.second }.map { it.first }
+    }
+
     if (matchedTokens == queryTokens.size && queryTokens.size > 1) {
         score += 20
     }
@@ -314,10 +338,14 @@ fun LearnScreen(
     onOpenLibrary: () -> Unit = {},
     onSaveModule: (String, List<CatalogChapter>) -> Unit = { _, _ -> },
     onOpenLectureNotes: (CatalogChapter) -> Unit = {},
+    diagrams: List<DiagramItem> = emptyList(),
+    references: List<ReferenceItem> = emptyList(),
+    onOpenDiagram: (DiagramItem) -> Unit = {},
     contentPadding: PaddingValues = PaddingValues(0.dp),
     liquidGlass: Boolean = true,
     hazeState: HazeState = remember { HazeState() }
 ) {
+    val context = LocalContext.current
     var searchQuery by remember { mutableStateOf("") }
 
     val programmes = remember(chapters) {
@@ -345,6 +373,30 @@ fun LearnScreen(
         }
     }
 
+    val matchedDiagrams = remember(diagrams, searchQuery) {
+        val q = searchQuery.trim()
+        if (q.isEmpty()) emptyList()
+        else diagrams.mapNotNull { d ->
+            val score = fuzzyScore(q, d.title) * 3 +
+                fuzzyScore(q, d.category) * 2 +
+                fuzzyScore(q, d.explanation)
+            if (score > 0) d to score else null
+        }.sortedByDescending { it.second }.map { it.first }
+    }
+
+    val matchedReferences = remember(references, searchQuery) {
+        val q = searchQuery.trim()
+        if (q.isEmpty()) emptyList()
+        else references.mapNotNull { r ->
+            val score = fuzzyScore(q, r.title) * 3 +
+                fuzzyScore(q, r.subject) * 2 +
+                fuzzyScore(q, r.category) +
+                fuzzyScore(q, r.source) +
+                fuzzyScore(q, r.description)
+            if (score > 0) r to score else null
+        }.sortedByDescending { it.second }.map { it.first }
+    }
+
     var bannerVisible by remember { mutableStateOf(false) }
     LaunchedEffect(Unit) { bannerVisible = true }
 
@@ -356,6 +408,30 @@ fun LearnScreen(
             hour < 17 -> "Good afternoon, $displayName!"
             else -> "Good evening, $displayName!"
         }
+    }
+
+    val matchedDiagrams = remember(diagrams, searchQuery) {
+        val q = searchQuery.trim()
+        if (q.isEmpty()) emptyList()
+        else diagrams.mapNotNull { d ->
+            val score = fuzzyScore(q, d.title) * 3 +
+                fuzzyScore(q, d.category) * 2 +
+                fuzzyScore(q, d.explanation)
+            if (score > 0) d to score else null
+        }.sortedByDescending { it.second }.map { it.first }
+    }
+
+    val matchedReferences = remember(references, searchQuery) {
+        val q = searchQuery.trim()
+        if (q.isEmpty()) emptyList()
+        else references.mapNotNull { r ->
+            val score = fuzzyScore(q, r.title) * 3 +
+                fuzzyScore(q, r.subject) * 2 +
+                fuzzyScore(q, r.category) +
+                fuzzyScore(q, r.source) +
+                fuzzyScore(q, r.description)
+            if (score > 0) r to score else null
+        }.sortedByDescending { it.second }.map { it.first }
     }
     val reinforcementMessages = remember {
         listOf(
@@ -371,6 +447,30 @@ fun LearnScreen(
             delay(6000L)
             msgIndex = (msgIndex + 1) % reinforcementMessages.size
         }
+    }
+
+    val matchedDiagrams = remember(diagrams, searchQuery) {
+        val q = searchQuery.trim()
+        if (q.isEmpty()) emptyList()
+        else diagrams.mapNotNull { d ->
+            val score = fuzzyScore(q, d.title) * 3 +
+                fuzzyScore(q, d.category) * 2 +
+                fuzzyScore(q, d.explanation)
+            if (score > 0) d to score else null
+        }.sortedByDescending { it.second }.map { it.first }
+    }
+
+    val matchedReferences = remember(references, searchQuery) {
+        val q = searchQuery.trim()
+        if (q.isEmpty()) emptyList()
+        else references.mapNotNull { r ->
+            val score = fuzzyScore(q, r.title) * 3 +
+                fuzzyScore(q, r.subject) * 2 +
+                fuzzyScore(q, r.category) +
+                fuzzyScore(q, r.source) +
+                fuzzyScore(q, r.description)
+            if (score > 0) r to score else null
+        }.sortedByDescending { it.second }.map { it.first }
     }
 
     var classMenuExpanded by remember { mutableStateOf(false) }
@@ -397,7 +497,7 @@ fun LearnScreen(
                 onSearch = {},
                 active = false,
                 onActiveChange = {},
-                placeholder = { Text("Search chapters, modules, units...") },
+                placeholder = { Text("Search units, diagrams, references...") },
                 leadingIcon = { Icon(Icons.Default.Search, contentDescription = "Search") },
                 trailingIcon = {
                     if (searchQuery.isNotEmpty()) {
@@ -432,6 +532,131 @@ fun LearnScreen(
                         }
                     }
             ) {}
+        }
+
+        if (searchQuery.isNotBlank()) {
+            if (filteredChapters.isEmpty() && matchedDiagrams.isEmpty() && matchedReferences.isEmpty()) {
+                item(key = "unified_empty") {
+                    Text(
+                        text = "No matching units, diagrams, or references.",
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        modifier = Modifier.padding(vertical = 24.dp)
+                    )
+                }
+            } else {
+                if (filteredChapters.isNotEmpty()) {
+                    item(key = "hdr_units") {
+                        Text(
+                            text = "Units (${filteredChapters.size})",
+                            style = MaterialTheme.typography.titleSmall,
+                            fontWeight = FontWeight.Bold,
+                            color = MaterialTheme.colorScheme.primary
+                        )
+                    }
+                    items(filteredChapters, key = { "u_${it.id}" }) { ch ->
+                        Surface(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .then(glassCardModifier(liquidGlass, hazeState, RoundedCornerShape(14.dp)))
+                                .clickable { onOpenChapter(ch) },
+                            shape = RoundedCornerShape(14.dp),
+                            color = Color.Transparent
+                        ) {
+                            Column(modifier = Modifier.padding(12.dp)) {
+                                Text(
+                                    text = ch.title,
+                                    style = MaterialTheme.typography.titleSmall,
+                                    fontWeight = FontWeight.SemiBold,
+                                    maxLines = 2,
+                                    overflow = TextOverflow.Ellipsis
+                                )
+                                Text(
+                                    text = "${ch.programme} • ${ch.module}",
+                                    style = MaterialTheme.typography.labelSmall,
+                                    color = MaterialTheme.colorScheme.primary
+                                )
+                            }
+                        }
+                    }
+                }
+                if (matchedDiagrams.isNotEmpty()) {
+                    item(key = "hdr_diagrams") {
+                        Text(
+                            text = "Diagrams (${matchedDiagrams.size})",
+                            style = MaterialTheme.typography.titleSmall,
+                            fontWeight = FontWeight.Bold,
+                            color = MaterialTheme.colorScheme.primary
+                        )
+                    }
+                    items(matchedDiagrams, key = { "d_${it.id}" }) { diag ->
+                        Surface(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .then(glassCardModifier(liquidGlass, hazeState, RoundedCornerShape(14.dp)))
+                                .clickable { onOpenDiagram(diag) },
+                            shape = RoundedCornerShape(14.dp),
+                            color = Color.Transparent
+                        ) {
+                            Column(modifier = Modifier.padding(12.dp)) {
+                                Text(
+                                    text = diag.title,
+                                    style = MaterialTheme.typography.titleSmall,
+                                    fontWeight = FontWeight.SemiBold,
+                                    maxLines = 2,
+                                    overflow = TextOverflow.Ellipsis
+                                )
+                                Text(
+                                    text = diag.category,
+                                    style = MaterialTheme.typography.labelSmall,
+                                    color = MaterialTheme.colorScheme.primary
+                                )
+                            }
+                        }
+                    }
+                }
+                if (matchedReferences.isNotEmpty()) {
+                    item(key = "hdr_refs") {
+                        Text(
+                            text = "References (${matchedReferences.size})",
+                            style = MaterialTheme.typography.titleSmall,
+                            fontWeight = FontWeight.Bold,
+                            color = MaterialTheme.colorScheme.primary
+                        )
+                    }
+                    items(matchedReferences.size, key = { "r_$it" }) { idx ->
+                        val ref = matchedReferences[idx]
+                        Surface(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .then(glassCardModifier(liquidGlass, hazeState, RoundedCornerShape(14.dp)))
+                                .clickable {
+                                    runCatching {
+                                        context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(ref.url)))
+                                    }
+                                },
+                            shape = RoundedCornerShape(14.dp),
+                            color = Color.Transparent
+                        ) {
+                            Column(modifier = Modifier.padding(12.dp)) {
+                                Text(
+                                    text = ref.title,
+                                    style = MaterialTheme.typography.titleSmall,
+                                    fontWeight = FontWeight.SemiBold,
+                                    maxLines = 2,
+                                    overflow = TextOverflow.Ellipsis
+                                )
+                                Text(
+                                    text = "${ref.category} • ${ref.source}",
+                                    style = MaterialTheme.typography.labelSmall,
+                                    color = MaterialTheme.colorScheme.primary
+                                )
+                            }
+                        }
+                    }
+                }
+            }
+            return@LazyColumn
         }
 
         if (fromCache) {
@@ -662,6 +887,30 @@ fun LearnScreen(
             }
         }
     }
+
+    val matchedDiagrams = remember(diagrams, searchQuery) {
+        val q = searchQuery.trim()
+        if (q.isEmpty()) emptyList()
+        else diagrams.mapNotNull { d ->
+            val score = fuzzyScore(q, d.title) * 3 +
+                fuzzyScore(q, d.category) * 2 +
+                fuzzyScore(q, d.explanation)
+            if (score > 0) d to score else null
+        }.sortedByDescending { it.second }.map { it.first }
+    }
+
+    val matchedReferences = remember(references, searchQuery) {
+        val q = searchQuery.trim()
+        if (q.isEmpty()) emptyList()
+        else references.mapNotNull { r ->
+            val score = fuzzyScore(q, r.title) * 3 +
+                fuzzyScore(q, r.subject) * 2 +
+                fuzzyScore(q, r.category) +
+                fuzzyScore(q, r.source) +
+                fuzzyScore(q, r.description)
+            if (score > 0) r to score else null
+        }.sortedByDescending { it.second }.map { it.first }
+    }
 }
 
 @Composable
@@ -767,6 +1016,30 @@ fun ChapterCard(
             )
         }
     }
+
+    val matchedDiagrams = remember(diagrams, searchQuery) {
+        val q = searchQuery.trim()
+        if (q.isEmpty()) emptyList()
+        else diagrams.mapNotNull { d ->
+            val score = fuzzyScore(q, d.title) * 3 +
+                fuzzyScore(q, d.category) * 2 +
+                fuzzyScore(q, d.explanation)
+            if (score > 0) d to score else null
+        }.sortedByDescending { it.second }.map { it.first }
+    }
+
+    val matchedReferences = remember(references, searchQuery) {
+        val q = searchQuery.trim()
+        if (q.isEmpty()) emptyList()
+        else references.mapNotNull { r ->
+            val score = fuzzyScore(q, r.title) * 3 +
+                fuzzyScore(q, r.subject) * 2 +
+                fuzzyScore(q, r.category) +
+                fuzzyScore(q, r.source) +
+                fuzzyScore(q, r.description)
+            if (score > 0) r to score else null
+        }.sortedByDescending { it.second }.map { it.first }
+    }
 }
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -783,12 +1056,74 @@ fun ChapterReaderSheet(
     onShareDocx: () -> Unit = {}
 ) {
     val context = LocalContext.current
+    val dataRepo = remember { DataRepo(context) }
     val coroutineScope = rememberCoroutineScope()
     val httpClient = remember { OkHttpClient() }
+    val context = LocalContext.current
     var searchQuery by remember { mutableStateOf("") }
     var isSearching by remember { mutableStateOf(false) }
     var searchResults by remember { mutableStateOf<List<ReferenceLinkItem>>(emptyList()) }
     var searchError by remember { mutableStateOf<String?>(null) }
+    var references by remember { mutableStateOf<List<ReferenceItem>>(emptyList()) }
+    var selectedProgramme by remember { mutableStateOf("All") }
+    var selectedCategory by remember { mutableStateOf("All") }
+    var localFilterQuery by remember { mutableStateOf("") }
+
+    LaunchedEffect(Unit) {
+        references = dataRepo.fetchReferences()
+    }
+
+    val programmeFilters = remember {
+        listOf("All", "FYBCom II", "SYBCom III", "SYBCom IV", "TYBCom VI", "MABE IV")
+    }
+    val categoryFilters = remember {
+        listOf("All", "Books", "Lectures", "Articles", "News")
+    }
+    val filteredReferences = remember(references, selectedProgramme, selectedCategory, localFilterQuery) {
+        val base = references.filter { item ->
+            val matchesProgramme = selectedProgramme == "All" ||
+                item.programme.equals(selectedProgramme, ignoreCase = true) ||
+                item.subject.equals(selectedProgramme, ignoreCase = true)
+            val matchesCategory = selectedCategory == "All" ||
+                item.category.equals(selectedCategory, ignoreCase = true)
+            matchesProgramme && matchesCategory
+        }
+        val q = localFilterQuery.trim()
+        if (q.isEmpty()) base
+        else base.mapNotNull { item ->
+            val score = fuzzyScore(q, item.title) * 3 +
+                fuzzyScore(q, item.subject) * 2 +
+                fuzzyScore(q, item.category) +
+                fuzzyScore(q, item.source) +
+                fuzzyScore(q, item.description) +
+                fuzzyScore(q, item.programme)
+            if (score > 0) item to score else null
+        }.sortedByDescending { it.second }.map { it.first }
+    }
+
+    val matchedDiagrams = remember(diagrams, searchQuery) {
+        val q = searchQuery.trim()
+        if (q.isEmpty()) emptyList()
+        else diagrams.mapNotNull { d ->
+            val score = fuzzyScore(q, d.title) * 3 +
+                fuzzyScore(q, d.category) * 2 +
+                fuzzyScore(q, d.explanation)
+            if (score > 0) d to score else null
+        }.sortedByDescending { it.second }.map { it.first }
+    }
+
+    val matchedReferences = remember(references, searchQuery) {
+        val q = searchQuery.trim()
+        if (q.isEmpty()) emptyList()
+        else references.mapNotNull { r ->
+            val score = fuzzyScore(q, r.title) * 3 +
+                fuzzyScore(q, r.subject) * 2 +
+                fuzzyScore(q, r.category) +
+                fuzzyScore(q, r.source) +
+                fuzzyScore(q, r.description)
+            if (score > 0) r to score else null
+        }.sortedByDescending { it.second }.map { it.first }
+    }
 
     fun performSearch() {
         val trimmed = searchQuery.trim()
@@ -870,6 +1205,30 @@ fun ChapterReaderSheet(
             }
         }
     }
+
+    val matchedDiagrams = remember(diagrams, searchQuery) {
+        val q = searchQuery.trim()
+        if (q.isEmpty()) emptyList()
+        else diagrams.mapNotNull { d ->
+            val score = fuzzyScore(q, d.title) * 3 +
+                fuzzyScore(q, d.category) * 2 +
+                fuzzyScore(q, d.explanation)
+            if (score > 0) d to score else null
+        }.sortedByDescending { it.second }.map { it.first }
+    }
+
+    val matchedReferences = remember(references, searchQuery) {
+        val q = searchQuery.trim()
+        if (q.isEmpty()) emptyList()
+        else references.mapNotNull { r ->
+            val score = fuzzyScore(q, r.title) * 3 +
+                fuzzyScore(q, r.subject) * 2 +
+                fuzzyScore(q, r.category) +
+                fuzzyScore(q, r.source) +
+                fuzzyScore(q, r.description)
+            if (score > 0) r to score else null
+        }.sortedByDescending { it.second }.map { it.first }
+    }
     val prefs = remember { context.getSharedPreferences("econ_prefs", Context.MODE_PRIVATE) }
     var highlightedIndices by remember(chapter.id, isLectureMode) {
         val key = "highlights_${chapter.id}" + if (isLectureMode) "_lec" else ""
@@ -906,6 +1265,30 @@ fun ChapterReaderSheet(
         }
     }
 
+    val matchedDiagrams = remember(diagrams, searchQuery) {
+        val q = searchQuery.trim()
+        if (q.isEmpty()) emptyList()
+        else diagrams.mapNotNull { d ->
+            val score = fuzzyScore(q, d.title) * 3 +
+                fuzzyScore(q, d.category) * 2 +
+                fuzzyScore(q, d.explanation)
+            if (score > 0) d to score else null
+        }.sortedByDescending { it.second }.map { it.first }
+    }
+
+    val matchedReferences = remember(references, searchQuery) {
+        val q = searchQuery.trim()
+        if (q.isEmpty()) emptyList()
+        else references.mapNotNull { r ->
+            val score = fuzzyScore(q, r.title) * 3 +
+                fuzzyScore(q, r.subject) * 2 +
+                fuzzyScore(q, r.category) +
+                fuzzyScore(q, r.source) +
+                fuzzyScore(q, r.description)
+            if (score > 0) r to score else null
+        }.sortedByDescending { it.second }.map { it.first }
+    }
+
     DisposableEffect(pdfFile) {
         val file = pdfFile
         if (file != null && file.exists()) {
@@ -925,6 +1308,30 @@ fun ChapterReaderSheet(
             renderer = null
             pfd = null
         }
+    }
+
+    val matchedDiagrams = remember(diagrams, searchQuery) {
+        val q = searchQuery.trim()
+        if (q.isEmpty()) emptyList()
+        else diagrams.mapNotNull { d ->
+            val score = fuzzyScore(q, d.title) * 3 +
+                fuzzyScore(q, d.category) * 2 +
+                fuzzyScore(q, d.explanation)
+            if (score > 0) d to score else null
+        }.sortedByDescending { it.second }.map { it.first }
+    }
+
+    val matchedReferences = remember(references, searchQuery) {
+        val q = searchQuery.trim()
+        if (q.isEmpty()) emptyList()
+        else references.mapNotNull { r ->
+            val score = fuzzyScore(q, r.title) * 3 +
+                fuzzyScore(q, r.subject) * 2 +
+                fuzzyScore(q, r.category) +
+                fuzzyScore(q, r.source) +
+                fuzzyScore(q, r.description)
+            if (score > 0) r to score else null
+        }.sortedByDescending { it.second }.map { it.first }
     }
 
     LaunchedEffect(renderer) {
@@ -989,9 +1396,6 @@ fun ChapterReaderSheet(
                     }
                 }) {
                     Icon(Icons.Default.PictureAsPdf, contentDescription = "Open PDF")
-                }
-                IconButton(onClick = onShareDocx) {
-                    Icon(Icons.Default.Share, contentDescription = "Share DOCX")
                 }
                 IconButton(onClick = onDismiss) {
                     Icon(Icons.Default.Close, contentDescription = "Close Reader")
@@ -1262,6 +1666,30 @@ fun ChapterReaderSheet(
             }
         }
     }
+
+    val matchedDiagrams = remember(diagrams, searchQuery) {
+        val q = searchQuery.trim()
+        if (q.isEmpty()) emptyList()
+        else diagrams.mapNotNull { d ->
+            val score = fuzzyScore(q, d.title) * 3 +
+                fuzzyScore(q, d.category) * 2 +
+                fuzzyScore(q, d.explanation)
+            if (score > 0) d to score else null
+        }.sortedByDescending { it.second }.map { it.first }
+    }
+
+    val matchedReferences = remember(references, searchQuery) {
+        val q = searchQuery.trim()
+        if (q.isEmpty()) emptyList()
+        else references.mapNotNull { r ->
+            val score = fuzzyScore(q, r.title) * 3 +
+                fuzzyScore(q, r.subject) * 2 +
+                fuzzyScore(q, r.category) +
+                fuzzyScore(q, r.source) +
+                fuzzyScore(q, r.description)
+            if (score > 0) r to score else null
+        }.sortedByDescending { it.second }.map { it.first }
+    }
 }
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -1305,6 +1733,30 @@ private fun PracticeDropdown(
                 )
             }
         }
+    }
+
+    val matchedDiagrams = remember(diagrams, searchQuery) {
+        val q = searchQuery.trim()
+        if (q.isEmpty()) emptyList()
+        else diagrams.mapNotNull { d ->
+            val score = fuzzyScore(q, d.title) * 3 +
+                fuzzyScore(q, d.category) * 2 +
+                fuzzyScore(q, d.explanation)
+            if (score > 0) d to score else null
+        }.sortedByDescending { it.second }.map { it.first }
+    }
+
+    val matchedReferences = remember(references, searchQuery) {
+        val q = searchQuery.trim()
+        if (q.isEmpty()) emptyList()
+        else references.mapNotNull { r ->
+            val score = fuzzyScore(q, r.title) * 3 +
+                fuzzyScore(q, r.subject) * 2 +
+                fuzzyScore(q, r.category) +
+                fuzzyScore(q, r.source) +
+                fuzzyScore(q, r.description)
+            if (score > 0) r to score else null
+        }.sortedByDescending { it.second }.map { it.first }
     }
 }
 
@@ -1363,12 +1815,74 @@ fun PracticeScreen(
     hazeState: HazeState = remember { HazeState() }
 ) {
     val context = LocalContext.current
+    val dataRepo = remember { DataRepo(context) }
     val coroutineScope = rememberCoroutineScope()
     val httpClient = remember { OkHttpClient() }
+    val context = LocalContext.current
     var searchQuery by remember { mutableStateOf("") }
     var isSearching by remember { mutableStateOf(false) }
     var searchResults by remember { mutableStateOf<List<ReferenceLinkItem>>(emptyList()) }
     var searchError by remember { mutableStateOf<String?>(null) }
+    var references by remember { mutableStateOf<List<ReferenceItem>>(emptyList()) }
+    var selectedProgramme by remember { mutableStateOf("All") }
+    var selectedCategory by remember { mutableStateOf("All") }
+    var localFilterQuery by remember { mutableStateOf("") }
+
+    LaunchedEffect(Unit) {
+        references = dataRepo.fetchReferences()
+    }
+
+    val programmeFilters = remember {
+        listOf("All", "FYBCom II", "SYBCom III", "SYBCom IV", "TYBCom VI", "MABE IV")
+    }
+    val categoryFilters = remember {
+        listOf("All", "Books", "Lectures", "Articles", "News")
+    }
+    val filteredReferences = remember(references, selectedProgramme, selectedCategory, localFilterQuery) {
+        val base = references.filter { item ->
+            val matchesProgramme = selectedProgramme == "All" ||
+                item.programme.equals(selectedProgramme, ignoreCase = true) ||
+                item.subject.equals(selectedProgramme, ignoreCase = true)
+            val matchesCategory = selectedCategory == "All" ||
+                item.category.equals(selectedCategory, ignoreCase = true)
+            matchesProgramme && matchesCategory
+        }
+        val q = localFilterQuery.trim()
+        if (q.isEmpty()) base
+        else base.mapNotNull { item ->
+            val score = fuzzyScore(q, item.title) * 3 +
+                fuzzyScore(q, item.subject) * 2 +
+                fuzzyScore(q, item.category) +
+                fuzzyScore(q, item.source) +
+                fuzzyScore(q, item.description) +
+                fuzzyScore(q, item.programme)
+            if (score > 0) item to score else null
+        }.sortedByDescending { it.second }.map { it.first }
+    }
+
+    val matchedDiagrams = remember(diagrams, searchQuery) {
+        val q = searchQuery.trim()
+        if (q.isEmpty()) emptyList()
+        else diagrams.mapNotNull { d ->
+            val score = fuzzyScore(q, d.title) * 3 +
+                fuzzyScore(q, d.category) * 2 +
+                fuzzyScore(q, d.explanation)
+            if (score > 0) d to score else null
+        }.sortedByDescending { it.second }.map { it.first }
+    }
+
+    val matchedReferences = remember(references, searchQuery) {
+        val q = searchQuery.trim()
+        if (q.isEmpty()) emptyList()
+        else references.mapNotNull { r ->
+            val score = fuzzyScore(q, r.title) * 3 +
+                fuzzyScore(q, r.subject) * 2 +
+                fuzzyScore(q, r.category) +
+                fuzzyScore(q, r.source) +
+                fuzzyScore(q, r.description)
+            if (score > 0) r to score else null
+        }.sortedByDescending { it.second }.map { it.first }
+    }
 
     fun performSearch() {
         val trimmed = searchQuery.trim()
@@ -1449,6 +1963,30 @@ fun PracticeScreen(
                 isSearching = false
             }
         }
+    }
+
+    val matchedDiagrams = remember(diagrams, searchQuery) {
+        val q = searchQuery.trim()
+        if (q.isEmpty()) emptyList()
+        else diagrams.mapNotNull { d ->
+            val score = fuzzyScore(q, d.title) * 3 +
+                fuzzyScore(q, d.category) * 2 +
+                fuzzyScore(q, d.explanation)
+            if (score > 0) d to score else null
+        }.sortedByDescending { it.second }.map { it.first }
+    }
+
+    val matchedReferences = remember(references, searchQuery) {
+        val q = searchQuery.trim()
+        if (q.isEmpty()) emptyList()
+        else references.mapNotNull { r ->
+            val score = fuzzyScore(q, r.title) * 3 +
+                fuzzyScore(q, r.subject) * 2 +
+                fuzzyScore(q, r.category) +
+                fuzzyScore(q, r.source) +
+                fuzzyScore(q, r.description)
+            if (score > 0) r to score else null
+        }.sortedByDescending { it.second }.map { it.first }
     }
     val haptic = LocalHapticFeedback.current
     val prefs = remember { context.getSharedPreferences("smart_tutor_prefs", Context.MODE_PRIVATE) }
@@ -1546,6 +2084,30 @@ fun PracticeScreen(
         }
     }
 
+    val matchedDiagrams = remember(diagrams, searchQuery) {
+        val q = searchQuery.trim()
+        if (q.isEmpty()) emptyList()
+        else diagrams.mapNotNull { d ->
+            val score = fuzzyScore(q, d.title) * 3 +
+                fuzzyScore(q, d.category) * 2 +
+                fuzzyScore(q, d.explanation)
+            if (score > 0) d to score else null
+        }.sortedByDescending { it.second }.map { it.first }
+    }
+
+    val matchedReferences = remember(references, searchQuery) {
+        val q = searchQuery.trim()
+        if (q.isEmpty()) emptyList()
+        else references.mapNotNull { r ->
+            val score = fuzzyScore(q, r.title) * 3 +
+                fuzzyScore(q, r.subject) * 2 +
+                fuzzyScore(q, r.category) +
+                fuzzyScore(q, r.source) +
+                fuzzyScore(q, r.description)
+            if (score > 0) r to score else null
+        }.sortedByDescending { it.second }.map { it.first }
+    }
+
     fun startQuiz(weakOnly: Boolean = focusWeakTopics) {
         val pool = if (weakOnly) {
             val weak = filteredPool.filter { q ->
@@ -1568,6 +2130,30 @@ fun PracticeScreen(
         }
     }
 
+    val matchedDiagrams = remember(diagrams, searchQuery) {
+        val q = searchQuery.trim()
+        if (q.isEmpty()) emptyList()
+        else diagrams.mapNotNull { d ->
+            val score = fuzzyScore(q, d.title) * 3 +
+                fuzzyScore(q, d.category) * 2 +
+                fuzzyScore(q, d.explanation)
+            if (score > 0) d to score else null
+        }.sortedByDescending { it.second }.map { it.first }
+    }
+
+    val matchedReferences = remember(references, searchQuery) {
+        val q = searchQuery.trim()
+        if (q.isEmpty()) emptyList()
+        else references.mapNotNull { r ->
+            val score = fuzzyScore(q, r.title) * 3 +
+                fuzzyScore(q, r.subject) * 2 +
+                fuzzyScore(q, r.category) +
+                fuzzyScore(q, r.source) +
+                fuzzyScore(q, r.description)
+            if (score > 0) r to score else null
+        }.sortedByDescending { it.second }.map { it.first }
+    }
+
     // Exam countdown timer
     LaunchedEffect(showQuizModal, isExamMode, showSummary) {
         if (showQuizModal && isExamMode && !showSummary) {
@@ -1579,6 +2165,30 @@ fun PracticeScreen(
                 showSummary = true
             }
         }
+    }
+
+    val matchedDiagrams = remember(diagrams, searchQuery) {
+        val q = searchQuery.trim()
+        if (q.isEmpty()) emptyList()
+        else diagrams.mapNotNull { d ->
+            val score = fuzzyScore(q, d.title) * 3 +
+                fuzzyScore(q, d.category) * 2 +
+                fuzzyScore(q, d.explanation)
+            if (score > 0) d to score else null
+        }.sortedByDescending { it.second }.map { it.first }
+    }
+
+    val matchedReferences = remember(references, searchQuery) {
+        val q = searchQuery.trim()
+        if (q.isEmpty()) emptyList()
+        else references.mapNotNull { r ->
+            val score = fuzzyScore(q, r.title) * 3 +
+                fuzzyScore(q, r.subject) * 2 +
+                fuzzyScore(q, r.category) +
+                fuzzyScore(q, r.source) +
+                fuzzyScore(q, r.description)
+            if (score > 0) r to score else null
+        }.sortedByDescending { it.second }.map { it.first }
     }
 
     // Step 1: Setup Card UI
@@ -1751,6 +2361,30 @@ fun PracticeScreen(
                 fontWeight = FontWeight.Bold
             )
         }
+    }
+
+    val matchedDiagrams = remember(diagrams, searchQuery) {
+        val q = searchQuery.trim()
+        if (q.isEmpty()) emptyList()
+        else diagrams.mapNotNull { d ->
+            val score = fuzzyScore(q, d.title) * 3 +
+                fuzzyScore(q, d.category) * 2 +
+                fuzzyScore(q, d.explanation)
+            if (score > 0) d to score else null
+        }.sortedByDescending { it.second }.map { it.first }
+    }
+
+    val matchedReferences = remember(references, searchQuery) {
+        val q = searchQuery.trim()
+        if (q.isEmpty()) emptyList()
+        else references.mapNotNull { r ->
+            val score = fuzzyScore(q, r.title) * 3 +
+                fuzzyScore(q, r.subject) * 2 +
+                fuzzyScore(q, r.category) +
+                fuzzyScore(q, r.source) +
+                fuzzyScore(q, r.description)
+            if (score > 0) r to score else null
+        }.sortedByDescending { it.second }.map { it.first }
     }
 
     // Step 2: Full-Screen Distraction-Free Quiz Modal
@@ -2169,6 +2803,30 @@ fun PracticeScreen(
             }
         }
     }
+
+    val matchedDiagrams = remember(diagrams, searchQuery) {
+        val q = searchQuery.trim()
+        if (q.isEmpty()) emptyList()
+        else diagrams.mapNotNull { d ->
+            val score = fuzzyScore(q, d.title) * 3 +
+                fuzzyScore(q, d.category) * 2 +
+                fuzzyScore(q, d.explanation)
+            if (score > 0) d to score else null
+        }.sortedByDescending { it.second }.map { it.first }
+    }
+
+    val matchedReferences = remember(references, searchQuery) {
+        val q = searchQuery.trim()
+        if (q.isEmpty()) emptyList()
+        else references.mapNotNull { r ->
+            val score = fuzzyScore(q, r.title) * 3 +
+                fuzzyScore(q, r.subject) * 2 +
+                fuzzyScore(q, r.category) +
+                fuzzyScore(q, r.source) +
+                fuzzyScore(q, r.description)
+            if (score > 0) r to score else null
+        }.sortedByDescending { it.second }.map { it.first }
+    }
 }
 
 @JvmName("PracticeDropdownString")
@@ -2226,6 +2884,30 @@ private fun PracticeDropdown(
             }
         }
     }
+
+    val matchedDiagrams = remember(diagrams, searchQuery) {
+        val q = searchQuery.trim()
+        if (q.isEmpty()) emptyList()
+        else diagrams.mapNotNull { d ->
+            val score = fuzzyScore(q, d.title) * 3 +
+                fuzzyScore(q, d.category) * 2 +
+                fuzzyScore(q, d.explanation)
+            if (score > 0) d to score else null
+        }.sortedByDescending { it.second }.map { it.first }
+    }
+
+    val matchedReferences = remember(references, searchQuery) {
+        val q = searchQuery.trim()
+        if (q.isEmpty()) emptyList()
+        else references.mapNotNull { r ->
+            val score = fuzzyScore(q, r.title) * 3 +
+                fuzzyScore(q, r.subject) * 2 +
+                fuzzyScore(q, r.category) +
+                fuzzyScore(q, r.source) +
+                fuzzyScore(q, r.description)
+            if (score > 0) r to score else null
+        }.sortedByDescending { it.second }.map { it.first }
+    }
 }
 
 @Composable
@@ -2236,6 +2918,18 @@ fun DiagramsScreen(
     hazeState: HazeState = remember { HazeState() }
 ) {
     var zoomedDiagram by remember { mutableStateOf<DiagramItem?>(null) }
+    var searchQuery by remember { mutableStateOf("") }
+
+    val filteredDiagrams = remember(diagrams, searchQuery) {
+        val q = searchQuery.trim()
+        if (q.isEmpty()) diagrams
+        else diagrams.mapNotNull { d ->
+            val score = fuzzyScore(q, d.title) * 3 +
+                fuzzyScore(q, d.category) * 2 +
+                fuzzyScore(q, d.explanation)
+            if (score > 0) d to score else null
+        }.sortedByDescending { it.second }.map { it.first }
+    }
 
     if (diagrams.isEmpty()) {
         Box(
@@ -2250,19 +2944,43 @@ fun DiagramsScreen(
     }
 
     val layoutDirection = LocalLayoutDirection.current
-    LazyVerticalGrid(
-        columns = GridCells.Adaptive(minSize = 160.dp),
-        modifier = Modifier.fillMaxSize(),
-        contentPadding = PaddingValues(
-            start = contentPadding.calculateStartPadding(layoutDirection) + 16.dp,
-            top = contentPadding.calculateTopPadding() + 16.dp,
-            end = contentPadding.calculateEndPadding(layoutDirection) + 16.dp,
-            bottom = contentPadding.calculateBottomPadding() + 16.dp
-        ),
-        horizontalArrangement = Arrangement.spacedBy(12.dp),
-        verticalArrangement = Arrangement.spacedBy(12.dp)
-    ) {
-        items(diagrams, key = { it.id }) { item ->
+    Column(modifier = Modifier.fillMaxSize()) {
+        OutlinedTextField(
+            value = searchQuery,
+            onValueChange = { searchQuery = it },
+            placeholder = { Text("Search diagrams...") },
+            leadingIcon = { Icon(Icons.Default.Search, contentDescription = "Search diagrams") },
+            trailingIcon = {
+                if (searchQuery.isNotEmpty()) {
+                    IconButton(onClick = { searchQuery = "" }) {
+                        Icon(Icons.Default.Close, contentDescription = "Clear")
+                    }
+                }
+            },
+            singleLine = true,
+            shape = RoundedCornerShape(16.dp),
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(
+                    start = contentPadding.calculateStartPadding(layoutDirection) + 16.dp,
+                    top = contentPadding.calculateTopPadding() + 12.dp,
+                    end = contentPadding.calculateEndPadding(layoutDirection) + 16.dp,
+                    bottom = 4.dp
+                )
+        )
+        LazyVerticalGrid(
+            columns = GridCells.Adaptive(minSize = 160.dp),
+            modifier = Modifier.weight(1f).fillMaxWidth(),
+            contentPadding = PaddingValues(
+                start = contentPadding.calculateStartPadding(layoutDirection) + 16.dp,
+                top = 8.dp,
+                end = contentPadding.calculateEndPadding(layoutDirection) + 16.dp,
+                bottom = contentPadding.calculateBottomPadding() + 16.dp
+            ),
+            horizontalArrangement = Arrangement.spacedBy(12.dp),
+            verticalArrangement = Arrangement.spacedBy(12.dp)
+        ) {
+            items(filteredDiagrams, key = { it.id }) { item ->
             Surface(
                 modifier = Modifier
                     .fillMaxWidth()
@@ -2303,6 +3021,31 @@ fun DiagramsScreen(
                     }
                 }
             }
+        }
+    }
+
+    val matchedDiagrams = remember(diagrams, searchQuery) {
+        val q = searchQuery.trim()
+        if (q.isEmpty()) emptyList()
+        else diagrams.mapNotNull { d ->
+            val score = fuzzyScore(q, d.title) * 3 +
+                fuzzyScore(q, d.category) * 2 +
+                fuzzyScore(q, d.explanation)
+            if (score > 0) d to score else null
+        }.sortedByDescending { it.second }.map { it.first }
+    }
+
+    val matchedReferences = remember(references, searchQuery) {
+        val q = searchQuery.trim()
+        if (q.isEmpty()) emptyList()
+        else references.mapNotNull { r ->
+            val score = fuzzyScore(q, r.title) * 3 +
+                fuzzyScore(q, r.subject) * 2 +
+                fuzzyScore(q, r.category) +
+                fuzzyScore(q, r.source) +
+                fuzzyScore(q, r.description)
+            if (score > 0) r to score else null
+        }.sortedByDescending { it.second }.map { it.first }
         }
     }
 
@@ -2387,6 +3130,30 @@ fun DiagramsScreen(
             }
         }
     }
+
+    val matchedDiagrams = remember(diagrams, searchQuery) {
+        val q = searchQuery.trim()
+        if (q.isEmpty()) emptyList()
+        else diagrams.mapNotNull { d ->
+            val score = fuzzyScore(q, d.title) * 3 +
+                fuzzyScore(q, d.category) * 2 +
+                fuzzyScore(q, d.explanation)
+            if (score > 0) d to score else null
+        }.sortedByDescending { it.second }.map { it.first }
+    }
+
+    val matchedReferences = remember(references, searchQuery) {
+        val q = searchQuery.trim()
+        if (q.isEmpty()) emptyList()
+        else references.mapNotNull { r ->
+            val score = fuzzyScore(q, r.title) * 3 +
+                fuzzyScore(q, r.subject) * 2 +
+                fuzzyScore(q, r.category) +
+                fuzzyScore(q, r.source) +
+                fuzzyScore(q, r.description)
+            if (score > 0) r to score else null
+        }.sortedByDescending { it.second }.map { it.first }
+    }
 }
 
 @Composable
@@ -2426,6 +3193,30 @@ fun OfflineScreen(
                 )
             }
         }
+    }
+
+    val matchedDiagrams = remember(diagrams, searchQuery) {
+        val q = searchQuery.trim()
+        if (q.isEmpty()) emptyList()
+        else diagrams.mapNotNull { d ->
+            val score = fuzzyScore(q, d.title) * 3 +
+                fuzzyScore(q, d.category) * 2 +
+                fuzzyScore(q, d.explanation)
+            if (score > 0) d to score else null
+        }.sortedByDescending { it.second }.map { it.first }
+    }
+
+    val matchedReferences = remember(references, searchQuery) {
+        val q = searchQuery.trim()
+        if (q.isEmpty()) emptyList()
+        else references.mapNotNull { r ->
+            val score = fuzzyScore(q, r.title) * 3 +
+                fuzzyScore(q, r.subject) * 2 +
+                fuzzyScore(q, r.category) +
+                fuzzyScore(q, r.source) +
+                fuzzyScore(q, r.description)
+            if (score > 0) r to score else null
+        }.sortedByDescending { it.second }.map { it.first }
     } else {
         val layoutDirection = LocalLayoutDirection.current
         LazyColumn(
@@ -2449,6 +3240,30 @@ fun OfflineScreen(
                 )
             }
         }
+    }
+
+    val matchedDiagrams = remember(diagrams, searchQuery) {
+        val q = searchQuery.trim()
+        if (q.isEmpty()) emptyList()
+        else diagrams.mapNotNull { d ->
+            val score = fuzzyScore(q, d.title) * 3 +
+                fuzzyScore(q, d.category) * 2 +
+                fuzzyScore(q, d.explanation)
+            if (score > 0) d to score else null
+        }.sortedByDescending { it.second }.map { it.first }
+    }
+
+    val matchedReferences = remember(references, searchQuery) {
+        val q = searchQuery.trim()
+        if (q.isEmpty()) emptyList()
+        else references.mapNotNull { r ->
+            val score = fuzzyScore(q, r.title) * 3 +
+                fuzzyScore(q, r.subject) * 2 +
+                fuzzyScore(q, r.category) +
+                fuzzyScore(q, r.source) +
+                fuzzyScore(q, r.description)
+            if (score > 0) r to score else null
+        }.sortedByDescending { it.second }.map { it.first }
     }
 }
 
@@ -2584,6 +3399,30 @@ fun ReferenceLibrarySheet(
             }
         }
     }
+
+    val matchedDiagrams = remember(diagrams, searchQuery) {
+        val q = searchQuery.trim()
+        if (q.isEmpty()) emptyList()
+        else diagrams.mapNotNull { d ->
+            val score = fuzzyScore(q, d.title) * 3 +
+                fuzzyScore(q, d.category) * 2 +
+                fuzzyScore(q, d.explanation)
+            if (score > 0) d to score else null
+        }.sortedByDescending { it.second }.map { it.first }
+    }
+
+    val matchedReferences = remember(references, searchQuery) {
+        val q = searchQuery.trim()
+        if (q.isEmpty()) emptyList()
+        else references.mapNotNull { r ->
+            val score = fuzzyScore(q, r.title) * 3 +
+                fuzzyScore(q, r.subject) * 2 +
+                fuzzyScore(q, r.category) +
+                fuzzyScore(q, r.source) +
+                fuzzyScore(q, r.description)
+            if (score > 0) r to score else null
+        }.sortedByDescending { it.second }.map { it.first }
+    }
 }
 
 private data class ReferenceLinkItem(
@@ -2604,12 +3443,74 @@ fun ReferencesScreen(
     hazeState: HazeState = remember { HazeState() }
 ) {
     val context = LocalContext.current
+    val dataRepo = remember { DataRepo(context) }
     val coroutineScope = rememberCoroutineScope()
     val httpClient = remember { OkHttpClient() }
+    val context = LocalContext.current
     var searchQuery by remember { mutableStateOf("") }
     var isSearching by remember { mutableStateOf(false) }
     var searchResults by remember { mutableStateOf<List<ReferenceLinkItem>>(emptyList()) }
     var searchError by remember { mutableStateOf<String?>(null) }
+    var references by remember { mutableStateOf<List<ReferenceItem>>(emptyList()) }
+    var selectedProgramme by remember { mutableStateOf("All") }
+    var selectedCategory by remember { mutableStateOf("All") }
+    var localFilterQuery by remember { mutableStateOf("") }
+
+    LaunchedEffect(Unit) {
+        references = dataRepo.fetchReferences()
+    }
+
+    val programmeFilters = remember {
+        listOf("All", "FYBCom II", "SYBCom III", "SYBCom IV", "TYBCom VI", "MABE IV")
+    }
+    val categoryFilters = remember {
+        listOf("All", "Books", "Lectures", "Articles", "News")
+    }
+    val filteredReferences = remember(references, selectedProgramme, selectedCategory, localFilterQuery) {
+        val base = references.filter { item ->
+            val matchesProgramme = selectedProgramme == "All" ||
+                item.programme.equals(selectedProgramme, ignoreCase = true) ||
+                item.subject.equals(selectedProgramme, ignoreCase = true)
+            val matchesCategory = selectedCategory == "All" ||
+                item.category.equals(selectedCategory, ignoreCase = true)
+            matchesProgramme && matchesCategory
+        }
+        val q = localFilterQuery.trim()
+        if (q.isEmpty()) base
+        else base.mapNotNull { item ->
+            val score = fuzzyScore(q, item.title) * 3 +
+                fuzzyScore(q, item.subject) * 2 +
+                fuzzyScore(q, item.category) +
+                fuzzyScore(q, item.source) +
+                fuzzyScore(q, item.description) +
+                fuzzyScore(q, item.programme)
+            if (score > 0) item to score else null
+        }.sortedByDescending { it.second }.map { it.first }
+    }
+
+    val matchedDiagrams = remember(diagrams, searchQuery) {
+        val q = searchQuery.trim()
+        if (q.isEmpty()) emptyList()
+        else diagrams.mapNotNull { d ->
+            val score = fuzzyScore(q, d.title) * 3 +
+                fuzzyScore(q, d.category) * 2 +
+                fuzzyScore(q, d.explanation)
+            if (score > 0) d to score else null
+        }.sortedByDescending { it.second }.map { it.first }
+    }
+
+    val matchedReferences = remember(references, searchQuery) {
+        val q = searchQuery.trim()
+        if (q.isEmpty()) emptyList()
+        else references.mapNotNull { r ->
+            val score = fuzzyScore(q, r.title) * 3 +
+                fuzzyScore(q, r.subject) * 2 +
+                fuzzyScore(q, r.category) +
+                fuzzyScore(q, r.source) +
+                fuzzyScore(q, r.description)
+            if (score > 0) r to score else null
+        }.sortedByDescending { it.second }.map { it.first }
+    }
 
     fun performSearch() {
         val trimmed = searchQuery.trim()
@@ -2690,6 +3591,30 @@ fun ReferencesScreen(
                 isSearching = false
             }
         }
+    }
+
+    val matchedDiagrams = remember(diagrams, searchQuery) {
+        val q = searchQuery.trim()
+        if (q.isEmpty()) emptyList()
+        else diagrams.mapNotNull { d ->
+            val score = fuzzyScore(q, d.title) * 3 +
+                fuzzyScore(q, d.category) * 2 +
+                fuzzyScore(q, d.explanation)
+            if (score > 0) d to score else null
+        }.sortedByDescending { it.second }.map { it.first }
+    }
+
+    val matchedReferences = remember(references, searchQuery) {
+        val q = searchQuery.trim()
+        if (q.isEmpty()) emptyList()
+        else references.mapNotNull { r ->
+            val score = fuzzyScore(q, r.title) * 3 +
+                fuzzyScore(q, r.subject) * 2 +
+                fuzzyScore(q, r.category) +
+                fuzzyScore(q, r.source) +
+                fuzzyScore(q, r.description)
+            if (score > 0) r to score else null
+        }.sortedByDescending { it.second }.map { it.first }
     }
     val sections = remember {
         listOf(
@@ -2786,6 +3711,121 @@ fun ReferencesScreen(
                     }
                 }
             )
+        }
+        item(key = "local_ref_filter") {
+            OutlinedTextField(
+                value = localFilterQuery,
+                onValueChange = { localFilterQuery = it },
+                placeholder = { Text("Filter local references...") },
+                leadingIcon = { Icon(Icons.Default.Search, contentDescription = "Filter references") },
+                trailingIcon = {
+                    if (localFilterQuery.isNotEmpty()) {
+                        IconButton(onClick = { localFilterQuery = "" }) {
+                            Icon(Icons.Default.Close, contentDescription = "Clear")
+                        }
+                    }
+                },
+                singleLine = true,
+                shape = RoundedCornerShape(16.dp),
+                modifier = Modifier.fillMaxWidth()
+            )
+        }
+        item(key = "programme_filters") {
+            LazyRow(
+                horizontalArrangement = Arrangement.spacedBy(8.dp)
+            ) {
+                items(programmeFilters, key = { "prog_$it" }) { prog ->
+                    FilterChip(
+                        selected = selectedProgramme == prog,
+                        onClick = { selectedProgramme = prog },
+                        label = { Text(prog) }
+                    )
+                }
+            }
+        }
+        item(key = "category_filters") {
+            LazyRow(
+                horizontalArrangement = Arrangement.spacedBy(8.dp)
+            ) {
+                items(categoryFilters, key = { "cat_$it" }) { cat ->
+                    FilterChip(
+                        selected = selectedCategory == cat,
+                        onClick = { selectedCategory = cat },
+                        label = { Text(cat) }
+                    )
+                }
+            }
+        }
+        if (filteredReferences.isNotEmpty()) {
+            item(key = "header_curated_references") {
+                Text(
+                    text = "Course References",
+                    style = MaterialTheme.typography.titleMedium,
+                    fontWeight = FontWeight.Bold,
+                    modifier = Modifier.padding(top = 4.dp)
+                )
+            }
+            items(filteredReferences, key = { "ref_${it.programme}_${it.category}_${it.url}" }) { item ->
+                Surface(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .then(glassCardModifier(liquidGlass, hazeState, RoundedCornerShape(16.dp)))
+                        .clickable {
+                            context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(item.url)))
+                        },
+                    shape = RoundedCornerShape(16.dp),
+                    color = Color.Transparent
+                ) {
+                    Row(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .padding(horizontal = 16.dp, vertical = 14.dp),
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.SpaceBetween
+                    ) {
+                        Column(modifier = Modifier.weight(1f)) {
+                            Text(
+                                text = item.title,
+                                style = MaterialTheme.typography.titleSmall,
+                                fontWeight = FontWeight.SemiBold,
+                                maxLines = 2,
+                                overflow = TextOverflow.Ellipsis
+                            )
+                            val meta = listOfNotNull(
+                                item.programme.takeIf { it.isNotBlank() },
+                                item.subject.takeIf { it.isNotBlank() },
+                                item.source.takeIf { it.isNotBlank() }
+                            ).joinToString(" • ")
+                            if (meta.isNotBlank()) {
+                                Spacer(modifier = Modifier.height(2.dp))
+                                Text(
+                                    text = meta,
+                                    style = MaterialTheme.typography.bodySmall,
+                                    color = MaterialTheme.colorScheme.primary,
+                                    maxLines = 1,
+                                    overflow = TextOverflow.Ellipsis
+                                )
+                            }
+                            if (item.description.isNotBlank()) {
+                                Spacer(modifier = Modifier.height(2.dp))
+                                Text(
+                                    text = item.description,
+                                    style = MaterialTheme.typography.bodySmall,
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                    maxLines = 2,
+                                    overflow = TextOverflow.Ellipsis
+                                )
+                            }
+                        }
+                        Spacer(modifier = Modifier.width(12.dp))
+                        Icon(
+                            imageVector = Icons.Default.OpenInNew,
+                            contentDescription = "Open ${item.title}",
+                            tint = MaterialTheme.colorScheme.primary
+                        )
+                    }
+                }
+            }
         }
         if (isSearching) {
             item(key = "search_loading") {
@@ -2909,5 +3949,29 @@ fun ReferencesScreen(
                 }
             }
         }
+    }
+
+    val matchedDiagrams = remember(diagrams, searchQuery) {
+        val q = searchQuery.trim()
+        if (q.isEmpty()) emptyList()
+        else diagrams.mapNotNull { d ->
+            val score = fuzzyScore(q, d.title) * 3 +
+                fuzzyScore(q, d.category) * 2 +
+                fuzzyScore(q, d.explanation)
+            if (score > 0) d to score else null
+        }.sortedByDescending { it.second }.map { it.first }
+    }
+
+    val matchedReferences = remember(references, searchQuery) {
+        val q = searchQuery.trim()
+        if (q.isEmpty()) emptyList()
+        else references.mapNotNull { r ->
+            val score = fuzzyScore(q, r.title) * 3 +
+                fuzzyScore(q, r.subject) * 2 +
+                fuzzyScore(q, r.category) +
+                fuzzyScore(q, r.source) +
+                fuzzyScore(q, r.description)
+            if (score > 0) r to score else null
+        }.sortedByDescending { it.second }.map { it.first }
     }
 }

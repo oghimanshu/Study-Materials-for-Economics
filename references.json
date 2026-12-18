@@ -1,0 +1,326 @@
+[
+  {
+    "programme": "FYBCom II",
+    "subject": "Business Economics I",
+    "category": "Books",
+    "title": "Principles of Microeconomics 3e (OpenStax)",
+    "source": "OpenStax",
+    "description": "Free, peer-reviewed open textbook covering demand and supply, elasticity, consumer choice, production, and cost structures.",
+    "url": "https://openstax.org/details/books/principles-microeconomics-3e"
+  },
+  {
+    "programme": "FYBCom II",
+    "subject": "Business Economics I",
+    "category": "Books",
+    "title": "The Economy 2.0: Microeconomics (CORE Econ)",
+    "source": "CORE Econ",
+    "description": "Interactive open-access textbook on firms, technology, production, costs, supply and demand, and market equilibrium.",
+    "url": "https://www.core-econ.org/the-economy/microeconomics/0-3-contents.html"
+  },
+  {
+    "programme": "FYBCom II",
+    "subject": "Business Economics I",
+    "category": "Books",
+    "title": "SIES Nerul Library — Digital Repository & E-Resources",
+    "source": "SIES Library",
+    "description": "Official SIES College of Arts, Science & Commerce (Nerul) library portal for OPAC, e-books, and syllabus reference collections.",
+    "url": "https://siesnlibrary.ourlib.in/"
+  },
+  {
+    "programme": "FYBCom II",
+    "subject": "Business Economics I",
+    "category": "Lectures",
+    "title": "Microeconomics: Elasticity, Production & Cost Curves",
+    "source": "Khan Academy",
+    "description": "Step-by-step video lessons and practice exercises on price elasticity of demand, marginal product, and short-run/long-run cost curves.",
+    "url": "https://www.khanacademy.org/economics-finance-domain/microeconomics"
+  },
+  {
+    "programme": "FYBCom II",
+    "subject": "Business Economics I",
+    "category": "Lectures",
+    "title": "Principles of Microeconomics (MIT 14.01)",
+    "source": "MIT OpenCourseWare",
+    "description": "Complete undergraduate lecture notes and videos on consumer theory, producer theory, cost minimization, and supply.",
+    "url": "https://ocw.mit.edu/courses/14-01-principles-of-microeconomics-fall-2018/"
+  },
+  {
+    "programme": "FYBCom II",
+    "subject": "Business Economics I",
+    "category": "Lectures",
+    "title": "Principles of Microeconomics — Video Course",
+    "source": "Marginal Revolution University",
+    "description": "Concise, intuitive video lectures on demand, supply, elasticity, and cost analysis.",
+    "url": "https://mru.org/principles-economics-microeconomics"
+  },
+  {
+    "programme": "FYBCom II",
+    "subject": "Business Economics I",
+    "category": "Articles",
+    "title": "Law of Variable Proportions and Returns to Scale",
+    "source": "Economics Discussion",
+    "description": "Detailed conceptual notes with diagrams on short-run production functions, stages of production, and isoquants.",
+    "url": "https://www.economicsdiscussion.net/production-function/law-of-variable-proportions-and-returns-to-scale/3702"
+  },
+  {
+    "programme": "FYBCom II",
+    "subject": "Business Economics I",
+    "category": "Articles",
+    "title": "Break-Even Analysis: Formula, Graph & Applications",
+    "source": "Investopedia",
+    "description": "Clear explanation of fixed vs. variable costs, contribution margin, and break-even point calculation for business decisions.",
+    "url": "https://www.investopedia.com/terms/b/breakevenanalysis.asp"
+  },
+  {
+    "programme": "SYBCom III",
+    "subject": "Business Economics II",
+    "category": "Books",
+    "title": "Principles of Economics 3e (OpenStax)",
+    "source": "OpenStax",
+    "description": "Open textbook covering perfect competition, monopoly, oligopoly, monopolistic competition, GDP, and Keynesian macroeconomics.",
+    "url": "https://openstax.org/details/books/principles-economics-3e"
+  },
+  {
+    "programme": "SYBCom III",
+    "subject": "Business Economics II",
+    "category": "Books",
+    "title": "The Economy 2.0: Macroeconomics (CORE Econ)",
+    "source": "CORE Econ",
+    "description": "Open-access macroeconomics text covering national income accounting, aggregate demand, multiplier, and business cycles.",
+    "url": "https://www.core-econ.org/the-economy/macroeconomics/0-3-contents.html"
+  },
+  {
+    "programme": "SYBCom III",
+    "subject": "Business Economics II",
+    "category": "Lectures",
+    "title": "Macroeconomics: National Income & Keynesian Model",
+    "source": "Khan Academy",
+    "description": "Video series on GDP measurement, circular flow of income, consumption function, and the Keynesian expenditure multiplier.",
+    "url": "https://www.khanacademy.org/economics-finance-domain/macroeconomics"
+  },
+  {
+    "programme": "SYBCom III",
+    "subject": "Business Economics II",
+    "category": "Lectures",
+    "title": "Managerial Economics — Market Structures & Pricing (NPTEL)",
+    "source": "NPTEL/SWAYAM",
+    "description": "Indian university-level video lectures on market structures, price discrimination, oligopoly models, and capital budgeting.",
+    "url": "https://nptel.ac.in/courses/110101005"
+  },
+  {
+    "programme": "SYBCom III",
+    "subject": "Business Economics II",
+    "category": "Articles",
+    "title": "Pricing Practices: Cost-Plus, Penetration & Skimming",
+    "source": "Economics Discussion",
+    "description": "Comprehensive guide to real-world pricing strategies used by firms under imperfect competition.",
+    "url": "https://www.economicsdiscussion.net/price/pricing-methods-top-8-methods-of-pricing/3828"
+  },
+  {
+    "programme": "SYBCom III",
+    "subject": "Business Economics II",
+    "category": "Articles",
+    "title": "Capital Budgeting: NPV, IRR & Payback Period",
+    "source": "Investopedia",
+    "description": "Practical guide to investment appraisal techniques, discounted cash flow, and project selection criteria.",
+    "url": "https://www.investopedia.com/terms/c/capitalbudgeting.asp"
+  },
+  {
+    "programme": "SYBCom III",
+    "subject": "Business Economics II",
+    "category": "News",
+    "title": "India National Income & GDP Estimates",
+    "source": "PIB / Union Budget",
+    "description": "Official Press Information Bureau releases on quarterly and annual GDP growth rates, GVA, and sectoral performance.",
+    "url": "https://pib.gov.in/AllRelease.aspx?MenuId=3"
+  },
+  {
+    "programme": "SYBCom IV",
+    "subject": "Business Economics III",
+    "category": "Books",
+    "title": "Principles of Macroeconomics 3e (OpenStax)",
+    "source": "OpenStax",
+    "description": "Open textbook covering money supply, banking, inflation, central banking, monetary policy, and fiscal policy.",
+    "url": "https://openstax.org/details/books/principles-macroeconomics-3e"
+  },
+  {
+    "programme": "SYBCom IV",
+    "subject": "Business Economics III",
+    "category": "Lectures",
+    "title": "Money, Banking & Monetary Policy",
+    "source": "Marginal Revolution University",
+    "description": "Engaging video lectures on the money multiplier, Federal Reserve/central bank tools, inflation, and monetary policy.",
+    "url": "https://mru.org/principles-economics-macroeconomics"
+  },
+  {
+    "programme": "SYBCom IV",
+    "subject": "Business Economics III",
+    "category": "Lectures",
+    "title": "Money, Banking and Public Finance (MIT 14.02)",
+    "source": "MIT OpenCourseWare",
+    "description": "Undergraduate macroeconomics lectures on money demand, inflation dynamics, fiscal deficits, and government debt.",
+    "url": "https://ocw.mit.edu/courses/14-02-principles-of-macroeconomics-spring-2023/"
+  },
+  {
+    "programme": "SYBCom IV",
+    "subject": "Business Economics III",
+    "category": "Articles",
+    "title": "Monetary Policy Committee (MPC) & Tools of RBI",
+    "source": "Drishti IAS / ClearIAS",
+    "description": "Structured Indian-context notes on Repo, Reverse Repo, CRR, SLR, OMO, and inflation targeting in India.",
+    "url": "https://www.drishtiias.com/to-the-points/paper3/monetary-policy"
+  },
+  {
+    "programme": "SYBCom IV",
+    "subject": "Business Economics III",
+    "category": "Articles",
+    "title": "Public Finance, FRBM Act & Fiscal Policy in India",
+    "source": "Drishti IAS / ClearIAS",
+    "description": "Detailed overview of government revenue, capital expenditure, fiscal deficit, and fiscal consolidation.",
+    "url": "https://www.clearias.com/fiscal-policy-india/"
+  },
+  {
+    "programme": "SYBCom IV",
+    "subject": "Business Economics III",
+    "category": "News",
+    "title": "RBI Database on Indian Economy (DBIE) & Bulletin",
+    "source": "RBI DBIE/Bulletin",
+    "description": "Official Reserve Bank of India data portal and monthly bulletin on money supply (M1, M3), CPI inflation, and policy rates.",
+    "url": "https://data.rbi.org.in/"
+  },
+  {
+    "programme": "SYBCom IV",
+    "subject": "Business Economics III",
+    "category": "News",
+    "title": "Union Budget of India — Official Portal",
+    "source": "PIB / Union Budget",
+    "description": "Official Ministry of Finance portal for Budget Speech, Budget at a Glance, and Receipts/Expenditure statements.",
+    "url": "https://www.indiabudget.gov.in/"
+  },
+  {
+    "programme": "TYBCom VI",
+    "subject": "International Economics",
+    "category": "Books",
+    "title": "International Trade: Theory and Policy (OpenStax / Saylor)",
+    "source": "OpenStax",
+    "description": "Open-access textbook chapters on comparative advantage, Heckscher-Ohlin, tariffs, quotas, and trade agreements.",
+    "url": "https://openstax.org/books/principles-economics-3e/pages/33-introduction-to-international-trade"
+  },
+  {
+    "programme": "TYBCom VI",
+    "subject": "International Economics",
+    "category": "Lectures",
+    "title": "International Trade & Globalization",
+    "source": "Marginal Revolution University",
+    "description": "Video lectures on comparative advantage, gains from trade, tariffs, and protectionism.",
+    "url": "https://mru.org/international-trade"
+  },
+  {
+    "programme": "TYBCom VI",
+    "subject": "International Economics",
+    "category": "Lectures",
+    "title": "International Economics — NPTEL Course",
+    "source": "NPTEL/SWAYAM",
+    "description": "University-level video lectures on classical and modern trade theories, terms of trade, and trade policy.",
+    "url": "https://nptel.ac.in/courses/109104124"
+  },
+  {
+    "programme": "TYBCom VI",
+    "subject": "International Economics",
+    "category": "Articles",
+    "title": "Global Value Chains (GVCs) & Modern Trade",
+    "source": "World Bank",
+    "description": "World Bank analytical briefs and data on how production is fragmented across borders through Global Value Chains.",
+    "url": "https://www.worldbank.org/en/topic/global-value-chains"
+  },
+  {
+    "programme": "TYBCom VI",
+    "subject": "International Economics",
+    "category": "Articles",
+    "title": "Regional Trade Agreements (RTAs) & WTO Rules",
+    "source": "WTO",
+    "description": "Official WTO database and explainer on Free Trade Areas, Customs Unions, and multilateral vs. regional trade.",
+    "url": "https://www.wto.org/english/tratop_e/region_e/region_e.htm"
+  },
+  {
+    "programme": "TYBCom VI",
+    "subject": "International Economics",
+    "category": "News",
+    "title": "WTO World Trade Statistical Review & Digital Trade",
+    "source": "WTO",
+    "description": "Latest official WTO reports on global merchandise trade, services trade, and e-commerce/digital trade trends.",
+    "url": "https://www.wto.org/english/res_e/statis_e/statis_e.htm"
+  },
+  {
+    "programme": "TYBCom VI",
+    "subject": "International Economics",
+    "category": "News",
+    "title": "India's Foreign Trade Policy & Export Performance",
+    "source": "PIB / Union Budget",
+    "description": "Official PIB updates on India's merchandise and services exports, trade balance, and bilateral FTAs.",
+    "url": "https://pib.gov.in/AllRelease.aspx?MenuId=3"
+  },
+  {
+    "programme": "MABE IV",
+    "subject": "Advanced International Trade & Finance",
+    "category": "Books",
+    "title": "International Macroeconomics (Schmitt-Grohé, Uribe & Woodford)",
+    "source": "Schmitt-Grohé-Uribe-Woodford",
+    "description": "Free graduate/advanced undergraduate textbook on current account dynamics, capital flows, exchange rates, and financial crises.",
+    "url": "https://www.columbia.edu/~mu2166/UIM/im.pdf"
+  },
+  {
+    "programme": "MABE IV",
+    "subject": "Advanced International Trade & Finance",
+    "category": "Books",
+    "title": "SIES Nerul Library — Postgraduate E-Resources",
+    "source": "SIES Library",
+    "description": "Access to SIES Nerul library's postgraduate economics journals, dissertations, and reference databases.",
+    "url": "https://siesnlibrary.ourlib.in/"
+  },
+  {
+    "programme": "MABE IV",
+    "subject": "Advanced International Trade & Finance",
+    "category": "Lectures",
+    "title": "International Trade (MIT 14.581)",
+    "source": "MIT OpenCourseWare",
+    "description": "Advanced graduate lectures on Ricardo-Viner, Heckscher-Ohlin-Vanek, Melitz heterogeneous firms, and gravity models.",
+    "url": "https://ocw.mit.edu/courses/14-581-international-economics-i-spring-2013/"
+  },
+  {
+    "programme": "MABE IV",
+    "subject": "Advanced International Trade & Finance",
+    "category": "Lectures",
+    "title": "International Finance (MIT 14.582)",
+    "source": "MIT OpenCourseWare",
+    "description": "Graduate-level lectures on open-economy macroeconomics, sovereign debt, currency crises, and international capital flows.",
+    "url": "https://ocw.mit.edu/courses/14-582-international-economics-ii-spring-2013/"
+  },
+  {
+    "programme": "MABE IV",
+    "subject": "Advanced International Trade & Finance",
+    "category": "Articles",
+    "title": "WTO Dispute Settlement & Multilateral Trade Policy",
+    "source": "WTO",
+    "description": "Official WTO legal texts, dispute settlement understanding, and analytical papers on trade remedies.",
+    "url": "https://www.wto.org/english/tratop_e/dispu_e/dispu_e.htm"
+  },
+  {
+    "programme": "MABE IV",
+    "subject": "Advanced International Trade & Finance",
+    "category": "Articles",
+    "title": "Capital Flows, MNCs & Global Financial Stability",
+    "source": "IMF",
+    "description": "IMF research and policy papers on cross-border capital flows, FDI, multinational corporations, and financial crises.",
+    "url": "https://www.imf.org/en/Topics/capital-flows"
+  },
+  {
+    "programme": "MABE IV",
+    "subject": "Advanced International Trade & Finance",
+    "category": "News",
+    "title": "IMF World Economic Outlook (WEO)",
+    "source": "IMF",
+    "description": "Flagship biannual IMF report analyzing global trade, inflation, sovereign debt, and macroeconomic projections.",
+    "url": "https://www.imf.org/en/Publications/WEO"
+  }
+]
