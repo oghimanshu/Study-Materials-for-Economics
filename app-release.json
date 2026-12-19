@@ -1,7 +1,7 @@
 {
-  "version": "1.0-beta.69",
-  "versionCode": 169,
+  "version": "1.0-beta.75",
+  "versionCode": 175,
   "downloadUrl": "https://github.com/oghimanshu/Study-Materials-for-Economics/releases/download/latest/Econ-Study-Portal-universal.apk",
-  "changelog": "\u2022 Update MainActivity.kt",
-  "publishedAt": "2026-12-18T14:20:56Z"
+  "changelog": "\u2022 Update Screens.kt",
+  "publishedAt": "2026-12-19T06:46:31Z"
 }
