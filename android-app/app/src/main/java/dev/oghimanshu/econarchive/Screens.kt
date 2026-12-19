@@ -213,18 +213,6 @@ fun fuzzyScore(query: String, target: String): Int {
         }
     }
 
-    val matchedReferences = remember(references, searchQuery) {
-        val q = searchQuery.trim()
-        if (q.isEmpty()) emptyList()
-        else references.mapNotNull { r ->
-            val score = fuzzyScore(q, r.title) * 3 +
-                fuzzyScore(q, r.subject) * 2 +
-                fuzzyScore(q, r.category) +
-                fuzzyScore(q, r.source) +
-                fuzzyScore(q, r.description)
-            if (score > 0) r to score else null
-        }.sortedByDescending { it.second }.map { it.first }
-    }
 
     if (matchedTokens == queryTokens.size && queryTokens.size > 1) {
         score += 20
@@ -398,18 +386,6 @@ fun LearnScreen(
         }
     }
 
-    val matchedReferences = remember(references, searchQuery) {
-        val q = searchQuery.trim()
-        if (q.isEmpty()) emptyList()
-        else references.mapNotNull { r ->
-            val score = fuzzyScore(q, r.title) * 3 +
-                fuzzyScore(q, r.subject) * 2 +
-                fuzzyScore(q, r.category) +
-                fuzzyScore(q, r.source) +
-                fuzzyScore(q, r.description)
-            if (score > 0) r to score else null
-        }.sortedByDescending { it.second }.map { it.first }
-    }
     val reinforcementMessages = remember {
         listOf(
             "Consistency beats cramming. Pick up where you left off!",
@@ -426,18 +402,6 @@ fun LearnScreen(
         }
     }
 
-    val matchedReferences = remember(references, searchQuery) {
-        val q = searchQuery.trim()
-        if (q.isEmpty()) emptyList()
-        else references.mapNotNull { r ->
-            val score = fuzzyScore(q, r.title) * 3 +
-                fuzzyScore(q, r.subject) * 2 +
-                fuzzyScore(q, r.category) +
-                fuzzyScore(q, r.source) +
-                fuzzyScore(q, r.description)
-            if (score > 0) r to score else null
-        }.sortedByDescending { it.second }.map { it.first }
-    }
 
     var classMenuExpanded by remember { mutableStateOf(false) }
     val groupedByModule = remember(filteredChapters) {
@@ -854,18 +818,6 @@ fun LearnScreen(
         }
     }
 
-    val matchedReferences = remember(references, searchQuery) {
-        val q = searchQuery.trim()
-        if (q.isEmpty()) emptyList()
-        else references.mapNotNull { r ->
-            val score = fuzzyScore(q, r.title) * 3 +
-                fuzzyScore(q, r.subject) * 2 +
-                fuzzyScore(q, r.category) +
-                fuzzyScore(q, r.source) +
-                fuzzyScore(q, r.description)
-            if (score > 0) r to score else null
-        }.sortedByDescending { it.second }.map { it.first }
-    }
 }
 
 @Composable
@@ -972,18 +924,6 @@ fun ChapterCard(
         }
     }
 
-    val matchedReferences = remember(references, searchQuery) {
-        val q = searchQuery.trim()
-        if (q.isEmpty()) emptyList()
-        else references.mapNotNull { r ->
-            val score = fuzzyScore(q, r.title) * 3 +
-                fuzzyScore(q, r.subject) * 2 +
-                fuzzyScore(q, r.category) +
-                fuzzyScore(q, r.source) +
-                fuzzyScore(q, r.description)
-            if (score > 0) r to score else null
-        }.sortedByDescending { it.second }.map { it.first }
-    }
 }
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -1045,18 +985,6 @@ fun ChapterReaderSheet(
         }.sortedByDescending { it.second }.map { it.first }
     }
 
-    val matchedReferences = remember(references, searchQuery) {
-        val q = searchQuery.trim()
-        if (q.isEmpty()) emptyList()
-        else references.mapNotNull { r ->
-            val score = fuzzyScore(q, r.title) * 3 +
-                fuzzyScore(q, r.subject) * 2 +
-                fuzzyScore(q, r.category) +
-                fuzzyScore(q, r.source) +
-                fuzzyScore(q, r.description)
-            if (score > 0) r to score else null
-        }.sortedByDescending { it.second }.map { it.first }
-    }
 
     fun performSearch() {
         val trimmed = searchQuery.trim()
@@ -1139,18 +1067,6 @@ fun ChapterReaderSheet(
         }
     }
 
-    val matchedReferences = remember(references, searchQuery) {
-        val q = searchQuery.trim()
-        if (q.isEmpty()) emptyList()
-        else references.mapNotNull { r ->
-            val score = fuzzyScore(q, r.title) * 3 +
-                fuzzyScore(q, r.subject) * 2 +
-                fuzzyScore(q, r.category) +
-                fuzzyScore(q, r.source) +
-                fuzzyScore(q, r.description)
-            if (score > 0) r to score else null
-        }.sortedByDescending { it.second }.map { it.first }
-    }
     val prefs = remember { context.getSharedPreferences("econ_prefs", Context.MODE_PRIVATE) }
     var highlightedIndices by remember(chapter.id, isLectureMode) {
         val key = "highlights_${chapter.id}" + if (isLectureMode) "_lec" else ""
@@ -1187,18 +1103,6 @@ fun ChapterReaderSheet(
         }
     }
 
-    val matchedReferences = remember(references, searchQuery) {
-        val q = searchQuery.trim()
-        if (q.isEmpty()) emptyList()
-        else references.mapNotNull { r ->
-            val score = fuzzyScore(q, r.title) * 3 +
-                fuzzyScore(q, r.subject) * 2 +
-                fuzzyScore(q, r.category) +
-                fuzzyScore(q, r.source) +
-                fuzzyScore(q, r.description)
-            if (score > 0) r to score else null
-        }.sortedByDescending { it.second }.map { it.first }
-    }
 
     DisposableEffect(pdfFile) {
         val file = pdfFile
@@ -1221,18 +1125,6 @@ fun ChapterReaderSheet(
         }
     }
 
-    val matchedReferences = remember(references, searchQuery) {
-        val q = searchQuery.trim()
-        if (q.isEmpty()) emptyList()
-        else references.mapNotNull { r ->
-            val score = fuzzyScore(q, r.title) * 3 +
-                fuzzyScore(q, r.subject) * 2 +
-                fuzzyScore(q, r.category) +
-                fuzzyScore(q, r.source) +
-                fuzzyScore(q, r.description)
-            if (score > 0) r to score else null
-        }.sortedByDescending { it.second }.map { it.first }
-    }
 
     LaunchedEffect(renderer) {
         val r = renderer ?: return@LaunchedEffect
@@ -1567,18 +1459,6 @@ fun ChapterReaderSheet(
         }
     }
 
-    val matchedReferences = remember(references, searchQuery) {
-        val q = searchQuery.trim()
-        if (q.isEmpty()) emptyList()
-        else references.mapNotNull { r ->
-            val score = fuzzyScore(q, r.title) * 3 +
-                fuzzyScore(q, r.subject) * 2 +
-                fuzzyScore(q, r.category) +
-                fuzzyScore(q, r.source) +
-                fuzzyScore(q, r.description)
-            if (score > 0) r to score else null
-        }.sortedByDescending { it.second }.map { it.first }
-    }
 }
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -1624,18 +1504,6 @@ private fun PracticeDropdown(
         }
     }
 
-    val matchedReferences = remember(references, searchQuery) {
-        val q = searchQuery.trim()
-        if (q.isEmpty()) emptyList()
-        else references.mapNotNull { r ->
-            val score = fuzzyScore(q, r.title) * 3 +
-                fuzzyScore(q, r.subject) * 2 +
-                fuzzyScore(q, r.category) +
-                fuzzyScore(q, r.source) +
-                fuzzyScore(q, r.description)
-            if (score > 0) r to score else null
-        }.sortedByDescending { it.second }.map { it.first }
-    }
 }
 
 @Composable
@@ -1738,18 +1606,6 @@ fun PracticeScreen(
         }.sortedByDescending { it.second }.map { it.first }
     }
 
-    val matchedReferences = remember(references, searchQuery) {
-        val q = searchQuery.trim()
-        if (q.isEmpty()) emptyList()
-        else references.mapNotNull { r ->
-            val score = fuzzyScore(q, r.title) * 3 +
-                fuzzyScore(q, r.subject) * 2 +
-                fuzzyScore(q, r.category) +
-                fuzzyScore(q, r.source) +
-                fuzzyScore(q, r.description)
-            if (score > 0) r to score else null
-        }.sortedByDescending { it.second }.map { it.first }
-    }
 
     fun performSearch() {
         val trimmed = searchQuery.trim()
@@ -1832,18 +1688,6 @@ fun PracticeScreen(
         }
     }
 
-    val matchedReferences = remember(references, searchQuery) {
-        val q = searchQuery.trim()
-        if (q.isEmpty()) emptyList()
-        else references.mapNotNull { r ->
-            val score = fuzzyScore(q, r.title) * 3 +
-                fuzzyScore(q, r.subject) * 2 +
-                fuzzyScore(q, r.category) +
-                fuzzyScore(q, r.source) +
-                fuzzyScore(q, r.description)
-            if (score > 0) r to score else null
-        }.sortedByDescending { it.second }.map { it.first }
-    }
     val haptic = LocalHapticFeedback.current
     val prefs = remember { context.getSharedPreferences("smart_tutor_prefs", Context.MODE_PRIVATE) }
 
@@ -1940,18 +1784,6 @@ fun PracticeScreen(
         }
     }
 
-    val matchedReferences = remember(references, searchQuery) {
-        val q = searchQuery.trim()
-        if (q.isEmpty()) emptyList()
-        else references.mapNotNull { r ->
-            val score = fuzzyScore(q, r.title) * 3 +
-                fuzzyScore(q, r.subject) * 2 +
-                fuzzyScore(q, r.category) +
-                fuzzyScore(q, r.source) +
-                fuzzyScore(q, r.description)
-            if (score > 0) r to score else null
-        }.sortedByDescending { it.second }.map { it.first }
-    }
 
     fun startQuiz(weakOnly: Boolean = focusWeakTopics) {
         val pool = if (weakOnly) {
@@ -1975,18 +1807,6 @@ fun PracticeScreen(
         }
     }
 
-    val matchedReferences = remember(references, searchQuery) {
-        val q = searchQuery.trim()
-        if (q.isEmpty()) emptyList()
-        else references.mapNotNull { r ->
-            val score = fuzzyScore(q, r.title) * 3 +
-                fuzzyScore(q, r.subject) * 2 +
-                fuzzyScore(q, r.category) +
-                fuzzyScore(q, r.source) +
-                fuzzyScore(q, r.description)
-            if (score > 0) r to score else null
-        }.sortedByDescending { it.second }.map { it.first }
-    }
 
     // Exam countdown timer
     LaunchedEffect(showQuizModal, isExamMode, showSummary) {
@@ -2001,18 +1821,6 @@ fun PracticeScreen(
         }
     }
 
-    val matchedReferences = remember(references, searchQuery) {
-        val q = searchQuery.trim()
-        if (q.isEmpty()) emptyList()
-        else references.mapNotNull { r ->
-            val score = fuzzyScore(q, r.title) * 3 +
-                fuzzyScore(q, r.subject) * 2 +
-                fuzzyScore(q, r.category) +
-                fuzzyScore(q, r.source) +
-                fuzzyScore(q, r.description)
-            if (score > 0) r to score else null
-        }.sortedByDescending { it.second }.map { it.first }
-    }
 
     // Step 1: Setup Card UI
     val layoutDirection = LocalLayoutDirection.current
@@ -2186,18 +1994,6 @@ fun PracticeScreen(
         }
     }
 
-    val matchedReferences = remember(references, searchQuery) {
-        val q = searchQuery.trim()
-        if (q.isEmpty()) emptyList()
-        else references.mapNotNull { r ->
-            val score = fuzzyScore(q, r.title) * 3 +
-                fuzzyScore(q, r.subject) * 2 +
-                fuzzyScore(q, r.category) +
-                fuzzyScore(q, r.source) +
-                fuzzyScore(q, r.description)
-            if (score > 0) r to score else null
-        }.sortedByDescending { it.second }.map { it.first }
-    }
 
     // Step 2: Full-Screen Distraction-Free Quiz Modal
     if (showQuizModal && activeQuestions.isNotEmpty()) {
@@ -2616,18 +2412,6 @@ fun PracticeScreen(
         }
     }
 
-    val matchedReferences = remember(references, searchQuery) {
-        val q = searchQuery.trim()
-        if (q.isEmpty()) emptyList()
-        else references.mapNotNull { r ->
-            val score = fuzzyScore(q, r.title) * 3 +
-                fuzzyScore(q, r.subject) * 2 +
-                fuzzyScore(q, r.category) +
-                fuzzyScore(q, r.source) +
-                fuzzyScore(q, r.description)
-            if (score > 0) r to score else null
-        }.sortedByDescending { it.second }.map { it.first }
-    }
 }
 
 @JvmName("PracticeDropdownString")
@@ -2686,18 +2470,6 @@ private fun PracticeDropdown(
         }
     }
 
-    val matchedReferences = remember(references, searchQuery) {
-        val q = searchQuery.trim()
-        if (q.isEmpty()) emptyList()
-        else references.mapNotNull { r ->
-            val score = fuzzyScore(q, r.title) * 3 +
-                fuzzyScore(q, r.subject) * 2 +
-                fuzzyScore(q, r.category) +
-                fuzzyScore(q, r.source) +
-                fuzzyScore(q, r.description)
-            if (score > 0) r to score else null
-        }.sortedByDescending { it.second }.map { it.first }
-    }
 }
 
 @Composable
@@ -2814,18 +2586,6 @@ fun DiagramsScreen(
         }
     }
 
-    val matchedReferences = remember(references, searchQuery) {
-        val q = searchQuery.trim()
-        if (q.isEmpty()) emptyList()
-        else references.mapNotNull { r ->
-            val score = fuzzyScore(q, r.title) * 3 +
-                fuzzyScore(q, r.subject) * 2 +
-                fuzzyScore(q, r.category) +
-                fuzzyScore(q, r.source) +
-                fuzzyScore(q, r.description)
-            if (score > 0) r to score else null
-        }.sortedByDescending { it.second }.map { it.first }
-        }
     }
 
     zoomedDiagram?.let { diagram ->
@@ -2910,18 +2670,6 @@ fun DiagramsScreen(
         }
     }
 
-    val matchedReferences = remember(references, searchQuery) {
-        val q = searchQuery.trim()
-        if (q.isEmpty()) emptyList()
-        else references.mapNotNull { r ->
-            val score = fuzzyScore(q, r.title) * 3 +
-                fuzzyScore(q, r.subject) * 2 +
-                fuzzyScore(q, r.category) +
-                fuzzyScore(q, r.source) +
-                fuzzyScore(q, r.description)
-            if (score > 0) r to score else null
-        }.sortedByDescending { it.second }.map { it.first }
-    }
 }
 
 @Composable
@@ -2963,54 +2711,7 @@ fun OfflineScreen(
         }
     }
 
-    val matchedReferences = remember(references, searchQuery) {
-        val q = searchQuery.trim()
-        if (q.isEmpty()) emptyList()
-        else references.mapNotNull { r ->
-            val score = fuzzyScore(q, r.title) * 3 +
-                fuzzyScore(q, r.subject) * 2 +
-                fuzzyScore(q, r.category) +
-                fuzzyScore(q, r.source) +
-                fuzzyScore(q, r.description)
-            if (score > 0) r to score else null
-        }.sortedByDescending { it.second }.map { it.first }
-    } else {
-        val layoutDirection = LocalLayoutDirection.current
-        LazyColumn(
-            modifier = Modifier.fillMaxSize(),
-            contentPadding = PaddingValues(
-                start = contentPadding.calculateStartPadding(layoutDirection) + 16.dp,
-                top = contentPadding.calculateTopPadding() + 16.dp,
-                end = contentPadding.calculateEndPadding(layoutDirection) + 16.dp,
-                bottom = contentPadding.calculateBottomPadding() + 16.dp
-            ),
-            verticalArrangement = Arrangement.spacedBy(12.dp)
-        ) {
-            items(savedChapters, key = { it.id }) { chapter ->
-                ChapterCard(
-                    chapter = chapter,
-                    isSavedOffline = true,
-                    onToggleOffline = { onRemoveOffline(chapter) },
-                    onClick = { onOpenChapter(chapter) },
-                    liquidGlass = liquidGlass,
-                    hazeState = hazeState
-                )
-            }
-        }
-    }
 
-    val matchedReferences = remember(references, searchQuery) {
-        val q = searchQuery.trim()
-        if (q.isEmpty()) emptyList()
-        else references.mapNotNull { r ->
-            val score = fuzzyScore(q, r.title) * 3 +
-                fuzzyScore(q, r.subject) * 2 +
-                fuzzyScore(q, r.category) +
-                fuzzyScore(q, r.source) +
-                fuzzyScore(q, r.description)
-            if (score > 0) r to score else null
-        }.sortedByDescending { it.second }.map { it.first }
-    }
 }
 
 data class ReferenceBook(
@@ -3146,18 +2847,6 @@ fun ReferenceLibrarySheet(
         }
     }
 
-    val matchedReferences = remember(references, searchQuery) {
-        val q = searchQuery.trim()
-        if (q.isEmpty()) emptyList()
-        else references.mapNotNull { r ->
-            val score = fuzzyScore(q, r.title) * 3 +
-                fuzzyScore(q, r.subject) * 2 +
-                fuzzyScore(q, r.category) +
-                fuzzyScore(q, r.source) +
-                fuzzyScore(q, r.description)
-            if (score > 0) r to score else null
-        }.sortedByDescending { it.second }.map { it.first }
-    }
 }
 
 private data class ReferenceLinkItem(
@@ -3223,18 +2912,6 @@ fun ReferencesScreen(
         }.sortedByDescending { it.second }.map { it.first }
     }
 
-    val matchedReferences = remember(references, searchQuery) {
-        val q = searchQuery.trim()
-        if (q.isEmpty()) emptyList()
-        else references.mapNotNull { r ->
-            val score = fuzzyScore(q, r.title) * 3 +
-                fuzzyScore(q, r.subject) * 2 +
-                fuzzyScore(q, r.category) +
-                fuzzyScore(q, r.source) +
-                fuzzyScore(q, r.description)
-            if (score > 0) r to score else null
-        }.sortedByDescending { it.second }.map { it.first }
-    }
 
     fun performSearch() {
         val trimmed = searchQuery.trim()
@@ -3317,18 +2994,6 @@ fun ReferencesScreen(
         }
     }
 
-    val matchedReferences = remember(references, searchQuery) {
-        val q = searchQuery.trim()
-        if (q.isEmpty()) emptyList()
-        else references.mapNotNull { r ->
-            val score = fuzzyScore(q, r.title) * 3 +
-                fuzzyScore(q, r.subject) * 2 +
-                fuzzyScore(q, r.category) +
-                fuzzyScore(q, r.source) +
-                fuzzyScore(q, r.description)
-            if (score > 0) r to score else null
-        }.sortedByDescending { it.second }.map { it.first }
-    }
     val sections = remember {
         listOf(
             ReferenceSection(
@@ -3664,16 +3329,4 @@ fun ReferencesScreen(
         }
     }
 
-    val matchedReferences = remember(references, searchQuery) {
-        val q = searchQuery.trim()
-        if (q.isEmpty()) emptyList()
-        else references.mapNotNull { r ->
-            val score = fuzzyScore(q, r.title) * 3 +
-                fuzzyScore(q, r.subject) * 2 +
-                fuzzyScore(q, r.category) +
-                fuzzyScore(q, r.source) +
-                fuzzyScore(q, r.description)
-            if (score > 0) r to score else null
-        }.sortedByDescending { it.second }.map { it.first }
-    }
 }
