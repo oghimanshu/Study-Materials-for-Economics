@@ -943,7 +943,6 @@ fun ChapterReaderSheet(
     val dataRepo = remember { DataRepo(context) }
     val coroutineScope = rememberCoroutineScope()
     val httpClient = remember { OkHttpClient() }
-    val context = LocalContext.current
     var searchQuery by remember { mutableStateOf("") }
     var isSearching by remember { mutableStateOf(false) }
     var searchResults by remember { mutableStateOf<List<ReferenceLinkItem>>(emptyList()) }
@@ -1564,7 +1563,6 @@ fun PracticeScreen(
     val dataRepo = remember { DataRepo(context) }
     val coroutineScope = rememberCoroutineScope()
     val httpClient = remember { OkHttpClient() }
-    val context = LocalContext.current
     var searchQuery by remember { mutableStateOf("") }
     var isSearching by remember { mutableStateOf(false) }
     var searchResults by remember { mutableStateOf<List<ReferenceLinkItem>>(emptyList()) }
@@ -2870,7 +2868,6 @@ fun ReferencesScreen(
     val dataRepo = remember { DataRepo(context) }
     val coroutineScope = rememberCoroutineScope()
     val httpClient = remember { OkHttpClient() }
-    val context = LocalContext.current
     var searchQuery by remember { mutableStateOf("") }
     var isSearching by remember { mutableStateOf(false) }
     var searchResults by remember { mutableStateOf<List<ReferenceLinkItem>>(emptyList()) }
