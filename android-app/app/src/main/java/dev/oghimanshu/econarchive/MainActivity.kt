@@ -13,9 +13,14 @@ import androidx.activity.enableEdgeToEdge
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.animateContentSize
+import androidx.compose.animation.core.Spring
+import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.spring
 import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
+import androidx.compose.animation.slideInHorizontally
+import androidx.compose.animation.slideOutHorizontally
 import androidx.compose.animation.togetherWith
 import android.graphics.RenderEffect
 import android.graphics.RuntimeShader
@@ -610,10 +615,28 @@ fun EconStudyPortalApp(
                             PortalTab.References -> Icons.Default.LibraryBooks
                             PortalTab.Offline -> Icons.Default.CloudDone
                         }
+                        val isSelected = selectedTab == tab
+                        val iconScale by animateFloatAsState(
+                            targetValue = if (isSelected) 1.18f else 1.0f,
+                            animationSpec = spring(
+                                dampingRatio = Spring.DampingRatioMediumBouncy,
+                                stiffness = Spring.StiffnessMedium
+                            ),
+                            label = "navIconScale_${tab.name}"
+                        )
                         NavigationBarItem(
-                            selected = selectedTab == tab,
+                            selected = isSelected,
                             onClick = { selectedTab = tab },
-                            icon = { Icon(icon, contentDescription = tab.label) },
+                            icon = {
+                                Icon(
+                                    icon,
+                                    contentDescription = tab.label,
+                                    modifier = Modifier.graphicsLayer {
+                                        scaleX = iconScale
+                                        scaleY = iconScale
+                                    }
+                                )
+                            },
                             label = { Text(tab.label) }
                         )
                     }
@@ -691,7 +714,15 @@ fun EconStudyPortalApp(
             AnimatedContent(
                 targetState = selectedTab,
                 transitionSpec = {
-                    fadeIn(animationSpec = tween(220)) togetherWith fadeOut(animationSpec = tween(180))
+                    val forward = targetState.ordinal >= initialState.ordinal
+                    val slideIn = slideInHorizontally(animationSpec = tween(260)) { w ->
+                        if (forward) w / 4 else -w / 4
+                    }
+                    val slideOut = slideOutHorizontally(animationSpec = tween(220)) { w ->
+                        if (forward) -w / 4 else w / 4
+                    }
+                    (slideIn + fadeIn(animationSpec = tween(240))) togetherWith
+                        (slideOut + fadeOut(animationSpec = tween(180)))
                 },
                 label = "tabTransition"
             ) { tab ->
