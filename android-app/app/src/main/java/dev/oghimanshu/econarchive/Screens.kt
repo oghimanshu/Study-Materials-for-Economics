@@ -271,7 +271,7 @@ private fun levenshteinDistance(a: String, b: String): Int {
 fun glassCardColor(liquidGlass: Boolean): Color {
     val isDark = MaterialTheme.colorScheme.surface.luminance() < 0.5f
     return if (liquidGlass) {
-        MaterialTheme.colorScheme.surface.copy(alpha = if (isDark) 0.22f else 0.36f)
+        MaterialTheme.colorScheme.surface.copy(alpha = if (isDark) 0.48f else 0.62f)
     } else {
         MaterialTheme.colorScheme.surfaceContainerLow
     }
@@ -297,7 +297,6 @@ fun glassCardModifier(
         .let { mod ->
             if (liquidGlass) {
                 mod
-                    .liquidGlassRefraction(true)
                     .border(
                         width = 1.dp,
                         brush = Brush.linearGradient(

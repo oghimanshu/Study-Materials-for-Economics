@@ -213,17 +213,12 @@ fun Modifier.liquidGlassRefraction(enabled: Boolean): Modifier {
             float2 uv = coord / max(size, float2(1.0));
             float2 center = uv - 0.5;
             float dist = length(center);
-            float edge = smoothstep(0.24, 0.50, dist);
-            float2 dir = dist > 0.0001 ? center / dist : float2(0.0);
-            float2 baseCoord = coord + center * edge * 20.0;
-            float2 chromaOffset = dir * edge * 2.5;
-            half r = content.eval(clamp(baseCoord + chromaOffset, float2(0.0), size)).r;
-            half g = content.eval(clamp(baseCoord, float2(0.0), size)).g;
-            half b = content.eval(clamp(baseCoord - chromaOffset, float2(0.0), size)).b;
-            half a = content.eval(clamp(baseCoord, float2(0.0), size)).a;
+            float edge = smoothstep(0.28, 0.50, dist);
+            float2 baseCoord = coord + center * edge * 12.0;
+            half4 col = content.eval(clamp(baseCoord, float2(0.0), size));
             float diag = clamp(1.0 - (uv.x + uv.y) * 0.5, 0.0, 1.0);
-            half sheen = half(diag * diag * diag * 0.08) * a;
-            return half4(clamp(r + sheen, 0.0, 1.0), clamp(g + sheen, 0.0, 1.0), clamp(b + sheen, 0.0, 1.0), a);
+            half sheen = half(diag * diag * diag * 0.06) * col.a;
+            return half4(clamp(col.r + sheen, 0.0, 1.0), clamp(col.g + sheen, 0.0, 1.0), clamp(col.b + sheen, 0.0, 1.0), col.a);
         }
     """.trimIndent()
     return this.graphicsLayer {
@@ -477,8 +472,8 @@ fun EconStudyPortalApp(
                         .hazeChild(
                             state = hazeState,
                             style = HazeStyle(
-                                backgroundColor = MaterialTheme.colorScheme.surface.copy(alpha = 0.62f),
-                                blurRadius = 32.dp,
+                                backgroundColor = MaterialTheme.colorScheme.surface.copy(alpha = 0.80f),
+                                blurRadius = 24.dp,
                                 tint = null
                             )
                         )
