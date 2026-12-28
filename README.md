@@ -19,11 +19,14 @@ Whether you are revising before an exam, working through a derivation, or practi
 
 ## What Is Inside
 
-- **Study Materials & Lecture Notes (`.pdf` and `.docx`):** 52 units across 5 courses, formatted with standard textbook notation (Krugman-Obstfeld-Melitz, Salvatore, Mankiw, Mishkin, Pindyck-Rubinfeld), worked numerical problems, and Indian and global policy case studies. Every unit is available in both **PDF** (for clean reading on phones and tablets) and **DOCX** (for editing in Word).
-- **79 Economic Diagrams:** High-resolution charts and curves linked directly to their respective modules and units.
-- **253 Practice MCQs:** Unit-by-unit practice and exam modes with formula hints, explanations for why the right answer works, and breakdowns of why each distractor is wrong.
-- **References & Live Academic Search:** Dedicated References tab and library with open-access textbooks (Schmitt-Grohé-Uribe-Woodford, CORE Econ, OpenStax), official policy portals (RBI DBIE, WTO, IMF, World Bank), and live search powered by OpenAlex and Open Library.
-- **Android App:** Native Jetpack Compose app with an in-app PDF reader, offline study vault, KaTeX math rendering, Dark/Light/AMOLED themes, and instant in-app updates.
+- **Study Materials & Lecture Notes (`.pdf`):** 52 units across 5 courses, formatted with standard textbook notation (Krugman-Obstfeld-Melitz, Salvatore, Mankiw, Mishkin, Pindyck-Rubinfeld), worked numerical problems, and Indian and global policy case studies. Clean, mobile-ready **PDF** downloads with `© Himanshu Gaur` attribution.
+- **Study Aids:** Course-wise Formula Sheets (35 core formulas), a fuzzy-searchable Economics Glossary (45 terms), 60-second Unit Recap Cards (16 modules), and a solved 10/15-mark Question Bank with marking rubrics.
+- **79 Economic Diagrams:** High-resolution charts and curves with a full-screen lightbox (pinch-to-zoom/pan, Prev/Next navigation).
+- **253 Practice MCQs, Flashcards & Timed Exams:** Unit-by-unit practice with formula hints and wrong-option explanations, SM-2 Lite flip-card Flashcards, and Timed Mock Exams (countdown timer, question palette, flag toggle, optional `-0.25` negative marking, and shareable score cards).
+- **References & Live Academic Search:** Dedicated References tab and library with 36 syllabus-mapped links (open-access textbooks, Khan Academy, MIT OCW, NPTEL, RBI DBIE, WTO, IMF, World Bank), plus live search powered by OpenAlex and Open Library.
+- **Unified Fuzzy Search, Bookmarks & Progress:** Typo-tolerant search across Units, Diagrams, and References, plus 1-tap bookmarks and manual unit completion tracking.
+- **Optional Google Sign-In & Cloud Sync:** Guest Mode by default (100% usable offline without an account), with optional Firebase Google Sign-In to sync bookmarks, unit completion, quiz accuracy, and flashcards across Web and Android.
+- **Android App:** Native Jetpack Compose app with an in-app `PdfRenderer` reader, offline KaTeX math, BitChord-style Liquid Glass floating navigation bar, Dark/Light/AMOLED themes, and Morphe-style instant in-app updates.
 
 ## Author
 

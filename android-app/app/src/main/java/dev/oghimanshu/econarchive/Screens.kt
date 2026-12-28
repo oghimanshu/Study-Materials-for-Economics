@@ -36,6 +36,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.*
+import androidx.compose.material.icons.outlined.CheckCircle
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
@@ -641,17 +642,6 @@ fun LearnScreen(
                     )
                 }
             }
-
-            activeStudyAid?.let { tab ->
-                StudyAidSheet(
-                    tab = tab,
-                    data = studyAidsData,
-                    isLoading = studyAidsLoading,
-                    liquidGlass = liquidGlass,
-                    hazeState = hazeState,
-                    onDismiss = { activeStudyAid = null }
-                )
-            }
         }
 
         item(key = "greeting_banner") {
@@ -873,6 +863,16 @@ fun LearnScreen(
         }
     }
 
+    activeStudyAid?.let { tab ->
+        StudyAidSheet(
+            tab = tab,
+            data = studyAidsData,
+            isLoading = studyAidsLoading,
+            liquidGlass = liquidGlass,
+            hazeState = hazeState,
+            onDismiss = { activeStudyAid = null }
+        )
+    }
 
 }
 
@@ -1033,7 +1033,7 @@ fun ChapterCard(
                         horizontalArrangement = Arrangement.spacedBy(4.dp)
                     ) {
                         Icon(
-                            imageVector = if (isCompleted) Icons.Default.CheckCircle else Icons.Default.CheckCircleOutline,
+                            imageVector = if (isCompleted) Icons.Default.CheckCircle else Icons.Outlined.CheckCircle,
                             contentDescription = if (isCompleted) "Completed" else "Mark Completed",
                             tint = if (isCompleted) Color(0xFF2E7D32) else MaterialTheme.colorScheme.onSurfaceVariant,
                             modifier = Modifier.size(14.dp)
@@ -1079,132 +1079,6 @@ fun ChapterReaderSheet(
     onShareDocx: () -> Unit = {}
 ) {
     val context = LocalContext.current
-    val dataRepo = remember { DataRepo(context) }
-    val coroutineScope = rememberCoroutineScope()
-    val httpClient = remember { OkHttpClient() }
-    var searchQuery by remember { mutableStateOf("") }
-    var isSearching by remember { mutableStateOf(false) }
-    var searchResults by remember { mutableStateOf<List<ReferenceLinkItem>>(emptyList()) }
-    var searchError by remember { mutableStateOf<String?>(null) }
-    var references by remember { mutableStateOf<List<ReferenceItem>>(emptyList()) }
-    var selectedProgramme by remember { mutableStateOf("All") }
-    var selectedCategory by remember { mutableStateOf("All") }
-    var localFilterQuery by remember { mutableStateOf("") }
-
-    LaunchedEffect(Unit) {
-        references = dataRepo.fetchReferences()
-    }
-
-    val programmeFilters = remember {
-        listOf("All", "FYBCom II", "SYBCom III", "SYBCom IV", "TYBCom VI", "MABE IV")
-    }
-    val categoryFilters = remember {
-        listOf("All", "Books", "Lectures", "Articles", "News")
-    }
-    val filteredReferences = remember(references, selectedProgramme, selectedCategory, localFilterQuery) {
-        val base = references.filter { item ->
-            val matchesProgramme = selectedProgramme == "All" ||
-                item.programme.equals(selectedProgramme, ignoreCase = true) ||
-                item.subject.equals(selectedProgramme, ignoreCase = true)
-            val matchesCategory = selectedCategory == "All" ||
-                item.category.equals(selectedCategory, ignoreCase = true)
-            matchesProgramme && matchesCategory
-        }
-        val q = localFilterQuery.trim()
-        if (q.isEmpty()) base
-        else base.mapNotNull { item ->
-            val score = fuzzyScore(q, item.title) * 3 +
-                fuzzyScore(q, item.subject) * 2 +
-                fuzzyScore(q, item.category) +
-                fuzzyScore(q, item.source) +
-                fuzzyScore(q, item.description) +
-                fuzzyScore(q, item.programme)
-            if (score > 0) item to score else null
-        }.sortedByDescending { it.second }.map { it.first }
-    }
-
-
-    fun performSearch() {
-        val trimmed = searchQuery.trim()
-        if (trimmed.isEmpty()) {
-            searchResults = emptyList()
-            searchError = null
-            return
-        }
-        isSearching = true
-        searchError = null
-        coroutineScope.launch {
-            try {
-                val results = withContext(Dispatchers.IO) {
-                    val encoded = URLEncoder.encode(trimmed, "UTF-8")
-                    val items = mutableListOf<ReferenceLinkItem>()
-
-                    runCatching {
-                        val req = Request.Builder()
-                            .url("https://api.openalex.org/works?search=$encoded&per-page=4")
-                            .build()
-                        httpClient.newCall(req).execute().use { resp ->
-                            if (resp.isSuccessful) {
-                                val body = resp.body?.string().orEmpty()
-                                val arr = JSONObject(body).optJSONArray("results")
-                                if (arr != null) {
-                                    for (i in 0 until arr.length()) {
-                                        val obj = arr.optJSONObject(i) ?: continue
-                                        val title = obj.optString("title").takeIf { it.isNotBlank() } ?: continue
-                                        val year = obj.optInt("publication_year", 0)
-                                        val url = obj.optString("doi").takeIf { it.isNotBlank() }
-                                            ?: obj.optString("id").takeIf { it.isNotBlank() }
-                                            ?: continue
-                                        val subtitle = if (year > 0) "OpenAlex • $year" else "OpenAlex"
-                                        items.add(ReferenceLinkItem(title = title, subtitle = subtitle, url = url))
-                                    }
-                                }
-                            }
-                        }
-                    }
-
-                    runCatching {
-                        val req = Request.Builder()
-                            .url("https://openlibrary.org/search.json?q=$encoded&limit=4")
-                            .build()
-                        httpClient.newCall(req).execute().use { resp ->
-                            if (resp.isSuccessful) {
-                                val body = resp.body?.string().orEmpty()
-                                val arr = JSONObject(body).optJSONArray("docs")
-                                if (arr != null) {
-                                    for (i in 0 until arr.length()) {
-                                        val obj = arr.optJSONObject(i) ?: continue
-                                        val title = obj.optString("title").takeIf { it.isNotBlank() } ?: continue
-                                        val author = obj.optJSONArray("author_name")?.optString(0).orEmpty()
-                                        val year = obj.optInt("first_publish_year", 0)
-                                        val key = obj.optString("key").takeIf { it.isNotBlank() } ?: continue
-                                        val url = "https://openlibrary.org$key"
-                                        val parts = listOfNotNull(
-                                            "Open Library",
-                                            author.takeIf { it.isNotBlank() },
-                                            year.takeIf { it > 0 }?.toString()
-                                        )
-                                        items.add(ReferenceLinkItem(title = title, subtitle = parts.joinToString(" • "), url = url))
-                                    }
-                                }
-                            }
-                        }
-                    }
-
-                    items
-                }
-                searchResults = results
-                if (results.isEmpty()) {
-                    searchError = "No papers or books found."
-                }
-            } catch (e: Exception) {
-                searchError = e.localizedMessage ?: "Search failed"
-            } finally {
-                isSearching = false
-            }
-        }
-    }
-
     val prefs = remember { context.getSharedPreferences("econ_prefs", Context.MODE_PRIVATE) }
     var highlightedIndices by remember(chapter.id, isLectureMode) {
         val key = "highlights_${chapter.id}" + if (isLectureMode) "_lec" else ""
@@ -1320,7 +1194,6 @@ fun ChapterReaderSheet(
                     )
                 }
                 IconButton(onClick = {
-                    val pdfUrl = chapter.docxUrl.replace(".docx", ".pdf")
                     if (pdfUrl.isNotBlank()) {
                         context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(pdfUrl)))
                     }
@@ -1702,131 +1575,6 @@ fun PracticeScreen(
 ) {
     val context = LocalContext.current
     val dataRepo = remember { DataRepo(context) }
-    val coroutineScope = rememberCoroutineScope()
-    val httpClient = remember { OkHttpClient() }
-    var searchQuery by remember { mutableStateOf("") }
-    var isSearching by remember { mutableStateOf(false) }
-    var searchResults by remember { mutableStateOf<List<ReferenceLinkItem>>(emptyList()) }
-    var searchError by remember { mutableStateOf<String?>(null) }
-    var references by remember { mutableStateOf<List<ReferenceItem>>(emptyList()) }
-    var selectedProgramme by remember { mutableStateOf("All") }
-    var selectedCategory by remember { mutableStateOf("All") }
-    var localFilterQuery by remember { mutableStateOf("") }
-
-    LaunchedEffect(Unit) {
-        references = dataRepo.fetchReferences()
-    }
-
-    val programmeFilters = remember {
-        listOf("All", "FYBCom II", "SYBCom III", "SYBCom IV", "TYBCom VI", "MABE IV")
-    }
-    val categoryFilters = remember {
-        listOf("All", "Books", "Lectures", "Articles", "News")
-    }
-    val filteredReferences = remember(references, selectedProgramme, selectedCategory, localFilterQuery) {
-        val base = references.filter { item ->
-            val matchesProgramme = selectedProgramme == "All" ||
-                item.programme.equals(selectedProgramme, ignoreCase = true) ||
-                item.subject.equals(selectedProgramme, ignoreCase = true)
-            val matchesCategory = selectedCategory == "All" ||
-                item.category.equals(selectedCategory, ignoreCase = true)
-            matchesProgramme && matchesCategory
-        }
-        val q = localFilterQuery.trim()
-        if (q.isEmpty()) base
-        else base.mapNotNull { item ->
-            val score = fuzzyScore(q, item.title) * 3 +
-                fuzzyScore(q, item.subject) * 2 +
-                fuzzyScore(q, item.category) +
-                fuzzyScore(q, item.source) +
-                fuzzyScore(q, item.description) +
-                fuzzyScore(q, item.programme)
-            if (score > 0) item to score else null
-        }.sortedByDescending { it.second }.map { it.first }
-    }
-
-
-    fun performSearch() {
-        val trimmed = searchQuery.trim()
-        if (trimmed.isEmpty()) {
-            searchResults = emptyList()
-            searchError = null
-            return
-        }
-        isSearching = true
-        searchError = null
-        coroutineScope.launch {
-            try {
-                val results = withContext(Dispatchers.IO) {
-                    val encoded = URLEncoder.encode(trimmed, "UTF-8")
-                    val items = mutableListOf<ReferenceLinkItem>()
-
-                    runCatching {
-                        val req = Request.Builder()
-                            .url("https://api.openalex.org/works?search=$encoded&per-page=4")
-                            .build()
-                        httpClient.newCall(req).execute().use { resp ->
-                            if (resp.isSuccessful) {
-                                val body = resp.body?.string().orEmpty()
-                                val arr = JSONObject(body).optJSONArray("results")
-                                if (arr != null) {
-                                    for (i in 0 until arr.length()) {
-                                        val obj = arr.optJSONObject(i) ?: continue
-                                        val title = obj.optString("title").takeIf { it.isNotBlank() } ?: continue
-                                        val year = obj.optInt("publication_year", 0)
-                                        val url = obj.optString("doi").takeIf { it.isNotBlank() }
-                                            ?: obj.optString("id").takeIf { it.isNotBlank() }
-                                            ?: continue
-                                        val subtitle = if (year > 0) "OpenAlex • $year" else "OpenAlex"
-                                        items.add(ReferenceLinkItem(title = title, subtitle = subtitle, url = url))
-                                    }
-                                }
-                            }
-                        }
-                    }
-
-                    runCatching {
-                        val req = Request.Builder()
-                            .url("https://openlibrary.org/search.json?q=$encoded&limit=4")
-                            .build()
-                        httpClient.newCall(req).execute().use { resp ->
-                            if (resp.isSuccessful) {
-                                val body = resp.body?.string().orEmpty()
-                                val arr = JSONObject(body).optJSONArray("docs")
-                                if (arr != null) {
-                                    for (i in 0 until arr.length()) {
-                                        val obj = arr.optJSONObject(i) ?: continue
-                                        val title = obj.optString("title").takeIf { it.isNotBlank() } ?: continue
-                                        val author = obj.optJSONArray("author_name")?.optString(0).orEmpty()
-                                        val year = obj.optInt("first_publish_year", 0)
-                                        val key = obj.optString("key").takeIf { it.isNotBlank() } ?: continue
-                                        val url = "https://openlibrary.org$key"
-                                        val parts = listOfNotNull(
-                                            "Open Library",
-                                            author.takeIf { it.isNotBlank() },
-                                            year.takeIf { it > 0 }?.toString()
-                                        )
-                                        items.add(ReferenceLinkItem(title = title, subtitle = parts.joinToString(" • "), url = url))
-                                    }
-                                }
-                            }
-                        }
-                    }
-
-                    items
-                }
-                searchResults = results
-                if (results.isEmpty()) {
-                    searchError = "No papers or books found."
-                }
-            } catch (e: Exception) {
-                searchError = e.localizedMessage ?: "Search failed"
-            } finally {
-                isSearching = false
-            }
-        }
-    }
-
     val haptic = LocalHapticFeedback.current
     val prefs = remember { context.getSharedPreferences("smart_tutor_prefs", Context.MODE_PRIVATE) }
     val econPrefs = remember(context) { context.getSharedPreferences("econ_prefs", Context.MODE_PRIVATE) }
@@ -2765,7 +2513,7 @@ private fun FlashcardsDialog(
                     back = buildString {
                         append(item.definition)
                         if (item.example.isNotBlank()) {
-                            append("\n\nExample: ")
+                            append("\n\n")
                             append(item.example)
                         }
                     },
@@ -4116,7 +3864,7 @@ private fun StudyAidSheet(
                                             }
                                             if (item.example.isNotBlank()) {
                                                 Text(
-                                                    text = "Example: ${item.example}",
+                                                    text = item.example,
                                                     style = MaterialTheme.typography.bodySmall,
                                                     color = MaterialTheme.colorScheme.onSurface
                                                 )

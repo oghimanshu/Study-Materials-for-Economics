@@ -211,8 +211,10 @@ class DataRepo(private val context: Context) {
                             name = name.ifBlank { "Formula ${i + 1}" },
                             expression = expr,
                             topic = obj.optString("topic", obj.optString("category", "")),
-                            explanation = formatMathText(obj.optString("explanation", obj.optString("description", ""))),
-                            unit = obj.optString("unit", "")
+                            explanation = formatMathText(
+                                obj.optString("note", obj.optString("explanation", obj.optString("description", "")))
+                            ),
+                            unit = obj.optString("programme", obj.optString("unit", ""))
                         )
                     )
                 }
@@ -224,37 +226,58 @@ class DataRepo(private val context: Context) {
                     val term = obj.optString("term", obj.optString("title", "")).trim()
                     val definition = formatMathText(obj.optString("definition", obj.optString("meaning", "")))
                     if (term.isBlank() && definition.isBlank()) continue
+                    val rawFormula = formatMathText(obj.optString("formula", "").trim())
+                    val rawExample = formatMathText(obj.optString("example", "").trim())
+                    val extraNote = when {
+                        rawFormula.isNotBlank() -> "Formula: $rawFormula"
+                        rawExample.isNotBlank() -> "Example: $rawExample"
+                        else -> ""
+                    }
+                    val topicParts = listOf(
+                        obj.optString("programme", "").trim(),
+                        obj.optString("unit", "").trim()
+                    ).filter { it.isNotBlank() }
+                    val topicText = if (topicParts.isNotEmpty()) {
+                        topicParts.joinToString(" • ")
+                    } else {
+                        obj.optString("topic", obj.optString("category", ""))
+                    }
                     glossary.add(
                         GlossaryAid(
                             id = obj.optString("id", "glossary_$i"),
                             term = term.ifBlank { "Term ${i + 1}" },
                             definition = definition,
-                            topic = obj.optString("topic", obj.optString("category", "")),
-                            example = formatMathText(obj.optString("example", ""))
+                            topic = topicText,
+                            example = extraNote
                         )
                     )
                 }
 
                 val recaps = mutableListOf<RecapCardAid>()
-                val recapsArr = root.optJSONArray("recaps") ?: root.optJSONArray("recapCards") ?: JSONArray()
+                val recapsArr = root.optJSONArray("recapCards") ?: root.optJSONArray("recaps") ?: JSONArray()
                 for (i in 0 until recapsArr.length()) {
                     val obj = recapsArr.optJSONObject(i) ?: continue
-                    val title = obj.optString("title", obj.optString("topic", "")).trim()
-                    val bulletsArr = obj.optJSONArray("bullets") ?: obj.optJSONArray("points") ?: JSONArray()
+                    val title = obj.optString("unit", obj.optString("title", obj.optString("topic", ""))).trim()
                     val bullets = mutableListOf<String>()
-                    for (j in 0 until bulletsArr.length()) {
-                        val b = bulletsArr.optString(j).trim()
+                    val takeawaysArr = obj.optJSONArray("takeaways") ?: obj.optJSONArray("bullets") ?: obj.optJSONArray("points") ?: JSONArray()
+                    for (j in 0 until takeawaysArr.length()) {
+                        val b = takeawaysArr.optString(j).trim()
                         if (b.isNotBlank()) bullets.add(formatMathText(b))
                     }
-                    val summary = formatMathText(obj.optString("summary", obj.optString("text", "")))
+                    val recapFormulasArr = obj.optJSONArray("formulas") ?: JSONArray()
+                    for (j in 0 until recapFormulasArr.length()) {
+                        val f = recapFormulasArr.optString(j).trim()
+                        if (f.isNotBlank()) bullets.add("Formula: ${formatMathText(f)}")
+                    }
+                    val summary = formatMathText(obj.optString("examTip", obj.optString("summary", obj.optString("text", ""))))
                     if (title.isBlank() && bullets.isEmpty() && summary.isBlank()) continue
                     recaps.add(
                         RecapCardAid(
                             id = obj.optString("id", "recap_$i"),
                             title = title.ifBlank { "Recap ${i + 1}" },
-                            topic = obj.optString("topic", obj.optString("category", "")),
+                            topic = obj.optString("programme", obj.optString("topic", obj.optString("category", ""))),
                             bullets = bullets,
-                            summary = summary
+                            summary = if (summary.isNotBlank() && obj.has("examTip")) "Exam Tip: $summary" else summary
                         )
                     )
                 }
@@ -265,14 +288,42 @@ class DataRepo(private val context: Context) {
                     val obj = qArr.optJSONObject(i) ?: continue
                     val q = formatMathText(obj.optString("question", obj.optString("q", "")))
                     if (q.isBlank()) continue
+                    val modelAns = formatMathText(
+                        obj.optString("modelAnswer", obj.optString("answer", obj.optString("solution", obj.optString("a", ""))))
+                    ).trim()
+                    val rubricArr = obj.optJSONArray("rubric")
+                    val rubricText = if (rubricArr != null && rubricArr.length() > 0) {
+                        val lines = (0 until rubricArr.length())
+                            .map { rubricArr.optString(it).trim() }
+                            .filter { it.isNotBlank() }
+                        if (lines.isNotEmpty()) {
+                            "Marking Rubric:\n" + lines.joinToString("\n") { "• ${formatMathText(it)}" }
+                        } else ""
+                    } else ""
+                    val fullAnswer = listOf(modelAns, rubricText).filter { it.isNotBlank() }.joinToString("\n\n")
+                    val qTopicParts = listOf(
+                        obj.optString("programme", "").trim(),
+                        obj.optString("module", "").trim()
+                    ).filter { it.isNotBlank() }
+                    val qTopic = if (qTopicParts.isNotEmpty()) {
+                        qTopicParts.joinToString(" • ")
+                    } else {
+                        obj.optString("topic", obj.optString("category", ""))
+                    }
+                    val rawMarks = obj.optString("marks", "").trim()
+                    val marksText = if (rawMarks.isNotBlank() && rawMarks.all { it.isDigit() }) {
+                        "$rawMarks marks"
+                    } else {
+                        rawMarks
+                    }
                     questionBank.add(
                         QuestionBankItem(
                             id = obj.optString("id", "qbank_$i"),
                             question = q,
-                            answer = formatMathText(obj.optString("answer", obj.optString("solution", obj.optString("a", "")))),
-                            topic = obj.optString("topic", obj.optString("category", "")),
+                            answer = fullAnswer,
+                            topic = qTopic,
                             difficulty = obj.optString("difficulty", obj.optString("level", "")),
-                            marks = obj.optString("marks", "")
+                            marks = marksText
                         )
                     )
                 }

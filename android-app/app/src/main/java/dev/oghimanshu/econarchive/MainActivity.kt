@@ -72,6 +72,7 @@ import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.core.content.FileProvider
+import com.google.firebase.auth.FirebaseAuth
 import dev.chrisbanes.haze.HazeState
 import dev.chrisbanes.haze.HazeStyle
 import dev.chrisbanes.haze.haze
@@ -983,6 +984,185 @@ fun EconStudyPortalApp(
                         checked = liquidGlass,
                         onCheckedChange = onLiquidGlassChange
                     )
+                }
+
+                HorizontalDivider()
+
+                // Account & Cloud Sync (Google Sign-In + Firestore)
+                var signedInEmail by remember { mutableStateOf(CloudSync.getSignedInEmail(context)) }
+                var signedInName by remember { mutableStateOf(CloudSync.getDisplayName(context)) }
+                var syncBusy by remember { mutableStateOf(false) }
+                var syncMessage by remember { mutableStateOf<String?>(null) }
+                val firebaseConfigured = remember { CloudSync.isConfigured(context) }
+
+                DisposableEffect(firebaseConfigured) {
+                    if (!firebaseConfigured) {
+                        onDispose {}
+                    } else {
+                        val listener = FirebaseAuth.AuthStateListener {
+                            signedInEmail = CloudSync.getSignedInEmail(context)
+                            signedInName = CloudSync.getDisplayName(context)
+                        }
+                        runCatching { FirebaseAuth.getInstance().addAuthStateListener(listener) }
+                        onDispose {
+                            runCatching { FirebaseAuth.getInstance().removeAuthStateListener(listener) }
+                        }
+                    }
+                }
+
+                Surface(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .then(glassCardModifier(liquidGlass, hazeState, RoundedCornerShape(16.dp)))
+                        .animateContentSize(),
+                    shape = RoundedCornerShape(16.dp),
+                    color = Color.Transparent
+                ) {
+                    Column(
+                        modifier = Modifier.padding(16.dp),
+                        verticalArrangement = Arrangement.spacedBy(10.dp)
+                    ) {
+                        Row(
+                            verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.spacedBy(8.dp)
+                        ) {
+                            Icon(
+                                imageVector = Icons.Default.Person,
+                                contentDescription = null,
+                                tint = MaterialTheme.colorScheme.primary
+                            )
+                            Column(modifier = Modifier.weight(1f)) {
+                                Text(
+                                    text = "Account & Cloud Sync",
+                                    style = MaterialTheme.typography.titleSmall,
+                                    fontWeight = FontWeight.Bold
+                                )
+                                Text(
+                                    text = if (signedInEmail != null) {
+                                        "Signed in as ${signedInName ?: signedInEmail}"
+                                    } else {
+                                        CloudSync.syncStatusLabel(context)
+                                    },
+                                    style = MaterialTheme.typography.bodySmall,
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                    maxLines = 2,
+                                    overflow = TextOverflow.Ellipsis
+                                )
+                            }
+                        }
+
+                        if (signedInEmail == null) {
+                            Button(
+                                enabled = !syncBusy && firebaseConfigured,
+                                modifier = Modifier.fillMaxWidth(),
+                                shape = RoundedCornerShape(12.dp),
+                                onClick = {
+                                    syncBusy = true
+                                    syncMessage = null
+                                    scope.launch {
+                                        CloudSync.signInWithGoogle(context).onSuccess { user ->
+                                            signedInEmail = user.email
+                                            signedInName = user.displayName?.takeIf { it.isNotBlank() } ?: user.email
+                                            val pullRes = CloudSync.pullFromCloud(context)
+                                            pullRes.onSuccess { changed ->
+                                                if (changed) {
+                                                    catalogData?.chapters?.let { syncMasteryMap(it) }
+                                                }
+                                                syncMessage = if (changed) "Signed in & restored cloud progress." else "Signed in & synced."
+                                            }.onFailure { err ->
+                                                syncMessage = "Signed in, sync failed: ${err.message}"
+                                            }
+                                        }.onFailure { err ->
+                                            syncMessage = err.message ?: "Sign-in failed."
+                                        }
+                                        syncBusy = false
+                                    }
+                                }
+                            ) {
+                                if (syncBusy) {
+                                    CircularProgressIndicator(
+                                        modifier = Modifier.size(16.dp),
+                                        strokeWidth = 2.dp
+                                    )
+                                    Spacer(modifier = Modifier.width(8.dp))
+                                }
+                                Text(if (syncBusy) "Signing in..." else "Sign in with Google")
+                            }
+                        } else {
+                            Row(
+                                modifier = Modifier.fillMaxWidth(),
+                                horizontalArrangement = Arrangement.spacedBy(8.dp)
+                            ) {
+                                Button(
+                                    enabled = !syncBusy,
+                                    modifier = Modifier.weight(1f),
+                                    shape = RoundedCornerShape(12.dp),
+                                    onClick = {
+                                        syncBusy = true
+                                        syncMessage = null
+                                        scope.launch {
+                                            CloudSync.pushToCloud(context).onSuccess {
+                                                syncMessage = "Progress synced to cloud."
+                                            }.onFailure { err ->
+                                                syncMessage = "Sync failed: ${err.message}"
+                                            }
+                                            syncBusy = false
+                                        }
+                                    }
+                                ) {
+                                    Text("Sync Now")
+                                }
+                                OutlinedButton(
+                                    enabled = !syncBusy,
+                                    modifier = Modifier.weight(1f),
+                                    shape = RoundedCornerShape(12.dp),
+                                    onClick = {
+                                        syncBusy = true
+                                        syncMessage = null
+                                        scope.launch {
+                                            CloudSync.pullFromCloud(context).onSuccess { changed ->
+                                                if (changed) {
+                                                    catalogData?.chapters?.let { syncMasteryMap(it) }
+                                                }
+                                                syncMessage = if (changed) "Restored latest progress." else "Already up to date."
+                                            }.onFailure { err ->
+                                                syncMessage = "Restore failed: ${err.message}"
+                                            }
+                                            syncBusy = false
+                                        }
+                                    }
+                                ) {
+                                    Text("Restore")
+                                }
+                            }
+                            OutlinedButton(
+                                enabled = !syncBusy,
+                                modifier = Modifier.fillMaxWidth(),
+                                shape = RoundedCornerShape(12.dp),
+                                onClick = {
+                                    syncBusy = true
+                                    syncMessage = null
+                                    scope.launch {
+                                        CloudSync.signOut(context)
+                                        signedInEmail = null
+                                        signedInName = null
+                                        syncMessage = "Signed out. Switched back to Guest Mode."
+                                        syncBusy = false
+                                    }
+                                }
+                            ) {
+                                Text("Sign Out")
+                            }
+                        }
+
+                        syncMessage?.let { msg ->
+                            Text(
+                                text = msg,
+                                style = MaterialTheme.typography.labelSmall,
+                                color = MaterialTheme.colorScheme.primary
+                            )
+                        }
+                    }
                 }
 
                 HorizontalDivider()
