@@ -578,20 +578,18 @@ fun EconStudyPortalApp(
                                     .hazeChild(
                                         state = hazeState,
                                         style = HazeStyle(
-                                            backgroundColor = MaterialTheme.colorScheme.surface.copy(alpha = 0.62f),
-                                            blurRadius = 32.dp,
+                                            backgroundColor = MaterialTheme.colorScheme.surface.copy(alpha = 0.56f),
+                                            blurRadius = 28.dp,
                                             tint = null
                                         )
                                     )
                                     .border(
                                         width = 1.dp,
-                                        brush = Brush.linearGradient(
+                                        brush = Brush.verticalGradient(
                                             colors = listOf(
-                                                Color.White.copy(alpha = 0.42f),
+                                                Color.White.copy(alpha = 0.55f),
                                                 Color.White.copy(alpha = 0.08f)
-                                            ),
-                                            start = Offset.Zero,
-                                            end = Offset(1000f, 1000f)
+                                            )
                                         ),
                                         shape = navShape
                                     )
@@ -632,7 +630,10 @@ fun EconStudyPortalApp(
                                     }
                                 )
                             },
-                            label = { Text(tab.label) }
+                            label = { Text(tab.label) },
+                            colors = NavigationBarItemDefaults.colors(
+                                indicatorColor = MaterialTheme.colorScheme.primary.copy(alpha = 0.22f)
+                            )
                         )
                     }
                 }

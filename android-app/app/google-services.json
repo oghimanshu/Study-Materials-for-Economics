@@ -1,0 +1,55 @@
+{
+  "project_info": {
+    "project_number": "161880518906",
+    "project_id": "economics-study-portal",
+    "storage_bucket": "economics-study-portal.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:161880518906:android:d45ecd6b8dc8f4a0dd1943",
+        "android_client_info": {
+          "package_name": "dev.oghimanshu.econarchive"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "161880518906-1146tigooa1eqdmmfpt33gk4uoi25ek4.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "dev.oghimanshu.econarchive",
+            "certificate_hash": "7dc76f1342cf3f85bce0b3c8a8b7080834ca8a1d"
+          }
+        },
+        {
+          "client_id": "161880518906-4luli5hnm32diut3vp4evd28kekmb5fp.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "dev.oghimanshu.econarchive",
+            "certificate_hash": "8a89701f96a1b04a91ce5800bd8a4e9b4798e8a3"
+          }
+        },
+        {
+          "client_id": "161880518906-6rmd9jcld4e9076l7hhnr6ieg65b9757.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCRTe-P4hkrhDsxI6KDSC3w9mzTvb4Fotk"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "161880518906-6rmd9jcld4e9076l7hhnr6ieg65b9757.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

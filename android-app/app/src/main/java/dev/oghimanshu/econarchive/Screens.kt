@@ -404,6 +404,19 @@ fun LearnScreen(
 
 
     var classMenuExpanded by remember { mutableStateOf(false) }
+    var activeStudyAid by remember { mutableStateOf<StudyAidTab?>(null) }
+    var studyAidsData by remember { mutableStateOf<StudyAidsData?>(null) }
+    var studyAidsLoading by remember { mutableStateOf(false) }
+    val studyAidsRepo = remember(context) { DataRepo(context) }
+
+    LaunchedEffect(activeStudyAid) {
+        if (activeStudyAid != null && studyAidsData == null && !studyAidsLoading) {
+            studyAidsLoading = true
+            studyAidsData = studyAidsRepo.fetchStudyAids()
+            studyAidsLoading = false
+        }
+    }
+
     val groupedByModule = remember(filteredChapters) {
         filteredChapters.groupBy { "${it.programme} • ${it.module}" }
     }
@@ -595,6 +608,48 @@ fun LearnScreen(
                     onClick = onRefresh,
                     label = { Text("Offline cache mode — tap to sync") },
                     leadingIcon = { Icon(Icons.Default.CloudOff, contentDescription = null, modifier = Modifier.size(16.dp)) }
+                )
+            }
+        }
+
+        item(key = "study_aids_row") {
+            LazyRow(
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
+                contentPadding = PaddingValues(vertical = 2.dp),
+                modifier = Modifier.fillMaxWidth()
+            ) {
+                items(StudyAidTab.values().toList(), key = { it.name }) { tab ->
+                    AssistChip(
+                        onClick = { activeStudyAid = tab },
+                        label = {
+                            Text(
+                                text = tab.label,
+                                style = MaterialTheme.typography.labelLarge
+                            )
+                        },
+                        leadingIcon = {
+                            Icon(
+                                imageVector = tab.icon,
+                                contentDescription = null,
+                                modifier = Modifier.size(16.dp)
+                            )
+                        },
+                        shape = RoundedCornerShape(12.dp),
+                        colors = AssistChipDefaults.assistChipColors(
+                            containerColor = glassCardColor(liquidGlass)
+                        )
+                    )
+                }
+            }
+
+            activeStudyAid?.let { tab ->
+                StudyAidSheet(
+                    tab = tab,
+                    data = studyAidsData,
+                    isLoading = studyAidsLoading,
+                    liquidGlass = liquidGlass,
+                    hazeState = hazeState,
+                    onDismiss = { activeStudyAid = null }
                 )
             }
         }
@@ -818,6 +873,7 @@ fun LearnScreen(
         }
     }
 
+
 }
 
 @Composable
@@ -832,6 +888,34 @@ fun ChapterCard(
     liquidGlass: Boolean = true,
     hazeState: HazeState = remember { HazeState() }
 ) {
+    val context = LocalContext.current
+    val prefs = remember(context) { context.getSharedPreferences("econ_prefs", Context.MODE_PRIVATE) }
+    var isBookmarked by remember(chapter.id) {
+        mutableStateOf(
+            (prefs.getStringSet("econ_bookmarks_v1", emptySet()) ?: emptySet()).contains(chapter.id)
+        )
+    }
+    var isCompleted by remember(chapter.id) {
+        mutableStateOf(
+            (prefs.getStringSet("econ_completed_v1", emptySet()) ?: emptySet()).contains(chapter.id)
+        )
+    }
+    val accentColor = remember(chapter.programme) { programmeAccentColor(chapter.programme) }
+
+    fun toggleBookmark() {
+        val next = (prefs.getStringSet("econ_bookmarks_v1", emptySet()) ?: emptySet()).toMutableSet()
+        if (isBookmarked) next.remove(chapter.id) else next.add(chapter.id)
+        prefs.edit().putStringSet("econ_bookmarks_v1", next).apply()
+        isBookmarked = !isBookmarked
+    }
+
+    fun toggleCompleted() {
+        val next = (prefs.getStringSet("econ_completed_v1", emptySet()) ?: emptySet()).toMutableSet()
+        if (isCompleted) next.remove(chapter.id) else next.add(chapter.id)
+        prefs.edit().putStringSet("econ_completed_v1", next).apply()
+        isCompleted = !isCompleted
+    }
+
     Surface(
         modifier = Modifier
             .fillMaxWidth()
@@ -847,20 +931,50 @@ fun ChapterCard(
                 horizontalArrangement = Arrangement.SpaceBetween,
                 verticalAlignment = Alignment.CenterVertically
             ) {
-                Text(
-                    text = "${chapter.programme} • ${chapter.module}",
-                    style = MaterialTheme.typography.labelMedium,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    maxLines = 1,
-                    overflow = TextOverflow.Ellipsis,
-                    modifier = Modifier.weight(1f)
-                )
-                IconButton(onClick = onToggleOffline) {
-                    Icon(
-                        imageVector = if (isSavedOffline) Icons.Default.DownloadDone else Icons.Default.DownloadForOffline,
-                        contentDescription = if (isSavedOffline) "Saved Offline" else "Save Offline",
-                        tint = if (isSavedOffline) Color(0xFF2E7D32) else MaterialTheme.colorScheme.onSurfaceVariant
+                Row(
+                    modifier = Modifier.weight(1f),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(8.dp)
+                ) {
+                    Surface(
+                        shape = RoundedCornerShape(50),
+                        color = accentColor.copy(alpha = 0.16f),
+                        border = BorderStroke(1.dp, accentColor.copy(alpha = 0.35f))
+                    ) {
+                        Text(
+                            text = chapter.programme,
+                            style = MaterialTheme.typography.labelSmall,
+                            fontWeight = FontWeight.SemiBold,
+                            color = accentColor,
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis,
+                            modifier = Modifier.padding(horizontal = 8.dp, vertical = 3.dp)
+                        )
+                    }
+                    Text(
+                        text = chapter.module,
+                        style = MaterialTheme.typography.labelMedium,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
+                        modifier = Modifier.weight(1f, fill = false)
                     )
+                }
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    IconButton(onClick = ::toggleBookmark) {
+                        Icon(
+                            imageVector = if (isBookmarked) Icons.Default.Bookmark else Icons.Default.BookmarkBorder,
+                            contentDescription = if (isBookmarked) "Remove Bookmark" else "Bookmark",
+                            tint = if (isBookmarked) accentColor else MaterialTheme.colorScheme.onSurfaceVariant
+                        )
+                    }
+                    IconButton(onClick = onToggleOffline) {
+                        Icon(
+                            imageVector = if (isSavedOffline) Icons.Default.DownloadDone else Icons.Default.DownloadForOffline,
+                            contentDescription = if (isSavedOffline) "Saved Offline" else "Save Offline",
+                            tint = if (isSavedOffline) Color(0xFF2E7D32) else MaterialTheme.colorScheme.onSurfaceVariant
+                        )
+                    }
                 }
             }
             Text(
@@ -905,6 +1019,31 @@ fun ChapterCard(
                         color = MaterialTheme.colorScheme.onSecondaryContainer,
                         modifier = Modifier.padding(horizontal = 10.dp, vertical = 4.dp)
                     )
+                }
+                Surface(
+                    shape = RoundedCornerShape(50),
+                    color = if (isCompleted) Color(0xFF2E7D32).copy(alpha = 0.16f)
+                    else MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.5f),
+                    border = if (isCompleted) BorderStroke(1.dp, Color(0xFF2E7D32).copy(alpha = 0.4f)) else null,
+                    modifier = Modifier.clickable(onClick = ::toggleCompleted)
+                ) {
+                    Row(
+                        modifier = Modifier.padding(horizontal = 10.dp, vertical = 4.dp),
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(4.dp)
+                    ) {
+                        Icon(
+                            imageVector = if (isCompleted) Icons.Default.CheckCircle else Icons.Default.CheckCircleOutline,
+                            contentDescription = if (isCompleted) "Completed" else "Mark Completed",
+                            tint = if (isCompleted) Color(0xFF2E7D32) else MaterialTheme.colorScheme.onSurfaceVariant,
+                            modifier = Modifier.size(14.dp)
+                        )
+                        Text(
+                            text = if (isCompleted) "Completed" else "Mark Completed",
+                            style = MaterialTheme.typography.labelSmall,
+                            color = if (isCompleted) Color(0xFF2E7D32) else MaterialTheme.colorScheme.onSurfaceVariant
+                        )
+                    }
                 }
                 if (facultyUnlocked && chapter.lectureUrl.isNotBlank()) {
                     OutlinedButton(
@@ -1458,6 +1597,7 @@ fun ChapterReaderSheet(
         }
     }
 
+
 }
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -1502,6 +1642,7 @@ private fun PracticeDropdown(
             }
         }
     }
+
 
 }
 
@@ -1688,6 +1829,7 @@ fun PracticeScreen(
 
     val haptic = LocalHapticFeedback.current
     val prefs = remember { context.getSharedPreferences("smart_tutor_prefs", Context.MODE_PRIVATE) }
+    val econPrefs = remember(context) { context.getSharedPreferences("econ_prefs", Context.MODE_PRIVATE) }
 
     // Step 1: Setup state
     var selectedProg by remember { mutableStateOf("All") }
@@ -1696,13 +1838,29 @@ fun PracticeScreen(
     var selectedUnit by remember { mutableStateOf("All") }
     var questionCount by remember { mutableIntStateOf(10) }
     var isExamMode by remember { mutableStateOf(false) }
+    var negativeMarking by remember { mutableStateOf(false) }
     var focusWeakTopics by remember { mutableStateOf(false) }
+
+    // Flashcards state
+    var showFlashcards by remember { mutableStateOf(false) }
+    var flashcardData by remember { mutableStateOf<StudyAidsData?>(null) }
+    var flashcardLoading by remember { mutableStateOf(false) }
+
+    LaunchedEffect(showFlashcards) {
+        if (showFlashcards && flashcardData == null && !flashcardLoading) {
+            flashcardLoading = true
+            flashcardData = dataRepo.fetchStudyAids()
+            flashcardLoading = false
+        }
+    }
 
     // Step 2: Quiz Modal state
     var showQuizModal by remember { mutableStateOf(false) }
     var activeQuestions by remember { mutableStateOf<List<McqQuestion>>(emptyList()) }
     var currentIndex by remember { mutableIntStateOf(0) }
     val answersByIndex = remember { mutableStateMapOf<Int, Int>() }
+    val flaggedIndices = remember { mutableStateListOf<Int>() }
+    val visitedIndices = remember { mutableStateListOf<Int>() }
     var showHint by remember { mutableStateOf(false) }
     var showSummary by remember { mutableStateOf(false) }
     var examSecondsLeft by remember { mutableIntStateOf(0) }
@@ -1798,10 +1956,19 @@ fun PracticeScreen(
             activeQuestions = chosen
             currentIndex = 0
             answersByIndex.clear()
+            flaggedIndices.clear()
+            visitedIndices.clear()
+            visitedIndices.add(0)
             showHint = false
             showSummary = false
             examSecondsLeft = chosen.size * 60
             showQuizModal = true
+        }
+    }
+
+    LaunchedEffect(showQuizModal, currentIndex) {
+        if (showQuizModal && !visitedIndices.contains(currentIndex)) {
+            visitedIndices.add(currentIndex)
         }
     }
 
@@ -1946,6 +2113,33 @@ fun PracticeScreen(
                     )
                 }
 
+                AnimatedVisibility(visible = isExamMode) {
+                    Row(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .padding(top = 4.dp),
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.SpaceBetween
+                    ) {
+                        Column(modifier = Modifier.weight(1f).padding(end = 12.dp)) {
+                            Text(
+                                text = "-0.25 Negative Marking",
+                                style = MaterialTheme.typography.titleSmall,
+                                fontWeight = FontWeight.SemiBold
+                            )
+                            Text(
+                                text = "Deduct 0.25 marks for each incorrect answer",
+                                style = MaterialTheme.typography.bodySmall,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant
+                            )
+                        }
+                        Switch(
+                            checked = negativeMarking,
+                            onCheckedChange = { negativeMarking = it }
+                        )
+                    }
+                }
+
                 HorizontalDivider(modifier = Modifier.padding(vertical = 4.dp))
 
                 Row(
@@ -1990,6 +2184,21 @@ fun PracticeScreen(
                 fontWeight = FontWeight.Bold
             )
         }
+
+        OutlinedButton(
+            onClick = { showFlashcards = true },
+            modifier = Modifier
+                .fillMaxWidth()
+                .height(48.dp),
+            shape = RoundedCornerShape(14.dp)
+        ) {
+            Icon(Icons.Default.Style, contentDescription = null)
+            Spacer(Modifier.width(8.dp))
+            Text(
+                text = "Flashcards",
+                fontWeight = FontWeight.SemiBold
+            )
+        }
     }
 
 
@@ -2008,8 +2217,17 @@ fun PracticeScreen(
                     val correctCount = activeQuestions.indices.count { idx ->
                         answersByIndex[idx] == activeQuestions[idx].correctIndex
                     }
+                    val wrongCount = activeQuestions.indices.count { idx ->
+                        val ans = answersByIndex[idx]
+                        ans != null && ans != activeQuestions[idx].correctIndex
+                    }
                     val totalCount = activeQuestions.size
-                    val pct = if (totalCount > 0) (correctCount * 100) / totalCount else 0
+                    val netScore = if (isExamMode && negativeMarking) {
+                        (correctCount - wrongCount * 0.25).coerceAtLeast(0.0)
+                    } else {
+                        correctCount.toDouble()
+                    }
+                    val pct = if (totalCount > 0) ((netScore * 100.0) / totalCount).toInt().coerceIn(0, 100) else 0
 
                     // Record per-unit accuracy & notify parent mastery
                     LaunchedEffect(showSummary) {
@@ -2079,6 +2297,13 @@ fun PracticeScreen(
                                     text = "$correctCount of $totalCount Correct",
                                     style = MaterialTheme.typography.titleMedium
                                 )
+                                if (isExamMode && negativeMarking) {
+                                    Text(
+                                        text = "Net Score: ${"%.2f".format(netScore)} / $totalCount (-0.25 for $wrongCount wrong)",
+                                        style = MaterialTheme.typography.bodyMedium,
+                                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                                    )
+                                }
                                 LinearProgressIndicator(
                                     progress = { pct / 100f },
                                     modifier = Modifier
@@ -2155,6 +2380,32 @@ fun PracticeScreen(
                         }
 
                         OutlinedButton(
+                            onClick = {
+                                val scoreLine = if (isExamMode && negativeMarking) {
+                                    "Net Score: ${"%.2f".format(netScore)} / $totalCount (-0.25 negative marking)"
+                                } else {
+                                    "Score: $correctCount / $totalCount ($pct%)"
+                                }
+                                val shareText = "I completed an Economics ${if (isExamMode) "Mock Exam" else "Practice"} session on EconArchive!\n$scoreLine"
+                                val sendIntent = Intent(Intent.ACTION_SEND).apply {
+                                    type = "text/plain"
+                                    putExtra(Intent.EXTRA_TEXT, shareText)
+                                }
+                                runCatching {
+                                    context.startActivity(Intent.createChooser(sendIntent, "Share Score"))
+                                }
+                            },
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .height(48.dp),
+                            shape = RoundedCornerShape(12.dp)
+                        ) {
+                            Icon(Icons.Default.Share, contentDescription = null)
+                            Spacer(Modifier.width(8.dp))
+                            Text("Share Score")
+                        }
+
+                        OutlinedButton(
                             onClick = { showQuizModal = false },
                             modifier = Modifier
                                 .fillMaxWidth()
@@ -2192,12 +2443,27 @@ fun PracticeScreen(
                             if (isExamMode) {
                                 val mins = examSecondsLeft / 60
                                 val secs = examSecondsLeft % 60
-                                Text(
-                                    text = "%02d:%02d".format(mins, secs),
-                                    style = MaterialTheme.typography.titleSmall,
-                                    fontWeight = FontWeight.Bold,
-                                    color = if (examSecondsLeft < 60) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.primary
-                                )
+                                val isFlagged = flaggedIndices.contains(currentIndex)
+                                Row(verticalAlignment = Alignment.CenterVertically) {
+                                    IconButton(
+                                        onClick = {
+                                            if (isFlagged) flaggedIndices.remove(currentIndex)
+                                            else flaggedIndices.add(currentIndex)
+                                        }
+                                    ) {
+                                        Icon(
+                                            imageVector = Icons.Default.Flag,
+                                            contentDescription = if (isFlagged) "Unflag question" else "Flag question",
+                                            tint = if (isFlagged) Color(0xFFEA580C) else MaterialTheme.colorScheme.onSurfaceVariant
+                                        )
+                                    }
+                                    Text(
+                                        text = "%02d:%02d".format(mins, secs),
+                                        style = MaterialTheme.typography.titleSmall,
+                                        fontWeight = FontWeight.Bold,
+                                        color = if (examSecondsLeft < 60) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.primary
+                                    )
+                                }
                             } else {
                                 TextButton(
                                     onClick = { showHint = !showHint },
@@ -2217,6 +2483,58 @@ fun PracticeScreen(
                                 .height(6.dp)
                                 .clip(RoundedCornerShape(3.dp))
                         )
+
+                        if (isExamMode) {
+                            Spacer(Modifier.height(8.dp))
+                            LazyRow(
+                                modifier = Modifier.fillMaxWidth(),
+                                horizontalArrangement = Arrangement.spacedBy(6.dp)
+                            ) {
+                                items(activeQuestions.size) { idx ->
+                                    val isCurrent = idx == currentIndex
+                                    val isAnswered = answersByIndex.containsKey(idx)
+                                    val isFlagged = flaggedIndices.contains(idx)
+                                    val isVisited = visitedIndices.contains(idx)
+                                    val chipBg = when {
+                                        isFlagged -> Color(0xFFEA580C).copy(alpha = 0.2f)
+                                        isAnswered -> Color(0xFF2E7D32).copy(alpha = 0.2f)
+                                        isVisited -> MaterialTheme.colorScheme.surfaceVariant
+                                        else -> MaterialTheme.colorScheme.surface
+                                    }
+                                    val chipBorder = when {
+                                        isCurrent -> MaterialTheme.colorScheme.primary
+                                        isFlagged -> Color(0xFFEA580C)
+                                        isAnswered -> Color(0xFF2E7D32)
+                                        else -> MaterialTheme.colorScheme.outlineVariant
+                                    }
+                                    Surface(
+                                        modifier = Modifier
+                                            .size(34.dp)
+                                            .clip(RoundedCornerShape(8.dp))
+                                            .border(
+                                                width = if (isCurrent) 2.dp else 1.dp,
+                                                color = chipBorder,
+                                                shape = RoundedCornerShape(8.dp)
+                                            )
+                                            .clickable {
+                                                currentIndex = idx
+                                                showHint = false
+                                            },
+                                        color = chipBg,
+                                        shape = RoundedCornerShape(8.dp)
+                                    ) {
+                                        Box(contentAlignment = Alignment.Center) {
+                                            Text(
+                                                text = "${idx + 1}",
+                                                style = MaterialTheme.typography.labelMedium,
+                                                fontWeight = if (isCurrent) FontWeight.Bold else FontWeight.Medium,
+                                                color = MaterialTheme.colorScheme.onSurface
+                                            )
+                                        }
+                                    }
+                                }
+                            }
+                        }
 
                         Spacer(Modifier.height(12.dp))
 
@@ -2410,6 +2728,226 @@ fun PracticeScreen(
         }
     }
 
+    if (showFlashcards) {
+        FlashcardsDialog(
+            data = flashcardData,
+            isLoading = flashcardLoading,
+            prefs = econPrefs,
+            onDismiss = { showFlashcards = false }
+        )
+    }
+
+}
+
+private data class FlashcardItem(
+    val id: String,
+    val type: String,
+    val front: String,
+    val back: String,
+    val subtitle: String
+)
+
+@Composable
+private fun FlashcardsDialog(
+    data: StudyAidsData?,
+    isLoading: Boolean,
+    prefs: android.content.SharedPreferences,
+    onDismiss: () -> Unit
+) {
+    val cards = remember(data) {
+        if (data == null) emptyList()
+        else {
+            val g = data.glossary.mapIndexed { idx, item ->
+                FlashcardItem(
+                    id = "g_${item.id.ifBlank { idx.toString() }}",
+                    type = "Glossary",
+                    front = item.term,
+                    back = buildString {
+                        append(item.definition)
+                        if (item.example.isNotBlank()) {
+                            append("\n\nExample: ")
+                            append(item.example)
+                        }
+                    },
+                    subtitle = item.topic
+                )
+            }
+            val f = data.formulas.mapIndexed { idx, item ->
+                FlashcardItem(
+                    id = "f_${item.id.ifBlank { idx.toString() }}",
+                    type = "Formula",
+                    front = item.name,
+                    back = buildString {
+                        append(item.expression)
+                        if (item.explanation.isNotBlank()) {
+                            append("\n\n")
+                            append(item.explanation)
+                        }
+                    },
+                    subtitle = item.topic
+                )
+            }
+            g + f
+        }
+    }
+
+    val progressObj = remember {
+        runCatching {
+            JSONObject(prefs.getString("econ_flashcards_v1", "{}") ?: "{}")
+        }.getOrElse { JSONObject() }
+    }
+
+    var currentIndex by remember { mutableIntStateOf(0) }
+    var isFlipped by remember { mutableStateOf(false) }
+
+    fun saveCardReview(cardId: String, gotIt: Boolean) {
+        val prev = progressObj.optJSONObject(cardId) ?: JSONObject()
+        val prevInterval = prev.optInt("interval", 1)
+        val prevReps = prev.optInt("reps", 0)
+        val nextInterval = if (gotIt) {
+            if (prevReps == 0) 1 else (prevInterval * 2).coerceAtMost(30)
+        } else {
+            1
+        }
+        val nextReps = if (gotIt) prevReps + 1 else 0
+        val dueAt = System.currentTimeMillis() + nextInterval * 86_400_000L
+        val updated = JSONObject()
+            .put("interval", nextInterval)
+            .put("reps", nextReps)
+            .put("dueAt", dueAt)
+        progressObj.put(cardId, updated)
+        prefs.edit().putString("econ_flashcards_v1", progressObj.toString()).apply()
+    }
+
+    Dialog(
+        onDismissRequest = onDismiss,
+        properties = DialogProperties(usePlatformDefaultWidth = false)
+    ) {
+        Surface(
+            modifier = Modifier
+                .fillMaxWidth(0.94f)
+                .fillMaxHeight(0.75f),
+            shape = RoundedCornerShape(20.dp),
+            color = MaterialTheme.colorScheme.surface
+        ) {
+            Column(
+                modifier = Modifier
+                    .fillMaxSize()
+                    .padding(20.dp),
+                verticalArrangement = Arrangement.spacedBy(14.dp)
+            ) {
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.SpaceBetween,
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    Text(
+                        text = "Flashcards",
+                        style = MaterialTheme.typography.titleLarge,
+                        fontWeight = FontWeight.Bold
+                    )
+                    IconButton(onClick = onDismiss) {
+                        Icon(Icons.Default.Close, contentDescription = "Close")
+                    }
+                }
+
+                when {
+                    isLoading -> {
+                        Box(
+                            modifier = Modifier.weight(1f).fillMaxWidth(),
+                            contentAlignment = Alignment.Center
+                        ) {
+                            CircularProgressIndicator()
+                        }
+                    }
+                    cards.isEmpty() -> {
+                        Box(
+                            modifier = Modifier.weight(1f).fillMaxWidth(),
+                            contentAlignment = Alignment.Center
+                        ) {
+                            Text("No flashcards available yet.")
+                        }
+                    }
+                    else -> {
+                        val card = cards[currentIndex % cards.size]
+                        Text(
+                            text = "${currentIndex + 1} / ${cards.size} • ${card.type}${if (card.subtitle.isNotBlank()) " • ${card.subtitle}" else ""}",
+                            style = MaterialTheme.typography.labelMedium,
+                            color = MaterialTheme.colorScheme.primary
+                        )
+
+                        ElevatedCard(
+                            modifier = Modifier
+                                .weight(1f)
+                                .fillMaxWidth()
+                                .clickable { isFlipped = !isFlipped },
+                            shape = RoundedCornerShape(16.dp)
+                        ) {
+                            Box(
+                                modifier = Modifier
+                                    .fillMaxSize()
+                                    .padding(20.dp),
+                                contentAlignment = Alignment.Center
+                            ) {
+                                Column(
+                                    modifier = Modifier.verticalScroll(rememberScrollState()),
+                                    horizontalAlignment = Alignment.CenterHorizontally,
+                                    verticalArrangement = Arrangement.spacedBy(12.dp)
+                                ) {
+                                    Text(
+                                        text = if (isFlipped) "BACK" else "FRONT",
+                                        style = MaterialTheme.typography.labelSmall,
+                                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                                    )
+                                    KaTeXText(
+                                        text = if (isFlipped) card.back else card.front,
+                                        color = MaterialTheme.colorScheme.onSurface,
+                                        fontSizeSp = if (isFlipped) 16f else 22f,
+                                        modifier = Modifier.fillMaxWidth()
+                                    )
+                                    if (!isFlipped) {
+                                        Text(
+                                            text = "Tap card to flip",
+                                            style = MaterialTheme.typography.bodySmall,
+                                            color = MaterialTheme.colorScheme.onSurfaceVariant
+                                        )
+                                    }
+                                }
+                            }
+                        }
+
+                        Row(
+                            modifier = Modifier.fillMaxWidth(),
+                            horizontalArrangement = Arrangement.spacedBy(12.dp)
+                        ) {
+                            OutlinedButton(
+                                onClick = {
+                                    saveCardReview(card.id, gotIt = false)
+                                    isFlipped = false
+                                    currentIndex = (currentIndex + 1) % cards.size
+                                },
+                                modifier = Modifier.weight(1f),
+                                shape = RoundedCornerShape(12.dp)
+                            ) {
+                                Text("Review Again")
+                            }
+                            Button(
+                                onClick = {
+                                    saveCardReview(card.id, gotIt = true)
+                                    isFlipped = false
+                                    currentIndex = (currentIndex + 1) % cards.size
+                                },
+                                modifier = Modifier.weight(1f),
+                                shape = RoundedCornerShape(12.dp)
+                            ) {
+                                Text("Got It")
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
 }
 
 @JvmName("PracticeDropdownString")
@@ -2467,6 +3005,7 @@ private fun PracticeDropdown(
             }
         }
     }
+
 
 }
 
@@ -2587,12 +3126,16 @@ fun DiagramsScreen(
     }
 
     zoomedDiagram?.let { diagram ->
+        val currentIndex = filteredDiagrams.indexOfFirst { it.id == diagram.id }
+        val hasPrev = currentIndex > 0
+        val hasNext = currentIndex in 0 until filteredDiagrams.lastIndex
+
         Dialog(
             onDismissRequest = { zoomedDiagram = null },
             properties = DialogProperties(usePlatformDefaultWidth = false)
         ) {
-            var scale by remember { mutableFloatStateOf(1f) }
-            var offset by remember { mutableStateOf(Offset.Zero) }
+            var scale by remember(diagram.id) { mutableFloatStateOf(1f) }
+            var offset by remember(diagram.id) { mutableStateOf(Offset.Zero) }
 
             Surface(
                 modifier = Modifier.fillMaxSize(),
@@ -2605,7 +3148,7 @@ fun DiagramsScreen(
                             .padding(16.dp)
                             .clip(RoundedCornerShape(16.dp))
                             .background(Color.White)
-                            .pointerInput(Unit) {
+                            .pointerInput(diagram.id) {
                                 detectTransformGestures { _, pan, zoom, _ ->
                                     scale = (scale * zoom).coerceIn(1f, 5f)
                                     offset = if (scale > 1f) offset + pan else Offset.Zero
@@ -2646,7 +3189,7 @@ fun DiagramsScreen(
                     ) {
                         Column(
                             modifier = Modifier.padding(16.dp),
-                            verticalArrangement = Arrangement.spacedBy(4.dp)
+                            verticalArrangement = Arrangement.spacedBy(8.dp)
                         ) {
                             Text(
                                 text = diagram.title,
@@ -2661,12 +3204,50 @@ fun DiagramsScreen(
                                     style = MaterialTheme.typography.bodySmall
                                 )
                             }
+                            if (filteredDiagrams.size > 1 && currentIndex >= 0) {
+                                Row(
+                                    modifier = Modifier.fillMaxWidth(),
+                                    horizontalArrangement = Arrangement.SpaceBetween,
+                                    verticalAlignment = Alignment.CenterVertically
+                                ) {
+                                    TextButton(
+                                        onClick = { if (hasPrev) zoomedDiagram = filteredDiagrams[currentIndex - 1] },
+                                        enabled = hasPrev,
+                                        colors = ButtonDefaults.textButtonColors(
+                                            contentColor = Color.White,
+                                            disabledContentColor = Color.White.copy(alpha = 0.38f)
+                                        )
+                                    ) {
+                                        Icon(Icons.Default.ChevronLeft, contentDescription = "Previous")
+                                        Spacer(modifier = Modifier.width(4.dp))
+                                        Text("Prev")
+                                    }
+                                    Text(
+                                        text = "${currentIndex + 1} / ${filteredDiagrams.size}",
+                                        color = Color.White.copy(alpha = 0.8f),
+                                        style = MaterialTheme.typography.labelMedium
+                                    )
+                                    TextButton(
+                                        onClick = { if (hasNext) zoomedDiagram = filteredDiagrams[currentIndex + 1] },
+                                        enabled = hasNext,
+                                        colors = ButtonDefaults.textButtonColors(
+                                            contentColor = Color.White,
+                                            disabledContentColor = Color.White.copy(alpha = 0.38f)
+                                        )
+                                    ) {
+                                        Text("Next")
+                                        Spacer(modifier = Modifier.width(4.dp))
+                                        Icon(Icons.Default.ChevronRight, contentDescription = "Next")
+                                    }
+                                }
+                            }
                         }
                     }
                 }
             }
         }
     }
+
 
 }
 
@@ -2844,6 +3425,7 @@ fun ReferenceLibrarySheet(
             }
         }
     }
+
 
 }
 
@@ -3326,4 +3908,341 @@ fun ReferencesScreen(
         }
     }
 
+
+}
+
+private enum class StudyAidTab(
+    val label: String,
+    val icon: androidx.compose.ui.graphics.vector.ImageVector
+) {
+    FORMULAS("Formulas", Icons.Default.Functions),
+    GLOSSARY("Glossary", Icons.Default.MenuBook),
+    RECAPS("Recaps", Icons.Default.AutoStories),
+    QBANK("Q-Bank", Icons.Default.Quiz)
+}
+
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+private fun StudyAidSheet(
+    tab: StudyAidTab,
+    data: StudyAidsData?,
+    isLoading: Boolean,
+    liquidGlass: Boolean,
+    hazeState: HazeState,
+    onDismiss: () -> Unit
+) {
+    var glossaryQuery by remember(tab) { mutableStateOf("") }
+    var expandedQuestionIds by remember(tab) { mutableStateOf(setOf<String>()) }
+
+    ModalBottomSheet(
+        onDismissRequest = onDismiss,
+        containerColor = MaterialTheme.colorScheme.surface
+    ) {
+        Column(
+            modifier = Modifier
+                .fillMaxWidth()
+                .heightIn(min = 260.dp, max = 560.dp)
+                .padding(horizontal = 16.dp)
+                .padding(bottom = 24.dp),
+            verticalArrangement = Arrangement.spacedBy(12.dp)
+        ) {
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.SpaceBetween
+            ) {
+                Row(
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(8.dp)
+                ) {
+                    Icon(
+                        imageVector = tab.icon,
+                        contentDescription = null,
+                        tint = MaterialTheme.colorScheme.primary
+                    )
+                    Text(
+                        text = tab.label,
+                        style = MaterialTheme.typography.titleMedium,
+                        fontWeight = FontWeight.Bold
+                    )
+                }
+                IconButton(onClick = onDismiss) {
+                    Icon(Icons.Default.Close, contentDescription = "Close")
+                }
+            }
+
+            if (isLoading) {
+                Box(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(vertical = 32.dp),
+                    contentAlignment = Alignment.Center
+                ) {
+                    CircularProgressIndicator()
+                }
+            } else if (data == null) {
+                Text(
+                    text = "Study aids are currently unavailable. Check your connection and try again.",
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    modifier = Modifier.padding(vertical = 24.dp)
+                )
+            } else {
+                when (tab) {
+                    StudyAidTab.FORMULAS -> {
+                        if (data.formulas.isEmpty()) {
+                            Text(
+                                text = "No formulas available yet.",
+                                style = MaterialTheme.typography.bodyMedium,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant
+                            )
+                        } else {
+                            LazyColumn(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                                items(data.formulas, key = { it.id }) { item ->
+                                    Surface(
+                                        modifier = Modifier
+                                            .fillMaxWidth()
+                                            .then(glassCardModifier(liquidGlass, hazeState, RoundedCornerShape(14.dp))),
+                                        shape = RoundedCornerShape(14.dp),
+                                        color = Color.Transparent
+                                    ) {
+                                        Column(
+                                            modifier = Modifier.padding(12.dp),
+                                            verticalArrangement = Arrangement.spacedBy(4.dp)
+                                        ) {
+                                            Text(
+                                                text = item.name,
+                                                style = MaterialTheme.typography.titleSmall,
+                                                fontWeight = FontWeight.SemiBold
+                                            )
+                                            if (item.topic.isNotBlank() || item.unit.isNotBlank()) {
+                                                Text(
+                                                    text = listOf(item.topic, item.unit).filter { it.isNotBlank() }.joinToString(" • "),
+                                                    style = MaterialTheme.typography.labelSmall,
+                                                    color = MaterialTheme.colorScheme.primary
+                                                )
+                                            }
+                                            if (item.expression.isNotBlank()) {
+                                                Text(
+                                                    text = item.expression,
+                                                    style = MaterialTheme.typography.bodyMedium,
+                                                    fontWeight = FontWeight.Medium,
+                                                    color = MaterialTheme.colorScheme.onSurface
+                                                )
+                                            }
+                                            if (item.explanation.isNotBlank()) {
+                                                Text(
+                                                    text = item.explanation,
+                                                    style = MaterialTheme.typography.bodySmall,
+                                                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                                                )
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+
+                    StudyAidTab.GLOSSARY -> {
+                        OutlinedTextField(
+                            value = glossaryQuery,
+                            onValueChange = { glossaryQuery = it },
+                            placeholder = { Text("Search glossary terms...") },
+                            leadingIcon = { Icon(Icons.Default.Search, contentDescription = null) },
+                            trailingIcon = {
+                                if (glossaryQuery.isNotEmpty()) {
+                                    IconButton(onClick = { glossaryQuery = "" }) {
+                                        Icon(Icons.Default.Close, contentDescription = "Clear")
+                                    }
+                                }
+                            },
+                            singleLine = true,
+                            shape = RoundedCornerShape(14.dp),
+                            modifier = Modifier.fillMaxWidth()
+                        )
+                        val filteredGlossary = remember(data.glossary, glossaryQuery) {
+                            val q = glossaryQuery.trim()
+                            if (q.isEmpty()) {
+                                data.glossary
+                            } else {
+                                data.glossary.mapNotNull { g ->
+                                    val score = fuzzyScore(q, g.term) * 3 +
+                                        fuzzyScore(q, g.topic) * 2 +
+                                        fuzzyScore(q, g.definition) +
+                                        fuzzyScore(q, g.example)
+                                    if (score > 0) g to score else null
+                                }.sortedByDescending { it.second }.map { it.first }
+                            }
+                        }
+                        if (filteredGlossary.isEmpty()) {
+                            Text(
+                                text = "No matching glossary terms.",
+                                style = MaterialTheme.typography.bodyMedium,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant
+                            )
+                        } else {
+                            LazyColumn(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                                items(filteredGlossary, key = { it.id }) { item ->
+                                    Surface(
+                                        modifier = Modifier
+                                            .fillMaxWidth()
+                                            .then(glassCardModifier(liquidGlass, hazeState, RoundedCornerShape(14.dp))),
+                                        shape = RoundedCornerShape(14.dp),
+                                        color = Color.Transparent
+                                    ) {
+                                        Column(
+                                            modifier = Modifier.padding(12.dp),
+                                            verticalArrangement = Arrangement.spacedBy(4.dp)
+                                        ) {
+                                            Text(
+                                                text = item.term,
+                                                style = MaterialTheme.typography.titleSmall,
+                                                fontWeight = FontWeight.SemiBold
+                                            )
+                                            if (item.topic.isNotBlank()) {
+                                                Text(
+                                                    text = item.topic,
+                                                    style = MaterialTheme.typography.labelSmall,
+                                                    color = MaterialTheme.colorScheme.primary
+                                                )
+                                            }
+                                            if (item.definition.isNotBlank()) {
+                                                Text(
+                                                    text = item.definition,
+                                                    style = MaterialTheme.typography.bodySmall,
+                                                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                                                )
+                                            }
+                                            if (item.example.isNotBlank()) {
+                                                Text(
+                                                    text = "Example: ${item.example}",
+                                                    style = MaterialTheme.typography.bodySmall,
+                                                    color = MaterialTheme.colorScheme.onSurface
+                                                )
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+
+                    StudyAidTab.RECAPS -> {
+                        if (data.recaps.isEmpty()) {
+                            Text(
+                                text = "No recap cards available yet.",
+                                style = MaterialTheme.typography.bodyMedium,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant
+                            )
+                        } else {
+                            LazyColumn(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                                items(data.recaps, key = { it.id }) { item ->
+                                    Surface(
+                                        modifier = Modifier
+                                            .fillMaxWidth()
+                                            .then(glassCardModifier(liquidGlass, hazeState, RoundedCornerShape(14.dp))),
+                                        shape = RoundedCornerShape(14.dp),
+                                        color = Color.Transparent
+                                    ) {
+                                        Column(
+                                            modifier = Modifier.padding(12.dp),
+                                            verticalArrangement = Arrangement.spacedBy(4.dp)
+                                        ) {
+                                            Text(
+                                                text = item.title,
+                                                style = MaterialTheme.typography.titleSmall,
+                                                fontWeight = FontWeight.SemiBold
+                                            )
+                                            if (item.topic.isNotBlank()) {
+                                                Text(
+                                                    text = item.topic,
+                                                    style = MaterialTheme.typography.labelSmall,
+                                                    color = MaterialTheme.colorScheme.primary
+                                                )
+                                            }
+                                            if (item.summary.isNotBlank()) {
+                                                Text(
+                                                    text = item.summary,
+                                                    style = MaterialTheme.typography.bodySmall,
+                                                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                                                )
+                                            }
+                                            item.bullets.forEach { bullet ->
+                                                Text(
+                                                    text = "• $bullet",
+                                                    style = MaterialTheme.typography.bodySmall,
+                                                    color = MaterialTheme.colorScheme.onSurface
+                                                )
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+
+                    StudyAidTab.QBANK -> {
+                        if (data.questionBank.isEmpty()) {
+                            Text(
+                                text = "No question bank items available yet.",
+                                style = MaterialTheme.typography.bodyMedium,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant
+                            )
+                        } else {
+                            LazyColumn(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                                items(data.questionBank, key = { it.id }) { item ->
+                                    val expanded = item.id in expandedQuestionIds
+                                    Surface(
+                                        modifier = Modifier
+                                            .fillMaxWidth()
+                                            .then(glassCardModifier(liquidGlass, hazeState, RoundedCornerShape(14.dp)))
+                                            .clickable {
+                                                expandedQuestionIds = if (expanded) {
+                                                    expandedQuestionIds - item.id
+                                                } else {
+                                                    expandedQuestionIds + item.id
+                                                }
+                                            },
+                                        shape = RoundedCornerShape(14.dp),
+                                        color = Color.Transparent
+                                    ) {
+                                        Column(
+                                            modifier = Modifier.padding(12.dp),
+                                            verticalArrangement = Arrangement.spacedBy(4.dp)
+                                        ) {
+                                            Text(
+                                                text = item.question,
+                                                style = MaterialTheme.typography.titleSmall,
+                                                fontWeight = FontWeight.SemiBold
+                                            )
+                                            val meta = listOf(item.topic, item.difficulty, item.marks).filter { it.isNotBlank() }
+                                            if (meta.isNotEmpty()) {
+                                                Text(
+                                                    text = meta.joinToString(" • "),
+                                                    style = MaterialTheme.typography.labelSmall,
+                                                    color = MaterialTheme.colorScheme.primary
+                                                )
+                                            }
+                                            if (item.answer.isNotBlank()) {
+                                                Text(
+                                                    text = if (expanded) item.answer else "Tap to view answer",
+                                                    style = MaterialTheme.typography.bodySmall,
+                                                    color = if (expanded) {
+                                                        MaterialTheme.colorScheme.onSurfaceVariant
+                                                    } else {
+                                                        MaterialTheme.colorScheme.primary
+                                                    }
+                                                )
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
 }

@@ -1,0 +1,97 @@
+rules_version = '2';
+
+// ===============================================================
+// Assumed Data Model
+// ===============================================================
+//
+// Collection: users
+// Document ID: {userId} (must match request.auth.uid)
+// Fields (all optional on partial writes, strictly type- and size-checked):
+//   - bookmarks:      map (<= 500 entries) OR list (<= 500 items) - Saved portal bookmarks
+//   - completedUnits: map (<= 1000 entries) OR list (<= 1000 items) - Completed study units
+//   - quizAccuracy:   map (<= 500 entries) - Quiz performance metrics
+//   - flashcards:     map (<= 2000 entries) - Flashcard progress/SRS state
+//   - streak:         map (<= 20 entries) OR int (0..10000) - Study streak metadata/count
+//   - marginNotes:    map (<= 500 entries) - User study annotations
+//   - updatedAt:      timestamp - Last sync timestamp
+//
+// All other collections, subcollections, and documents are denied by default.
+//
+// ===============================================================
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // ===============================================================
+    // Helper Functions
+    // ===============================================================
+
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+
+    function isOwner(userId) {
+      return isAuthenticated() && request.auth.uid == userId;
+    }
+
+    function hasOnlyAllowedFields(fields) {
+      return request.resource.data.keys().hasOnly(fields);
+    }
+
+    function isBoundedMap(value, maxSize) {
+      return value is map && value.size() <= maxSize;
+    }
+
+    function isBoundedList(value, maxSize) {
+      return value is list && value.size() <= maxSize;
+    }
+
+    function isValidMapOrList(value, maxSize) {
+      return isBoundedMap(value, maxSize) || isBoundedList(value, maxSize);
+    }
+
+    function isValidStreak(value) {
+      return isBoundedMap(value, 20)
+        || (value is int && value >= 0 && value <= 10000);
+    }
+
+    // ===============================================================
+    // Domain Validator (called on BOTH create and update)
+    // ===============================================================
+
+    function isValidStudyProgress(data) {
+      return hasOnlyAllowedFields([
+          'bookmarks',
+          'completedUnits',
+          'quizAccuracy',
+          'flashcards',
+          'streak',
+          'marginNotes',
+          'updatedAt'
+        ])
+        && (!('bookmarks' in data) || isValidMapOrList(data.bookmarks, 500))
+        && (!('completedUnits' in data) || isValidMapOrList(data.completedUnits, 1000))
+        && (!('quizAccuracy' in data) || isBoundedMap(data.quizAccuracy, 500))
+        && (!('flashcards' in data) || isBoundedMap(data.flashcards, 2000))
+        && (!('streak' in data) || isValidStreak(data.streak))
+        && (!('marginNotes' in data) || isBoundedMap(data.marginNotes, 500))
+        && (!('updatedAt' in data) || data.updatedAt is timestamp);
+    }
+
+    // ===============================================================
+    // Collection Rules
+    // ===============================================================
+
+    match /users/{userId} {
+      allow read: if isOwner(userId);
+      allow create: if isOwner(userId) && isValidStudyProgress(request.resource.data);
+      allow update: if isOwner(userId) && isValidStudyProgress(request.resource.data);
+      allow delete: if isOwner(userId);
+    }
+
+    // Default deny all other reads and writes
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

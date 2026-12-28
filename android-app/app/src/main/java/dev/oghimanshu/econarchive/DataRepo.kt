@@ -80,6 +80,47 @@ data class ReferenceItem(
     val url: String
 )
 
+data class FormulaAid(
+    val id: String = "",
+    val name: String = "",
+    val expression: String = "",
+    val topic: String = "",
+    val explanation: String = "",
+    val unit: String = ""
+)
+
+data class GlossaryAid(
+    val id: String = "",
+    val term: String = "",
+    val definition: String = "",
+    val topic: String = "",
+    val example: String = ""
+)
+
+data class RecapCardAid(
+    val id: String = "",
+    val title: String = "",
+    val topic: String = "",
+    val bullets: List<String> = emptyList(),
+    val summary: String = ""
+)
+
+data class QuestionBankItem(
+    val id: String = "",
+    val question: String = "",
+    val answer: String = "",
+    val topic: String = "",
+    val difficulty: String = "",
+    val marks: String = ""
+)
+
+data class StudyAidsData(
+    val formulas: List<FormulaAid> = emptyList(),
+    val glossary: List<GlossaryAid> = emptyList(),
+    val recaps: List<RecapCardAid> = emptyList(),
+    val questionBank: List<QuestionBankItem> = emptyList()
+)
+
 sealed class DocxBlock {
     data class Heading(val level: Int, val text: String) : DocxBlock()
     data class Paragraph(val text: String, val isBold: Boolean = false) : DocxBlock()
@@ -144,6 +185,106 @@ class DataRepo(private val context: Context) {
                 items
             }
         }.getOrDefault(emptyList())
+    }
+
+    suspend fun fetchStudyAids(): StudyAidsData? = withContext(Dispatchers.IO) {
+        runCatching {
+            val req = Request.Builder()
+                .url("${BASE_URL}study_aids.json")
+                .build()
+            client.newCall(req).execute().use { resp ->
+                if (!resp.isSuccessful) return@runCatching null
+                val body = resp.body?.string().orEmpty()
+                if (body.isBlank()) return@runCatching null
+                val root = JSONObject(body)
+
+                val formulas = mutableListOf<FormulaAid>()
+                val formulasArr = root.optJSONArray("formulas") ?: JSONArray()
+                for (i in 0 until formulasArr.length()) {
+                    val obj = formulasArr.optJSONObject(i) ?: continue
+                    val name = obj.optString("name", obj.optString("title", "")).trim()
+                    val expr = formatMathText(obj.optString("expression", obj.optString("formula", obj.optString("latex", ""))))
+                    if (name.isBlank() && expr.isBlank()) continue
+                    formulas.add(
+                        FormulaAid(
+                            id = obj.optString("id", "formula_$i"),
+                            name = name.ifBlank { "Formula ${i + 1}" },
+                            expression = expr,
+                            topic = obj.optString("topic", obj.optString("category", "")),
+                            explanation = formatMathText(obj.optString("explanation", obj.optString("description", ""))),
+                            unit = obj.optString("unit", "")
+                        )
+                    )
+                }
+
+                val glossary = mutableListOf<GlossaryAid>()
+                val glossaryArr = root.optJSONArray("glossary") ?: JSONArray()
+                for (i in 0 until glossaryArr.length()) {
+                    val obj = glossaryArr.optJSONObject(i) ?: continue
+                    val term = obj.optString("term", obj.optString("title", "")).trim()
+                    val definition = formatMathText(obj.optString("definition", obj.optString("meaning", "")))
+                    if (term.isBlank() && definition.isBlank()) continue
+                    glossary.add(
+                        GlossaryAid(
+                            id = obj.optString("id", "glossary_$i"),
+                            term = term.ifBlank { "Term ${i + 1}" },
+                            definition = definition,
+                            topic = obj.optString("topic", obj.optString("category", "")),
+                            example = formatMathText(obj.optString("example", ""))
+                        )
+                    )
+                }
+
+                val recaps = mutableListOf<RecapCardAid>()
+                val recapsArr = root.optJSONArray("recaps") ?: root.optJSONArray("recapCards") ?: JSONArray()
+                for (i in 0 until recapsArr.length()) {
+                    val obj = recapsArr.optJSONObject(i) ?: continue
+                    val title = obj.optString("title", obj.optString("topic", "")).trim()
+                    val bulletsArr = obj.optJSONArray("bullets") ?: obj.optJSONArray("points") ?: JSONArray()
+                    val bullets = mutableListOf<String>()
+                    for (j in 0 until bulletsArr.length()) {
+                        val b = bulletsArr.optString(j).trim()
+                        if (b.isNotBlank()) bullets.add(formatMathText(b))
+                    }
+                    val summary = formatMathText(obj.optString("summary", obj.optString("text", "")))
+                    if (title.isBlank() && bullets.isEmpty() && summary.isBlank()) continue
+                    recaps.add(
+                        RecapCardAid(
+                            id = obj.optString("id", "recap_$i"),
+                            title = title.ifBlank { "Recap ${i + 1}" },
+                            topic = obj.optString("topic", obj.optString("category", "")),
+                            bullets = bullets,
+                            summary = summary
+                        )
+                    )
+                }
+
+                val questionBank = mutableListOf<QuestionBankItem>()
+                val qArr = root.optJSONArray("questionBank") ?: root.optJSONArray("question_bank") ?: root.optJSONArray("questions") ?: JSONArray()
+                for (i in 0 until qArr.length()) {
+                    val obj = qArr.optJSONObject(i) ?: continue
+                    val q = formatMathText(obj.optString("question", obj.optString("q", "")))
+                    if (q.isBlank()) continue
+                    questionBank.add(
+                        QuestionBankItem(
+                            id = obj.optString("id", "qbank_$i"),
+                            question = q,
+                            answer = formatMathText(obj.optString("answer", obj.optString("solution", obj.optString("a", "")))),
+                            topic = obj.optString("topic", obj.optString("category", "")),
+                            difficulty = obj.optString("difficulty", obj.optString("level", "")),
+                            marks = obj.optString("marks", "")
+                        )
+                    )
+                }
+
+                StudyAidsData(
+                    formulas = formulas,
+                    glossary = glossary,
+                    recaps = recaps,
+                    questionBank = questionBank
+                )
+            }
+        }.getOrNull()
     }
 
     suspend fun fetchCatalog(forceRefresh: Boolean = false): Result<CatalogData> = withContext(Dispatchers.IO) {

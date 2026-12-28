@@ -2081,6 +2081,114 @@
       grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
       gap: 14px;
     }
+    /* Study Aids Section */
+    #studyAids { overflow-x: clip; }
+    .sa-tabs {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+    .sa-controls {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      align-items: center;
+      margin-bottom: 16px;
+    }
+    .sa-search-input {
+      flex: 1 1 240px;
+      min-width: 0;
+      max-width: 420px;
+      padding: 9px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border-hairline);
+      background: var(--bg-surface);
+      color: var(--text-primary);
+      font-size: 13.5px;
+      outline: none;
+    }
+    .sa-search-input:focus {
+      border-color: var(--accent, #27a644);
+    }
+    .sa-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(min(310px, 100%), 1fr));
+      gap: 14px;
+      min-width: 0;
+    }
+    .sa-grid .book-card {
+      min-width: 0;
+      overflow-wrap: anywhere;
+    }
+    .sa-eq {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 13px;
+      color: var(--text-primary);
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-hairline);
+      border-radius: 8px;
+      padding: 10px 12px;
+      margin: 8px 0 6px;
+      overflow-x: auto;
+      max-width: 100%;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+    .sa-list {
+      margin: 6px 0 0;
+      padding-left: 18px;
+      font-size: 13px;
+      color: var(--text-body);
+      line-height: 1.5;
+    }
+    .sa-tip {
+      margin-top: 8px;
+      padding: 8px 10px;
+      border-radius: 8px;
+      border-left: 3px solid var(--accent, #27a644);
+      background: var(--bg-elevated);
+      font-size: 12.5px;
+      color: var(--text-body);
+      line-height: 1.45;
+    }
+    .sa-q-item {
+      grid-column: 1 / -1;
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-card);
+      background: var(--bg-surface);
+      overflow: hidden;
+      min-width: 0;
+    }
+    .sa-q-item summary {
+      cursor: pointer;
+      padding: 14px 18px;
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--text-primary);
+      line-height: 1.45;
+    }
+    .sa-q-item summary::-webkit-details-marker { display: none; }
+    .sa-q-body {
+      padding: 0 18px 16px;
+      border-top: 1px solid var(--border-hairline);
+      font-size: 13px;
+      color: var(--text-body);
+      line-height: 1.55;
+      overflow-wrap: anywhere;
+    }
+    .sa-rubric {
+      margin-top: 10px;
+      padding: 10px 12px;
+      border-radius: 8px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-hairline);
+    }
     .book-card {
       background: var(--bg-surface);
       border: 1px solid var(--border-hairline);
@@ -3354,6 +3462,123 @@
       border: 1px solid var(--border-strong) !important;
       box-shadow: 0 24px 64px rgba(0, 0, 0, 0.45) !important;
     }
+
+    /* Phase 2: Bookmarks, Unit Completion, Module Progress, Course Accent Badges */
+    .unit-action-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 34px;
+      height: 34px;
+      padding: 0 8px;
+      border-radius: 8px;
+      border: 1px solid var(--border-color);
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 14px;
+      line-height: 1;
+      cursor: pointer;
+      transition: border-color 0.15s ease, background 0.15s ease, color 0.15s ease;
+    }
+    .unit-action-btn:hover {
+      border-color: var(--border-strong);
+      color: var(--text-primary);
+      background: var(--bg-surface-hover, rgba(128, 128, 128, 0.08));
+    }
+    .unit-action-btn.bookmarked {
+      color: #d97706;
+      border-color: rgba(217, 119, 6, 0.45);
+      background: rgba(217, 119, 6, 0.12);
+    }
+    .unit-action-btn.completed {
+      color: #059669;
+      border-color: rgba(5, 150, 105, 0.45);
+      background: rgba(5, 150, 105, 0.12);
+    }
+    .dl-row.is-completed {
+      border-color: rgba(5, 150, 105, 0.35);
+    }
+    .mod-progress-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin: 8px 0 2px;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+    .mod-progress-bar {
+      flex: 1;
+      max-width: 180px;
+      height: 6px;
+      border-radius: 999px;
+      background: var(--border-color);
+      overflow: hidden;
+    }
+    .mod-progress-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: #059669;
+      transition: width 0.25s ease;
+    }
+    .course-accent-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      border: 1px solid transparent;
+    }
+    .course-accent-fy {
+      color: #b45309;
+      background: rgba(245, 158, 11, 0.14);
+      border-color: rgba(245, 158, 11, 0.32);
+    }
+    .course-accent-sy3 {
+      color: #0369a1;
+      background: rgba(14, 165, 233, 0.14);
+      border-color: rgba(14, 165, 233, 0.32);
+    }
+    .course-accent-sy4 {
+      color: #0f766e;
+      background: rgba(20, 184, 166, 0.14);
+      border-color: rgba(20, 184, 166, 0.32);
+    }
+    .course-accent-ty {
+      color: #7e22ce;
+      background: rgba(168, 85, 247, 0.14);
+      border-color: rgba(168, 85, 247, 0.32);
+    }
+    .course-accent-mabe {
+      color: #4338ca;
+      background: rgba(99, 102, 241, 0.14);
+      border-color: rgba(99, 102, 241, 0.32);
+    }
+    body[data-mode="dark"] .course-accent-fy,
+    body[data-mode="amoled"] .course-accent-fy { color: #fcd34d; }
+    body[data-mode="dark"] .course-accent-sy3,
+    body[data-mode="amoled"] .course-accent-sy3 { color: #7dd3fc; }
+    body[data-mode="dark"] .course-accent-sy4,
+    body[data-mode="amoled"] .course-accent-sy4 { color: #5eead4; }
+    body[data-mode="dark"] .course-accent-ty,
+    body[data-mode="amoled"] .course-accent-ty { color: #d8b4fe; }
+    body[data-mode="dark"] .course-accent-mabe,
+    body[data-mode="amoled"] .course-accent-mabe { color: #a5b4fc; }
+    /* Phase 3: Flashcards & Timed Mock Exam */
+    .fq-exam-timer { font-family: var(--font-mono); font-size: 12px; font-weight: 600; padding: 3px 9px; border-radius: 999px; border: 1px solid var(--border-subtle); color: var(--text-primary); background: var(--bg-elevated, rgba(255,255,255,0.04)); }
+    .fq-exam-timer.urgent { color: #f87171; border-color: rgba(248,113,113,0.45); background: rgba(248,113,113,0.1); }
+    .fq-flag-btn { font-size: 12px; padding: 4px 10px; border-radius: 999px; border: 1px solid var(--border-subtle); background: transparent; color: var(--text-muted); cursor: pointer; }
+    .fq-flag-btn.flagged { color: #fbbf24; border-color: rgba(251,191,36,0.5); background: rgba(251,191,36,0.12); }
+    .fq-palette { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px; }
+    .fq-pal-btn { min-width: 30px; height: 28px; padding: 0 6px; border-radius: 6px; border: 1px solid var(--border-subtle); background: transparent; color: var(--text-muted); font-family: var(--font-mono); font-size: 11.5px; cursor: pointer; }
+    .fq-pal-btn.answered { background: rgba(52,211,153,0.16); border-color: rgba(52,211,153,0.45); color: #34d399; }
+    .fq-pal-btn.flagged { background: rgba(251,191,36,0.16); border-color: rgba(251,191,36,0.5); color: #fbbf24; }
+    .fq-pal-btn.current { outline: 2px solid var(--accent, #60a5fa); outline-offset: 1px; color: var(--text-primary); }
+    .fc-stage { min-height: 210px; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; padding: 24px 20px; border-radius: 12px; border: 1px solid var(--border-subtle); background: var(--bg-elevated, rgba(255,255,255,0.03)); cursor: pointer; transition: transform 0.15s ease, border-color 0.15s ease; }
+    .fc-stage:hover { border-color: var(--accent, #60a5fa); }
+    .fc-front-title { font-size: 20px; font-weight: 600; color: var(--text-primary); margin: 10px 0 6px; }
+    .fc-back-eq { font-family: var(--font-mono); font-size: 15px; color: var(--text-primary); background: rgba(255,255,255,0.04); border: 1px solid var(--border-subtle); border-radius: 8px; padding: 10px 14px; margin: 10px 0; max-width: 100%; overflow-x: auto; }
+    .fc-back-body { font-size: 14px; color: var(--text-secondary, var(--text-muted)); line-height: 1.55; max-width: 560px; }
   </style>
 </head>
 <body data-theme="fy" data-mode="light">
@@ -3383,6 +3608,7 @@
           <a href="#explorer" onclick="event.preventDefault();scrollToSection('#explorer')">Explorer</a>
           <a href="#diagramCard" onclick="event.preventDefault();scrollToSection('#diagramCard')">Diagrams</a>
           <a href="#library" onclick="event.preventDefault();scrollToSection('#library')">Books</a>
+          <a href="#studyAids" onclick="event.preventDefault();scrollToSection('#studyAids')">Study Aids</a>
           <a href="#practice" onclick="event.preventDefault();enterPracticeMode()">Practice MCQs</a>
         </div>
         <button class="cmd-trigger" id="cmdTrigger" type="button" title="Search syllabus (Ctrl+K)">
@@ -3396,6 +3622,10 @@
         <button class="theme-toggle glass-toggle" id="glassToggle" type="button" aria-label="Toggle Liquid Glass Blur" aria-pressed="true" title="Toggle Liquid Glass Blur">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M3 12h18M12 3v18" opacity="0.45"/></svg>
           <span id="glassToggleLabel">Glass</span>
+        </button>
+        <button class="theme-toggle" id="cloudSyncBtn" type="button" aria-label="Sign in or Cloud Sync" title="Sign in / Cloud Sync (Guest Mode)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z"/></svg>
+          <span id="cloudSyncBtnLabel">Sync</span>
         </button>
         <button class="theme-toggle" id="themeToggle" type="button" aria-label="Cycle theme: Light, Dark, AMOLED" aria-pressed="false" title="Cycle theme: Light, Dark, AMOLED">
           <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/></svg>
@@ -3668,6 +3898,26 @@
     </div>
   </section>
 
+  <section class="section" id="studyAids" style="padding-top: 0;" data-reveal>
+    <div class="sec-head">
+      <div>
+        <div class="sec-kicker">04 / Study Aids</div>
+        <h2 class="sec-title">Formulas, Glossary, Recaps &amp; Question Bank</h2>
+      </div>
+    </div>
+    <div class="sa-tabs" id="saTabs" role="tablist" aria-label="Study Aids Tabs">
+      <button class="pill active" type="button" role="tab" aria-selected="true" data-sa-tab="formulas" onclick="setStudyAidTab('formulas')">Formula Sheet</button>
+      <button class="pill" type="button" role="tab" aria-selected="false" data-sa-tab="glossary" onclick="setStudyAidTab('glossary')">Glossary</button>
+      <button class="pill" type="button" role="tab" aria-selected="false" data-sa-tab="recaps" onclick="setStudyAidTab('recaps')">60s Recap Cards</button>
+      <button class="pill" type="button" role="tab" aria-selected="false" data-sa-tab="questions" onclick="setStudyAidTab('questions')">Question Bank</button>
+      <button class="pill" type="button" onclick="openFlashcardsModal()">Flashcards</button>
+    </div>
+    <div class="sa-controls" id="saControls"></div>
+    <div class="sa-grid" id="saGrid">
+      <div class="book-card-meta" style="grid-column:1/-1;padding:12px 0;">Loading study aids...</div>
+    </div>
+  </section>
+
   <!-- Command Palette -->
   <div class="cmd-overlay" id="cmdOverlay" data-lenis-prevent onclick="closeCmd()">
     <div class="cmd-box" onclick="event.stopPropagation()">
@@ -3763,10 +4013,20 @@
             </span>
           </label>
         </div>
+        <div class="ps-tutor-row" id="psNegRow" style="display:none;margin-top:8px;">
+          <label class="ps-tutor-toggle" for="psNegToggle">
+            <input type="checkbox" id="psNegToggle" />
+            <span class="ps-tutor-text">
+              <strong>&minus;0.25 Negative Marking</strong>
+              <small>Deducts 0.25 marks for each incorrect answer in Exam mode</small>
+            </span>
+          </label>
+        </div>
       </div>
       <div class="preview-foot">
         <span style="font-size:12.5px;color:var(--text-muted);" id="psSummary"></span>
-        <div style="display:flex;gap:8px;align-items:center;">
+        <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+          <button class="mcq-reset-btn" type="button" onclick="closePracticeSetup(); openFlashcardsModal();">Flashcards</button>
           <button class="mcq-reset-btn" type="button" onclick="closePracticeSetup()">Cancel</button>
           <button class="btn-primary" id="psStartBtn" type="button" onclick="startPracticeFromModal()">Start Quiz &rarr;</button>
         </div>
@@ -3779,6 +4039,11 @@
     <div class="focused-quiz-card" id="focusedQuizCard" onclick="event.stopPropagation()"></div>
   </div>
 
+  <!-- SM-2 Lite Flashcards Modal -->
+  <div class="cmd-overlay" id="flashcardsModal" data-lenis-prevent onclick="closeFlashcardsModal()">
+    <div class="preview-modal-card" id="flashcardsCard" style="max-width:640px;" onclick="event.stopPropagation()"></div>
+  </div>
+
   <!-- Diagram Lightbox -->
   <div class="lightbox" id="lightbox" onclick="closeLightbox()">
     <div class="lightbox-inner" id="lightboxInner" onclick="event.stopPropagation()">
@@ -3788,6 +4053,7 @@
           <button class="lb-btn" type="button" onclick="zoomLightbox(-0.25)" title="Zoom out">&minus;</button>
           <span class="lb-zoom-label" id="lbZoomLabel">100%</span>
           <button class="lb-btn" type="button" onclick="zoomLightbox(0.25)" title="Zoom in">+</button>
+          <button class="lb-btn" id="lbZoomToggle" type="button" onclick="toggleLightboxZoom()" title="Toggle 1x / 1.75x zoom">1.75x</button>
           <button class="lb-btn" type="button" onclick="resetLightboxZoom()" title="Reset zoom">Reset</button>
         </div>
         <button class="lightbox-close" type="button" onclick="closeLightbox()">Close<span class="kbd-only"> (ESC)</span></button>
@@ -4493,6 +4759,15 @@
         weakCb.onchange = () => { practiceSetupDraft.focusWeak = weakCb.checked; };
       }
 
+      // 8. Negative marking toggle (Exam mode only)
+      const negRow = document.getElementById("psNegRow");
+      const negCb = document.getElementById("psNegToggle");
+      if (negRow) negRow.style.display = practiceSetupDraft.mode === "exam" ? "block" : "none";
+      if (negCb) {
+        negCb.checked = !!practiceSetupDraft.negMarking;
+        negCb.onchange = () => { practiceSetupDraft.negMarking = negCb.checked; };
+      }
+
       const avail = collectRawMcqs(mod, practiceSetupDraft.subIdx).length;
       const target = Math.min(avail, parseInt(practiceSetupDraft.count, 10) || 10);
       const sumEl = document.getElementById("psSummary");
@@ -4552,8 +4827,73 @@
       answers: {},
       autoNext: false,
       countdownSec: 0,
-      timerId: null
+      timerId: null,
+      flagged: {},
+      negMarking: false,
+      examRemainingSec: 0,
+      examTimerId: null
     };
+    function formatExamTime(sec) {
+      const s = Math.max(0, Math.floor(sec || 0));
+      const m = Math.floor(s / 60);
+      const r = s % 60;
+      return `${String(m).padStart(2, "0")}:${String(r).padStart(2, "0")}`;
+    }
+    function clearFocusedExamTimer() {
+      if (focusedQuizState.examTimerId) {
+        clearInterval(focusedQuizState.examTimerId);
+        focusedQuizState.examTimerId = null;
+      }
+    }
+    function startFocusedExamTimer(totalSec) {
+      clearFocusedExamTimer();
+      focusedQuizState.examRemainingSec = totalSec;
+      focusedQuizState.examTimerId = setInterval(() => {
+        if (!focusedQuizState.open || focusedQuizState.finished || mcqSubMode !== "exam") {
+          clearFocusedExamTimer();
+          return;
+        }
+        focusedQuizState.examRemainingSec -= 1;
+        const el = document.getElementById("fqExamTimer");
+        if (el) {
+          el.textContent = formatExamTime(focusedQuizState.examRemainingSec);
+          el.classList.toggle("urgent", focusedQuizState.examRemainingSec <= 60);
+        }
+        if (focusedQuizState.examRemainingSec <= 0) {
+          clearFocusedExamTimer();
+          focusedQuizState.finished = true;
+          renderFocusedQuiz();
+        }
+      }, 1000);
+    }
+    function toggleFocusedFlag() {
+      if (!focusedQuizState.flagged) focusedQuizState.flagged = {};
+      const i = focusedQuizState.idx;
+      focusedQuizState.flagged[i] = !focusedQuizState.flagged[i];
+      renderFocusedQuiz();
+    }
+    function jumpFocusedQuiz(targetIdx) {
+      if (!focusedQuizState.deckKey || focusedQuizState.finished) return;
+      clearFocusedAutoNextTimer();
+      focusedQuizState.idx = targetIdx;
+      renderFocusedQuiz();
+    }
+    function copyFocusedScoreCard(btnEl) {
+      const mod = currentModule();
+      const mcqs = collectChapterMcqs(mod, focusedQuizState.deckKey);
+      const chapAns = focusedQuizState.answers || {};
+      const correct = mcqs.reduce((acc, item, i) => acc + (chapAns[i] === item.q.answer ? 1 : 0), 0);
+      const wrong = mcqs.filter((item, i) => chapAns[i] !== undefined && chapAns[i] !== item.q.answer).length;
+      const pct = mcqs.length ? Math.round((correct / mcqs.length) * 100) : 0;
+      const useNeg = mcqSubMode === "exam" && !!focusedQuizState.negMarking;
+      const net = useNeg ? (correct - wrong * 0.25).toFixed(2) : `${correct}`;
+      const text = `Economics Quiz Scorecard (${mcqSubMode === "exam" ? "Timed Exam" : "Practice"})\nScore: ${net} / ${mcqs.length} (${pct}% accuracy)${useNeg ? " [-0.25 neg marking]" : ""}\nCorrect: ${correct} | Wrong: ${wrong} | Unanswered: ${mcqs.length - correct - wrong}`;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => {
+          if (btnEl) { btnEl.textContent = "Copied!"; setTimeout(() => { btnEl.textContent = "Copy Score Card"; }, 1800); }
+        }).catch(() => {});
+      }
+    }
     function clearFocusedAutoNextTimer() {
       if (focusedQuizState.timerId) {
         clearInterval(focusedQuizState.timerId);
@@ -4611,6 +4951,7 @@
       const mcqs = collectChapterMcqs(mod, deckKey);
       if (!mcqs.length) return;
       clearFocusedAutoNextTimer();
+      clearFocusedExamTimer();
       if (!chapterMcqAnswers[deckKey]) chapterMcqAnswers[deckKey] = {};
       focusedQuizState = {
         open: true,
@@ -4620,14 +4961,22 @@
         answers: chapterMcqAnswers[deckKey],
         autoNext: focusedQuizState.autoNext,
         countdownSec: 0,
-        timerId: null
+        timerId: null,
+        flagged: {},
+        negMarking: mcqSubMode === "exam" && !!practiceSetupDraft.negMarking,
+        examRemainingSec: mcqs.length * 60,
+        examTimerId: null
       };
+      if (mcqSubMode === "exam") {
+        startFocusedExamTimer(mcqs.length * 60);
+      }
       renderFocusedQuiz();
       document.getElementById("focusedQuizModal")?.classList.add("open");
       if (typeof lenis !== "undefined") lenis.stop();
     }
     function closeFocusedQuiz() {
       clearFocusedAutoNextTimer();
+      clearFocusedExamTimer();
       focusedQuizState.open = false;
       document.getElementById("focusedQuizModal")?.classList.remove("open");
       if (typeof lenis !== "undefined") lenis.start();
@@ -4762,6 +5111,7 @@
 
       if (focusedQuizState.finished) {
         clearFocusedAutoNextTimer();
+        clearFocusedExamTimer();
         if (mcqSubMode === "exam" && !focusedQuizState.examRecorded) {
           focusedQuizState.examRecorded = true;
           mcqs.forEach((qItem, i) => {
@@ -4771,6 +5121,9 @@
           });
         }
         const finalPct = Math.round((liveScore / mcqs.length) * 100);
+        const unansweredCount = mcqs.length - liveScore - mistakeCount;
+        const useNeg = mcqSubMode === "exam" && !!focusedQuizState.negMarking;
+        const netScoreStr = useNeg ? (liveScore - mistakeCount * 0.25).toFixed(2) : String(liveScore);
         const unitStats = {};
         mcqs.forEach((qItem, i) => {
           const u = qItem.unitTitle || "General";
@@ -4788,7 +5141,7 @@
           <div class="fq-head">
             <div class="fq-meta-row">
               <span class="detail-tag">Quiz Complete</span>
-              <span class="mcq-stat-pill">Score: ${liveScore} / ${mcqs.length}</span>
+              <span class="mcq-stat-pill">Net Score: ${netScoreStr} / ${mcqs.length}</span>
               <span class="mcq-stat-pill">Accuracy: ${finalPct}%</span>
             </div>
             <button class="fq-close-btn" type="button" aria-label="Close quiz" onclick="closeFocusedQuiz()">&times;</button>
@@ -4798,8 +5151,8 @@
               <div class="scorecard-top">
                 <div>
                   <div class="detail-tag" style="margin-bottom:6px;">End-of-Quiz Scorecard</div>
-                  <strong style="color:var(--text-primary);font-size:20px;">${liveScore} / ${mcqs.length} (${finalPct}% Accuracy)</strong>
-                  <div style="font-size:13px;color:var(--text-muted);margin-top:6px;">Correct: ${liveScore} &bull; Mistakes: ${mistakeCount} &bull; Best Streak: ${streak}</div>
+                  <strong style="color:var(--text-primary);font-size:20px;">${netScoreStr} / ${mcqs.length} (${finalPct}% Accuracy)</strong>
+                  <div style="font-size:13px;color:var(--text-muted);margin-top:6px;">Correct: ${liveScore} &bull; Mistakes: ${mistakeCount} &bull; Unanswered: ${unansweredCount}${useNeg ? " &bull; &minus;0.25 Neg Marking Applied" : ""} &bull; Best Streak: ${streak}</div>
                 </div>
               </div>
               <div class="fq-tutor-summary">
@@ -4809,8 +5162,9 @@
                      <div class="fq-weak-list">${weakUnits.map(w => `<div class="fq-weak-item"><span>${escapeHtml(w.unit)}</span><strong>${w.correct}/${w.total} (${w.pct}%)</strong></div>`).join("")}</div>`
                   : `<div style="font-size:13px;color:var(--text-primary);">Great job! All practiced units are at 70%+ accuracy.</div>`}
               </div>
-              <div class="scorecard-actions" style="margin-top:6px;">
+              <div class="scorecard-actions" style="margin-top:6px;flex-wrap:wrap;">
                 <button class="btn-primary" type="button" onclick="practiceWeakTopics()">Practice Weak Topics</button>
+                <button class="btn-module-offline" type="button" onclick="copyFocusedScoreCard(this)">Copy Score Card</button>
                 ${mistakeCount ? `<button class="btn-module-offline" type="button" onclick="retryFocusedMistakes()">Retry Mistakes (${mistakeCount})</button>` : ""}
                 <button class="btn-module-offline" type="button" onclick="practiceFocusedAgain()">Practice Again</button>
               </div>
@@ -4850,14 +5204,23 @@
         <div class="fq-head">
           <div class="fq-meta-row">
             <span class="detail-tag">${isExam ? "Exam" : "Practice"} &middot; Q${idx + 1}/${mcqs.length}</span>
-            ${isExam ? "" : `<span class="mcq-stat-pill">Score: ${liveScore}/${mcqs.length}</span><span class="mcq-stat-pill">Streak: ${streak}</span>`}
+            ${isExam ? `<span id="fqExamTimer" class="fq-exam-timer ${focusedQuizState.examRemainingSec <= 60 ? "urgent" : ""}">${formatExamTime(focusedQuizState.examRemainingSec)}</span>` : `<span class="mcq-stat-pill">Score: ${liveScore}/${mcqs.length}</span><span class="mcq-stat-pill">Streak: ${streak}</span>`}
           </div>
           <div class="fq-head-controls">
-            ${isExam ? "" : `<button id="fqAutoNextToggle" class="fq-autonext-btn ${focusedQuizState.autoNext ? "active" : ""}" type="button" aria-pressed="${focusedQuizState.autoNext ? "true" : "false"}" onclick="toggleFocusedAutoNext()">Auto-Next (10s): ${focusedQuizState.autoNext ? "ON" : "OFF"}</button>`}
+            ${isExam ? `<button class="fq-flag-btn ${focusedQuizState.flagged?.[idx] ? "flagged" : ""}" type="button" onclick="toggleFocusedFlag()">${focusedQuizState.flagged?.[idx] ? "Flagged" : "Flag"}</button>` : `<button id="fqAutoNextToggle" class="fq-autonext-btn ${focusedQuizState.autoNext ? "active" : ""}" type="button" aria-pressed="${focusedQuizState.autoNext ? "true" : "false"}" onclick="toggleFocusedAutoNext()">Auto-Next (10s): ${focusedQuizState.autoNext ? "ON" : "OFF"}</button>`}
             <button class="fq-close-btn" type="button" aria-label="Close quiz" onclick="closeFocusedQuiz()">&times;</button>
           </div>
         </div>
         <div class="fq-body" data-lenis-prevent>
+          ${isExam ? `<div class="fq-palette" aria-label="Question palette">${mcqs.map((_, qi) => {
+            const cls = [
+              "fq-pal-btn",
+              chapAns[qi] !== undefined ? "answered" : "",
+              focusedQuizState.flagged?.[qi] ? "flagged" : "",
+              qi === idx ? "current" : ""
+            ].filter(Boolean).join(" ");
+            return `<button class="${cls}" type="button" onclick="jumpFocusedQuiz(${qi})">${qi + 1}</button>`;
+          }).join("")}</div>` : ""}
           <div class="mcq-topic">${escapeHtml(item.unitTitle)}</div>
           <div class="fq-question">${idx + 1}. ${escapeHtml(wrapBareMath(item.q.q))}</div>
           ${hintText ? `<button id="fqHintBtn" class="fq-hint-btn" type="button" onclick="toggleFocusedHint()">${focusedQuizState.showHint ? "Hide Hint" : "Show Hint (H)"}</button>` : ""}
@@ -4929,13 +5292,51 @@
     function currentEntry() { return DATA[state.classIdx]; }
     function currentModule() { return currentEntry().modules[state.modIdx] || currentEntry().modules[0]; }
 
+    const BOOKMARKS_KEY = "econ_bookmarks_v1";
+    const COMPLETED_KEY = "econ_completed_v1";
+    function loadIdMap(key) {
+      try {
+        const raw = localStorage.getItem(key);
+        const parsed = raw ? JSON.parse(raw) : {};
+        return parsed && typeof parsed === "object" ? parsed : {};
+      } catch (e) { return {}; }
+    }
+    function saveIdMap(key, map) {
+      try { localStorage.setItem(key, JSON.stringify(map)); } catch (e) {}
+    }
+    let unitBookmarks = loadIdMap(BOOKMARKS_KEY);
+    let unitCompleted = loadIdMap(COMPLETED_KEY);
+    function toggleBookmark(unitId) {
+      if (unitBookmarks[unitId]) delete unitBookmarks[unitId];
+      else unitBookmarks[unitId] = true;
+      saveIdMap(BOOKMARKS_KEY, unitBookmarks);
+      renderWorkspace();
+    }
+    function toggleUnitComplete(unitId) {
+      if (unitCompleted[unitId]) delete unitCompleted[unitId];
+      else unitCompleted[unitId] = true;
+      saveIdMap(COMPLETED_KEY, unitCompleted);
+      renderWorkspace();
+    }
+    function getCourseAccentClass(entry) {
+      const c = (entry && entry.className) || "";
+      const s = (entry && entry.semester) || "";
+      if (c === "FYBCom") return "course-accent-fy";
+      if (c === "SYBCom" && /III\b/.test(s)) return "course-accent-sy3";
+      if (c === "SYBCom" && /IV\b/.test(s)) return "course-accent-sy4";
+      if (c === "TYBCom") return "course-accent-ty";
+      if (c.indexOf("MA") === 0 || c === "MABE") return "course-accent-mabe";
+      return "course-accent-fy";
+    }
+
     function renderBento() {
       document.getElementById("bentoGrid").innerHTML = DATA.map((d, idx) => {
         const unitCount = d.modules.reduce((acc, m) => acc + m.units.length, 0);
+        const accentCls = getCourseAccentClass(d);
         return `
           <div class="bento-card" tabindex="0" role="button" data-bento="${d.theme}" onclick="selectClassAndScroll(${idx})" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectClassAndScroll(${idx});}">
             <div class="bento-top">
-              <span class="bento-tag">${d.className} &middot; ${d.semester}</span>
+              <span class="bento-tag course-accent-pill ${accentCls}">${d.className} &middot; ${d.semester}</span>
               <span class="bento-dot"></span>
             </div>
             <h3>${d.subject}</h3>
@@ -5035,6 +5436,8 @@
       const totalModUnits = mod.units.length;
       const savedModUnits = mod.units.filter(u => Boolean(offlineLib[makeUnitId(entry, mod, u)])).length;
       const allModSaved = totalModUnits > 0 && savedModUnits === totalModUnits;
+      const completedModUnits = mod.units.filter(u => Boolean(unitCompleted[makeUnitId(entry, mod, u)])).length;
+      const completedPct = totalModUnits ? Math.round((completedModUnits / totalModUnits) * 100) : 0;
 
       const materialsHtml = `
         <div class="module-offline-bar">
@@ -5045,14 +5448,19 @@
           ${unitsToShow.map((u, localIdx) => {
             const uIdx = state.subIdx === -1 ? localIdx : state.subIdx;
             const unitId = makeUnitId(entry, mod, u);
+            const safeUnitId = unitId.replace(/'/g, "\\'");
             const isSaved = Boolean(offlineLib[unitId]);
+            const isBookmarked = Boolean(unitBookmarks[unitId]);
+            const isCompleted = Boolean(unitCompleted[unitId]);
             return `
-            <div class="dl-row ${state.subIdx !== -1 ? "highlighted" : ""}">
+            <div class="dl-row ${state.subIdx !== -1 ? "highlighted" : ""} ${isCompleted ? "is-completed" : ""}">
               <div class="dl-info">
                 <strong>${u.title}</strong>
                 <span>Study Guide DOCX &middot; ${u.size_kb} KB${state.facultyUnlocked && u.lecture_size_kb ? ` &bull; Lecture Notes &middot; ${u.lecture_size_kb} KB` : ""}</span>
               </div>
               <div class="dl-actions">
+                <button class="unit-action-btn ${isBookmarked ? "bookmarked" : ""}" type="button" onclick="toggleBookmark('${safeUnitId}')" title="${isBookmarked ? "Remove bookmark" : "Bookmark unit"}" aria-label="${isBookmarked ? "Remove bookmark" : "Bookmark unit"}" aria-pressed="${isBookmarked}">${isBookmarked ? "&#9733;" : "&#9734;"}</button>
+                <button class="unit-action-btn ${isCompleted ? "completed" : ""}" type="button" onclick="toggleUnitComplete('${safeUnitId}')" title="${isCompleted ? "Mark as incomplete" : "Mark completed"}" aria-label="${isCompleted ? "Mark as incomplete" : "Mark completed"}" aria-pressed="${isCompleted}">&#10003;</button>
                 <a class="btn-download" href="${encodeURI(u.url.replace(/\.docx$/i, '.pdf'))}" data-title="${u.title.replace(/"/g, '&quot;')} (PDF)" download>Download PDF</a>
               </div>
             </div>
@@ -5152,9 +5560,13 @@
       ` : `<div class="detail-meta" style="padding:18px 0;">No MCQs available for this chapter yet. <button class="ps-setup-btn" style="margin-left:8px;" type="button" onclick="openPracticeSetup()">Change Topic / Setup Practice</button></div>`;
 
       document.getElementById("detailCard").innerHTML = `
-        <div class="detail-tag">${entry.className} &bull; ${entry.semester}</div>
+        <div class="detail-tag course-accent-pill ${getCourseAccentClass(entry)}">${entry.className} &bull; ${entry.semester}</div>
         <h3>${mod.module}</h3>
         <div class="detail-meta">${entry.subject} &bull; Study guides, diagrams, and practice questions.</div>
+        <div class="mod-progress-wrap" aria-label="Module completion progress">
+          <div class="mod-progress-bar"><div class="mod-progress-fill" style="width:${completedPct}%;"></div></div>
+          <span>${completedModUnits} / ${totalModUnits} completed (${completedPct}%)</span>
+        </div>
         <div class="chapter-mode-bar">
           <div class="chapter-tabs">
             <button class="chapter-tab ${state.chapterMode !== "mcqs" ? "active" : ""}" type="button" onclick="state.chapterMode='materials';renderWorkspace();">Study Materials</button>
@@ -5295,8 +5707,20 @@
     function applyLightboxTransform() {
       const img = document.getElementById("lbImg");
       const lbl = document.getElementById("lbZoomLabel");
+      const tgl = document.getElementById("lbZoomToggle");
       if (img) img.style.transform = `translate(${lbPanX}px, ${lbPanY}px) scale(${lbScale})`;
       if (lbl) lbl.textContent = `${Math.round(lbScale * 100)}%`;
+      if (tgl) tgl.textContent = lbScale > 1.05 ? "1x" : "1.75x";
+    }
+    function toggleLightboxZoom() {
+      if (lbScale > 1.05) {
+        resetLightboxZoom();
+      } else {
+        lbScale = 1.75;
+        lbPanX = 0;
+        lbPanY = 0;
+        applyLightboxTransform();
+      }
     }
     function zoomLightbox(delta) {
       lbScale = Math.min(4, Math.max(0.5, +(lbScale + delta).toFixed(2)));
@@ -6748,6 +7172,312 @@
     renderBento();
     renderLibrary();
     loadSyllabusReferences();
+
+    /* Study Aids (study_aids.json) */
+    let studyAidsData = null;
+    let saActiveTab = "formulas";
+    let saCourseFilter = "All";
+    let saGlossaryQuery = "";
+
+    function saGetList(data, keys) {
+      if (!data || typeof data !== "object") return [];
+      for (const k of keys) {
+        if (Array.isArray(data[k])) return data[k];
+      }
+      return [];
+    }
+
+    function saCourseLabel(item) {
+      return String(item?.course || item?.className || item?.programme || item?.subject || "General").trim();
+    }
+
+    function setStudyAidTab(tab) {
+      saActiveTab = tab;
+      document.querySelectorAll("#saTabs [data-sa-tab]").forEach(btn => {
+        const active = btn.getAttribute("data-sa-tab") === tab;
+        btn.classList.toggle("active", active);
+        btn.setAttribute("aria-selected", active ? "true" : "false");
+      });
+      renderStudyAids();
+    }
+
+    function setSaCourseFilter(course) {
+      saCourseFilter = course;
+      renderStudyAids();
+    }
+
+    function onSaGlossaryInput(val) {
+      saGlossaryQuery = String(val || "").trim();
+      renderStudyAidsGrid();
+    }
+
+    function renderStudyAids() {
+      const controls = document.getElementById("saControls");
+      if (!controls) return;
+      if (!studyAidsData) {
+        controls.innerHTML = "";
+        renderStudyAidsGrid();
+        return;
+      }
+
+      if (saActiveTab === "formulas") {
+        const items = saGetList(studyAidsData, ["formula_sheet", "formulas"]);
+        const courses = ["All", ...Array.from(new Set(items.map(saCourseLabel)))];
+        if (!courses.includes(saCourseFilter)) saCourseFilter = "All";
+        controls.innerHTML = courses.map(c => `
+          <button class="pill ${saCourseFilter === c ? "active" : ""}" type="button" onclick="setSaCourseFilter(${JSON.stringify(c).replace(/"/g, "&quot;")})">${escapeHtml(c)}</button>
+        `).join("");
+      } else if (saActiveTab === "glossary") {
+        controls.innerHTML = `<input class="sa-search-input" id="saGlossarySearch" type="search" placeholder="Search glossary terms or definitions..." value="${escapeHtml(saGlossaryQuery)}" oninput="onSaGlossaryInput(this.value)" />`;
+      } else {
+        controls.innerHTML = "";
+      }
+      renderStudyAidsGrid();
+    }
+
+    function renderStudyAidsGrid() {
+      const grid = document.getElementById("saGrid");
+      if (!grid) return;
+      if (!studyAidsData) {
+        grid.innerHTML = `<div class="book-card-meta" style="grid-column:1/-1;padding:12px 0;">Study aids (<code>study_aids.json</code>) are not available yet.</div>`;
+        return;
+      }
+
+      if (saActiveTab === "formulas") {
+        const items = saGetList(studyAidsData, ["formula_sheet", "formulas"])
+          .filter(it => saCourseFilter === "All" || saCourseLabel(it) === saCourseFilter);
+        if (!items.length) {
+          grid.innerHTML = `<div class="book-card-meta" style="grid-column:1/-1;padding:12px 0;">No formulas found for this filter.</div>`;
+          return;
+        }
+        grid.innerHTML = items.map(it => {
+          const eq = it.eq || it.formula || it.expression || "";
+          const note = it.note || it.meaning || it.description || "";
+          const meta = [saCourseLabel(it), it.module || it.unit].filter(Boolean).join(" \u2022 ");
+          return `
+            <div class="book-card">
+              <div>
+                <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+                  <span class="book-badge open">${escapeHtml(meta || "Formula")}</span>
+                </div>
+                <h3>${escapeHtml(it.name || it.title || it.label || "Formula")}</h3>
+                ${eq ? `<div class="sa-eq">${escapeHtml(eq)}</div>` : ""}
+                ${note ? `<div class="book-card-meta">${escapeHtml(note)}</div>` : ""}
+              </div>
+            </div>
+          `;
+        }).join("");
+        return;
+      }
+
+      if (saActiveTab === "glossary") {
+        let items = saGetList(studyAidsData, ["glossary", "terms"]);
+        if (saGlossaryQuery) {
+          items = items
+            .map(it => ({
+              it,
+              score: fuzzyScore(saGlossaryQuery, [it.term, it.def || it.definition, it.example, saCourseLabel(it)].filter(Boolean).join(" "))
+            }))
+            .filter(x => x.score > 0)
+            .sort((a, b) => b.score - a.score)
+            .map(x => x.it);
+        }
+        if (!items.length) {
+          grid.innerHTML = `<div class="book-card-meta" style="grid-column:1/-1;padding:12px 0;">No matching glossary terms found.</div>`;
+          return;
+        }
+        grid.innerHTML = items.map(it => `
+          <div class="book-card">
+            <div>
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+                <span class="book-badge open">${escapeHtml(saCourseLabel(it))}</span>
+              </div>
+              <h3>${escapeHtml(it.term || "Term")}</h3>
+              <div class="book-card-meta">${escapeHtml(it.def || it.definition || "")}</div>
+              ${it.example ? `<div class="sa-tip"><strong>Example:</strong> ${escapeHtml(it.example)}</div>` : ""}
+            </div>
+          </div>
+        `).join("");
+        return;
+      }
+
+      if (saActiveTab === "recaps") {
+        const items = saGetList(studyAidsData, ["recap_cards", "recaps"]);
+        if (!items.length) {
+          grid.innerHTML = `<div class="book-card-meta" style="grid-column:1/-1;padding:12px 0;">No 60s recap cards found.</div>`;
+          return;
+        }
+        grid.innerHTML = items.map(it => {
+          const takeaways = Array.isArray(it.takeaways) ? it.takeaways : [];
+          const formulas = Array.isArray(it.formulas) ? it.formulas : [];
+          const tip = it.exam_tip || it.tip || "";
+          return `
+            <div class="book-card">
+              <div>
+                <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+                  <span class="book-badge open">${escapeHtml(saCourseLabel(it))}</span>
+                </div>
+                <h3>${escapeHtml(it.title || it.unit || it.topic || "Recap Card")}</h3>
+                ${takeaways.length ? `<ul class="sa-list">${takeaways.map(t => `<li>${escapeHtml(String(t))}</li>`).join("")}</ul>` : ""}
+                ${formulas.map(f => `<div class="sa-eq">${escapeHtml(typeof f === "string" ? f : (f.eq || f.formula || ""))}</div>`).join("")}
+                ${tip ? `<div class="sa-tip"><strong>Exam Tip:</strong> ${escapeHtml(tip)}</div>` : ""}
+              </div>
+            </div>
+          `;
+        }).join("");
+        return;
+      }
+
+      if (saActiveTab === "questions") {
+        const items = saGetList(studyAidsData, ["question_bank", "questions"]);
+        if (!items.length) {
+          grid.innerHTML = `<div class="book-card-meta" style="grid-column:1/-1;padding:12px 0;">No question bank items found.</div>`;
+          return;
+        }
+        grid.innerHTML = items.map((it, idx) => {
+          const qText = it.question || it.q || `Question ${idx + 1}`;
+          const marks = it.marks ? `${it.marks} Marks` : "";
+          const meta = [saCourseLabel(it), it.module || it.unit, marks].filter(Boolean).join(" \u2022 ");
+          const ans = it.model_answer || it.answer || "";
+          const rubric = Array.isArray(it.rubric || it.marking_rubric) ? (it.rubric || it.marking_rubric) : [];
+          const rubricText = typeof (it.rubric || it.marking_rubric) === "string" ? (it.rubric || it.marking_rubric) : "";
+          return `
+            <details class="sa-q-item">
+              <summary>
+                <span>${escapeHtml(qText)}</span>
+                <span class="book-badge open" style="flex-shrink:0;">${escapeHtml(meta || "Model Answer")}</span>
+              </summary>
+              <div class="sa-q-body">
+                ${ans ? `<p style="margin:12px 0 8px;white-space:pre-line;"><strong>Model Answer:</strong>\n${escapeHtml(ans)}</p>` : ""}
+                ${rubric.length ? `<div class="sa-rubric"><strong>Marking Rubric</strong><ul class="sa-list">${rubric.map(r => `<li>${escapeHtml(typeof r === "string" ? r : [r.criterion || r.point, r.marks != null ? `(${r.marks} marks)` : ""].filter(Boolean).join(" "))}</li>`).join("")}</ul></div>` : ""}
+                ${!rubric.length && rubricText ? `<div class="sa-rubric"><strong>Marking Rubric</strong><p style="margin:6px 0 0;white-space:pre-line;">${escapeHtml(rubricText)}</p></div>` : ""}
+              </div>
+            </details>
+          `;
+        }).join("");
+      }
+    }
+
+    async function loadStudyAids() {
+      try {
+        const resp = await fetch("study_aids.json");
+        if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
+        studyAidsData = await resp.json();
+      } catch (_) {
+        studyAidsData = null;
+      }
+      renderStudyAids();
+    }
+
+    /* SM-2 Lite Flashcards Modal (localStorage: econ_flashcards_v1) */
+    const FC_STORAGE_KEY = "econ_flashcards_v1";
+    let fcState = { deck: [], idx: 0, flipped: false, progress: {} };
+
+    function loadFcProgress() {
+      try { return JSON.parse(localStorage.getItem(FC_STORAGE_KEY) || "{}") || {}; } catch (_) { return {}; }
+    }
+    function saveFcProgress() {
+      try { localStorage.setItem(FC_STORAGE_KEY, JSON.stringify(fcState.progress)); } catch (_) {}
+    }
+    function buildFlashcardDeck() {
+      const formulas = saGetList(studyAidsData, ["formula_sheet", "formulas"]).map((it, i) => ({
+        id: `f:${it.name || it.title || i}`,
+        kind: "Formula",
+        course: saCourseLabel(it),
+        front: it.name || it.title || it.label || "Formula",
+        eq: it.eq || it.formula || it.expression || "",
+        back: it.note || it.meaning || it.description || ""
+      }));
+      const glossary = saGetList(studyAidsData, ["glossary", "terms"]).map((it, i) => ({
+        id: `g:${it.term || i}`,
+        kind: "Glossary",
+        course: saCourseLabel(it),
+        front: it.term || "Term",
+        eq: "",
+        back: [it.def || it.definition || "", it.example ? `Example: ${it.example}` : ""].filter(Boolean).join("\n\n")
+      }));
+      const now = Date.now();
+      const prog = loadFcProgress();
+      fcState.progress = prog;
+      const all = [...glossary, ...formulas];
+      const due = all.filter(c => !prog[c.id] || (prog[c.id].dueAt || 0) <= now);
+      return due.length ? due : all;
+    }
+    function openFlashcardsModal() {
+      fcState.deck = buildFlashcardDeck();
+      fcState.idx = 0;
+      fcState.flipped = false;
+      renderFlashcardsModal();
+      document.getElementById("flashcardsModal")?.classList.add("open");
+      if (typeof lenis !== "undefined") lenis.stop();
+    }
+    function closeFlashcardsModal() {
+      document.getElementById("flashcardsModal")?.classList.remove("open");
+      if (typeof lenis !== "undefined") lenis.start();
+    }
+    function flipFlashcard() {
+      fcState.flipped = !fcState.flipped;
+      renderFlashcardsModal();
+    }
+    function rateFlashcard(gotIt) {
+      const card = fcState.deck[fcState.idx];
+      if (!card) return;
+      const prev = fcState.progress[card.id] || { intervalDays: 0, reps: 0 };
+      if (gotIt) {
+        const nextInterval = prev.intervalDays ? prev.intervalDays * 2 : 1;
+        fcState.progress[card.id] = { intervalDays: nextInterval, reps: (prev.reps || 0) + 1, dueAt: Date.now() + nextInterval * 86400000 };
+      } else {
+        fcState.progress[card.id] = { intervalDays: 0, reps: 0, dueAt: Date.now() };
+        fcState.deck.push(card);
+      }
+      saveFcProgress();
+      fcState.flipped = false;
+      if (fcState.idx < fcState.deck.length - 1) {
+        fcState.idx += 1;
+      } else {
+        fcState.idx = fcState.deck.length;
+      }
+      renderFlashcardsModal();
+    }
+    function renderFlashcardsModal() {
+      const el = document.getElementById("flashcardsCard");
+      if (!el) return;
+      if (!studyAidsData) {
+        el.innerHTML = `<div class="preview-head"><div><div class="detail-tag">Flashcards</div><h3 style="margin:0;">SM-2 Lite Deck</h3></div><button class="lightbox-close" type="button" onclick="closeFlashcardsModal()">Close</button></div><div class="preview-body"><div class="book-card-meta">Study aids (<code>study_aids.json</code>) are still loading or unavailable.</div></div>`;
+        return;
+      }
+      const total = fcState.deck.length;
+      if (!total || fcState.idx >= total) {
+        el.innerHTML = `<div class="preview-head"><div><div class="detail-tag">Flashcards</div><h3 style="margin:0;">Session Complete</h3></div><button class="lightbox-close" type="button" onclick="closeFlashcardsModal()">Close</button></div><div class="preview-body" style="text-align:center;padding:28px 16px;"><div style="font-size:18px;font-weight:600;color:var(--text-primary);margin-bottom:8px;">All caught up!</div><div class="book-card-meta">Your review schedule is saved locally in your browser.</div></div><div class="preview-foot"><span></span><button class="btn-primary" type="button" onclick="openFlashcardsModal()">Restart Deck</button></div>`;
+        return;
+      }
+      const c = fcState.deck[fcState.idx];
+      el.innerHTML = `
+        <div class="preview-head">
+          <div>
+            <div class="detail-tag" style="margin-bottom:4px;">${escapeHtml(c.kind)} &middot; ${escapeHtml(c.course)}</div>
+            <h3 style="font-size:16px;font-weight:500;color:var(--text-primary);margin:0;">Card ${fcState.idx + 1} of ${total}</h3>
+          </div>
+          <button class="lightbox-close" type="button" onclick="closeFlashcardsModal()">Close</button>
+        </div>
+        <div class="preview-body">
+          <div class="fc-stage" onclick="flipFlashcard()" role="button" tabindex="0" aria-label="Flip flashcard">
+            <span class="book-badge open">${fcState.flipped ? "Back" : "Front — click to flip"}</span>
+            <div class="fc-front-title">${escapeHtml(c.front)}</div>
+            ${fcState.flipped ? `${c.eq ? `<div class="fc-back-eq">${escapeHtml(c.eq)}</div>` : ""}<div class="fc-back-body" style="white-space:pre-line;">${escapeHtml(c.back || "No extra notes.")}</div>` : `<div class="book-card-meta">Click to reveal definition / formula</div>`}
+          </div>
+        </div>
+        <div class="preview-foot">
+          <button class="mcq-reset-btn" type="button" onclick="flipFlashcard()">${fcState.flipped ? "Show Front" : "Flip Card"}</button>
+          <div style="display:flex;gap:8px;align-items:center;">
+            <button class="btn-module-offline" type="button" onclick="rateFlashcard(false)">Review Again</button>
+            <button class="btn-primary" type="button" onclick="rateFlashcard(true)">Got It</button>
+          </div>
+        </div>
+      `;
+    }
+
+    loadStudyAids();
     renderAll();
   </script>
   <nav class="mobile-bottom-nav" aria-label="Mobile Navigation">
@@ -6757,5 +7487,226 @@
     <a class="mbn-item" href="#diagrams"><span>&#128202;</span><span>Diagrams</span></a>
     <a class="mbn-item" href="#library"><span>&#128218;</span><span>Library</span></a>
   </nav>
+  <div class="preview-overlay" id="cloudSyncModal" role="dialog" aria-modal="true" aria-labelledby="cloudSyncTitle" onclick="if(event.target===this)this.classList.remove('open')">
+    <div class="preview-modal" style="max-width:460px;">
+      <div class="preview-head">
+        <div class="preview-title" id="cloudSyncTitle">Cloud Sync &amp; Sign In</div>
+        <button class="preview-close" type="button" aria-label="Close" onclick="document.getElementById('cloudSyncModal').classList.remove('open')">&times;</button>
+      </div>
+      <div class="preview-body" style="padding:18px 20px;display:flex;flex-direction:column;gap:12px;">
+        <div id="cloudSyncStatus" style="font-size:0.92rem;line-height:1.5;opacity:0.9;">
+          You are currently in <strong>Guest Mode</strong>. Progress is saved locally in this browser.
+        </div>
+        <div id="cloudSyncUser" style="display:none;font-size:0.88rem;padding:10px 12px;border-radius:10px;background:rgba(125,125,125,0.1);"></div>
+        <div id="cloudSyncHint" style="font-size:0.82rem;opacity:0.72;line-height:1.45;">
+          Syncs bookmarks, completed topics, unit accuracy, and flashcards to <code>users/{uid}</code> in Firestore.
+        </div>
+      </div>
+      <div class="preview-foot" style="display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap;">
+        <button class="mcq-reset-btn" id="cloudSyncPullBtn" type="button" style="display:none;">Restore from Cloud</button>
+        <button class="mcq-reset-btn" id="cloudSyncPushBtn" type="button" style="display:none;">Sync Now</button>
+        <button class="btn-module-offline" id="cloudSignOutBtn" type="button" style="display:none;">Sign Out</button>
+        <button class="btn-primary" id="cloudSignInBtn" type="button">Sign in with Google</button>
+      </div>
+    </div>
+  </div>
+  <script>
+    // Paste your Firebase web config object here to enable Google Sign-In & Firestore Cloud Sync.
+    window.FIREBASE_CONFIG = {
+    apiKey: "AIzaSyCYDXnSPhBtusAA4B5LMRLXlYLfX_v6aK8",
+    authDomain: "economics-study-portal.firebaseapp.com",
+    projectId: "economics-study-portal",
+    storageBucket: "economics-study-portal.firebasestorage.app",
+    messagingSenderId: "161880518906",
+    appId: "1:161880518906:web:87a2305a013bde16dd1943",
+    measurementId: "G-G34BWYDMZR"
+  };
+  </script>
+  <script type="module">
+    const SYNC_KEYS = [
+      "econ_bookmarks_v1",
+      "econ_completed_v1",
+      "econ_unit_accuracy_v1",
+      "econ_flashcards_v1"
+    ];
+    const FIREBASE_VER = "11.0.2";
+    const modal = document.getElementById("cloudSyncModal");
+    const openBtn = document.getElementById("cloudSyncBtn");
+    const openBtnLabel = document.getElementById("cloudSyncBtnLabel");
+    const statusEl = document.getElementById("cloudSyncStatus");
+    const userEl = document.getElementById("cloudSyncUser");
+    const signInBtn = document.getElementById("cloudSignInBtn");
+    const signOutBtn = document.getElementById("cloudSignOutBtn");
+    const pushBtn = document.getElementById("cloudSyncPushBtn");
+    const pullBtn = document.getElementById("cloudSyncPullBtn");
+
+    const state = {
+      ready: false,
+      user: null,
+      auth: null,
+      db: null,
+      authMod: null,
+      fsMod: null
+    };
+
+    function readLocalSnapshot() {
+      const data = {};
+      for (const k of SYNC_KEYS) {
+        const raw = localStorage.getItem(k);
+        if (raw !== null) {
+          try { data[k] = JSON.parse(raw); } catch { data[k] = raw; }
+        }
+      }
+      return data;
+    }
+
+    function applyCloudSnapshot(data) {
+      if (!data || typeof data !== "object") return false;
+      let changed = false;
+      for (const k of SYNC_KEYS) {
+        if (Object.prototype.hasOwnProperty.call(data, k) && data[k] !== undefined) {
+          const val = typeof data[k] === "string" ? data[k] : JSON.stringify(data[k]);
+          if (localStorage.getItem(k) !== val) {
+            localStorage.setItem(k, val);
+            changed = true;
+          }
+        }
+      }
+      if (changed && typeof window.renderAll === "function") {
+        try { window.renderAll(); } catch (_) {}
+      }
+      return changed;
+    }
+
+    function updateUI(message) {
+      if (!window.FIREBASE_CONFIG) {
+        openBtnLabel.textContent = "Sync";
+        openBtn.title = "Cloud Sync (Guest Mode — ready once FIREBASE_CONFIG is added)";
+        statusEl.innerHTML = message || "You are in <strong>Guest Mode</strong>. Cloud Sync is ready to activate once <code>window.FIREBASE_CONFIG</code> is added in <code>index.html</code>.";
+        userEl.style.display = "none";
+        signInBtn.style.display = "none";
+        signOutBtn.style.display = "none";
+        pushBtn.style.display = "none";
+        pullBtn.style.display = "none";
+        return;
+      }
+      if (state.user) {
+        const name = state.user.displayName || state.user.email || "Signed-in User";
+        openBtnLabel.textContent = "Synced";
+        openBtn.title = `Signed in as ${name}`;
+        statusEl.innerHTML = message || "Signed in with Google. Your progress can sync with Firestore.";
+        userEl.style.display = "block";
+        userEl.textContent = `Account: ${name} (${state.user.email || state.user.uid})`;
+        signInBtn.style.display = "none";
+        signOutBtn.style.display = "inline-flex";
+        pushBtn.style.display = "inline-flex";
+        pullBtn.style.display = "inline-flex";
+      } else {
+        openBtnLabel.textContent = "Sync";
+        openBtn.title = "Sign in with Google for Cloud Sync";
+        statusEl.innerHTML = message || "You are in <strong>Guest Mode</strong>. Sign in with Google to back up and sync your progress across devices.";
+        userEl.style.display = "none";
+        signInBtn.style.display = "inline-flex";
+        signOutBtn.style.display = "none";
+        pushBtn.style.display = "none";
+        pullBtn.style.display = "none";
+      }
+    }
+
+    async function pushToCloud() {
+      if (!state.user || !state.db || !state.fsMod) return;
+      const { doc, setDoc, serverTimestamp } = state.fsMod;
+      await setDoc(doc(state.db, "users", state.user.uid), {
+        ...readLocalSnapshot(),
+        updatedAt: serverTimestamp()
+      }, { merge: true });
+      updateUI("Progress synced to cloud.");
+    }
+
+    async function pullFromCloud() {
+      if (!state.user || !state.db || !state.fsMod) return;
+      const { doc, getDoc } = state.fsMod;
+      const snap = await getDoc(doc(state.db, "users", state.user.uid));
+      if (!snap.exists()) {
+        await pushToCloud();
+        return;
+      }
+      const changed = applyCloudSnapshot(snap.data());
+      updateUI(changed ? "Restored latest progress from cloud." : "Local progress is already up to date with cloud.");
+    }
+
+    async function initFirebase() {
+      if (!window.FIREBASE_CONFIG) {
+        updateUI();
+        return;
+      }
+      try {
+        const base = `https://www.gstatic.com/firebasejs/${FIREBASE_VER}`;
+        const [appMod, authMod, fsMod] = await Promise.all([
+          import(`${base}/firebase-app.js`),
+          import(`${base}/firebase-auth.js`),
+          import(`${base}/firebase-firestore.js`)
+        ]);
+        const app = appMod.getApps().length ? appMod.getApp() : appMod.initializeApp(window.FIREBASE_CONFIG);
+        state.auth = authMod.getAuth(app);
+        state.db = fsMod.getFirestore(app);
+        state.authMod = authMod;
+        state.fsMod = fsMod;
+        state.ready = true;
+        authMod.onAuthStateChanged(state.auth, async (user) => {
+          state.user = user || null;
+          updateUI();
+          if (user) {
+            try { await pullFromCloud(); } catch (err) {
+              updateUI(`Signed in, but cloud sync failed: ${err?.message || "check Firestore rules"}.`);
+            }
+          }
+        });
+      } catch (err) {
+        updateUI(`Cloud Sync could not initialize: ${err?.message || "unknown error"}. Staying in Guest Mode.`);
+      }
+    }
+
+    openBtn?.addEventListener("click", () => {
+      updateUI();
+      modal?.classList.add("open");
+    });
+
+    signInBtn?.addEventListener("click", async () => {
+      if (!window.FIREBASE_CONFIG) { updateUI(); return; }
+      if (!state.ready) await initFirebase();
+      if (!state.auth || !state.authMod) return;
+      try {
+        const provider = new state.authMod.GoogleAuthProvider();
+        await state.authMod.signInWithPopup(state.auth, provider);
+      } catch (err) {
+        updateUI(`Sign-in cancelled or failed: ${err?.message || "unknown error"}.`);
+      }
+    });
+
+    signOutBtn?.addEventListener("click", async () => {
+      if (!state.auth || !state.authMod) return;
+      try {
+        await state.authMod.signOut(state.auth);
+        updateUI("Signed out. Switched back to Guest Mode.");
+      } catch (err) {
+        updateUI(`Sign-out failed: ${err?.message || "unknown error"}.`);
+      }
+    });
+
+    pushBtn?.addEventListener("click", async () => {
+      try { await pushToCloud(); } catch (err) {
+        updateUI(`Sync failed: ${err?.message || "check Firestore rules"}.`);
+      }
+    });
+
+    pullBtn?.addEventListener("click", async () => {
+      try { await pullFromCloud(); } catch (err) {
+        updateUI(`Restore failed: ${err?.message || "check Firestore rules"}.`);
+      }
+    });
+
+    initFirebase();
+  </script>
 </body>
 </html>

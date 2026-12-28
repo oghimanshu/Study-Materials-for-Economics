@@ -1,0 +1,920 @@
+{
+  "formulas": [
+    {
+      "programme": "FYBCom II",
+      "topic": "Demand Elasticity",
+      "name": "Price Elasticity of Demand (Point/Proportionate)",
+      "formula": "Eₚ = (%ΔQ / %ΔP) = (ΔQ / ΔP) × (P / Q)",
+      "note": "Measures responsiveness of quantity demanded to a price change. Demand is elastic if |Eₚ| > 1, inelastic if |Eₚ| < 1, and unitary if |Eₚ| = 1."
+    },
+    {
+      "programme": "FYBCom II",
+      "topic": "Demand Elasticity",
+      "name": "Income Elasticity of Demand",
+      "formula": "Eᵧ = (%ΔQ / %ΔY) = (ΔQ / ΔY) × (Y / Q)",
+      "note": "Positive for normal goods (Eᵧ > 1 for luxuries, 0 < Eᵧ < 1 for necessities) and negative for inferior goods."
+    },
+    {
+      "programme": "FYBCom II",
+      "topic": "Demand Elasticity",
+      "name": "Cross Elasticity of Demand",
+      "formula": "Eₓᵧ = (%ΔQₓ / %ΔPᵧ) = (ΔQₓ / ΔPᵧ) × (Pᵧ / Qₓ)",
+      "note": "Positive for substitutes, negative for complements, and zero for unrelated goods."
+    },
+    {
+      "programme": "FYBCom II",
+      "topic": "Production Analysis",
+      "name": "Average & Marginal Product of Labour",
+      "formula": "APₗ = TP / L;  MPₗ = ΔTP / ΔL",
+      "note": "MPₗ cuts APₗ from above at the maximum point of APₗ. TP is maximised when MPₗ = 0."
+    },
+    {
+      "programme": "FYBCom II",
+      "topic": "Cost Analysis",
+      "name": "Total, Average & Marginal Cost",
+      "formula": "TC = TFC + TVC;  AC = TC / Q = AFC + AVC;  MC = ΔTC / ΔQ",
+      "note": "MC intersects both AVC and AC from below at their respective minimum points."
+    },
+    {
+      "programme": "FYBCom II",
+      "topic": "Break-Even Analysis",
+      "name": "Break-Even Output (Q*)",
+      "formula": "Q* = TFC / (P − AVC)",
+      "note": "The denominator (P − AVC) is the contribution margin per unit. At Q*, TR = TC and economic profit is zero."
+    },
+    {
+      "programme": "FYBCom II",
+      "topic": "Revenue & Profit",
+      "name": "Average & Marginal Revenue",
+      "formula": "TR = P × Q;  AR = TR / Q = P;  MR = ΔTR / ΔQ = P × (1 − 1 / |Eₚ|)",
+      "note": "Links marginal revenue to price elasticity (Amoroso–Robinson relation). MR > 0 when |Eₚ| > 1."
+    },
+    {
+      "programme": "SYBCom III",
+      "topic": "Market Structures",
+      "name": "Profit Maximisation Rule",
+      "formula": "MR = MC  and  Slope(MC) > Slope(MR)",
+      "note": "First- and second-order conditions for profit maximisation across perfect competition, monopoly, monopolistic competition, and oligopoly."
+    },
+    {
+      "programme": "SYBCom III",
+      "topic": "Monopoly Power",
+      "name": "Lerner Index of Monopoly Power",
+      "formula": "L = (P − MC) / P = 1 / |Eₚ|",
+      "note": "Ranges from 0 (perfect competition) to 1 (pure monopoly). Higher price elasticity lowers monopoly markup."
+    },
+    {
+      "programme": "SYBCom III",
+      "topic": "Pricing Practices",
+      "name": "Cost-Plus (Markup) Pricing",
+      "formula": "P = AC × (1 + m)  or  P = MC × [|Eₚ| / (|Eₚ| − 1)]",
+      "note": "Where m is the desired profit markup over average cost. Optimal markup is inversely related to |Eₚ|."
+    },
+    {
+      "programme": "SYBCom III",
+      "topic": "Capital Budgeting",
+      "name": "Net Present Value (NPV)",
+      "formula": "NPV = ∑ₜ₌₁ⁿ [CFₜ / (1 + r)ᵗ] − C₀",
+      "note": "Accept a project if NPV > 0, where CFₜ is net cash flow in year t, r is the discount rate, and C₀ is initial outlay."
+    },
+    {
+      "programme": "SYBCom III",
+      "topic": "National Income",
+      "name": "GDP at Market Price & GNP at Factor Cost",
+      "formula": "GDPₘₚ = C + I + G + (X − M);  GNPᶠᶜ = GDPₘₚ + NFIA − (IT − S)",
+      "note": "NFIA is net factor income from abroad; (IT − S) represents net indirect taxes."
+    },
+    {
+      "programme": "SYBCom III",
+      "topic": "Keynesian Economics",
+      "name": "Consumption Function & Marginal Propensities",
+      "formula": "C = a + bY;  MPC = ΔC / ΔY = b;  MPS = ΔS / ΔY = 1 − b",
+      "note": "0 < MPC < 1 and MPC + MPS = 1. Autonomous consumption is denoted by a."
+    },
+    {
+      "programme": "SYBCom III",
+      "topic": "Keynesian Economics",
+      "name": "Investment Multiplier (k)",
+      "formula": "k = ΔY / ΔI = 1 / (1 − MPC) = 1 / MPS",
+      "note": "A higher MPC generates a larger multiplier effect on equilibrium national income."
+    },
+    {
+      "programme": "SYBCom IV",
+      "topic": "Monetary Theory",
+      "name": "Fisher's Equation of Exchange",
+      "formula": "M × V = P × T",
+      "note": "Links money supply (M) and velocity of circulation (V) to the price level (P) and volume of transactions (T)."
+    },
+    {
+      "programme": "SYBCom IV",
+      "topic": "Monetary Theory",
+      "name": "Cambridge Cash-Balance Equation",
+      "formula": "M = k × P × Y",
+      "note": "Where k is the fraction of nominal income (PY) that the public chooses to hold as cash balances."
+    },
+    {
+      "programme": "SYBCom IV",
+      "topic": "Money Supply",
+      "name": "Money Multiplier (m)",
+      "formula": "m = M / H = (1 + c) / (c + r)",
+      "note": "Where H is high-powered money, c = C/D is the currency-deposit ratio, and r is the reserve-deposit ratio."
+    },
+    {
+      "programme": "SYBCom IV",
+      "topic": "Inflation",
+      "name": "Fisher Effect (Real Interest Rate)",
+      "formula": "r = i − πᵉ",
+      "note": "The real interest rate (r) equals the nominal interest rate (i) minus expected inflation (πᵉ)."
+    },
+    {
+      "programme": "SYBCom IV",
+      "topic": "Public Finance",
+      "name": "Principle of Maximum Social Advantage",
+      "formula": "MSB = MSC  (equivalently, MSS = MSB)",
+      "note": "Optimum budget size occurs where marginal social benefit of public expenditure equals marginal social sacrifice of taxation."
+    },
+    {
+      "programme": "SYBCom IV",
+      "topic": "Fiscal Policy",
+      "name": "Budget Deficits",
+      "formula": "FD = Total Expenditure − Total Receipts (excl. borrowings);  PD = FD − Interest Payments",
+      "note": "Fiscal deficit (FD) measures total borrowing requirement; primary deficit (PD) reflects current-year fiscal stance excluding past debt interest."
+    },
+    {
+      "programme": "SYBCom IV",
+      "topic": "Fiscal Policy",
+      "name": "Balanced Budget Multiplier",
+      "formula": "ΔY / ΔG = k_G + k_T = [1 / (1 − b)] + [−b / (1 − b)] = 1",
+      "note": "In a simple closed economy with lump-sum taxes, equal increases in G and T raise equilibrium income by ΔG."
+    },
+    {
+      "programme": "TYBCom VI",
+      "topic": "Classical Trade Theory",
+      "name": "Comparative Advantage Condition",
+      "formula": "aₗₓ / aₗᵧ < aₗₓ* / aₗᵧ*",
+      "note": "Home has a comparative advantage in good X if its relative unit labour requirement is lower than Foreign's."
+    },
+    {
+      "programme": "TYBCom VI",
+      "topic": "Terms of Trade",
+      "name": "Net Barter (Commodity) Terms of Trade",
+      "formula": "TOT = (Pₓ / Pₘ) × 100",
+      "note": "Measures the purchasing power of exports in terms of imports. A rise indicates improved terms of trade."
+    },
+    {
+      "programme": "TYBCom VI",
+      "topic": "Terms of Trade",
+      "name": "Income Terms of Trade",
+      "formula": "TOTᵧ = (Pₓ / Pₘ) × Qₓ",
+      "note": "Reflects a country's capacity to import based on both relative prices and export volume."
+    },
+    {
+      "programme": "TYBCom VI",
+      "topic": "Factor Endowments",
+      "name": "Heckscher–Ohlin Relative Abundance",
+      "formula": "(K / L) > (K* / L*)  ⇒  Capital-abundant Home",
+      "note": "A country exports goods that intensively use its relatively abundant factor and imports goods using its relatively scarce factor."
+    },
+    {
+      "programme": "TYBCom VI",
+      "topic": "Trade Policy",
+      "name": "Effective Rate of Protection (ERP)",
+      "formula": "ERP = (tᶠ − a × tᵢ) / (1 − a)",
+      "note": "Where tᶠ is the tariff on the final good, tᵢ is the tariff on the imported input, and a is the input's share in the final good's free-trade price."
+    },
+    {
+      "programme": "TYBCom VI",
+      "topic": "Balance of Payments",
+      "name": "BOP Accounting Identity",
+      "formula": "CA + KA + FA + ΔR = 0",
+      "note": "Current Account (CA) + Capital Account (KA) + Financial Account (FA) + change in official reserves (ΔR) must sum to zero."
+    },
+    {
+      "programme": "TYBCom VI",
+      "topic": "Exchange Rates",
+      "name": "Real Exchange Rate (RER)",
+      "formula": "RER = E × (P* / P)",
+      "note": "Where E is nominal exchange rate (domestic currency per unit of foreign currency). A higher RER means real depreciation and stronger export competitiveness."
+    },
+    {
+      "programme": "MABE IV",
+      "topic": "Advanced Trade Theory",
+      "name": "Stolper–Samuelson Relation",
+      "formula": "p̂ₓ > p̂ᵧ  ⇒  ŵ > p̂ₓ > p̂ᵧ > r̂  (if X is labour-intensive)",
+      "note": "A rise in the relative price of a good raises the real return to the factor used intensively in it and lowers the real return to the other factor."
+    },
+    {
+      "programme": "MABE IV",
+      "topic": "Advanced Trade Theory",
+      "name": "Grubel–Lloyd Intra-Industry Trade Index",
+      "formula": "GLᵢ = 1 − [|Xᵢ − Mᵢ| / (Xᵢ + Mᵢ)]",
+      "note": "Ranges from 0 (pure inter-industry trade) to 1 (complete intra-industry trade in industry i)."
+    },
+    {
+      "programme": "MABE IV",
+      "topic": "Trade Policy",
+      "name": "Optimal Tariff for a Large Country",
+      "formula": "t* = 1 / ε*",
+      "note": "Where ε* is the price elasticity of the foreign export supply curve. For a small country (ε* → ∞), t* = 0."
+    },
+    {
+      "programme": "MABE IV",
+      "topic": "Trade Policy",
+      "name": "Tariff Welfare Decomposition",
+      "formula": "ΔW = Terms-of-Trade Gain − (Production DWL + Consumption DWL)",
+      "note": "A large country gains from a small tariff if the terms-of-trade gain exceeds the sum of the two Harberger deadweight-loss triangles."
+    },
+    {
+      "programme": "MABE IV",
+      "topic": "Open-Economy Macro",
+      "name": "Marshall–Lerner Condition",
+      "formula": "|εₓ| + |εₘ| > 1",
+      "note": "Currency depreciation improves the trade balance (starting from balance) if the sum of export and import demand elasticities exceeds unity."
+    },
+    {
+      "programme": "MABE IV",
+      "topic": "International Finance",
+      "name": "Uncovered Interest Rate Parity (UIP)",
+      "formula": "i − i* ≈ (Eᵉ − E) / E",
+      "note": "The domestic-foreign interest rate differential equals the expected rate of depreciation of the domestic currency."
+    },
+    {
+      "programme": "MABE IV",
+      "topic": "Gravity Model",
+      "name": "Basic Gravity Equation of Trade",
+      "formula": "Tᵢⱼ = A × (Yᵢ × Yⱼ) / Dᵢⱼᵟ",
+      "note": "Bilateral trade (Tᵢⱼ) is directly proportional to the product of the two economies' GDPs and inversely proportional to distance (Dᵢⱼ)."
+    }
+  ],
+  "glossary": [
+    {
+      "programme": "FYBCom II",
+      "term": "Opportunity Cost",
+      "definition": "The value of the next best alternative forgone when making a resource-allocation decision.",
+      "formula": "OC = Return on Best Forgone Option",
+      "unit": "Module 1 - Introduction to Business Economics and Analysis of Demand"
+    },
+    {
+      "programme": "FYBCom II",
+      "term": "Incremental Principle",
+      "definition": "A decision is profitable if it increases total revenue more than it increases total cost (incremental profit > 0).",
+      "formula": "ΔProfit = ΔTR − ΔTC > 0",
+      "unit": "Module 1 - Introduction to Business Economics and Analysis of Demand"
+    },
+    {
+      "programme": "FYBCom II",
+      "term": "Law of Diminishing Marginal Utility",
+      "definition": "As a consumer consumes successive units of a good, the additional satisfaction from each extra unit eventually declines.",
+      "formula": "MUₙ = TUₙ − TUₙ₋₁",
+      "unit": "Module 1 - Introduction to Business Economics and Analysis of Demand"
+    },
+    {
+      "programme": "FYBCom II",
+      "term": "Price Elasticity of Demand",
+      "definition": "The percentage change in quantity demanded divided by the percentage change in its own price, ceteris paribus.",
+      "formula": "Eₚ = %ΔQ / %ΔP",
+      "unit": "Module 1 - Introduction to Business Economics and Analysis of Demand"
+    },
+    {
+      "programme": "FYBCom II",
+      "term": "Law of Variable Proportions",
+      "definition": "In the short run, adding more units of a variable factor to a fixed factor first raises marginal product, then causes it to diminish, and eventually turn negative.",
+      "formula": "MPₗ = ΔTP / ΔL",
+      "unit": "Module 2 - Analysis of Cost and Production Decisions"
+    },
+    {
+      "programme": "FYBCom II",
+      "term": "Isoquant",
+      "definition": "A curve showing all combinations of two inputs (labour and capital) that yield the same level of output.",
+      "formula": "MRTSₗₖ = MPₗ / MPₖ = −ΔK / ΔL",
+      "unit": "Module 2 - Analysis of Cost and Production Decisions"
+    },
+    {
+      "programme": "FYBCom II",
+      "term": "Economies of Scale",
+      "definition": "Cost advantages arising from expanded output in the long run, causing long-run average cost (LAC) to fall as scale increases.",
+      "formula": "LAC = LTC / Q",
+      "unit": "Module 2 - Analysis of Cost and Production Decisions"
+    },
+    {
+      "programme": "FYBCom II",
+      "term": "Break-Even Point",
+      "definition": "The output level at which total revenue equals total cost, so the firm earns zero economic profit.",
+      "formula": "Q* = TFC / (P − AVC)",
+      "unit": "Module 2 - Analysis of Cost and Production Decisions"
+    },
+    {
+      "programme": "FYBCom II",
+      "term": "Sunk Cost",
+      "definition": "A cost that has already been incurred and cannot be recovered; it should not affect forward-looking business decisions.",
+      "formula": "Not applicable (irrelevant to MC)",
+      "unit": "Module 2 - Analysis of Cost and Production Decisions"
+    },
+    {
+      "programme": "SYBCom III",
+      "term": "Price Discrimination",
+      "definition": "Charging different prices to different buyers or markets for the same product when cost differences do not justify the price gap.",
+      "formula": "MR₁ = MR₂ = MC",
+      "unit": "Module 1 - Market Structures and Pricing Decisions"
+    },
+    {
+      "programme": "SYBCom III",
+      "term": "Kinked Demand Curve",
+      "definition": "Sweezy's oligopoly model explaining price rigidity: rivals match price cuts (inelastic lower segment) but ignore price hikes (elastic upper segment).",
+      "formula": "Discontinuous MR gap between MC₁ and MC₂",
+      "unit": "Module 1 - Market Structures and Pricing Decisions"
+    },
+    {
+      "programme": "SYBCom III",
+      "term": "Excess Capacity",
+      "definition": "In monopolistic competition, the gap between the long-run equilibrium output and the output that minimises average cost.",
+      "formula": "Excess Capacity = Q_min(AC) − Q*",
+      "unit": "Module 1 - Market Structures and Pricing Decisions"
+    },
+    {
+      "programme": "SYBCom III",
+      "term": "Transfer Pricing",
+      "definition": "The internal price charged by one division of a vertically integrated firm when supplying intermediate goods to another division.",
+      "formula": "Optimal Pₜ = MC (competitive external market)",
+      "unit": "Module 2 - Pricing Practices and Capital Budgeting"
+    },
+    {
+      "programme": "SYBCom III",
+      "term": "Internal Rate of Return (IRR)",
+      "definition": "The discount rate that equates the present value of a project's cash inflows to its initial outlay (making NPV = 0).",
+      "formula": "∑ₜ₌₁ⁿ [CFₜ / (1 + IRR)ᵗ] = C₀",
+      "unit": "Module 2 - Pricing Practices and Capital Budgeting"
+    },
+    {
+      "programme": "SYBCom III",
+      "term": "GDP Deflator",
+      "definition": "A broad price index measuring the ratio of nominal GDP to real GDP, multiplied by 100.",
+      "formula": "GDP Deflator = (Nominal GDP / Real GDP) × 100",
+      "unit": "Module 3 - Introduction to Macroeconomics"
+    },
+    {
+      "programme": "SYBCom III",
+      "term": "Paradox of Thrift",
+      "definition": "A situation where an autonomous increase in everyone's desire to save reduces aggregate demand and lowers equilibrium income, leaving total saving unchanged or lower.",
+      "formula": "S = −a + (1 − b)Y",
+      "unit": "Module 4 - Basic Concepts of Keynesian Economics"
+    },
+    {
+      "programme": "SYBCom III",
+      "term": "Effective Demand",
+      "definition": "The point where aggregate demand equals aggregate supply, determining equilibrium output and employment in Keynesian theory.",
+      "formula": "Y = C + I + G + (X − M)",
+      "unit": "Module 4 - Basic Concepts of Keynesian Economics"
+    },
+    {
+      "programme": "SYBCom III",
+      "term": "Marginal Efficiency of Capital (MEC)",
+      "definition": "The expected rate of return on an additional unit of capital asset; firms invest until MEC equals the market rate of interest.",
+      "formula": "Invest if MEC > r",
+      "unit": "Module 4 - Basic Concepts of Keynesian Economics"
+    },
+    {
+      "programme": "SYBCom IV",
+      "term": "Velocity of Money",
+      "definition": "The average number of times a unit of currency changes hands in financing transactions during a given period.",
+      "formula": "V = (P × T) / M",
+      "unit": "Module 1 - Money and Prices"
+    },
+    {
+      "programme": "SYBCom IV",
+      "term": "High-Powered Money (Monetary Base)",
+      "definition": "Currency held by the public plus commercial bank reserves held with the central bank and as vault cash.",
+      "formula": "H = C + R",
+      "unit": "Module 1 - Money and Prices"
+    },
+    {
+      "programme": "SYBCom IV",
+      "term": "Liquidity Trap",
+      "definition": "A Keynesian condition at very low interest rates where money demand becomes infinitely elastic, rendering monetary policy ineffective.",
+      "formula": "∂L / ∂r → −∞",
+      "unit": "Module 1 - Money and Prices"
+    },
+    {
+      "programme": "SYBCom IV",
+      "term": "Stagflation",
+      "definition": "The simultaneous occurrence of high inflation, stagnant economic growth, and elevated unemployment, typically caused by adverse supply shocks.",
+      "formula": "↑P and ↓Y simultaneously",
+      "unit": "Module 2 - Inflation and Monetary Policy"
+    },
+    {
+      "programme": "SYBCom IV",
+      "term": "Phillips Curve",
+      "definition": "An empirical inverse relationship between the rate of inflation (or wage growth) and the unemployment rate in the short run.",
+      "formula": "π = πᵉ − β(u − uₙ)",
+      "unit": "Module 2 - Inflation and Monetary Policy"
+    },
+    {
+      "programme": "SYBCom IV",
+      "term": "Repo Rate",
+      "definition": "The policy interest rate at which the central bank (e.g., RBI) lends short-term funds to commercial banks against government securities.",
+      "formula": "Policy rate anchor for call money rate",
+      "unit": "Module 2 - Inflation and Monetary Policy"
+    },
+    {
+      "programme": "SYBCom IV",
+      "term": "Public Good",
+      "definition": "A good that is both non-rival in consumption and non-excludable, creating a free-rider problem that requires public provision.",
+      "formula": "∑ MRSᵢ = MRT",
+      "unit": "Module 3 - Introduction to Public Finance"
+    },
+    {
+      "programme": "SYBCom IV",
+      "term": "Incidence of Taxation",
+      "definition": "The final economic burden of a tax after accounting for shifting through price changes between buyers and sellers.",
+      "formula": "Buyer Share = |Eₛ| / (|Eₛ| + |Eₚ|)",
+      "unit": "Module 3 - Introduction to Public Finance"
+    },
+    {
+      "programme": "SYBCom IV",
+      "term": "Crowding-Out Effect",
+      "definition": "A reduction in private investment spending caused by higher interest rates resulting from expansionary, debt-financed fiscal policy.",
+      "formula": "↑G ⇒ ↑r ⇒ ↓I",
+      "unit": "Module 4 - Role of the Government in the Economy - Fiscal Policy"
+    },
+    {
+      "programme": "TYBCom VI",
+      "term": "Comparative Advantage",
+      "definition": "The ability of a country to produce a good at a lower opportunity cost than another country.",
+      "formula": "aₗₓ / aₗᵧ < aₗₓ* / aₗᵧ*",
+      "unit": "Module 3 - International Trade and Global Production"
+    },
+    {
+      "programme": "TYBCom VI",
+      "term": "Offer Curve (Reciprocal Demand Curve)",
+      "definition": "A curve showing the quantities of exports a country is willing to supply in exchange for various quantities of imports at different terms of trade.",
+      "formula": "Slope = Pₓ / Pₘ",
+      "unit": "Module 3 - International Trade and Global Production"
+    },
+    {
+      "programme": "TYBCom VI",
+      "term": "Factor-Price Equalisation",
+      "definition": "Under free trade and identical technologies, international trade tends to equalise relative and absolute returns to homogeneous factors across countries.",
+      "formula": "w = w*  and  r = r*",
+      "unit": "Module 3 - International Trade and Global Production"
+    },
+    {
+      "programme": "TYBCom VI",
+      "term": "Leontief Paradox",
+      "definition": "The empirical finding (1953) that U.S. exports were more labour-intensive than U.S. imports, contradicting the simple Heckscher–Ohlin prediction.",
+      "formula": "(K/L)ₓ < (K/L)ₘ",
+      "unit": "Module 3 - International Trade and Global Production"
+    },
+    {
+      "programme": "TYBCom VI",
+      "term": "Global Value Chain (GVC)",
+      "definition": "Cross-border fragmentation of production where design, components, assembly, and marketing occur in different countries.",
+      "formula": "Domestic Value Added / Gross Exports",
+      "unit": "Module 3 - International Trade and Global Production"
+    },
+    {
+      "programme": "TYBCom VI",
+      "term": "Import Quota",
+      "definition": "A direct quantitative restriction on the physical volume of a good that may be imported during a specified period.",
+      "formula": "Quota Rent = (Pᵈ − Pʷ) × Qₘ",
+      "unit": "Module 4 - Trade Policy and Contemporary Global Trade"
+    },
+    {
+      "programme": "TYBCom VI",
+      "term": "Dumping",
+      "definition": "Exporting a product at a price lower than its normal value in the exporter's domestic market or below its average cost of production.",
+      "formula": "P_export < P_domestic",
+      "unit": "Module 4 - Trade Policy and Contemporary Global Trade"
+    },
+    {
+      "programme": "TYBCom VI",
+      "term": "Balance of Payments (BOP)",
+      "definition": "A systematic record of all economic transactions between residents of a country and the rest of the world during a given period.",
+      "formula": "CA + KA + FA + ΔR = 0",
+      "unit": "Module 4 - Trade Policy and Contemporary Global Trade"
+    },
+    {
+      "programme": "TYBCom VI",
+      "term": "Most-Favoured-Nation (MFN)",
+      "definition": "A core WTO non-discrimination principle requiring countries to extend any tariff concession granted to one member to all WTO members.",
+      "formula": "tᵢⱼ = tᵢₖ for all WTO members j, k",
+      "unit": "Module 4 - Trade Policy and Contemporary Global Trade"
+    },
+    {
+      "programme": "MABE IV",
+      "term": "Rybczynski Theorem",
+      "definition": "At constant commodity prices, an increase in the endowment of one factor causes a more-than-proportionate increase in the output of the good using that factor intensively and a decrease in the other good's output.",
+      "formula": "ΔL > 0 ⇒ ΔX > 0, ΔY < 0 (X labour-intensive)",
+      "unit": "Module 1 - Advanced International Trade Theory"
+    },
+    {
+      "programme": "MABE IV",
+      "term": "Intra-Industry Trade (IIT)",
+      "definition": "Simultaneous export and import of differentiated products within the same industry, driven by economies of scale and love of variety.",
+      "formula": "GLᵢ = 1 − [|Xᵢ − Mᵢ| / (Xᵢ + Mᵢ)]",
+      "unit": "Module 1 - Advanced International Trade Theory"
+    },
+    {
+      "programme": "MABE IV",
+      "term": "Melitz Heterogeneous-Firm Model",
+      "definition": "A trade model where firms differ in productivity; only the most productive firms cover fixed exporting costs and enter global markets.",
+      "formula": "φ ≥ φ*_export > φ*_domestic",
+      "unit": "Module 1 - Advanced International Trade Theory"
+    },
+    {
+      "programme": "MABE IV",
+      "term": "Optimal Tariff",
+      "definition": "The tariff rate that maximises a large country's national welfare by balancing terms-of-trade gains against deadweight efficiency losses.",
+      "formula": "t* = 1 / ε*",
+      "unit": "Module 2 - Trade Policy"
+    },
+    {
+      "programme": "MABE IV",
+      "term": "Strategic Trade Policy",
+      "definition": "Government intervention (such as export subsidies in oligopolistic industries) designed to shift excess profits from foreign to domestic firms.",
+      "formula": "Brander–Spencer Cournot duopoly shift",
+      "unit": "Module 2 - Trade Policy"
+    },
+    {
+      "programme": "MABE IV",
+      "term": "Trade Creation vs. Trade Diversion",
+      "definition": "Viner's customs union concepts: trade creation shifts supply to a lower-cost partner; trade diversion shifts supply from a lower-cost non-member to a higher-cost partner.",
+      "formula": "Net Welfare = Trade Creation − Trade Diversion",
+      "unit": "Module 3 - Economic Integration and Multilateral Institutions"
+    },
+    {
+      "programme": "MABE IV",
+      "term": "Optimum Currency Area (OCA)",
+      "definition": "A geographic region where economic benefits of a single currency outweigh the costs of losing independent monetary policy, aided by labour mobility and fiscal transfers.",
+      "formula": "Mundell (1961) criterion",
+      "unit": "Module 3 - Economic Integration and Multilateral Institutions"
+    },
+    {
+      "programme": "MABE IV",
+      "term": "Impossible Trinity (Trilemma)",
+      "definition": "A country cannot simultaneously maintain a fixed exchange rate, free capital mobility, and an independent monetary policy.",
+      "formula": "Pick any 2 of {Fixed E, Free Capital, Independent i}",
+      "unit": "Module 4 - International Capital Flows, MNCs, and Financial Crises"
+    },
+    {
+      "programme": "MABE IV",
+      "term": "Foreign Direct Investment (FDI)",
+      "definition": "Long-term cross-border investment involving lasting managerial control (typically ≥10% voting equity) by a multinational corporation.",
+      "formula": "OLI Paradigm (Ownership, Location, Internalisation)",
+      "unit": "Module 4 - International Capital Flows, MNCs, and Financial Crises"
+    }
+  ],
+  "recapCards": [
+    {
+      "programme": "FYBCom II",
+      "unit": "Module 1 - Introduction to Business Economics and Analysis of Demand",
+      "takeaways": [
+        "Business economics bridges economic theory with managerial decision-making using marginal, incremental, and opportunity-cost principles.",
+        "Price, income, and cross elasticities guide pricing, revenue forecasting, and product classification (normal, inferior, substitute, complement).",
+        "Total revenue peaks when price elasticity equals unity (|Eₚ| = 1) and marginal revenue is zero."
+      ],
+      "formulas": [
+        "Eₚ = (ΔQ / ΔP) × (P / Q)",
+        "MR = P × (1 − 1 / |Eₚ|)"
+      ],
+      "examTip": "Always state the sign convention for Eₚ, draw clearly labelled demand curves showing elastic and inelastic segments, and interpret the economic meaning of the value."
+    },
+    {
+      "programme": "FYBCom II",
+      "unit": "Module 2 - Analysis of Cost and Production Decisions",
+      "takeaways": [
+        "In the short run, the law of variable proportions divides production into three stages; rational firms operate in Stage II where APₗ declines but MPₗ > 0.",
+        "MC always cuts AVC and AC from below at their minimum points because marginal pulls average up or down.",
+        "Break-even analysis determines the minimum output needed to cover fixed and variable costs."
+      ],
+      "formulas": [
+        "AC = AFC + AVC;  MC = ΔTC / ΔQ",
+        "Q* = TFC / (P − AVC)"
+      ],
+      "examTip": "When explaining U-shaped cost curves, clearly distinguish short-run diminishing returns from long-run economies and diseconomies of scale."
+    },
+    {
+      "programme": "SYBCom III",
+      "unit": "Module 1 - Market Structures and Pricing Decisions",
+      "takeaways": [
+        "Under perfect competition, long-run equilibrium yields zero economic profit at P = MR = MC = min(AC).",
+        "Monopoly restricts output below the competitive level, creating deadweight loss and positive Lerner markup.",
+        "Monopolistic competition features product differentiation and excess capacity; oligopoly shows strategic interdependence and price rigidity."
+      ],
+      "formulas": [
+        "MR = MC  (Slope MC > Slope MR)",
+        "L = (P − MC) / P = 1 / |Eₚ|"
+      ],
+      "examTip": "Pair every market structure answer with both the short-run and long-run equilibrium diagrams, clearly shading supernormal profit or loss."
+    },
+    {
+      "programme": "SYBCom III",
+      "unit": "Module 2 - Pricing Practices and Capital Budgeting",
+      "takeaways": [
+        "Firms use cost-plus, skimming, penetration, and transfer pricing to translate cost and demand conditions into real-world prices.",
+        "NPV is theoretically superior to payback period and ARR because it accounts for the time value of money and all cash flows.",
+        "A project is acceptable if NPV > 0, IRR > cost of capital, or Profitability Index > 1."
+      ],
+      "formulas": [
+        "P = AC × (1 + m)",
+        "NPV = ∑ₜ₌₁ⁿ [CFₜ / (1 + r)ᵗ] − C₀"
+      ],
+      "examTip": "In numerical capital budgeting problems, show the discount-factor table year by year and conclude with a clear Accept/Reject decision."
+    },
+    {
+      "programme": "SYBCom III",
+      "unit": "Module 3 - Introduction to Macroeconomics",
+      "takeaways": [
+        "National income can be measured equivalently via product (value-added), income, and expenditure approaches.",
+        "Circular flow models illustrate leakages (S, T, M) and injections (I, G, X) determining macroeconomic stability.",
+        "Real GDP adjusts for inflation using base-year prices, making it the standard indicator of output growth."
+      ],
+      "formulas": [
+        "GDPₘₚ = C + I + G + (X − M)",
+        "GNPᶠᶜ = GDPₘₚ + NFIA − (IT − S)"
+      ],
+      "examTip": "Remember to avoid double counting by using value-added and explicitly exclude transfer payments and second-hand sales."
+    },
+    {
+      "programme": "SYBCom III",
+      "unit": "Module 4 - Basic Concepts of Keynesian Economics",
+      "takeaways": [
+        "Equilibrium income is determined by effective demand where planned aggregate expenditure equals output (Y = C + I).",
+        "The investment multiplier amplifies autonomous spending changes; its size rises with MPC.",
+        "The paradox of thrift shows that higher collective saving can depress income in a demand-constrained economy."
+      ],
+      "formulas": [
+        "C = a + bY;  MPC + MPS = 1",
+        "k = 1 / (1 − MPC) = 1 / MPS"
+      ],
+      "examTip": "In 45-degree Keynesian-cross diagrams, label both the autonomous shift (ΔI) and the larger horizontal income change (ΔY = k × ΔI)."
+    },
+    {
+      "programme": "SYBCom IV",
+      "unit": "Module 1 - Money and Prices",
+      "takeaways": [
+        "Money performs medium-of-exchange, unit-of-account, store-of-value, and standard-of-deferred-payment functions.",
+        "The Quantity Theory (MV = PT) predicts that proportional changes in money supply drive the price level in the long run.",
+        "Commercial banks expand broad money via the credit/money multiplier based on high-powered money (H)."
+      ],
+      "formulas": [
+        "M × V = P × T",
+        "m = (1 + c) / (c + r)"
+      ],
+      "examTip": "Contrast Fisher's transactions approach with Cambridge's cash-balance approach in a concise comparison table."
+    },
+    {
+      "programme": "SYBCom IV",
+      "unit": "Module 2 - Inflation and Monetary Policy",
+      "takeaways": [
+        "Demand-pull inflation originates from excess aggregate demand, while cost-push inflation stems from supply shocks and rising input costs.",
+        "Central banks manage liquidity and inflation using quantitative tools (repo, CRR, SLR, OMO) and qualitative tools (margin requirements, moral suasion).",
+        "The short-run Phillips curve shows a trade-off between inflation and unemployment that disappears in the long run."
+      ],
+      "formulas": [
+        "r = i − πᵉ",
+        "π = πᵉ − β(u − uₙ)"
+      ],
+      "examTip": "Use Indian context examples (e.g., RBI's flexible inflation targeting band of 4% ± 2%) to strengthen policy answers."
+    },
+    {
+      "programme": "SYBCom IV",
+      "unit": "Module 3 - Introduction to Public Finance",
+      "takeaways": [
+        "Market failures such as public goods, externalities, and asymmetric information justify government intervention.",
+        "Dalton's Principle of Maximum Social Advantage sets optimum public budget size where MSB = MSC.",
+        "Tax incidence depends on relative elasticities: the more inelastic side of the market bears a larger share of the tax burden."
+      ],
+      "formulas": [
+        "MSB = MSC",
+        "Buyer Share = |Eₛ| / (|Eₛ| + |Eₚ|)"
+      ],
+      "examTip": "Draw intersecting MSB and MSC curves and clearly show why expanding or shrinking the budget away from the intersection reduces social welfare."
+    },
+    {
+      "programme": "SYBCom IV",
+      "unit": "Module 4 - Role of the Government in the Economy - Fiscal Policy",
+      "takeaways": [
+        "Counter-cyclical fiscal policy uses expansionary deficits in recessions and contractionary surpluses during inflationary booms.",
+        "Fiscal deficit measures total borrowing needs; primary deficit strips out interest payments on past debt.",
+        "Debt-financed spending may crowd out private investment if interest rates rise sharply."
+      ],
+      "formulas": [
+        "PD = FD − Interest Payments",
+        "Balanced Budget Multiplier = 1"
+      ],
+      "examTip": "Distinguish clearly between revenue deficit, fiscal deficit, and primary deficit with their exact formulas and policy implications."
+    },
+    {
+      "programme": "TYBCom VI",
+      "unit": "Module 3 - International Trade and Global Production",
+      "takeaways": [
+        "Ricardian comparative advantage arises from differences in relative labour productivity; Heckscher–Ohlin attributes it to relative factor endowments.",
+        "Terms of trade measure the purchasing power of exports; net barter and income TOT reveal different aspects of trade gains.",
+        "Global value chains split production stages across countries, increasing trade in intermediate goods."
+      ],
+      "formulas": [
+        "aₗₓ / aₗᵧ < aₗₓ* / aₗᵧ*",
+        "TOT = (Pₓ / Pₘ) × 100"
+      ],
+      "examTip": "Always include a 2-country, 2-good numerical example when explaining Ricardian comparative advantage and gains from trade."
+    },
+    {
+      "programme": "TYBCom VI",
+      "unit": "Module 4 - Trade Policy and Contemporary Global Trade",
+      "takeaways": [
+        "Tariffs raise domestic prices, expand domestic output, cut consumption, generate revenue, and create deadweight efficiency losses.",
+        "Quotas resemble tariffs in price effects but transfer quota rents to licence holders instead of the government unless auctioned.",
+        "BOP records current, capital, and financial accounts; WTO promotes rule-based multilateral trade under MFN and National Treatment."
+      ],
+      "formulas": [
+        "ERP = (tᶠ − a × tᵢ) / (1 − a)",
+        "CA + KA + FA + ΔR = 0"
+      ],
+      "examTip": "Label the four tariff welfare triangles/rectangles (consumer surplus loss, producer gain, government revenue, deadweight loss) clearly."
+    },
+    {
+      "programme": "MABE IV",
+      "unit": "Module 1 - Advanced International Trade Theory",
+      "takeaways": [
+        "Stolper–Samuelson and Rybczynski theorems are dual results linking commodity prices to factor returns and endowments to outputs.",
+        "New Trade Theory (Krugman) explains intra-industry trade via increasing returns to scale and product differentiation.",
+        "Melitz heterogeneous-firm models show how trade liberalisation reallocates market share toward high-productivity exporters."
+      ],
+      "formulas": [
+        "GLᵢ = 1 − [|Xᵢ − Mᵢ| / (Xᵢ + Mᵢ)]",
+        "Tᵢⱼ = A × (Yᵢ × Yⱼ) / Dᵢⱼᵟ"
+      ],
+      "examTip": "Contrast inter-industry trade (comparative advantage) with intra-industry trade (economies of scale and variety) using the Grubel–Lloyd index."
+    },
+    {
+      "programme": "MABE IV",
+      "unit": "Module 2 - Trade Policy",
+      "takeaways": [
+        "A large country can improve national welfare with an optimal tariff t* = 1/ε* because it pushes down world import prices.",
+        "Strategic trade policy uses subsidies to shift oligopoly rents, though retaliation risks a Prisoner's Dilemma loss.",
+        "Non-tariff barriers (standards, VERs, anti-dumping duties) often carry higher welfare distortions than equivalent tariffs."
+      ],
+      "formulas": [
+        "t* = 1 / ε*",
+        "ΔW = TOT Gain − (Prod. DWL + Cons. DWL)"
+      ],
+      "examTip": "Emphasise why the optimal tariff fails for a small country facing perfectly elastic world supply (ε* → ∞)."
+    },
+    {
+      "programme": "MABE IV",
+      "unit": "Module 3 - Economic Integration and Multilateral Institutions",
+      "takeaways": [
+        "Economic integration progresses from PTA and FTA to Customs Union, Common Market, Economic Union, and Political Union.",
+        "A customs union improves welfare only if trade creation outweighs trade diversion.",
+        "Optimum Currency Areas require labour mobility, wage/price flexibility, and fiscal transfers to absorb asymmetric shocks."
+      ],
+      "formulas": [
+        "Net CU Welfare = Trade Creation − Trade Diversion",
+        "OCA criterion: asymmetric shock absorption"
+      ],
+      "examTip": "Always include Viner's partial-equilibrium diagram distinguishing trade-creation and trade-diversion welfare areas."
+    },
+    {
+      "programme": "MABE IV",
+      "unit": "Module 4 - International Capital Flows, MNCs, and Financial Crises",
+      "takeaways": [
+        "FDI provides stable long-term capital and technology transfer, whereas portfolio flows are volatile and prone to sudden stops.",
+        "The Impossible Trinity forces policymakers to choose any two of fixed exchange rates, free capital mobility, and independent monetary policy.",
+        "Currency and banking crises reinforce each other through balance-sheet mismatches, speculative attacks, and contagion."
+      ],
+      "formulas": [
+        "i − i* ≈ (Eᵉ − E) / E",
+        "|εₓ| + |εₘ| > 1"
+      ],
+      "examTip": "Use the triangle diagram of the Impossible Trinity to illustrate real-world regimes (e.g., Eurozone vs. India's managed float)."
+    }
+  ],
+  "questionBank": [
+    {
+      "programme": "FYBCom II",
+      "module": "Module 1 - Introduction to Business Economics and Analysis of Demand",
+      "marks": 15,
+      "question": "Define price elasticity of demand. Explain the five degrees of price elasticity with suitable diagrams, and discuss its practical importance in business pricing and government taxation.",
+      "rubric": [
+        "Clear definition and formula for Eₚ (2 marks)",
+        "Explanation and labelled diagrams of the five degrees: perfectly elastic, perfectly inelastic, unitary, relatively elastic, relatively inelastic (7 marks)",
+        "Business pricing and revenue-maximisation applications (3 marks)",
+        "Government taxation incidence and public policy applications (3 marks)"
+      ],
+      "modelAnswer": "Price elasticity of demand (Eₚ) measures the responsiveness of quantity demanded of a commodity to a percentage change in its own price, holding other factors constant: Eₚ = (%ΔQ / %ΔP) = (ΔQ / ΔP) × (P / Q). Because price and quantity move inversely, Eₚ is normally negative; economists focus on |Eₚ|.\n\nFive Degrees of Price Elasticity:\n1. Perfectly Elastic (|Eₚ| = ∞): Horizontal demand curve; any slight price rise reduces quantity demanded to zero.\n2. Perfectly Inelastic (|Eₚ| = 0): Vertical demand curve; quantity demanded does not change with price (e.g., life-saving insulin).\n3. Unitary Elastic (|Eₚ| = 1): Rectangular hyperbola; percentage change in quantity equals percentage change in price, so total expenditure remains constant.\n4. Relatively Elastic (|Eₚ| > 1): Flatter demand curve; quantity responds more than proportionately to price changes (typical of luxuries and goods with close substitutes).\n5. Relatively Inelastic (|Eₚ| < 1): Steeper demand curve; quantity responds less than proportionately (typical of necessities).\n\nBusiness Applications: Using MR = P(1 − 1/|Eₚ|), firms raise total revenue by cutting prices when demand is elastic and raising prices when demand is inelastic. Elasticity also guides price discrimination (charging higher prices in the less elastic market segment) and product differentiation.\n\nGovernment Policy: Indirect taxes (GST, excise) yield higher revenue with smaller output distortion when levied on inelastic goods such as fuel or tobacco. Buyers bear a greater share of the tax burden whenever demand is less elastic than supply."
+    },
+    {
+      "programme": "FYBCom II",
+      "module": "Module 2 - Analysis of Cost and Production Decisions",
+      "marks": 10,
+      "question": "Explain the Law of Variable Proportions and the three stages of production. Why does a rational producer operate only in Stage II?",
+      "rubric": [
+        "Statement of the law and key short-run assumptions (2 marks)",
+        "Definitions of TP, APₗ, and MPₗ with relationships (3 marks)",
+        "Description of Stages I, II, and III with diagram cues (3 marks)",
+        "Clear rationale for operating exclusively in Stage II (2 marks)"
+      ],
+      "modelAnswer": "The Law of Variable Proportions states that in the short run, when more units of a variable factor (labour, L) are combined with fixed quantities of other factors (capital, K), total product (TP) initially rises at an increasing rate, then at a diminishing rate, and finally declines. Assumptions include constant technology, homogeneous labour units, and variable factor proportions.\n\nKey Measures: APₗ = TP / L and MPₗ = ΔTP / ΔL. MPₗ intersects APₗ from above at the maximum point of APₗ, and TP reaches its peak where MPₗ = 0.\n\nThree Stages of Production:\n- Stage I (Increasing Returns to Average Product): Runs from L = 0 to the maximum of APₗ. Both TP and APₗ rise, and MPₗ > APₗ because the fixed factor is initially under-utilised.\n- Stage II (Diminishing Returns): Runs from maximum APₗ to maximum TP (where MPₗ = 0). Both APₗ and MPₗ decline but remain positive.\n- Stage III (Negative Returns): Begins where MPₗ < 0 and TP falls due to overcrowding of the fixed factor.\n\nWhy Stage II? A rational producer will not stop in Stage I because adding another worker still raises average productivity (APₗ is rising). A producer will not enter Stage III because extra workers reduce total output while still costing wages. Therefore, profit maximisation strictly lies in Stage II, with the exact labour choice determined by the wage rate relative to the value of marginal product."
+    },
+    {
+      "programme": "SYBCom III",
+      "module": "Module 1 - Market Structures and Pricing Decisions",
+      "marks": 15,
+      "question": "Compare price and output determination under perfect competition and monopoly in the long run. Illustrate the welfare loss (deadweight loss) arising from monopoly power.",
+      "rubric": [
+        "Long-run equilibrium under perfect competition (P = MR = MC = min AC) (4 marks)",
+        "Long-run equilibrium under monopoly (MR = MC, P > MC, supernormal profit) (4 marks)",
+        "Comparison table covering price, output, efficiency, and entry barriers (4 marks)",
+        "Deadweight loss explanation and Lerner Index formula (3 marks)"
+      ],
+      "modelAnswer": "In the long run under perfect competition, free entry and exit drive economic profits to zero. Every firm produces at the minimum point of its long-run average cost curve: P = MR = LMC = min(LAC). This achieves both allocative efficiency (P = MC) and productive efficiency (min AC).\n\nUnder pure monopoly, barriers to entry prevent new firms from entering. The monopolist faces the downward-sloping market demand curve, so MR lies below AR. Profit maximisation requires MR = LMC, after which price is read off the demand curve (P > MR = LMC). Because entry is blocked, the monopolist can sustain supernormal profit (P > LAC) indefinitely.\n\nComparison:\n- Price & Output: Monopoly charges a higher price and produces a smaller output than a competitive industry with the same cost structure.\n- Efficiency: Perfect competition achieves allocative and productive efficiency; monopoly creates both allocative inefficiency (P > MC) and excess cost if it does not operate at min(LAC).\n- Monopoly Power: Measured by the Lerner Index L = (P − MC) / P = 1 / |Eₚ|, which is 0 under perfect competition and positive under monopoly.\n\nWelfare Loss: By restricting output from Q_c to Q_m, society loses consumer and producer surplus on the units between Q_m and Q_c where marginal benefit (price) exceeds marginal cost. This uncaptured surplus triangle is the deadweight loss (DWL) of monopoly."
+    },
+    {
+      "programme": "SYBCom III",
+      "module": "Module 4 - Basic Concepts of Keynesian Economics",
+      "marks": 10,
+      "question": "Derive the Keynesian investment multiplier and explain its working process using a numerical example. State two leakages that weaken the multiplier.",
+      "rubric": [
+        "Definition and algebraic derivation of k = 1 / (1 − MPC) (3 marks)",
+        "Step-by-step numerical round-by-round illustration (4 marks)",
+        "Two real-world leakages limiting the multiplier (3 marks)"
+      ],
+      "modelAnswer": "The Keynesian investment multiplier (k) measures the ratio of the total change in equilibrium national income (ΔY) to the initial autonomous change in investment spending (ΔI): k = ΔY / ΔI.\n\nDerivation: In a simple closed economy without government, Y = C + I and C = a + bY (where b = MPC). Substituting gives Y = a + bY + I, so Y(1 − b) = a + I, and Y = (a + I) / (1 − b). Taking changes with Δa = 0 gives ΔY = [1 / (1 − b)] × ΔI, hence k = 1 / (1 − MPC) = 1 / MPS.\n\nNumerical Example: Suppose MPC = 0.8 (MPS = 0.2) and autonomous investment rises by ΔI = 100.\n- Round 1: ΔY = 100; consumption rises by 80; saving rises by 20.\n- Round 2: ΔY = 80; consumption rises by 64; saving rises by 16.\n- Round 3: ΔY = 64; consumption rises by 51.2; saving rises by 12.8.\nSumming the geometric series gives ΔY = 100 × [1 / (1 − 0.8)] = 100 × 5 = 500.\n\nLeakages: (1) Imports: spending on foreign goods drains domestic demand, lowering the open-economy multiplier to 1 / (MPS + MPM). (2) Taxation: progressive income taxes reduce disposable income at each round, dampening induced consumption. Other leakages include debt repayment and idle cash hoarding."
+    },
+    {
+      "programme": "SYBCom IV",
+      "module": "Module 1 - Money and Prices",
+      "marks": 15,
+      "question": "Critically evaluate Fisher's Transactions Approach and the Cambridge Cash-Balance Approach to the Quantity Theory of Money.",
+      "rubric": [
+        "Fisher's equation MV = PT, variables, and assumptions (4 marks)",
+        "Cambridge equation M = kPY and role of money demand (4 marks)",
+        "Structured comparison of key differences (4 marks)",
+        "Major criticisms (e.g., constant V/k, full employment, ignoring interest rate) (3 marks)"
+      ],
+      "modelAnswer": "Fisher's Transactions Approach states M × V = P × T, where M is money supply, V is transactions velocity, P is the price level, and T is volume of transactions. Assuming V and T are constant in the short run (classical full employment), any change in M leads to a proportionate change in P.\n\nCambridge Cash-Balance Approach (Marshall, Pigou) shifts focus from transactions to the demand to hold money as a store of value: M = k × P × Y, where k is the proportion of nominal income (PY) held as cash balances. While algebraically related to Fisher (k = 1/V), Cambridge highlights behavioural choices regarding liquidity.\n\nKey Differences:\n- Role of Money: Fisher treats money purely as a medium of exchange; Cambridge adds the store-of-value motive.\n- Time Focus: Fisher measures money flow over a period; Cambridge measures money stock at a point in time.\n- Policy Link: Cambridge lays the foundation for Keynes's liquidity preference theory.\n\nCriticisms: Both assume full employment and a stable velocity (or k), whereas in recessions V falls sharply as people hoard cash. Both neglect the interest rate as a key determinant of money demand and ignore cost-push/supply-side causes of inflation."
+    },
+    {
+      "programme": "SYBCom IV",
+      "module": "Module 4 - Role of the Government in the Economy - Fiscal Policy",
+      "marks": 10,
+      "question": "Distinguish between revenue deficit, fiscal deficit, and primary deficit. Discuss the macroeconomic implications of persistently high fiscal deficits in a developing economy like India.",
+      "rubric": [
+        "Exact definitions and formulas for all three deficits (4 marks)",
+        "Macroeconomic implications: inflation, crowding out, debt sustainability, external balance (4 marks)",
+        "Balanced policy response / FRBM context (2 marks)"
+      ],
+      "modelAnswer": "Deficit Concepts:\n1. Revenue Deficit (RD) = Revenue Expenditure − Revenue Receipts. Shows the extent to which current consumption expenditure exceeds current income (dissaving by government).\n2. Fiscal Deficit (FD) = Total Expenditure − Total Receipts (excluding borrowings). Represents the government's total annual borrowing requirement.\n3. Primary Deficit (PD) = Fiscal Deficit − Interest Payments. Isolates the current year's fiscal stance by removing debt-servicing obligations from past deficits.\n\nMacroeconomic Implications:\n- Interest Rates & Crowding Out: Heavy domestic borrowing drives up bond yields and interest rates, crowding out private investment.\n- Inflation Risk: If deficits are monetised or financed during supply bottlenecks, excess aggregate demand fuels inflation.\n- Debt Sustainability: Persistent primary deficits raise the debt-to-GDP ratio when the real interest rate exceeds real GDP growth.\n- External Balance: Under the twin-deficits link, large fiscal deficits can widen the current account deficit.\n\nPolicy Response: Frameworks such as India's FRBM Act emphasise medium-term fiscal consolidation, shifting spending from unproductive revenue subsidies toward capital expenditure that crowds in private growth."
+    },
+    {
+      "programme": "TYBCom VI",
+      "module": "Module 3 - International Trade and Global Production",
+      "marks": 15,
+      "question": "Explain the Heckscher–Ohlin theorem of international trade. What are its key assumptions, and how did the Leontief Paradox challenge its empirical validity?",
+      "rubric": [
+        "Core statement of the H–O theorem (factor abundance & intensity) (4 marks)",
+        "Key assumptions (2×2×2, identical technology, no factor-intensity reversal, free trade) (4 marks)",
+        "Factor-price equalisation corollary (2 marks)",
+        "Explanation of the Leontief Paradox and its major resolutions (5 marks)"
+      ],
+      "modelAnswer": "The Heckscher–Ohlin (H–O) theorem explains comparative advantage through differences in relative factor endowments rather than technology. It states that a country will export the commodity that intensively uses its relatively abundant factor and import the commodity that intensively uses its relatively scarce factor. For example, if Home has K/L > K*/L*, it is capital-abundant and exports the capital-intensive good.\n\nKey Assumptions: 2 countries, 2 goods, 2 factors (labour and capital); identical constant-returns-to-scale technologies across countries; identical homothetic consumer tastes; no factor-intensity reversals; perfect competition; free trade with zero transport costs; and perfect factor mobility within countries but immobility across borders. Under these assumptions, trade also tends to equalise relative and absolute factor prices (Factor-Price Equalisation theorem).\n\nThe Leontief Paradox (1953): Using 1947 U.S. input–output data, Wassily Leontief found that U.S. exports were more labour-intensive than U.S. import-competing goods, contradicting the expectation that capital-abundant America would export capital-intensive goods.\n\nResolutions: Economists later explained the paradox through (1) human capital and skilled labour (treating skilled workers as capital-intensive inputs), (2) U.S. tariff structures protecting labour-intensive imports, (3) natural resource endowments, and (4) technological leadership in new R&D-intensive products."
+    },
+    {
+      "programme": "TYBCom VI",
+      "module": "Module 4 - Trade Policy and Contemporary Global Trade",
+      "marks": 10,
+      "question": "Analyse the partial-equilibrium welfare effects of an import tariff imposed by a small country. How do these effects differ from an equivalent import quota?",
+      "rubric": [
+        "Price, domestic production, consumption, and import changes under a tariff (3 marks)",
+        "Welfare breakdown: consumer surplus loss, producer gain, government revenue, deadweight loss (4 marks)",
+        "Comparison between tariff and import quota (revenue vs. quota rent, dynamic rigidity) (3 marks)"
+      ],
+      "modelAnswer": "When a small country imposes a specific tariff (t) on imports, it cannot alter the world price (Pʷ), so the domestic price rises to Pʷ + t. As a result, domestic production expands, domestic consumption contracts, and import volume declines.\n\nWelfare Effects:\n- Consumer Surplus falls by the full area between Pʷ and Pʷ + t under the demand curve.\n- Producer Surplus rises (redistributive gain to domestic firms).\n- Government Revenue equals t × Qₘ (the tariff times the post-tariff import volume).\n- Deadweight Loss consists of two triangles: the production-distortion loss (excess cost of producing domestically instead of importing) and the consumption-distortion loss (foregone surplus from reduced consumption).\nNet national welfare necessarily falls for a small country.\n\nTariff vs. Quota: An equivalent import quota raises the domestic price to the same level, producing identical effects on domestic output, consumption, and deadweight loss. However, unless the government auctions import licences competitively, the revenue rectangle becomes a windfall quota rent captured by private licence holders or foreign exporters. Additionally, quotas isolate the domestic market from world demand shifts and can reinforce domestic monopoly power."
+    },
+    {
+      "programme": "MABE IV",
+      "module": "Module 1 - Advanced International Trade Theory",
+      "marks": 15,
+      "question": "Critically examine the Stolper–Samuelson and Rybczynski theorems within the Heckscher–Ohlin–Samuelson framework. How do New Trade Theory and intra-industry trade extend this classical view?",
+      "rubric": [
+        "Statement and intuition of Stolper–Samuelson theorem (magnification effect) (4 marks)",
+        "Statement and intuition of Rybczynski theorem (output shifts at constant prices) (4 marks)",
+        "Duality between the two theorems (2 marks)",
+        "New Trade Theory (economies of scale, product differentiation) and Grubel–Lloyd index (5 marks)"
+      ],
+      "modelAnswer": "Within the 2×2×2 Heckscher–Ohlin–Samuelson (HOS) framework, the Stolper–Samuelson theorem proves that a rise in the relative price of a good raises the real return to the factor used intensively in that good and lowers the real return to the other factor (the magnification effect). Formally, if good X is labour-intensive, p̂ₓ > p̂ᵧ implies ŵ > p̂ₓ > p̂ᵧ > r̂. This explains why owners of a country's scarce factor lobby for protection.\n\nThe Rybczynski theorem states that at constant commodity prices, an increase in the endowment of one factor expands the output of the good using that factor intensively more than proportionately and reduces the output of the other good. Both theorems are exact mathematical duals via the Jones 'hat' algebra.\n\nExtensions via New Trade Theory: Traditional HOS models predict inter-industry trade between dissimilar countries, yet post-war data show extensive two-way trade in similar goods between advanced economies. Krugman's New Trade Theory incorporates internal economies of scale and monopolistic competition (love of variety) to explain intra-industry trade (IIT), measured by the Grubel–Lloyd index: GLᵢ = 1 − [|Xᵢ − Mᵢ| / (Xᵢ + Mᵢ)]. Trade expands market size, lowers average cost, and raises consumer variety even between identical nations."
+    },
+    {
+      "programme": "MABE IV",
+      "module": "Module 3 - Economic Integration and Multilateral Institutions",
+      "marks": 10,
+      "question": "Explain Viner's distinction between trade creation and trade diversion in a customs union. Under what conditions is a customs union more likely to be net welfare-improving?",
+      "rubric": [
+        "Clear definitions of trade creation and trade diversion (4 marks)",
+        "Partial-equilibrium welfare logic and net effect (3 marks)",
+        "Key conditions favouring net trade creation (3 marks)"
+      ],
+      "modelAnswer": "Jacob Viner (1950) showed that forming a customs union (eliminating internal tariffs while adopting a common external tariff) is a second-best policy that may either raise or lower welfare depending on two opposing forces.\n\nTrade Creation occurs when tariff elimination shifts production from a high-cost domestic producer to a lower-cost partner member inside the union. This reduces resource costs and expands consumption, generating positive welfare gains (analogous to free trade's efficiency triangles).\n\nTrade Diversion occurs when the preferential tariff causes a member to shift imports from a lowest-cost non-member country to a higher-cost partner country inside the union. While consumers may see lower domestic prices, the importing country loses tariff revenue on the diverted volume and pays a higher real supply cost to the partner.\n\nConditions Favouring Net Welfare Gains:\n1. High pre-union tariffs among members, creating greater scope for trade creation.\n2. Low common external tariff against non-members, limiting trade diversion.\n3. Large and overlapping industrial structures (competitive economies) so lower-cost partner firms replace high-cost domestic firms.\n4. Geographic proximity and low transport costs between member countries."
+    }
+  ]
+}
