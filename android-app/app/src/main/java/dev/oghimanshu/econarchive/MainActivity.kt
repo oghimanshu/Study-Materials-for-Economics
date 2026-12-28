@@ -1060,22 +1060,26 @@ fun EconStudyPortalApp(
                                     syncBusy = true
                                     syncMessage = null
                                     scope.launch {
-                                        CloudSync.signInWithGoogle(context).onSuccess { user ->
-                                            signedInEmail = user.email
-                                            signedInName = user.displayName?.takeIf { it.isNotBlank() } ?: user.email
-                                            val pullRes = CloudSync.pullFromCloud(context)
-                                            pullRes.onSuccess { changed ->
-                                                if (changed) {
-                                                    catalogData?.chapters?.let { syncMasteryMap(it) }
+                                        try {
+                                            CloudSync.signInWithGoogle(context).onSuccess { user ->
+                                                signedInEmail = user.email
+                                                signedInName = user.displayName?.takeIf { it.isNotBlank() } ?: user.email
+                                                syncMessage = "Signed in! Syncing progress..."
+                                                val pullRes = CloudSync.pullFromCloud(context)
+                                                pullRes.onSuccess { changed ->
+                                                    if (changed) {
+                                                        catalogData?.chapters?.let { syncMasteryMap(it) }
+                                                    }
+                                                    syncMessage = if (changed) "Signed in & restored cloud progress." else "Signed in & synced."
+                                                }.onFailure { err ->
+                                                    syncMessage = "Signed in, sync failed: ${err.message}"
                                                 }
-                                                syncMessage = if (changed) "Signed in & restored cloud progress." else "Signed in & synced."
                                             }.onFailure { err ->
-                                                syncMessage = "Signed in, sync failed: ${err.message}"
+                                                syncMessage = err.message ?: "Sign-in failed."
                                             }
-                                        }.onFailure { err ->
-                                            syncMessage = err.message ?: "Sign-in failed."
+                                        } finally {
+                                            syncBusy = false
                                         }
-                                        syncBusy = false
                                     }
                                 }
                             ) {

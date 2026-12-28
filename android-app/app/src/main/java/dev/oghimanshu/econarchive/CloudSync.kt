@@ -18,6 +18,7 @@ import com.google.firebase.firestore.FieldValue
 import com.google.firebase.firestore.FirebaseFirestore
 import com.google.firebase.firestore.SetOptions
 import kotlinx.coroutines.tasks.await
+import kotlinx.coroutines.withTimeout
 import org.json.JSONArray
 import org.json.JSONObject
 
@@ -143,7 +144,9 @@ object CloudSync {
 
             val googleCred = GoogleIdTokenCredential.createFrom(credential.data)
             val firebaseCred = GoogleAuthProvider.getCredential(googleCred.idToken, null)
-            val authResult = FirebaseAuth.getInstance().signInWithCredential(firebaseCred).await()
+            val authResult = withTimeout(20_000L) {
+                FirebaseAuth.getInstance().signInWithCredential(firebaseCred).await()
+            }
             val user = authResult.user
                 ?: return Result.failure(IllegalStateException("Firebase returned no user."))
             Result.success(user)
@@ -224,11 +227,13 @@ object CloudSync {
                 "updatedAt" to FieldValue.serverTimestamp(),
             )
 
-            FirebaseFirestore.getInstance()
-                .collection("users")
-                .document(user.uid)
-                .set(payload, SetOptions.merge())
-                .await()
+            withTimeout(12_000L) {
+                FirebaseFirestore.getInstance()
+                    .collection("users")
+                    .document(user.uid)
+                    .set(payload, SetOptions.merge())
+                    .await()
+            }
 
             Result.success(Unit)
         } catch (e: Exception) {
@@ -244,11 +249,13 @@ object CloudSync {
         val user = currentUser(context)
             ?: return Result.failure(IllegalStateException("Sign in first to restore."))
         return try {
-            val snap = FirebaseFirestore.getInstance()
-                .collection("users")
-                .document(user.uid)
-                .get()
-                .await()
+            val snap = withTimeout(12_000L) {
+                FirebaseFirestore.getInstance()
+                    .collection("users")
+                    .document(user.uid)
+                    .get()
+                    .await()
+            }
 
             if (!snap.exists()) {
                 pushToCloud(context)
