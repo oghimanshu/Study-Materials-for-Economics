@@ -71,6 +71,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import androidx.core.content.FileProvider
 import com.google.firebase.auth.FirebaseAuth
 import dev.chrisbanes.haze.HazeState
@@ -95,7 +96,7 @@ enum class PortalTab(val label: String) {
     Learn("Learn"),
     Practice("Practice"),
     Diagrams("Diagrams"),
-    References("References"),
+    References("Refs"),
     Offline("Offline")
 }
 
@@ -473,8 +474,8 @@ fun EconStudyPortalApp(
                         .hazeChild(
                             state = hazeState,
                             style = HazeStyle(
-                                backgroundColor = MaterialTheme.colorScheme.surface.copy(alpha = 0.80f),
-                                blurRadius = 24.dp,
+                                backgroundColor = MaterialTheme.colorScheme.surface.copy(alpha = 0.88f),
+                                blurRadius = 28.dp,
                                 tint = null
                             )
                         )
@@ -579,7 +580,7 @@ fun EconStudyPortalApp(
                                     .hazeChild(
                                         state = hazeState,
                                         style = HazeStyle(
-                                            backgroundColor = MaterialTheme.colorScheme.surface.copy(alpha = 0.56f),
+                                            backgroundColor = MaterialTheme.colorScheme.surface.copy(alpha = 0.88f),
                                             blurRadius = 28.dp,
                                             tint = null
                                         )
@@ -631,7 +632,14 @@ fun EconStudyPortalApp(
                                     }
                                 )
                             },
-                            label = { Text(tab.label) },
+                            label = {
+                                Text(
+                                    text = tab.label,
+                                    maxLines = 1,
+                                    softWrap = false,
+                                    fontSize = 11.sp
+                                )
+                            },
                             colors = NavigationBarItemDefaults.colors(
                                 indicatorColor = MaterialTheme.colorScheme.primary.copy(alpha = 0.22f)
                             )
