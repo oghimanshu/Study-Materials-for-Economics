@@ -66,7 +66,9 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.platform.LocalUriHandler
+import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.text.style.TextOverflow
@@ -231,13 +233,13 @@ fun Modifier.liquidGlassRefraction(enabled: Boolean): Modifier {
     }
 }
 
-fun programmeAccentColor(programme: String): Color = when (programme) {
-    "MABE" -> Color(0xFF4F46E5)       // Indigo
-    "SYBCom IV" -> Color(0xFF0D9488)  // Teal
-    "FYBCom II" -> Color(0xFFD97706)  // Amber
-    "TYBCom VI" -> Color(0xFF9333EA)  // Purple
-    "SYBCom III" -> Color(0xFF0284C7) // Sky Blue
-    else -> Color(0xFF2563EB)         // Default Royal Blue
+fun programmeAccentColor(programme: String): Color = when {
+    programme.contains("MABE", ignoreCase = true) || programme.contains("MA Business", ignoreCase = true) -> Color(0xFF4F46E5)       // Indigo
+    programme.contains("SYBCom", ignoreCase = true) && programme.contains("IV", ignoreCase = true) -> Color(0xFF0D9488)            // Teal
+    programme.contains("FYBCom", ignoreCase = true) -> Color(0xFFD97706)                                                           // Amber
+    programme.contains("TYBCom", ignoreCase = true) -> Color(0xFF9333EA)                                                           // Purple
+    programme.contains("SYBCom", ignoreCase = true) && programme.contains("III", ignoreCase = true) -> Color(0xFF0284C7)           // Sky Blue
+    else -> Color(0xFF2563EB)                                                                                                      // Default Royal Blue
 }
 
 @Composable
@@ -314,6 +316,7 @@ fun EconStudyPortalApp(
     studyStreak: Int = 1
 ) {
     val context = LocalContext.current
+    val haptic = LocalHapticFeedback.current
     val uriHandler = LocalUriHandler.current
     val repo = remember { DataRepo(context) }
     val prefs = remember { context.getSharedPreferences("econ_prefs", Context.MODE_PRIVATE) }
@@ -621,7 +624,12 @@ fun EconStudyPortalApp(
                         )
                         NavigationBarItem(
                             selected = isSelected,
-                            onClick = { selectedTab = tab },
+                            onClick = {
+                                if (selectedTab != tab) {
+                                    haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+                                    selectedTab = tab
+                                }
+                            },
                             icon = {
                                 Icon(
                                     icon,
@@ -863,15 +871,26 @@ fun EconStudyPortalApp(
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
                     availableProgrammes.forEach { prog ->
+                        val accent = if (prog == "All") MaterialTheme.colorScheme.primary else programmeAccentColor(prog)
                         OutlinedButton(
                             onClick = {
+                                haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
                                 onUserNameChange(draftName.trim())
                                 onProgrammeSelected(prog)
                                 onDismissFirstLaunchPicker()
                             },
-                            modifier = Modifier.fillMaxWidth(),
-                            shape = RoundedCornerShape(12.dp)
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .heightIn(min = 48.dp),
+                            shape = RoundedCornerShape(14.dp)
                         ) {
+                            Box(
+                                modifier = Modifier
+                                    .size(10.dp)
+                                    .clip(RoundedCornerShape(50))
+                                    .background(accent)
+                            )
+                            Spacer(modifier = Modifier.width(10.dp))
                             Text(
                                 text = if (prog == "All") "All Programmes" else prog,
                                 fontWeight = FontWeight.Medium
