@@ -264,25 +264,25 @@
                     "Price elasticity is a percentage ratio (%ΔQ/%ΔP), not simply the slope d(TR)/dQ.",
                     "Total cost is a separate function representing production expenditures."
                   ],
-                  "formulaHint": "MR = d(TR) / dQ"
+                  "formulaHint": "MR = ΔTR / ΔQ (extra revenue from selling one more unit)."
                 },
                 {
-                  "q": "For a function y = f(x) to have a local maximum at a critical point where f'(x) = 0, the second derivative f''(x) must be:",
+                  "q": "Which economic principle states that a business with a fixed budget should allocate spending so that the last rupee spent on each activity gives the same extra benefit?",
                   "options": [
-                    "Greater than zero (positive)",
-                    "Equal to zero",
-                    "Less than zero (negative)",
-                    "Equal to infinity"
+                    "Equi-Marginal Principle",
+                    "Sunk Cost Fallacy",
+                    "Law of Supply",
+                    "Gresham's Law"
                   ],
-                  "answer": 2,
-                  "explanation": "At a stationary point where the first derivative is zero, a negative second derivative (f''(x) < 0) means the curve is concave downward, confirming a local maximum (such as maximum profit).",
+                  "answer": 0,
+                  "explanation": "The equi-marginal principle maximizes total benefit from a limited budget by equalizing the extra return per rupee across all competing uses.",
                   "wrongExplanations": [
-                    "A positive second derivative (f''(x) > 0) indicates a convex shape and a local minimum, such as minimum average cost.",
-                    "When f''(x) = 0, the second derivative test is inconclusive and may indicate an inflection point.",
                     "",
-                    "An infinite second derivative does not satisfy standard smooth optimization conditions for a local maximum."
+                    "Sunk costs are past irrecoverable expenses that should not guide future spending.",
+                    "The law of supply relates price to quantity supplied, not budget allocation.",
+                    "Gresham's law states that bad money drives good money out of circulation."
                   ],
-                  "formulaHint": "Max: f'(x) = 0 and f''(x) < 0"
+                  "formulaHint": "Equi-marginal rule: extra benefit per rupee spent should be equal across all uses."
                 },
                 {
                   "q": "Which of the following is the primary difference between economic profit and accounting profit?",
@@ -1229,7 +1229,7 @@
                     "The input price ratio w/r is the slope of the isocost line.",
                     "MPC is a macroeconomic consumption concept."
                   ],
-                  "formulaHint": "MRTS_{LK} = -dK / dL = MP_L / MP_K"
+                  "formulaHint": "MRTS = ΔK / ΔL = MP_L / MP_K (units of capital traded for one unit of labour)."
                 },
                 {
                   "q": "A firm achieves least-cost (optimal) input combination for a given output when:",
@@ -1546,22 +1546,22 @@
                   "formulaHint": "At min ATC: MC = ATC (MC rising)"
                 },
                 {
-                  "q": "If a firm's total cost function is TC = 500 + 20Q + 2Q², what is its Marginal Cost (MC) function?",
+                  "q": "Which cost remains constant in total regardless of how many units a firm produces in the short run?",
                   "options": [
-                    "MC = 500 + 20Q",
-                    "MC = 20 + 4Q",
-                    "MC = 20 + 2Q",
-                    "MC = 500/Q + 20 + 2Q"
+                    "Total Fixed Cost (TFC)",
+                    "Total Variable Cost (TVC)",
+                    "Marginal Cost (MC)",
+                    "Average Variable Cost (AVC)"
                   ],
-                  "answer": 1,
-                  "explanation": "Marginal cost is the first derivative of total cost with respect to quantity: d(500 + 20Q + 2Q²)/dQ = 0 + 20 + 4Q = 20 + 4Q.",
+                  "answer": 0,
+                  "explanation": "Fixed costs such as factory rent, insurance, and permanent staff salaries do not change with output in the short run.",
                   "wrongExplanations": [
-                    "500 is a fixed cost whose derivative is zero.",
                     "",
-                    "This fails to apply the power rule to 2Q² (derivative is 4Q, not 2Q).",
-                    "500/Q + 20 + 2Q is Average Total Cost (TC/Q), not Marginal Cost."
+                    "Total variable cost rises as output increases (e.g., raw materials, power).",
+                    "Marginal cost measures the extra cost of producing one more unit.",
+                    "Average variable cost varies per unit as output changes."
                   ],
-                  "formulaHint": "MC = d(TC) / dQ"
+                  "formulaHint": "TC = TFC + TVC; TFC stays constant in the short run."
                 },
                 {
                   "q": "Why is the Long-Run Average Cost (LRAC) curve called an 'envelope curve'?",
@@ -2243,7 +2243,7 @@
                     "AR = AC at minimum AVC is not the profit-maximizing rule and describes neither break-even nor shutdown clearly.",
                     "When MC is falling at MC = MR, profit is minimized, not maximized."
                   ],
-                  "formulaHint": "MC = MR = P and d(MC)/dQ > 0"
+                  "formulaHint": "Profit max: P = MR = MC, and MC must be rising."
                 },
                 {
                   "q": "In the short run, a perfectly competitive firm should shut down operations if market price falls below which threshold?",
@@ -5899,7 +5899,7 @@
                     "Keynes assumes consumption moves positively with income.",
                     "Lower-income households typically have a higher MPC than wealthier households."
                   ],
-                  "formulaHint": "0 < MPC = dC/dY < 1"
+                  "formulaHint": "0 < MPC = ΔC / ΔY < 1 (spending rises with income, but by less than the full rise)."
                 },
                 {
                   "q": "In the linear consumption function C = a + bY, what do 'a' and 'b' represent?",
@@ -6363,7 +6363,7 @@
                     "Investment varies with the interest rate and is not horizontal.",
                     "It is a standard downward-sloping demand-type curve."
                   ],
-                  "formulaHint": "I = f(r), dI/dr < 0"
+                  "formulaHint": "Inverse relation: lower interest rate (r) encourages higher investment (I)."
                 },
                 {
                   "q": "If the economy is in a deep liquidity trap where lower interest rates fail to stimulate investment, what causes this failure?",
@@ -6551,7 +6551,7 @@
                     "1 - MPS simply equals MPC.",
                     "MPC * MPS is always less than 1, whereas K >= 1."
                   ],
-                  "formulaHint": "K = dY / dI = 1 / (1 - MPC) = 1 / MPS"
+                  "formulaHint": "k = ΔY / ΔI = 1 / (1 − MPC) = 1 / MPS"
                 },
                 {
                   "q": "If the Marginal Propensity to Consume (MPC) is 0.80 and autonomous investment increases by Rs. 200 crore, what is the total increase in equilibrium income?",
