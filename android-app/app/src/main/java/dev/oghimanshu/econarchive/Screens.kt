@@ -323,15 +323,29 @@ fun LearnScreen(
     hazeState: HazeState = remember { HazeState() }
 ) {
     val context = LocalContext.current
+    val econPrefs = remember(context) { context.getSharedPreferences("econ_prefs", Context.MODE_PRIVATE) }
     var searchQuery by remember { mutableStateOf("") }
+    var statusFilter by remember { mutableStateOf("All") }
 
     val programmes = remember(chapters) {
         listOf("All") + chapters.map { it.programme }.distinct()
     }
 
-    val filteredChapters = remember(chapters, searchQuery, selectedProgramme) {
+    val filteredChapters = remember(chapters, searchQuery, selectedProgramme, statusFilter) {
+        val bookmarkedIds = if (statusFilter == "Bookmarked") {
+            econPrefs.getStringSet("econ_bookmarks_v1", emptySet()).orEmpty()
+        } else emptySet()
+        val completedIds = if (statusFilter == "Completed") {
+            econPrefs.getStringSet("econ_completed_v1", emptySet()).orEmpty()
+        } else emptySet()
         val progFiltered = chapters.filter { ch ->
-            selectedProgramme == "All" || ch.programme == selectedProgramme
+            val matchesProg = selectedProgramme == "All" || ch.programme == selectedProgramme
+            val matchesStatus = when (statusFilter) {
+                "Bookmarked" -> ch.id in bookmarkedIds
+                "Completed" -> ch.id in completedIds
+                else -> true
+            }
+            matchesProg && matchesStatus
         }
         val q = searchQuery.trim()
         if (q.isEmpty()) {
@@ -610,6 +624,21 @@ fun LearnScreen(
                     label = { Text("Offline cache mode — tap to sync") },
                     leadingIcon = { Icon(Icons.Default.CloudOff, contentDescription = null, modifier = Modifier.size(16.dp)) }
                 )
+            }
+        }
+
+        item(key = "status_filter_row") {
+            LazyRow(
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
+                modifier = Modifier.fillMaxWidth()
+            ) {
+                items(listOf("All", "Bookmarked", "Completed"), key = { "status_$it" }) { label ->
+                    FilterChip(
+                        selected = statusFilter == label,
+                        onClick = { statusFilter = label },
+                        label = { Text(label, maxLines = 1, softWrap = false) }
+                    )
+                }
             }
         }
 
